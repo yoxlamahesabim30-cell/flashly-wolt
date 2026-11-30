@@ -653,68 +653,6 @@
         color: #D4AF37;
       }
 
-      /* COUNTDOWN */
-      .countdown-box {
-        margin: 24px auto 0;
-        display: inline-flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        padding: 14px 20px;
-        border-radius: 16px;
-        background: var(--bg-card);
-        border: 1px solid var(--border-gold-strong);
-        box-shadow: var(--shadow-card);
-      }
-
-      @media (min-width: 640px) {
-        .countdown-box {
-          flex-direction: row;
-          gap: 18px;
-        }
-      }
-
-      .countdown-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--text-gold);
-      }
-
-      .countdown-units {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .countdown-unit {
-        min-width: 46px;
-        padding: 6px 8px;
-        border-radius: 8px;
-        background: var(--bg-elevated);
-        border: 1px solid var(--border-gold);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .countdown-val {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 17px;
-        font-weight: 800;
-        line-height: 1;
-        color: var(--text-gold);
-      }
-
-      .countdown-unit-name {
-        margin-top: 3px;
-        font-size: 10px;
-        font-weight: 600;
-        color: var(--text-muted);
-        line-height: 1;
-      }
 
       /* TRANSPORT CAROUSEL */
       .carousel-wrap {
@@ -2711,35 +2649,6 @@
               <span class="trust-dot" aria-hidden="true">·</span>
               <span>Gündəlik Qazanc</span>
             </div>
-
-            <!-- COUNTDOWN TIMER -->
-            <div class="countdown-box">
-              <div class="countdown-label">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>30 NOYABR kampaniya dövrü bitir:</span>
-              </div>
-              <div class="countdown-units">
-                <div class="countdown-unit">
-                  <span id="cd-days" class="countdown-val">00</span>
-                  <span class="countdown-unit-name">Gün</span>
-                </div>
-                <span style="color: #D4AF37; font-weight: 700;">:</span>
-                <div class="countdown-unit">
-                  <span id="cd-hours" class="countdown-val">00</span>
-                  <span class="countdown-unit-name">Saat</span>
-                </div>
-                <span style="color: #D4AF37; font-weight: 700;">:</span>
-                <div class="countdown-unit">
-                  <span id="cd-mins" class="countdown-val">00</span>
-                  <span class="countdown-unit-name">Dəq</span>
-                </div>
-                <span style="color: #D4AF37; font-weight: 700;">:</span>
-                <div class="countdown-unit">
-                  <span id="cd-secs" class="countdown-val">00</span>
-                  <span class="countdown-unit-name">San</span>
-                </div>
-              </div>
-            </div>
           </div>
 
           <!-- TRANSPORT CAROUSEL -->
@@ -3089,11 +2998,11 @@
               </ul>
             </div>
 
-            <div style="border-radius: 18px; overflow: hidden; border: 1px solid var(--border-gold-strong); box-shadow: var(--shadow-card); min-height: 260px;">
+            <div style="aspect-ratio: 1 / 1; width: 100%; max-width: 440px; margin: 0 auto; border-radius: 18px; overflow: hidden; border: 1px solid var(--border-gold-strong); box-shadow: var(--shadow-card);">
               <img
-                src="src/assets/images/courier_thermal_bag_1795062336687.jpg"
-                alt="Wolt kuryer termo çantası"
-                style="width: 100%; height: 100%; object-fit: cover;"
+                src="src/assets/images/wolt_blue_bag_square_1796081792977.jpg"
+                alt="Wolt rəsmi mavi termo çantası"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
               />
             </div>
           </div>
@@ -3651,7 +3560,7 @@
               </button>
               <div class="faq-answer-wrap">
                 <div class="faq-answer-inner">
-                  <div class="faq-answer">Şəxsiyyət vəsiqəsi mütləqdir. Moto və ya Avto ilə işləyəcəksinizsə, sürücülük vəsiqəsi və nəqliyyatın texniki şəhadətnaməsi də lazımdır. Piyada və Velosiped üçün ancaq şəxsiyyət vəsiqəsi kifayətdir.</div>
+                  <div class="faq-answer">Şəxsiyyət vəsiqəsi mütləqdir. Avtomobillə işləyəcəksinizsə, sürücülük vəsiqəsi və texpasport da lazımdır. Motosikletlə işləyəcəksinizsə, sürücülük vəsiqəsi bəs edir, başqa sənədə ehtiyac yoxdur. Piyada və Velosiped üçün ancaq şəxsiyyət vəsiqəsi kifayətdir.</div>
                 </div>
               </div>
             </div>
@@ -3675,7 +3584,7 @@
               </button>
               <div class="faq-answer-wrap">
                 <div class="faq-answer-inner">
-                  <div class="faq-answer">Qazancınız hər həftə cümə axşamı bank kartınıza köçürülür.</div>
+                  <div class="faq-answer">Qazancınız gündəlik, həftəlik və 15 günlük sistemlə hesablanır. Gündəlik qazanc gecə saat 04:00-dan növbəti gün saat 04:00-a qədər hesablanır. Həftəlik ödənişlər həftə tamam olduqda növbəti gün göndərilir. 15 günlük qazancda ayın 1-dən 15-nə qədər olan qazanc ayın 16-sı - 18-i aralığında göndərilir. Ayın 16-dan ay sonuna qədər olan qazanc isə növbəti ayın 1-i - 4-ü aralığında göndərilir. Bölgü: Gündəlik qazanc 80% kuryerə / 20% şirkətə, Həftəlik qazanc 80% / 20%, 15 günlük qazanc 82% kuryerə / 18% şirkətə bölünür.</div>
                 </div>
               </div>
             </div>
@@ -3687,7 +3596,7 @@
               </button>
               <div class="faq-answer-wrap">
                 <div class="faq-answer-inner">
-                  <div class="faq-answer">Bəli, Wolt çantası üçün birdəfəlik depozit ödənilir. Depozit haqqında ətraflı məlumatı ofisimizdə veririk.</div>
+                  <div class="faq-answer">Bəli, Wolt çantası üçün depozit ödənilir. Depozit yalnız qazancdan ödənilir, əvvəlcədən ödəniş etmirsiniz. Hesabınız -40 AZN ilə başlayır. Qeydiyyat rüsumu ilə birlikdə cəmi 50 AZN qazancınızdan tutulur.</div>
                 </div>
               </div>
             </div>
@@ -3735,7 +3644,7 @@
               </button>
               <div class="faq-answer-wrap">
                 <div class="faq-answer-inner">
-                  <div class="faq-answer">18 yaşdan yuxarı hər kəs müraciət edə bilər.</div>
+                  <div class="faq-answer">18 yaşdan yuxarı hər kəs müraciət edə bilər. 15-18 yaş aralığında olan şəxslər isə notariusdan alınmış valideyn icazə kağızı ilə işləyə bilər.</div>
                 </div>
               </div>
             </div>
@@ -3851,7 +3760,7 @@
                 <div class="ig-post-overlay"><span>Avto ilə böyük sifarişlər</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/courier_thermal_bag_1795062336687.jpg" alt="Rəsmi termal çanta təminatı" />
+                <img src="src/assets/images/wolt_bag_square_1796081318709.jpg" alt="Rəsmi termal çanta təminatı" />
                 <div class="ig-post-overlay"><span>Rəsmi termal çanta təminatı</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
@@ -4095,6 +4004,48 @@
           />
           <button type="submit" class="chat-send-btn">Göndər</button>
         </form>
+      </div>
+    </div>
+
+    <!-- REGISTRATION CHOOSER MODAL (CENTERED) -->
+    <div id="reg-chooser-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reg-chooser-title">
+      <div class="modal-card modal-card-welcome">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="logo-coin" style="width: 44px; height: 44px;">
+              <img src="assets/aistudio/image_20261119_094022_11548edc.jpg" alt="FLASHLY" />
+            </div>
+            <div>
+              <h2 id="reg-chooser-title" class="font-serif" style="font-size: 24px; font-weight: 700; color: var(--text-gold); line-height: 1.15;">
+                Qeydiyyat
+              </h2>
+              <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;">FLASHLY · Wolt Qeydiyyatı</div>
+            </div>
+          </div>
+          <button type="button" id="reg-chooser-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-gold); color: var(--text-gold); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+
+        <p style="font-size: 17px; font-weight: 800; color: var(--text-main); line-height: 1.4; text-align: center; margin: 8px 0 20px;">
+          Əvvəllər Wolt-da işləmisiniz?
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 11px;">
+          <button type="button" id="reg-chooser-first-btn" class="btn-gold" style="width: 100%; min-height: 50px; font-size: 15.5px;">
+            Xeyr, ilk dəfədir
+          </button>
+          <a
+            id="reg-chooser-returning-btn"
+            href="https://wa.me/994998007565?text=Salam%2C%20%C9%99vv%C9%99ll%C9%99r%20Wolt-da%20i%C5%9Fl%C9%99mi%C5%9F%C9%99m%2C%20yenid%C9%99n%20qeydiyyatdan%20ke%C3%A7m%C9%99k%20ist%C9%99yir%C9%99m."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-navy-gold"
+            style="width: 100%; min-height: 50px; font-size: 15.5px;"
+          >
+            Bəli, əvvəllər işləmişəm
+          </a>
+        </div>
       </div>
     </div>
 
@@ -4946,35 +4897,6 @@
           });
         }
 
-        // 4. COUNTDOWN TO NOVEMBER 30
-        function getNov30Target() {
-          var now = new Date();
-          var y = now.getFullYear();
-          var t = new Date(y + '-11-30T23:59:59+04:00').getTime();
-          if (now.getTime() > t) {
-            t = new Date((y + 1) + '-11-30T23:59:59+04:00').getTime();
-          }
-          return t;
-        }
-        var targetTs = getNov30Target();
-        var cdDays = document.getElementById('cd-days');
-        var cdHours = document.getElementById('cd-hours');
-        var cdMins = document.getElementById('cd-mins');
-        var cdSecs = document.getElementById('cd-secs');
-
-        function updateCountdown() {
-          var diff = Math.max(0, targetTs - Date.now());
-          var d = Math.floor(diff / 86400000);
-          var h = Math.floor((diff / 3600000) % 24);
-          var m = Math.floor((diff / 60000) % 60);
-          var s = Math.floor((diff / 1000) % 60);
-          if (cdDays) cdDays.textContent = String(d).padStart(2, '0');
-          if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
-          if (cdMins) cdMins.textContent = String(m).padStart(2, '0');
-          if (cdSecs) cdSecs.textContent = String(s).padStart(2, '0');
-        }
-        updateCountdown();
-        window.setInterval(updateCountdown, 1000);
 
         // 5. TRANSPORT CAROUSEL (AUTO-SLIDE RIGHT EVERY 4s)
         var track = document.getElementById('carousel-track');
@@ -5225,6 +5147,10 @@
         const TELEGRAM_BOT_TOKEN = "9198565526:AAFAGPHIQGt6wtNcmN8QL3rNDsmZVdPojjg";
         const TELEGRAM_CHAT_ID = "9164110718";
 
+        var regChooserModal = document.getElementById('reg-chooser-modal');
+        var regChooserCloseX = document.getElementById('reg-chooser-close-x');
+        var regChooserFirstBtn = document.getElementById('reg-chooser-first-btn');
+        var regChooserReturningBtn = document.getElementById('reg-chooser-returning-btn');
         var regModal = document.getElementById('reg-modal');
         var regCloseBtn = document.getElementById('reg-close-btn');
         var regToggleSupportBtn = document.getElementById('reg-toggle-support-btn');
@@ -5234,6 +5160,23 @@
         var regModalScrollBody = document.getElementById('reg-modal-scroll-body');
         var regSuccessModal = document.getElementById('reg-success-modal');
         var regSuccessCloseBtn = document.getElementById('reg-success-close-btn');
+
+        function openRegChooserModal() {
+          if (!regChooserModal) {
+            openRegModal();
+            return;
+          }
+          regChooserModal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeRegChooserModal() {
+          if (!regChooserModal) return;
+          regChooserModal.classList.remove('is-open');
+          if (!regModal || !regModal.classList.contains('is-open')) {
+            document.body.style.overflow = '';
+          }
+        }
 
         function openRegModal() {
           if (!regModal) return;
@@ -5259,8 +5202,25 @@
         }
 
         document.querySelectorAll('.js-open-reg').forEach(function (btn) {
-          btn.addEventListener('click', openRegModal);
+          btn.addEventListener('click', openRegChooserModal);
         });
+        if (regChooserCloseX) regChooserCloseX.addEventListener('click', closeRegChooserModal);
+        if (regChooserFirstBtn) {
+          regChooserFirstBtn.addEventListener('click', function () {
+            closeRegChooserModal();
+            openRegModal();
+          });
+        }
+        if (regChooserReturningBtn) {
+          regChooserReturningBtn.addEventListener('click', function () {
+            closeRegChooserModal();
+          });
+        }
+        if (regChooserModal) {
+          regChooserModal.addEventListener('click', function (e) {
+            if (e.target === regChooserModal) closeRegChooserModal();
+          });
+        }
         if (regCloseBtn) regCloseBtn.addEventListener('click', closeRegModal);
         if (regToggleSupportBtn) {
           regToggleSupportBtn.addEventListener('click', function () {
@@ -6344,7 +6304,7 @@
         if (regWelcomeStartBtn) {
           regWelcomeStartBtn.addEventListener('click', function () {
             closeRegWelcomeModal();
-            openRegModal();
+            openRegChooserModal();
           });
         }
         if (regWelcomeModal) {
@@ -6360,7 +6320,7 @@
 
         if (!welcomeAlreadyShown && regWelcomeModal) {
           window.setTimeout(function () {
-            if (regModal && regModal.classList.contains('is-open')) return;
+            if ((regModal && regModal.classList.contains('is-open')) || (regChooserModal && regChooserModal.classList.contains('is-open'))) return;
             regWelcomeModal.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             try {
@@ -6801,6 +6761,7 @@
               closePhotoCameraModal();
               return;
             }
+            closeRegChooserModal();
             closeRegModal();
             closeRegSuccessModal();
             closeRegWelcomeModal();
