@@ -214,9 +214,16 @@
         transition: transform 0.16s ease, filter 0.16s ease;
       }
 
-      .btn-gold:hover {
+      .btn-gold:hover:not(:disabled) {
         filter: brightness(1.06);
         transform: translateY(-1px);
+      }
+
+      .btn-gold:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        filter: grayscale(25%);
+        box-shadow: none;
       }
 
       .btn-navy-gold {
@@ -2044,6 +2051,425 @@
         flex-shrink: 0;
       }
 
+      /* IN-SITE REGISTRATION FORM MODAL */
+      .modal-card.reg-form-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: min(90vh, 880px);
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      @media (min-width: 640px) {
+        .modal-card.reg-form-modal {
+          max-width: 660px;
+          padding: 0;
+        }
+      }
+
+      .reg-modal-head {
+        padding: 16px 20px;
+        background: #07142C;
+        color: #F8F5EE;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .reg-modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 18px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      @media (min-width: 640px) {
+        .reg-modal-body {
+          padding: 24px;
+        }
+      }
+
+      .reg-sec-card {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-gold);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .reg-sec-card {
+          padding: 20px;
+        }
+      }
+
+      .reg-sec-heading {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--text-gold);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .reg-field-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 600px) {
+        .reg-field-grid.is-2col {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .reg-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 6px;
+      }
+
+      .reg-req {
+        color: #EF4444;
+        margin-left: 2px;
+      }
+
+      .reg-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 13px;
+        border-radius: 11px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        color: var(--text-main);
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.15s ease;
+      }
+
+      .reg-input:focus {
+        border-color: #D4AF37;
+      }
+
+      .reg-input:disabled {
+        opacity: 0.72;
+        cursor: not-allowed;
+      }
+
+      .reg-phone-wrap {
+        display: flex;
+        align-items: stretch;
+      }
+
+      .reg-phone-prefix {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 12px;
+        background: rgba(212, 175, 55, 0.14);
+        border: 1px solid var(--border-gold);
+        border-right: none;
+        border-radius: 11px 0 0 11px;
+        color: var(--text-gold);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13.5px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .reg-phone-wrap .reg-input {
+        border-radius: 0 11px 11px 0;
+      }
+
+      .reg-radio-group {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 500px) {
+        .reg-radio-group.is-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .reg-radio-pill {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 13px;
+        border-radius: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        cursor: pointer;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text-main);
+        transition: all 0.15s ease;
+      }
+
+      .reg-radio-pill input {
+        accent-color: #D4AF37;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .reg-radio-pill:has(input:checked) {
+        border-color: #D4AF37;
+        background: rgba(212, 175, 55, 0.14);
+        color: var(--text-gold);
+      }
+
+      .reg-transport-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      @media (min-width: 560px) {
+        .reg-transport-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+
+      .reg-transport-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px 8px;
+        border-radius: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        cursor: pointer;
+        text-align: center;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-main);
+        transition: all 0.15s ease;
+      }
+
+      .reg-transport-card input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .reg-transport-card:has(input:checked) {
+        background: linear-gradient(135deg, rgba(232, 199, 102, 0.22), rgba(212, 175, 55, 0.14));
+        border-color: #D4AF37;
+        color: var(--text-gold);
+        box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22);
+      }
+
+      .reg-upload-card {
+        padding: 14px;
+        border-radius: 14px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .reg-upload-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .reg-btn-cam,
+      .reg-btn-file {
+        min-height: 40px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-align: center;
+        transition: all 0.15s ease;
+      }
+
+      .reg-btn-cam {
+        background: rgba(212, 175, 55, 0.16);
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        color: var(--text-gold);
+      }
+
+      .reg-btn-cam:hover {
+        background: rgba(212, 175, 55, 0.28);
+      }
+
+      .reg-btn-file {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-gold);
+        color: var(--text-main);
+      }
+
+      .reg-btn-file:hover {
+        border-color: #D4AF37;
+      }
+
+      .reg-preview-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--bg-elevated);
+        border: 1px solid rgba(34, 197, 94, 0.4);
+      }
+
+      .reg-preview-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid var(--border-gold);
+        flex-shrink: 0;
+      }
+
+      .reg-mini-btn {
+        padding: 5px 9px;
+        border-radius: 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+        border: 1px solid var(--border-gold);
+        background: var(--bg-card);
+        color: var(--text-main);
+      }
+
+      .reg-mini-btn.is-danger {
+        border-color: rgba(239, 68, 68, 0.5);
+        color: #EF4444;
+      }
+
+      .reg-warning-box {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(212, 175, 55, 0.14);
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--text-main);
+      }
+
+      .reg-error-box {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(239, 68, 68, 0.14);
+        border: 1px solid rgba(239, 68, 68, 0.5);
+        color: #FCA5A5;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      html:not(.dark) .reg-error-box {
+        color: #B91C1C;
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      /* TELEPROMPTER VIDEO RECORDER */
+      .teleprompter-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: 360px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #000000;
+        border: 1px solid var(--border-gold-strong);
+      }
+
+      @media (max-width: 500px) {
+        .teleprompter-stage {
+          aspect-ratio: 3 / 4;
+          max-height: 380px;
+        }
+      }
+
+      .teleprompter-stage video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scaleX(-1);
+      }
+
+      .teleprompter-timer-pill {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.72);
+        color: #FFFFFF;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 800;
+      }
+
+      .teleprompter-rec-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: #EF4444;
+      }
+
+      .teleprompter-overlay {
+        position: absolute;
+        inset: 44px 10px 10px 10px;
+        z-index: 3;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.56);
+        overflow: hidden;
+        padding: 14px;
+        pointer-events: none;
+      }
+
+      .teleprompter-scroll-text {
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.6;
+        text-align: center;
+        will-change: transform;
+      }
+
+      .reg-progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-gold);
+        overflow: hidden;
+        margin-top: 8px;
+      }
+
+      .reg-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #D4AF37, #E8C766);
+        transition: width 0.25s ease;
+      }
+
       /* FOOTER */
       .site-footer {
         position: relative;
@@ -2139,7 +2565,7 @@
 
     <!-- TOP ANNOUNCEMENT BAR -->
     <div class="announcement-bar">
-      Qeydiyyat 30 NOYABR-dək ÖDƏNİŞSİZDİR — Kampanyadan yararlanın!
+      Rəsmi Wolt Kuryer Qeydiyyatı — Sürətli Başlanğıc və Sərbəst Qrafik!
     </div>
 
     <!-- 3-ZONE HEADER -->
@@ -2279,7 +2705,7 @@
             </div>
 
             <div class="trust-line">
-              <span>30 Noyabr-dək Ödənişsiz Qeydiyyat</span>
+              <span>Sürətli Başlanğıc</span>
               <span class="trust-dot" aria-hidden="true">·</span>
               <span>Rəsmi Qeydiyyat</span>
               <span class="trust-dot" aria-hidden="true">·</span>
@@ -2290,7 +2716,7 @@
             <div class="countdown-box">
               <div class="countdown-label">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>30 NOYABR-dək ÖDƏNİŞSİZ Qeydiyyat bitir:</span>
+                <span>30 NOYABR kampaniya dövrü bitir:</span>
               </div>
               <div class="countdown-units">
                 <div class="countdown-unit">
@@ -3429,8 +3855,8 @@
                 <div class="ig-post-overlay"><span>Rəsmi termal çanta təminatı</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/hero_baku_courier_1795062335677.jpg" alt="30 Noyabradək qeydiyyat ödənişsizdir" />
-                <div class="ig-post-overlay"><span>30 Noyabradək qeydiyyat ödənişsizdir</span></div>
+                <img src="src/assets/images/hero_baku_courier_1795062335677.jpg" alt="FLASHLY ilə rəsmi Wolt kuryer qeydiyyatı" />
+                <div class="ig-post-overlay"><span>FLASHLY ilə rəsmi Wolt kuryer qeydiyyatı</span></div>
               </a>
             </div>
           </div>
@@ -3672,73 +4098,443 @@
       </div>
     </div>
 
-    <!-- REGISTRATION POPUP MODAL -->
+    <!-- IN-SITE REGISTRATION MODAL (CENTERED) -->
     <div id="reg-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title">
-      <div class="modal-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
-          <button type="button" id="reg-back-btn" style="display: none; background: transparent; border: none; color: var(--text-gold); font-weight: 700; font-size: 14px; padding: 4px 0;">
-            ← Geri
-          </button>
-          <div id="reg-brand-badge" style="display: inline-flex; align-items: center; gap: 10px;">
-            <div class="logo-coin" style="width: 32px; height: 32px;">
+      <div class="modal-card reg-form-modal">
+        <div class="reg-modal-head">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="logo-coin" style="width: 34px; height: 34px;">
               <img src="assets/aistudio/image_20261119_094022_11548edc.jpg" alt="FLASHLY" />
             </div>
-            <span style="font-size: 12px; font-weight: 700; color: var(--text-gold);">FLASHLY · Wolt Qeydiyyatı | Bakı</span>
+            <div>
+              <h2 id="reg-modal-title" class="font-serif" style="font-size: 20px; font-weight: 700; color: #E8C766; line-height: 1.15;">
+                Wolt Kuryer Qeydiyyatı
+              </h2>
+              <div style="font-size: 11.5px; color: #E2DDD2;">FLASHLY · Onlayn Müraciət</div>
+            </div>
           </div>
-          <button type="button" id="reg-close-btn" aria-label="Bağla" style="width: 38px; height: 38px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-gold); color: var(--text-gold); font-size: 18px; font-weight: 700;">
-            ✕
-          </button>
-        </div>
 
-        <div id="reg-step-1">
-          <h2 id="reg-modal-title" class="font-serif" style="font-size: 26px; font-weight: 700; color: var(--text-gold);">
-            Qeydiyyat növünü seçin
-          </h2>
-          <p style="margin-top: 10px; font-size: 16px; color: var(--text-muted);">
-            Siz ilk dəfə qeydiyyatdan keçirsiniz, yoxsa əvvəllər Wolt-da işləmisiniz?
-          </p>
-          <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px;">
-            <a
-              href="https://forms.gle/jmeGxgsDB4GYj4t48"
-              target="_blank"
-              rel="noopener noreferrer"
-              id="reg-first-time-link"
-              class="btn-gold"
-              style="width: 100%; justify-content: space-between;"
-            >
-              <span>İlk dəfə qeydiyyatdan keçirəm</span>
-              <span>→</span>
-            </a>
+          <div style="display: flex; align-items: center; gap: 8px;">
             <button
               type="button"
-              id="reg-returning-btn"
-              class="btn-navy-gold"
-              style="width: 100%; justify-content: space-between;"
+              id="reg-toggle-support-btn"
+              style="padding: 6px 10px; border-radius: 999px; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.45); color: #E8C766; font-size: 11.5px; font-weight: 700;"
             >
-              <span>Əvvəllər işləmişəm</span>
-              <span>→</span>
+              Əvvəllər işləmişəm
+            </button>
+            <button type="button" id="reg-close-btn" aria-label="Bağla" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.45); color: #E8C766; font-size: 16px; font-weight: 700;">
+              ✕
             </button>
           </div>
         </div>
 
-        <div id="reg-step-2" style="display: none;">
-          <h2 class="font-serif" style="font-size: 26px; font-weight: 700; color: var(--text-gold);">
-            Hesab dəstəyi
-          </h2>
-          <p style="margin-top: 10px; font-size: 16px; color: var(--text-muted);">
-            Siz əvvəllər işləmisinizsə, hesabınızla bağlı sizə kömək edək. Bizimlə əlaqə saxlayın:
-          </p>
-          <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px;">
-            <a href="https://wa.me/994998007565" target="_blank" rel="noopener noreferrer" class="btn-gold font-mono" style="width: 100%; justify-content: space-between;">
-              <span>WhatsApp: +994 99 800 75 65</span>
-              <span>→</span>
-            </a>
-            <a href="https://wa.me/994604466404" target="_blank" rel="noopener noreferrer" class="btn-navy-gold font-mono" style="width: 100%; justify-content: space-between;">
-              <span>WhatsApp: +994 60 446 64 04</span>
-              <span>→</span>
-            </a>
+        <div class="reg-modal-body" id="reg-modal-scroll-body">
+          <!-- RETURNING COURIER SUPPORT VIEW -->
+          <div id="reg-returning-view" style="display: none;">
+            <button type="button" id="reg-back-to-form-btn" style="background: transparent; border: none; color: var(--text-gold); font-weight: 700; font-size: 14px; padding: 0 0 14px;">
+              ← Qeydiyyat formuna qayıt
+            </button>
+            <div class="reg-sec-card">
+              <h3 class="font-serif" style="font-size: 24px; font-weight: 700; color: var(--text-gold);">
+                Hesab dəstəyi
+              </h3>
+              <p style="margin-top: 8px; font-size: 14.5px; color: var(--text-muted);">
+                Siz əvvəllər Wolt-da işləmisinizsə, hesabınızın bərpası və ya aktivləşdirilməsi üçün bizimlə birbaşa əlaqə saxlayın:
+              </p>
+              <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <a href="https://wa.me/994998007565" target="_blank" rel="noopener noreferrer" class="btn-gold font-mono" style="width: 100%; justify-content: space-between; min-height: 48px;">
+                  <span>WhatsApp: +994 99 800 75 65</span>
+                  <span>→</span>
+                </a>
+                <a href="https://wa.me/994604466404" target="_blank" rel="noopener noreferrer" class="btn-navy-gold font-mono" style="width: 100%; justify-content: space-between; min-height: 48px;">
+                  <span>WhatsApp: +994 60 446 64 04</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
           </div>
+
+          <!-- IN-SITE 5-SECTION REGISTRATION FORM -->
+          <form id="in-site-reg-form" novalidate>
+            <!-- SECTION 1: ŞƏXSİ MƏLUMAT -->
+            <div class="reg-sec-card">
+              <div class="reg-sec-heading">1. ŞƏXSİ MƏLUMAT</div>
+
+              <div class="reg-field-grid">
+                <div>
+                  <label for="reg-fullname" class="reg-label">Ad Soyad <span class="reg-req">*</span></label>
+                  <input id="reg-fullname" type="text" class="reg-input" placeholder="Məs: Əli Məmmədov" required />
+                </div>
+
+                <div class="reg-field-grid is-2col">
+                  <div>
+                    <label for="reg-phone" class="reg-label">Telefon nömrəsi <span class="reg-req">*</span></label>
+                    <div class="reg-phone-wrap">
+                      <span class="reg-phone-prefix">+994</span>
+                      <input id="reg-phone" type="tel" class="reg-input" placeholder="50 123 45 67" inputmode="tel" required />
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+                      <label for="reg-whatsapp" class="reg-label" style="margin-bottom: 0;">WhatsApp nömrəsi <span class="reg-req">*</span></label>
+                      <label style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--text-gold); cursor: pointer;">
+                        <input id="reg-same-phone" type="checkbox" style="accent-color: #D4AF37;" />
+                        <span>Eyni nömrədir</span>
+                      </label>
+                    </div>
+                    <div class="reg-phone-wrap">
+                      <span class="reg-phone-prefix">+994</span>
+                      <input id="reg-whatsapp" type="tel" class="reg-input" placeholder="50 123 45 67" inputmode="tel" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="reg-email" class="reg-label">Aktiv Gmail <span class="reg-req">*</span></label>
+                  <input id="reg-email" type="email" class="reg-input" placeholder="numune@gmail.com" inputmode="email" required />
+                </div>
+
+                <div>
+                  <div class="reg-label">Yaş seçimi <span class="reg-req">*</span></div>
+                  <div class="reg-radio-group is-2">
+                    <label class="reg-radio-pill">
+                      <input type="radio" name="reg_age" value="18+" checked />
+                      <span>18+ yaşım var</span>
+                    </label>
+                    <label class="reg-radio-pill">
+                      <input type="radio" name="reg_age" value="15-18" />
+                      <span>15-18 yaş aralığındayam</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="reg-label">Nəqliyyat seçimi <span class="reg-req">*</span></div>
+                  <div class="reg-transport-grid">
+                    <label class="reg-transport-card">
+                      <input type="radio" name="reg_transport" value="Piyada" />
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="5" r="2"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 22l2-7 3 3v4M9 11l3-2 3 3 3-1"></path>
+                      </svg>
+                      <span>Piyada</span>
+                    </label>
+                    <label class="reg-transport-card">
+                      <input type="radio" name="reg_transport" value="Velosiped" />
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="5.5" cy="17.5" r="3.5"></circle>
+                        <circle cx="18.5" cy="17.5" r="3.5"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zM12 17.5V14l-3-3 4-3 2 3h2"></path>
+                      </svg>
+                      <span>Velosiped</span>
+                    </label>
+                    <label class="reg-transport-card">
+                      <input type="radio" name="reg_transport" value="Skuter" checked />
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="5.5" cy="17.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="17.5" r="2.5"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l2 6.5M5.5 17.5H15l2.5-6H9.5"></path>
+                      </svg>
+                      <span>Skuter</span>
+                    </label>
+                    <label class="reg-transport-card">
+                      <input type="radio" name="reg_transport" value="Motosiklet" />
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="5" cy="17" r="3"></circle>
+                        <circle cx="19" cy="17" r="3"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 17l4-7h4l3 7M14 7h3l2 4"></path>
+                      </svg>
+                      <span>Motosiklet</span>
+                    </label>
+                    <label class="reg-transport-card">
+                      <input type="radio" name="reg_transport" value="Avtomobil" />
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14v-5l-2-5H7l-2 5v5z"></path>
+                        <circle cx="7.5" cy="17" r="1.5"></circle>
+                        <circle cx="16.5" cy="17" r="1.5"></circle>
+                      </svg>
+                      <span>Avtomobil</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="reg-label" style="color: var(--text-gold);">Qazanc hesabı <span class="reg-req">*</span></div>
+                  <div class="reg-field-grid">
+                    <div>
+                      <label for="reg-m10" class="reg-label">M10 pul kisəsi nömrəsi <span class="reg-req">*</span></label>
+                      <input id="reg-m10" type="text" class="reg-input" placeholder="+994 50 123 45 67" required />
+                    </div>
+                    <div>
+                      <div class="reg-label">Bank kartı seçimi <span class="reg-req">*</span></div>
+                      <div class="reg-radio-group is-2">
+                        <label class="reg-radio-pill">
+                          <input type="radio" name="reg_bank" value="ABB Beynəlxalq" checked />
+                          <span>ABB Beynəlxalq</span>
+                        </label>
+                        <label class="reg-radio-pill">
+                          <input type="radio" name="reg_bank" value="Kapital Bank" />
+                          <span>Kapital Bank</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div>
+                      <label for="reg-bank-card" class="reg-label">Bank kartı nömrəsi / hesab (istəyə bağlı)</label>
+                      <input id="reg-bank-card" type="text" class="reg-input" placeholder="XXXX XXXX XXXX XXXX" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 2: SƏNƏDLƏR (FOR ALL) -->
+            <div class="reg-sec-card">
+              <div class="reg-sec-heading">2. SƏNƏDLƏR</div>
+              <div class="reg-field-grid">
+                <div class="reg-upload-card" data-doc-key="id_front" data-doc-label="Şəxsiyyət vəsiqəsi ön şəkli" data-facing="environment">
+                  <div class="reg-label" style="margin-bottom: 0;">Şəxsiyyət vəsiqəsi ön şəkli <span class="reg-req">*</span></div>
+                  <div class="reg-upload-actions">
+                    <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                  </div>
+                  <div class="reg-doc-preview"></div>
+                </div>
+
+                <div class="reg-upload-card" data-doc-key="id_back" data-doc-label="Şəxsiyyət vəsiqəsi arxa şəkli" data-facing="environment">
+                  <div class="reg-label" style="margin-bottom: 0;">Şəxsiyyət vəsiqəsi arxa şəkli <span class="reg-req">*</span></div>
+                  <div class="reg-upload-actions">
+                    <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                  </div>
+                  <div class="reg-doc-preview"></div>
+                </div>
+
+                <div class="reg-upload-card" data-doc-key="selfie" data-doc-label="Selfie şəkli" data-facing="user">
+                  <div class="reg-label" style="margin-bottom: 0;">Selfie şəkli <span class="reg-req">*</span></div>
+                  <div class="reg-upload-actions">
+                    <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                  </div>
+                  <div class="reg-doc-preview"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 3: ONLY IF Avtomobil SELECTED -->
+            <div id="reg-sec-car" class="reg-sec-card" style="display: none;">
+              <div class="reg-sec-heading">3. AVTOMOBİL SƏNƏDLƏRİ</div>
+              <div class="reg-field-grid">
+                <div class="reg-upload-card" data-doc-key="dl_front" data-doc-label="Sürücülük vəsiqəsi ön şəkli" data-facing="environment">
+                  <div class="reg-label" style="margin-bottom: 0;">Sürücülük vəsiqəsi ön şəkli <span class="reg-req">*</span></div>
+                  <div class="reg-upload-actions">
+                    <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                  </div>
+                  <div class="reg-doc-preview"></div>
+                </div>
+
+                <div class="reg-upload-card" data-doc-key="dl_back" data-doc-label="Sürücülük vəsiqəsi arxa şəkli" data-facing="environment">
+                  <div class="reg-label" style="margin-bottom: 0;">Sürücülük vəsiqəsi arxa şəkli <span class="reg-req">*</span></div>
+                  <div class="reg-upload-actions">
+                    <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                  </div>
+                  <div class="reg-doc-preview"></div>
+                </div>
+
+                <div class="reg-upload-card" data-doc-key="tech_front" data-doc-label="Texpasport ön şəkli" data-facing="environment">
+                  <div class="reg-label" style="margin-bottom: 0;">Texpasport ön şəkli <span class="reg-req">*</span></div>
+                  <div class="reg-upload-actions">
+                    <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                  </div>
+                  <div class="reg-doc-preview"></div>
+                </div>
+
+                <div class="reg-upload-card" data-doc-key="tech_back" data-doc-label="Texpasport arxa şəkli" data-facing="environment">
+                  <div class="reg-label" style="margin-bottom: 0;">Texpasport arxa şəkli <span class="reg-req">*</span></div>
+                  <div class="reg-upload-actions">
+                    <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                  </div>
+                  <div class="reg-doc-preview"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 4: ONLY IF 15-18 SELECTED -->
+            <div id="reg-sec-minor" class="reg-sec-card" style="display: none;">
+              <div class="reg-sec-heading">4. VALİDEYN İCAZƏSİ</div>
+              <div class="reg-warning-box" style="margin-bottom: 12px;">
+                18 yaşdan kiçik şəxslər üçün valideyn icazə kağızı məcburidir.
+              </div>
+              <div class="reg-upload-card" data-doc-key="parent_consent" data-doc-label="Valideyn icazə kağızı şəkli" data-facing="environment">
+                <div class="reg-label" style="margin-bottom: 0;">Valideyn icazə kağızı şəkli <span class="reg-req">*</span></div>
+                <div class="reg-upload-actions">
+                  <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
+                  <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                </div>
+                <div class="reg-doc-preview"></div>
+              </div>
+            </div>
+
+            <!-- SECTION 5: VİDEO TƏQDİMAT - TELEPROMPTER -->
+            <div class="reg-sec-card">
+              <div class="reg-sec-heading">5. Video Təqdimat <span class="reg-req">*</span></div>
+              <div class="reg-warning-box" style="margin-bottom: 12px;">
+                Videoda qarşınızda çıxan sözləri təkrar edin. Sözlər aşağıdan yuxarıya doğru hərəkət edəcək, siz oxuduqca video çəkiləcək.
+              </div>
+
+              <div class="reg-upload-actions" style="margin-bottom: 12px;">
+                <button type="button" id="btn-start-video-cam" class="reg-btn-cam">Videonu İndi Çək</button>
+                <button type="button" id="btn-upload-video-file" class="reg-btn-file">Hazır Videonu Yüklə</button>
+              </div>
+              <input id="reg-video-file-input" type="file" accept="video/*" style="display: none;" />
+              <input id="reg-video-cam-fallback" type="file" accept="video/*" capture="user" style="display: none;" />
+
+              <div id="reg-video-error" class="reg-error-box" style="display: none; margin-bottom: 12px;">
+                <div id="reg-video-error-text" style="white-space: pre-line; line-height: 1.55;"></div>
+                <div id="reg-video-error-actions" style="display: none; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                  <button type="button" id="btn-video-retry-perm" class="reg-btn-cam" style="min-height: 40px; padding: 0 14px; font-size: 13px;">
+                    İcazəni Yenidən İstə
+                  </button>
+                  <button type="button" id="btn-video-fallback-upload" class="reg-btn-file" style="min-height: 40px; padding: 0 14px; font-size: 13px;">
+                    Hazır Videonu Yüklə
+                  </button>
+                </div>
+              </div>
+
+              <!-- Teleprompter Camera Recorder -->
+              <div id="teleprompter-recorder" style="display: none; margin-bottom: 12px;">
+                <div class="teleprompter-stage">
+                  <video id="teleprompter-live-video" autoplay muted playsinline></video>
+                  <div class="teleprompter-timer-pill">
+                    <span id="teleprompter-rec-dot" class="teleprompter-rec-dot" style="display: none;"></span>
+                    <span id="teleprompter-timer">00:00 / 00:50</span>
+                  </div>
+                  <div class="teleprompter-overlay">
+                    <div id="teleprompter-scroll-text" class="teleprompter-scroll-text"></div>
+                  </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                  <button type="button" id="btn-rec-begin" class="btn-gold" style="flex: 1; min-height: 44px; font-size: 14px;">
+                    Çəkilişə Başla
+                  </button>
+                  <button type="button" id="btn-rec-stop" class="btn-navy-gold" style="display: none; flex: 1; min-height: 44px; font-size: 14px; background: #DC2626; color: #FFFFFF; border-color: #DC2626;">
+                    Dayandır
+                  </button>
+                  <button type="button" id="btn-rec-cancel" class="reg-btn-file" style="min-height: 44px; padding: 0 14px;">
+                    Ləğv Et
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preview After Recording / Upload -->
+              <div id="reg-video-preview-box" style="display: none;">
+                <video id="reg-video-preview" controls playsinline style="width: 100%; max-height: 280px; border-radius: 12px; background: #000000; border: 1px solid var(--border-gold);"></video>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px;">
+                  <span id="reg-video-meta" style="font-size: 12.5px; font-weight: 700; color: #22C55E;"></span>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" id="btn-video-rerecord" class="reg-mini-btn">Yenidən çək</button>
+                    <button type="button" id="btn-video-delete" class="reg-mini-btn is-danger">Sil</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- REGISTRATION FEE CONFIRMATION -->
+            <div class="reg-sec-card" style="background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.55); margin-bottom: 14px;">
+              <div class="reg-sec-heading" style="margin-bottom: 8px;">Qeydiyyat Haqqı <span class="reg-req">*</span></div>
+              <p style="font-size: 13.5px; line-height: 1.5; color: var(--text-main); font-weight: 600; margin-bottom: 12px;">
+                Qeydiyyat haqqı 10 AZN təşkil edir. Qeydiyyat zamanı əvvəlcədən heç bir ödəniş etmirsiniz. 10 AZN işləməyə başladıqdan sonra qazancınızdan tutulur. Bu şərti qəbul edirəm.
+              </p>
+              <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; font-weight: 800; color: var(--text-gold); cursor: pointer;">
+                <input id="reg-fee-check" type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #D4AF37;" required />
+                <span>10 AZN qeydiyyat haqqının qazancımdan tutulmasını qəbul edirəm. <span class="reg-req">*</span></span>
+              </label>
+            </div>
+
+            <!-- SUBMIT -->
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--text-main); cursor: pointer; margin-bottom: 14px;">
+              <input id="reg-terms-check" type="checkbox" style="width: 18px; height: 18px; accent-color: #D4AF37;" required />
+              <span>Şərtlərlə razıyam <span class="reg-req">*</span></span>
+            </label>
+
+            <div id="reg-form-error" class="reg-error-box" style="display: none; margin-bottom: 14px;">
+              <div id="reg-form-error-msg"></div>
+              <div id="reg-form-error-actions" style="display: none; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                <a id="reg-error-wa-link" href="https://wa.me/994998007565" target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="min-height: 42px; font-size: 13.5px;">
+                  WhatsApp-la Göndər
+                </a>
+                <button type="button" id="reg-error-retry-btn" class="btn-gold" style="min-height: 42px; padding: 0 16px; font-size: 13.5px;">
+                  Yenidən Cəhd Et
+                </button>
+              </div>
+            </div>
+
+            <div id="reg-submit-progress" style="display: none; margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: var(--bg-elevated); border: 1px solid var(--border-gold);">
+              <div id="reg-progress-label" style="font-size: 13px; font-weight: 700; color: var(--text-gold);">Göndərilir...</div>
+              <div class="reg-progress-track">
+                <div id="reg-progress-fill" class="reg-progress-fill"></div>
+              </div>
+            </div>
+
+            <button type="submit" id="reg-submit-btn" class="btn-gold" style="width: 100%; min-height: 52px; font-size: 16px;" disabled>
+              Qeydiyyatı Göndər
+            </button>
+          </form>
         </div>
+      </div>
+    </div>
+
+    <!-- HIDDEN SHARED FILE INPUTS FOR DOCUMENT UPLOAD -->
+    <input id="reg-shared-file-input" type="file" accept="image/*" style="display: none;" />
+    <input id="reg-shared-cam-fallback" type="file" accept="image/*" capture="environment" style="display: none;" />
+
+    <!-- CENTERED CAMERA CAPTURE MODAL FOR PHOTOS -->
+    <div id="reg-camera-modal" class="modal-backdrop" style="z-index: 75;" role="dialog" aria-modal="true" aria-labelledby="reg-camera-title">
+      <div class="modal-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+          <h3 id="reg-camera-title" class="font-serif" style="font-size: 20px; font-weight: 700; color: var(--text-gold);">
+            Şəkil Çək
+          </h3>
+          <button type="button" id="reg-camera-close-x" aria-label="Bağla" style="width: 34px; height: 34px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-gold); color: var(--text-gold); font-size: 16px; font-weight: 700;">
+            ✕
+          </button>
+        </div>
+        <div style="border-radius: 14px; overflow: hidden; background: #000000; border: 1px solid var(--border-gold); aspect-ratio: 4 / 3;">
+          <video id="reg-camera-live" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+        <p id="reg-camera-err" style="display: none; margin-top: 10px; font-size: 13px; color: #EF4444; font-weight: 700;"></p>
+        <div style="display: flex; gap: 10px; margin-top: 14px;">
+          <button type="button" id="reg-camera-snap-btn" class="btn-gold" style="flex: 1; min-height: 46px; font-size: 14px;">
+            Şəkli Çək
+          </button>
+          <button type="button" id="reg-camera-fallback-btn" class="btn-navy-gold" style="min-height: 46px; font-size: 13px; padding: 0 14px;">
+            Cihaz Kamerası
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTERED REGISTRATION SUCCESS MODAL -->
+    <div id="reg-success-modal" class="modal-backdrop" style="z-index: 75;" role="dialog" aria-modal="true" aria-labelledby="reg-success-title">
+      <div class="modal-card modal-card-welcome" style="text-align: center;">
+        <div style="width: 64px; height: 64px; border-radius: 999px; margin: 0 auto 14px; background: rgba(34, 197, 94, 0.16); border: 1.5px solid rgba(34, 197, 94, 0.55); color: #22C55E; display: flex; align-items: center; justify-content: center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 id="reg-success-title" class="font-serif" style="font-size: 24px; font-weight: 700; color: var(--text-gold);">
+          Təşəkkür edirik!
+        </h2>
+        <p style="margin-top: 10px; font-size: 15.5px; font-weight: 600; color: var(--text-main); line-height: 1.5;">
+          Qeydiyyatınız qəbul olundu! Tezliklə sizinlə əlaqə saxlayacağıq.
+        </p>
+        <button type="button" id="reg-success-close-btn" class="btn-gold" style="width: 100%; margin-top: 20px; min-height: 48px; font-size: 15px;">
+          Bağla
+        </button>
       </div>
     </div>
 
@@ -3825,7 +4621,18 @@
           </div>
         </div>
 
-        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="margin-top: 14px; padding: 13px 15px; border-radius: 14px; background: linear-gradient(135deg, #D4AF37 0%, #E8C766 100%); color: #0A1A3A; border: 1px solid rgba(10, 26, 58, 0.22); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28); display: flex; align-items: flex-start; gap: 10px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <div style="font-size: 13px; font-weight: 800; line-height: 1.45;">
+            Xəbərdarlıq: Qeydiyyat haqqı 10 AZN-dir. Əvvəlcədən ödəniş etmirsiniz. 10 AZN işləməyə başladıqdan sonra qazancınızdan tutulur.
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
           <button type="button" id="reg-welcome-start-btn" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px;">
             İndi Qeydiyyatdan Keç
           </button>
@@ -4414,49 +5221,1111 @@
         });
 
         // 11. REGISTRATION MODAL
-        var regModal = document.getElementById('reg-modal');
-        var regStep1 = document.getElementById('reg-step-1');
-        var regStep2 = document.getElementById('reg-step-2');
-        var regBackBtn = document.getElementById('reg-back-btn');
-        var regBrandBadge = document.getElementById('reg-brand-badge');
-        var regCloseBtn = document.getElementById('reg-close-btn');
-        var regReturningBtn = document.getElementById('reg-returning-btn');
-        var regFirstTimeLink = document.getElementById('reg-first-time-link');
+        // 11. IN-SITE REGISTRATION MODAL, DOCUMENT UPLOADS, TELEPROMPTER & TELEGRAM SUBMIT
+        const TELEGRAM_BOT_TOKEN = "9198565526:AAFAGPHIQGt6wtNcmN8QL3rNDsmZVdPojjg";
+        const TELEGRAM_CHAT_ID = "9164110718";
 
-        function setRegStep(step) {
-          if (regStep1) regStep1.style.display = step === 1 ? 'block' : 'none';
-          if (regStep2) regStep2.style.display = step === 2 ? 'block' : 'none';
-          if (regBackBtn) regBackBtn.style.display = step === 2 ? 'inline-block' : 'none';
-          if (regBrandBadge) regBrandBadge.style.display = step === 1 ? 'inline-flex' : 'none';
-        }
+        var regModal = document.getElementById('reg-modal');
+        var regCloseBtn = document.getElementById('reg-close-btn');
+        var regToggleSupportBtn = document.getElementById('reg-toggle-support-btn');
+        var regBackToFormBtn = document.getElementById('reg-back-to-form-btn');
+        var regReturningView = document.getElementById('reg-returning-view');
+        var inSiteRegForm = document.getElementById('in-site-reg-form');
+        var regModalScrollBody = document.getElementById('reg-modal-scroll-body');
+        var regSuccessModal = document.getElementById('reg-success-modal');
+        var regSuccessCloseBtn = document.getElementById('reg-success-close-btn');
 
         function openRegModal() {
           if (!regModal) return;
-          setRegStep(1);
+          if (regReturningView) regReturningView.style.display = 'none';
+          if (inSiteRegForm) inSiteRegForm.style.display = 'block';
+          if (regToggleSupportBtn) regToggleSupportBtn.style.display = 'inline-block';
           regModal.classList.add('is-open');
           document.body.style.overflow = 'hidden';
         }
 
         function closeRegModal() {
           if (!regModal) return;
+          stopPhotoCameraStream();
+          stopVideoRecorderStream(true);
           regModal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+
+        function closeRegSuccessModal() {
+          if (!regSuccessModal) return;
+          regSuccessModal.classList.remove('is-open');
           document.body.style.overflow = '';
         }
 
         document.querySelectorAll('.js-open-reg').forEach(function (btn) {
           btn.addEventListener('click', openRegModal);
         });
-        if (regReturningBtn) regReturningBtn.addEventListener('click', function () { setRegStep(2); });
-        if (regBackBtn) regBackBtn.addEventListener('click', function () { setRegStep(1); });
         if (regCloseBtn) regCloseBtn.addEventListener('click', closeRegModal);
-        if (regFirstTimeLink) regFirstTimeLink.addEventListener('click', function () { window.setTimeout(closeRegModal, 150); });
+        if (regToggleSupportBtn) {
+          regToggleSupportBtn.addEventListener('click', function () {
+            if (inSiteRegForm) inSiteRegForm.style.display = 'none';
+            if (regReturningView) regReturningView.style.display = 'block';
+            regToggleSupportBtn.style.display = 'none';
+          });
+        }
+        if (regBackToFormBtn) {
+          regBackToFormBtn.addEventListener('click', function () {
+            if (regReturningView) regReturningView.style.display = 'none';
+            if (inSiteRegForm) inSiteRegForm.style.display = 'block';
+            if (regToggleSupportBtn) regToggleSupportBtn.style.display = 'inline-block';
+          });
+        }
         if (regModal) {
           regModal.addEventListener('click', function (e) {
             if (e.target === regModal) closeRegModal();
           });
         }
+        if (regSuccessCloseBtn) regSuccessCloseBtn.addEventListener('click', closeRegSuccessModal);
+        if (regSuccessModal) {
+          regSuccessModal.addEventListener('click', function (e) {
+            if (e.target === regSuccessModal) closeRegSuccessModal();
+          });
+        }
 
-        // 12. REGISTRATION WELCOME MODAL AFTER 2 SECONDS (ONCE PER VISIT)
+        // Phone + WhatsApp sync
+        var regFullname = document.getElementById('reg-fullname');
+        var regPhone = document.getElementById('reg-phone');
+        var regWhatsapp = document.getElementById('reg-whatsapp');
+        var regSamePhone = document.getElementById('reg-same-phone');
+        var regEmail = document.getElementById('reg-email');
+        var regM10 = document.getElementById('reg-m10');
+        var regBankCard = document.getElementById('reg-bank-card');
+        var regFeeCheck = document.getElementById('reg-fee-check');
+        var regTermsCheck = document.getElementById('reg-terms-check');
+        var regSecCar = document.getElementById('reg-sec-car');
+        var regSecMinor = document.getElementById('reg-sec-minor');
+
+        function syncSamePhone() {
+          if (!regSamePhone || !regWhatsapp || !regPhone) return;
+          if (regSamePhone.checked) {
+            regWhatsapp.value = regPhone.value;
+            regWhatsapp.disabled = true;
+          } else {
+            regWhatsapp.disabled = false;
+          }
+        }
+        if (regSamePhone) regSamePhone.addEventListener('change', syncSamePhone);
+        if (regPhone) {
+          regPhone.addEventListener('input', function () {
+            if (regSamePhone && regSamePhone.checked && regWhatsapp) {
+              regWhatsapp.value = regPhone.value;
+            }
+          });
+        }
+
+        function getSelectedAge() {
+          var el = document.querySelector('input[name="reg_age"]:checked');
+          return el ? el.value : '18+';
+        }
+
+        function getSelectedTransport() {
+          var el = document.querySelector('input[name="reg_transport"]:checked');
+          return el ? el.value : 'Skuter';
+        }
+
+        function getSelectedBank() {
+          var el = document.querySelector('input[name="reg_bank"]:checked');
+          return el ? el.value : 'ABB Beynəlxalq';
+        }
+
+        function updateConditionalSections() {
+          if (regSecCar) {
+            regSecCar.style.display = getSelectedTransport() === 'Avtomobil' ? 'block' : 'none';
+          }
+          if (regSecMinor) {
+            regSecMinor.style.display = getSelectedAge() === '15-18' ? 'block' : 'none';
+          }
+        }
+
+        document.querySelectorAll('input[name="reg_transport"], input[name="reg_age"]').forEach(function (radio) {
+          radio.addEventListener('change', updateConditionalSections);
+        });
+        updateConditionalSections();
+
+        // Document photo upload state & camera capture
+        var docFiles = {};
+        var docUrls = {};
+        var activeDocTarget = null;
+        var sharedFileInput = document.getElementById('reg-shared-file-input');
+        var sharedCamFallback = document.getElementById('reg-shared-cam-fallback');
+        var regCameraModal = document.getElementById('reg-camera-modal');
+        var regCameraTitle = document.getElementById('reg-camera-title');
+        var regCameraLive = document.getElementById('reg-camera-live');
+        var regCameraErr = document.getElementById('reg-camera-err');
+        var regCameraSnapBtn = document.getElementById('reg-camera-snap-btn');
+        var regCameraFallbackBtn = document.getElementById('reg-camera-fallback-btn');
+        var regCameraCloseX = document.getElementById('reg-camera-close-x');
+        var photoStream = null;
+
+        function stopPhotoCameraStream() {
+          if (photoStream) {
+            photoStream.getTracks().forEach(function (t) { t.stop(); });
+            photoStream = null;
+          }
+          if (regCameraLive) regCameraLive.srcObject = null;
+        }
+
+        function closePhotoCameraModal() {
+          stopPhotoCameraStream();
+          if (regCameraModal) regCameraModal.classList.remove('is-open');
+        }
+
+        function renderDocPreview(key) {
+          var card = document.querySelector('.reg-upload-card[data-doc-key="' + key + '"]');
+          if (!card) return;
+          var previewEl = card.querySelector('.reg-doc-preview');
+          if (!previewEl) return;
+
+          var file = docFiles[key];
+          if (!file) {
+            previewEl.innerHTML = '';
+            return;
+          }
+
+          if (docUrls[key]) URL.revokeObjectURL(docUrls[key]);
+          docUrls[key] = URL.createObjectURL(file);
+
+          previewEl.innerHTML =
+            '<div class="reg-preview-row">' +
+            '<img class="reg-preview-thumb" src="' + docUrls[key] + '" alt="Önizləmə" />' +
+            '<div style="flex:1;min-width:0;">' +
+            '<div style="font-size:12.5px;font-weight:700;color:#22C55E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Şəkil əlavə edildi</div>' +
+            '<div style="display:flex;gap:6px;margin-top:6px;">' +
+            '<button type="button" class="reg-mini-btn js-doc-reupload">Yenidən yüklə</button>' +
+            '<button type="button" class="reg-mini-btn is-danger js-doc-delete">Sil</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+
+          var reuploadBtn = previewEl.querySelector('.js-doc-reupload');
+          var deleteBtn = previewEl.querySelector('.js-doc-delete');
+          if (reuploadBtn) {
+            reuploadBtn.addEventListener('click', function () {
+              activeDocTarget = card;
+              if (sharedFileInput) {
+                sharedFileInput.value = '';
+                sharedFileInput.click();
+              }
+            });
+          }
+          if (deleteBtn) {
+            deleteBtn.addEventListener('click', function () {
+              delete docFiles[key];
+              if (docUrls[key]) {
+                URL.revokeObjectURL(docUrls[key]);
+                delete docUrls[key];
+              }
+              renderDocPreview(key);
+            });
+          }
+        }
+
+        function handleSelectedDocFile(file) {
+          if (!file || !activeDocTarget) return;
+          var key = activeDocTarget.getAttribute('data-doc-key');
+          docFiles[key] = file;
+          renderDocPreview(key);
+        }
+
+        if (sharedFileInput) {
+          sharedFileInput.addEventListener('change', function () {
+            if (sharedFileInput.files && sharedFileInput.files[0]) {
+              handleSelectedDocFile(sharedFileInput.files[0]);
+            }
+          });
+        }
+        if (sharedCamFallback) {
+          sharedCamFallback.addEventListener('change', function () {
+            if (sharedCamFallback.files && sharedCamFallback.files[0]) {
+              handleSelectedDocFile(sharedCamFallback.files[0]);
+            }
+          });
+        }
+
+        function openPhotoCameraForCard(card) {
+          activeDocTarget = card;
+          var facing = card.getAttribute('data-facing') || 'environment';
+          var label = card.getAttribute('data-doc-label') || 'Şəkil Çək';
+          if (regCameraTitle) regCameraTitle.textContent = label;
+          if (regCameraErr) {
+            regCameraErr.style.display = 'none';
+            regCameraErr.textContent = '';
+          }
+          if (regCameraLive) regCameraLive.style.transform = facing === 'user' ? 'scaleX(-1)' : 'none';
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            if (sharedCamFallback) {
+              sharedCamFallback.setAttribute('capture', facing);
+              sharedCamFallback.value = '';
+              sharedCamFallback.click();
+            }
+            return;
+          }
+
+          if (regCameraModal) regCameraModal.classList.add('is-open');
+
+          navigator.mediaDevices
+            .getUserMedia({ video: { facingMode: facing }, audio: false })
+            .then(function (stream) {
+              photoStream = stream;
+              if (regCameraLive) regCameraLive.srcObject = stream;
+            })
+            .catch(function () {
+              if (regCameraErr) {
+                regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Cihazdan Yüklə" istifadə edin.';
+                regCameraErr.style.display = 'block';
+              }
+            });
+        }
+
+        document.querySelectorAll('.reg-upload-card').forEach(function (card) {
+          var camBtn = card.querySelector('.js-doc-cam');
+          var fileBtn = card.querySelector('.js-doc-file');
+          if (camBtn) {
+            camBtn.addEventListener('click', function () {
+              openPhotoCameraForCard(card);
+            });
+          }
+          if (fileBtn) {
+            fileBtn.addEventListener('click', function () {
+              activeDocTarget = card;
+              if (sharedFileInput) {
+                sharedFileInput.value = '';
+                sharedFileInput.click();
+              }
+            });
+          }
+        });
+
+        if (regCameraSnapBtn) {
+          regCameraSnapBtn.addEventListener('click', function () {
+            if (!regCameraLive || !photoStream || !activeDocTarget) return;
+            var w = regCameraLive.videoWidth || 1280;
+            var h = regCameraLive.videoHeight || 960;
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            if (activeDocTarget.getAttribute('data-facing') === 'user') {
+              ctx.translate(w, 0);
+              ctx.scale(-1, 1);
+            }
+            ctx.drawImage(regCameraLive, 0, 0, w, h);
+            canvas.toBlob(
+              function (blob) {
+                if (!blob) return;
+                var file = new File([blob], (activeDocTarget.getAttribute('data-doc-key') || 'photo') + '.jpg', {
+                  type: 'image/jpeg',
+                });
+                handleSelectedDocFile(file);
+                closePhotoCameraModal();
+              },
+              'image/jpeg',
+              0.9
+            );
+          });
+        }
+
+        if (regCameraFallbackBtn) {
+          regCameraFallbackBtn.addEventListener('click', function () {
+            var facing = activeDocTarget ? activeDocTarget.getAttribute('data-facing') || 'environment' : 'environment';
+            closePhotoCameraModal();
+            if (sharedCamFallback) {
+              sharedCamFallback.setAttribute('capture', facing);
+              sharedCamFallback.value = '';
+              sharedCamFallback.click();
+            }
+          });
+        }
+        if (regCameraCloseX) regCameraCloseX.addEventListener('click', closePhotoCameraModal);
+        if (regCameraModal) {
+          regCameraModal.addEventListener('click', function (e) {
+            if (e.target === regCameraModal) closePhotoCameraModal();
+          });
+        }
+
+        // SECTION 5: TELEPROMPTER VIDEO RECORDER & UPLOADER (20-50 SECONDS)
+        var videoFile = null;
+        var videoDurationSec = 0;
+        var videoPreviewUrl = null;
+        var videoStream = null;
+        var mediaRecorder = null;
+        var recordedChunks = [];
+        var recStartTs = 0;
+        var recTimerId = null;
+        var teleprompterRaf = null;
+        var discardOnStop = false;
+
+        var btnStartVideoCam = document.getElementById('btn-start-video-cam');
+        var btnUploadVideoFile = document.getElementById('btn-upload-video-file');
+        var regVideoFileInput = document.getElementById('reg-video-file-input');
+        var regVideoCamFallback = document.getElementById('reg-video-cam-fallback');
+        var regVideoError = document.getElementById('reg-video-error');
+        var regVideoErrorText = document.getElementById('reg-video-error-text');
+        var regVideoErrorActions = document.getElementById('reg-video-error-actions');
+        var btnVideoRetryPerm = document.getElementById('btn-video-retry-perm');
+        var btnVideoFallbackUpload = document.getElementById('btn-video-fallback-upload');
+        var teleprompterRecorder = document.getElementById('teleprompter-recorder');
+        var teleprompterLiveVideo = document.getElementById('teleprompter-live-video');
+        var teleprompterTimer = document.getElementById('teleprompter-timer');
+        var teleprompterRecDot = document.getElementById('teleprompter-rec-dot');
+        var teleprompterScrollText = document.getElementById('teleprompter-scroll-text');
+        var btnRecBegin = document.getElementById('btn-rec-begin');
+        var btnRecStop = document.getElementById('btn-rec-stop');
+        var btnRecCancel = document.getElementById('btn-rec-cancel');
+        var regVideoPreviewBox = document.getElementById('reg-video-preview-box');
+        var regVideoPreview = document.getElementById('reg-video-preview');
+        var regVideoMeta = document.getElementById('reg-video-meta');
+        var btnVideoRerecord = document.getElementById('btn-video-rerecord');
+        var btnVideoDelete = document.getElementById('btn-video-delete');
+
+        function formatSecClock(sec) {
+          var s = Math.max(0, Math.floor(sec));
+          var m = Math.floor(s / 60);
+          var r = s % 60;
+          return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        }
+
+        function getTodayFormatted() {
+          var d = new Date();
+          return (
+            String(d.getDate()).padStart(2, '0') +
+            '.' +
+            String(d.getMonth() + 1).padStart(2, '0') +
+            '.' +
+            d.getFullYear()
+          );
+        }
+
+        function updateTeleprompterText() {
+          if (!teleprompterScrollText) return;
+          var nameVal = regFullname ? regFullname.value.trim() : '';
+          var displayName = nameVal || 'Ad Soyad';
+          teleprompterScrollText.innerHTML =
+            'Adım, soyadım: <strong style="color:#E8C766;">' +
+            displayName.replace(/</g, '&lt;') +
+            '</strong>.<br><br>' +
+            'Mən <strong>' +
+            getTodayFormatted() +
+            '</strong> tarixində Wolt KURYERİST MMC şirkətində kuryer qeydiyyatından keçdim. ' +
+            'Qeydiyyat zamanı təqdim etdiyim məlumatların düzgün olduğunu təsdiq edirəm. ' +
+            'Hesabımda yarana biləcək hər hansı problem və ya qayda pozuntusuna görə məsuliyyət tam olaraq mənə aiddir.';
+        }
+
+        if (regFullname) regFullname.addEventListener('input', updateTeleprompterText);
+        updateTeleprompterText();
+
+        function showVideoError(msg, showPermActions) {
+          if (!regVideoError || !regVideoErrorText) return;
+          regVideoErrorText.textContent = msg;
+          if (regVideoErrorActions) {
+            regVideoErrorActions.style.display = showPermActions ? 'flex' : 'none';
+          }
+          regVideoError.style.display = 'block';
+        }
+
+        function clearVideoError() {
+          if (!regVideoError) return;
+          regVideoError.style.display = 'none';
+          if (regVideoErrorText) regVideoErrorText.textContent = '';
+          if (regVideoErrorActions) regVideoErrorActions.style.display = 'none';
+        }
+
+        function setVideoPreview(file, durationSec) {
+          videoFile = file;
+          videoDurationSec = Math.round(durationSec);
+          if (videoPreviewUrl) URL.revokeObjectURL(videoPreviewUrl);
+          videoPreviewUrl = URL.createObjectURL(file);
+          if (regVideoPreview) regVideoPreview.src = videoPreviewUrl;
+          if (regVideoMeta) regVideoMeta.textContent = 'Video hazırdır · ' + videoDurationSec + ' saniyə';
+          if (regVideoPreviewBox) regVideoPreviewBox.style.display = 'block';
+        }
+
+        function clearVideoPreview() {
+          videoFile = null;
+          videoDurationSec = 0;
+          if (videoPreviewUrl) {
+            URL.revokeObjectURL(videoPreviewUrl);
+            videoPreviewUrl = null;
+          }
+          if (regVideoPreview) regVideoPreview.src = '';
+          if (regVideoPreviewBox) regVideoPreviewBox.style.display = 'none';
+        }
+
+        function stopTeleprompterScroll() {
+          if (teleprompterRaf) {
+            cancelAnimationFrame(teleprompterRaf);
+            teleprompterRaf = null;
+          }
+          if (teleprompterScrollText) {
+            teleprompterScrollText.style.transform = 'translateY(0px)';
+          }
+        }
+
+        function startTeleprompterScroll() {
+          stopTeleprompterScroll();
+          if (!teleprompterScrollText || !teleprompterScrollText.parentElement) return;
+          var containerH = teleprompterScrollText.parentElement.clientHeight || 220;
+          var textH = teleprompterScrollText.scrollHeight || 180;
+          var startY = containerH - 20;
+          var endY = -textH + 40;
+          var durationMs = 28000;
+          var startTime = performance.now();
+
+          function step(now) {
+            var elapsed = now - startTime;
+            var p = Math.min(1, elapsed / durationMs);
+            var y = startY + (endY - startY) * p;
+            teleprompterScrollText.style.transform = 'translateY(' + y + 'px)';
+            if (p < 1 && mediaRecorder && mediaRecorder.state === 'recording') {
+              teleprompterRaf = requestAnimationFrame(step);
+            }
+          }
+          teleprompterRaf = requestAnimationFrame(step);
+        }
+
+        function stopVideoRecorderStream(shouldDiscard) {
+          discardOnStop = !!shouldDiscard;
+          if (recTimerId) {
+            clearInterval(recTimerId);
+            recTimerId = null;
+          }
+          stopTeleprompterScroll();
+          if (mediaRecorder && mediaRecorder.state === 'recording') {
+            try {
+              mediaRecorder.stop();
+            } catch (e) {}
+          }
+          if (videoStream) {
+            videoStream.getTracks().forEach(function (t) { t.stop(); });
+            videoStream = null;
+          }
+          if (teleprompterLiveVideo) teleprompterLiveVideo.srcObject = null;
+          if (teleprompterRecorder) teleprompterRecorder.style.display = 'none';
+          if (teleprompterRecDot) teleprompterRecDot.style.display = 'none';
+          if (btnRecBegin) btnRecBegin.style.display = 'inline-flex';
+          if (btnRecStop) btnRecStop.style.display = 'none';
+          if (teleprompterTimer) teleprompterTimer.textContent = '00:00 / 00:50';
+        }
+
+        function handleStreamSuccess(stream) {
+          videoStream = stream;
+          if (teleprompterRecorder) teleprompterRecorder.style.display = 'block';
+          if (btnRecBegin) btnRecBegin.style.display = 'inline-flex';
+          if (btnRecStop) btnRecStop.style.display = 'none';
+          if (teleprompterTimer) teleprompterTimer.textContent = '00:00 / 00:50';
+          if (teleprompterLiveVideo) {
+            teleprompterLiveVideo.muted = true;
+            teleprompterLiveVideo.autoplay = true;
+            teleprompterLiveVideo.playsInline = true;
+            teleprompterLiveVideo.srcObject = stream;
+            teleprompterLiveVideo.play().catch(function () {});
+          }
+        }
+
+        function handleCameraError(err) {
+          console.error('Video camera permission/device error:', err && err.name, err && err.message);
+          stopVideoRecorderStream(true);
+          showVideoError(
+            'Kamera və ya mikrofon icazəsi verilmədi.\n' +
+            '1. Brauzerin yuxarısında kamera işarəsinə bas\n' +
+            '2. İcazə ver\n' +
+            '3. Səhifəni yenilə',
+            true
+          );
+        }
+
+        function openVideoRecorder() {
+          clearVideoError();
+          updateTeleprompterText();
+
+          if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+            showVideoError('Kamera yalnız təhləsiz (https) linkdə işləyir.', false);
+            return;
+          }
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+            if (regVideoCamFallback) {
+              regVideoCamFallback.value = '';
+              regVideoCamFallback.click();
+            } else {
+              showVideoError('Bu brauzerdə canlı kamera dəstəklənmir. Zəhmət olmasa "Hazır Videonu Yüklə" seçin.', true);
+            }
+            return;
+          }
+
+          if (videoStream) {
+            stopVideoRecorderStream(true);
+          }
+
+          navigator.mediaDevices
+            .getUserMedia({ video: { facingMode: 'user', width: 720 }, audio: true })
+            .then(handleStreamSuccess)
+            .catch(function (err) {
+              if (err && (err.name === 'OverconstrainedError' || err.name === 'ConstraintNotSatisfiedError')) {
+                navigator.mediaDevices
+                  .getUserMedia({ video: true, audio: true })
+                  .then(handleStreamSuccess)
+                  .catch(handleCameraError);
+              } else {
+                handleCameraError(err);
+              }
+            });
+        }
+
+        if (btnStartVideoCam) btnStartVideoCam.addEventListener('click', openVideoRecorder);
+        if (btnVideoRerecord) btnVideoRerecord.addEventListener('click', openVideoRecorder);
+        if (btnVideoRetryPerm) btnVideoRetryPerm.addEventListener('click', openVideoRecorder);
+        if (btnVideoFallbackUpload && regVideoFileInput) {
+          btnVideoFallbackUpload.addEventListener('click', function () {
+            clearVideoError();
+            regVideoFileInput.value = '';
+            regVideoFileInput.click();
+          });
+        }
+        if (btnVideoDelete) {
+          btnVideoDelete.addEventListener('click', function () {
+            clearVideoPreview();
+            clearVideoError();
+          });
+        }
+        if (btnRecCancel) {
+          btnRecCancel.addEventListener('click', function () {
+            stopVideoRecorderStream(true);
+          });
+        }
+
+        if (btnRecBegin) {
+          btnRecBegin.addEventListener('click', function () {
+            if (!videoStream) return;
+            clearVideoError();
+            updateTeleprompterText();
+            recordedChunks = [];
+            discardOnStop = false;
+
+            var mimeOpts = { videoBitsPerSecond: 1000000 };
+            if (MediaRecorder.isTypeSupported('video/webm')) {
+              mimeOpts.mimeType = 'video/webm';
+            } else if (MediaRecorder.isTypeSupported('video/mp4')) {
+              mimeOpts.mimeType = 'video/mp4';
+            }
+
+            try {
+              mediaRecorder = new MediaRecorder(videoStream, mimeOpts);
+            } catch (err) {
+              try {
+                mediaRecorder = new MediaRecorder(videoStream, mimeOpts.mimeType ? { mimeType: mimeOpts.mimeType } : undefined);
+              } catch (err2) {
+                mediaRecorder = new MediaRecorder(videoStream);
+              }
+            }
+
+            mediaRecorder.ondataavailable = function (ev) {
+              if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+            };
+
+            mediaRecorder.onstop = function () {
+              var elapsedSec = (Date.now() - recStartTs) / 1000;
+              var wasDiscarded = discardOnStop;
+              var chunksCopy = recordedChunks.slice();
+              var mime = (mediaRecorder && mediaRecorder.mimeType) || 'video/webm';
+
+              if (recTimerId) {
+                clearInterval(recTimerId);
+                recTimerId = null;
+              }
+              stopTeleprompterScroll();
+              if (videoStream) {
+                videoStream.getTracks().forEach(function (t) { t.stop(); });
+                videoStream = null;
+              }
+              if (teleprompterLiveVideo) teleprompterLiveVideo.srcObject = null;
+              if (teleprompterRecorder) teleprompterRecorder.style.display = 'none';
+              if (teleprompterRecDot) teleprompterRecDot.style.display = 'none';
+              if (btnRecBegin) btnRecBegin.style.display = 'inline-flex';
+              if (btnRecStop) btnRecStop.style.display = 'none';
+
+              if (wasDiscarded) return;
+              if (elapsedSec < 20) {
+                clearVideoPreview();
+                showVideoError('Video çox qısadır, 20 saniyədən çox olmalıdır', false);
+                return;
+              }
+              if (elapsedSec > 50.9) {
+                clearVideoPreview();
+                showVideoError('Video 20-50 saniyə arasında olmalıdır.', false);
+                return;
+              }
+
+              var ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+              var blob = new Blob(chunksCopy, { type: mime });
+              var file = new File([blob], 'video_teqdimat.' + ext, { type: mime });
+              setVideoPreview(file, Math.min(50, Math.round(elapsedSec)));
+            };
+
+            recStartTs = Date.now();
+            mediaRecorder.start(250);
+            if (btnRecBegin) btnRecBegin.style.display = 'none';
+            if (btnRecStop) btnRecStop.style.display = 'inline-flex';
+            if (teleprompterRecDot) teleprompterRecDot.style.display = 'inline-block';
+            startTeleprompterScroll();
+
+            recTimerId = setInterval(function () {
+              var sec = (Date.now() - recStartTs) / 1000;
+              if (teleprompterTimer) {
+                teleprompterTimer.textContent = formatSecClock(Math.min(50, sec)) + ' / 00:50';
+              }
+              if (sec >= 50 && mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+              }
+            }, 250);
+          });
+        }
+
+        if (btnRecStop) {
+          btnRecStop.addEventListener('click', function () {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+              mediaRecorder.stop();
+            }
+          });
+        }
+
+        function handlePickedVideoFile(file) {
+          if (!file) return;
+          clearVideoError();
+          var tempUrl = URL.createObjectURL(file);
+          var probe = document.createElement('video');
+          probe.preload = 'metadata';
+
+          function validateDuration(dur) {
+            URL.revokeObjectURL(tempUrl);
+            if (!dur || isNaN(dur) || dur < 20) {
+              clearVideoPreview();
+              showVideoError('Video çox qısadır, 20 saniyədən çox olmalıdır', false);
+              return;
+            }
+            if (dur > 50) {
+              clearVideoPreview();
+              showVideoError('Video 20-50 saniyə arasında olmalıdır.', false);
+              return;
+            }
+            setVideoPreview(file, dur);
+          }
+
+          probe.onloadedmetadata = function () {
+            if (probe.duration === Infinity) {
+              probe.currentTime = 1e101;
+              probe.ontimeupdate = function () {
+                probe.ontimeupdate = null;
+                validateDuration(probe.duration);
+              };
+            } else {
+              validateDuration(probe.duration);
+            }
+          };
+          probe.onerror = function () {
+            URL.revokeObjectURL(tempUrl);
+            clearVideoPreview();
+            showVideoError('Video 20-50 saniyə arasında olmalıdır.', false);
+          };
+          probe.src = tempUrl;
+        }
+
+        if (btnUploadVideoFile && regVideoFileInput) {
+          btnUploadVideoFile.addEventListener('click', function () {
+            clearVideoError();
+            regVideoFileInput.value = '';
+            regVideoFileInput.click();
+          });
+
+          regVideoFileInput.addEventListener('change', function () {
+            var file = regVideoFileInput.files && regVideoFileInput.files[0];
+            handlePickedVideoFile(file);
+          });
+        }
+
+        if (regVideoCamFallback) {
+          regVideoCamFallback.addEventListener('change', function () {
+            var file = regVideoCamFallback.files && regVideoCamFallback.files[0];
+            handlePickedVideoFile(file);
+          });
+        }
+
+        // TELEGRAM SUBMISSION LOGIC
+        var regFormError = document.getElementById('reg-form-error');
+        var regFormErrorMsg = document.getElementById('reg-form-error-msg');
+        var regFormErrorActions = document.getElementById('reg-form-error-actions');
+        var regErrorWaLink = document.getElementById('reg-error-wa-link');
+        var regErrorRetryBtn = document.getElementById('reg-error-retry-btn');
+        var regSubmitProgress = document.getElementById('reg-submit-progress');
+        var regProgressLabel = document.getElementById('reg-progress-label');
+        var regProgressFill = document.getElementById('reg-progress-fill');
+        var regSubmitBtn = document.getElementById('reg-submit-btn');
+        var isRegSubmitting = false;
+
+        function syncSubmitButtonState() {
+          if (!regSubmitBtn) return;
+          regSubmitBtn.disabled = isRegSubmitting || !(regFeeCheck && regFeeCheck.checked);
+        }
+        if (regFeeCheck) {
+          regFeeCheck.addEventListener('change', syncSubmitButtonState);
+        }
+        syncSubmitButtonState();
+
+        function showFormError(msg, showActions, waSummaryText) {
+          if (!regFormError || !regFormErrorMsg) return;
+          regFormErrorMsg.textContent = msg;
+          if (regFormErrorActions) {
+            regFormErrorActions.style.display = showActions ? 'flex' : 'none';
+          }
+          if (regErrorWaLink) {
+            regErrorWaLink.href = waSummaryText
+              ? 'https://wa.me/994998007565?text=' + encodeURIComponent(waSummaryText)
+              : 'https://wa.me/994998007565';
+          }
+          regFormError.style.display = 'block';
+          regFormError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideFormError() {
+          if (regFormError) regFormError.style.display = 'none';
+        }
+
+        function setSubmitProgress(pct, label) {
+          if (regSubmitProgress) regSubmitProgress.style.display = 'block';
+          if (regProgressLabel) regProgressLabel.textContent = label || 'Göndərilir...';
+          if (regProgressFill) regProgressFill.style.width = pct + '%';
+        }
+
+        function waitMs(ms) {
+          return new Promise(function (resolve) {
+            setTimeout(resolve, ms);
+          });
+        }
+
+        function compressImageMax1280(file) {
+          return new Promise(function (resolve) {
+            if (!file) {
+              resolve(file);
+              return;
+            }
+            var img = new Image();
+            var url = URL.createObjectURL(file);
+            img.onload = function () {
+              URL.revokeObjectURL(url);
+              var maxWidth = 1280;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              canvas.toBlob(
+                function (blob) {
+                  var baseName = (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg';
+                  resolve(blob ? new File([blob], baseName, { type: 'image/jpeg' }) : file);
+                },
+                'image/jpeg',
+                0.8
+              );
+            };
+            img.onerror = function () {
+              URL.revokeObjectURL(url);
+              resolve(file);
+            };
+            img.src = url;
+          });
+        }
+
+        function formatAzPhone(raw) {
+          var clean = String(raw || '').trim();
+          if (clean.indexOf('+994') === 0) return clean;
+          return '+994 ' + clean.replace(/^0+/, '');
+        }
+
+        async function tgPost(method, body, isFormData) {
+          var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/' + method;
+          var res = await fetch(url, {
+            method: 'POST',
+            headers: isFormData ? undefined : { 'Content-Type': 'application/json' },
+            body: isFormData ? body : JSON.stringify(body),
+          });
+          var data = null;
+          try {
+            data = await res.json();
+          } catch (e) {
+            data = { ok: false, description: 'Invalid JSON response' };
+          }
+          console.log('Telegram API response (' + method + '):', res.status, data);
+          if (!res.ok || !data || !data.ok) {
+            throw new Error((data && data.description) ? data.description : 'HTTP ' + res.status);
+          }
+          return data;
+        }
+
+        if (regErrorRetryBtn && inSiteRegForm) {
+          regErrorRetryBtn.addEventListener('click', function () {
+            if (typeof inSiteRegForm.requestSubmit === 'function') {
+              inSiteRegForm.requestSubmit();
+            } else {
+              inSiteRegForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+            }
+          });
+        }
+
+        if (inSiteRegForm) {
+          inSiteRegForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideFormError();
+
+            var tokenStr = String(TELEGRAM_BOT_TOKEN || '').trim();
+            var chatIdStr = String(TELEGRAM_CHAT_ID || '').trim();
+
+            if (!tokenStr) {
+              console.error('Telegram configuration error: BOT_TOKEN əlavə olunmayıb.');
+              showFormError('Bot token əlavə olunmayıb.', false);
+              return;
+            }
+            if (tokenStr.indexOf('PASTE_') === 0 || !chatIdStr || chatIdStr.indexOf('PASTE_') === 0) {
+              console.error('Telegram configuration error: placeholder və ya boş ayarlar.', {
+                tokenIsPlaceholder: tokenStr.indexOf('PASTE_') === 0,
+                chatId: chatIdStr,
+              });
+              showFormError('Bot ayarları tamamlanmayıb, zəhmət olmasa adminlə əlaqə saxlayın.', false);
+              return;
+            }
+
+            var fullName = regFullname ? regFullname.value.trim() : '';
+            var phoneRaw = regPhone ? regPhone.value.trim() : '';
+            var waRaw = regWhatsapp ? regWhatsapp.value.trim() : '';
+            var email = regEmail ? regEmail.value.trim() : '';
+            var age = getSelectedAge();
+            var transport = getSelectedTransport();
+            var m10 = regM10 ? regM10.value.trim() : '';
+            var bank = getSelectedBank();
+            var bankCard = regBankCard ? regBankCard.value.trim() : '';
+
+            if (!fullName || fullName.length < 3) {
+              showFormError('Zəhmət olmasa Ad Soyad daxil edin.', false);
+              if (regFullname) regFullname.focus();
+              return;
+            }
+            if (phoneRaw.replace(/\D/g, '').length < 9) {
+              showFormError('Zəhmət olmasa düzgün telefon nömrəsi daxil edin (+994).', false);
+              if (regPhone) regPhone.focus();
+              return;
+            }
+            if (waRaw.replace(/\D/g, '').length < 9) {
+              showFormError('Zəhmət olmasa düzgün WhatsApp nömrəsi daxil edin (+994).', false);
+              if (regWhatsapp && !regWhatsapp.disabled) regWhatsapp.focus();
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              showFormError('Zəhmət olmasa düzgün aktiv Gmail ünvanı daxil edin.', false);
+              if (regEmail) regEmail.focus();
+              return;
+            }
+            if (!m10) {
+              showFormError('Zəhmət olmasa M10 pul kisəsi nömrəsini daxil edin.', false);
+              if (regM10) regM10.focus();
+              return;
+            }
+
+            var requiredDocs = [
+              { key: 'id_front', label: 'Şəxsiyyət vəsiqəsi ön şəkli' },
+              { key: 'id_back', label: 'Şəxsiyyət vəsiqəsi arxa şəkli' },
+              { key: 'selfie', label: 'Selfie şəkli' },
+            ];
+            if (transport === 'Avtomobil') {
+              requiredDocs.push(
+                { key: 'dl_front', label: 'Sürücülük vəsiqəsi ön şəkli' },
+                { key: 'dl_back', label: 'Sürücülük vəsiqəsi arxa şəkli' },
+                { key: 'tech_front', label: 'Texpasport ön şəkli' },
+                { key: 'tech_back', label: 'Texpasport arxa şəkli' }
+              );
+            }
+            if (age === '15-18') {
+              requiredDocs.push({ key: 'parent_consent', label: 'Valideyn icazə kağızı şəkli' });
+            }
+
+            for (var i = 0; i < requiredDocs.length; i++) {
+              if (!docFiles[requiredDocs[i].key]) {
+                showFormError('Zəhmət olmasa yükləyin: ' + requiredDocs[i].label, false);
+                return;
+              }
+            }
+
+            if (!videoFile) {
+              showFormError('Zəhmət olmasa 20-50 saniyəlik Video Təqdimat çəkin və ya yükləyin.', false);
+              return;
+            }
+
+            if (!regFeeCheck || !regFeeCheck.checked) {
+              showFormError('Davam etmək üçün "10 AZN qeydiyyat haqqının qazancımdan tutulmasını qəbul edirəm." xanasını işarələyin.', false);
+              return;
+            }
+
+            if (!regTermsCheck || !regTermsCheck.checked) {
+              showFormError('Davam etmək üçün "Şərtlərlə razıyam" xanasını işarələyin.', false);
+              return;
+            }
+
+            isRegSubmitting = true;
+            if (regSubmitBtn) {
+              regSubmitBtn.disabled = true;
+              regSubmitBtn.textContent = 'Göndərilir...';
+            }
+
+            var summaryMsg =
+              '🆕 YENİ KURYER QEYDİYYATI (FLASHLY)\n\n' +
+              '👤 Ad Soyad: ' + fullName + '\n' +
+              '📞 Telefon: ' + formatAzPhone(phoneRaw) + '\n' +
+              '💬 WhatsApp: ' + formatAzPhone(waRaw) + '\n' +
+              '📧 Gmail: ' + email + '\n' +
+              '🎂 Yaş: ' + (age === '15-18' ? '15-18 yaş aralığındayam' : '18+ yaşım var') + '\n' +
+              '🛵 Nəqliyyat: ' + transport + '\n' +
+              '💳 M10: ' + m10 + '\n' +
+              '🏦 Bank: ' + bank +
+              (bankCard ? '\n🔢 Kart / Hesab: ' + bankCard : '') +
+              '\n📅 Tarix: ' + getTodayFormatted();
+
+            var totalSteps = 2 + requiredDocs.length;
+            var currentStep = 0;
+            var messageSent = false;
+            var sentDocsCount = 0;
+            var videoSent = false;
+            var failedItems = [];
+
+            try {
+              // 1) sendMessage text, wait 1 sec
+              currentStep++;
+              setSubmitProgress(Math.round((currentStep / totalSteps) * 100), 'Göndərilir... (Məlumatlar)');
+              try {
+                await tgPost('sendMessage', {
+                  chat_id: chatIdStr,
+                  text: summaryMsg,
+                }, false);
+                messageSent = true;
+              } catch (msgErr) {
+                console.error('Telegram sendMessage failed:', msgErr);
+                failedItems.push('Mətn məlumatı');
+              }
+              await waitMs(1000);
+
+              // 2) sendPhoto each doc, wait 1 sec (continue even if one fails)
+              for (var dIdx = 0; dIdx < requiredDocs.length; dIdx++) {
+                var docItem = requiredDocs[dIdx];
+                currentStep++;
+                setSubmitProgress(
+                  Math.round((currentStep / totalSteps) * 100),
+                  'Göndərilir... (Sənəd ' + (dIdx + 1) + '/' + requiredDocs.length + ')'
+                );
+                try {
+                  var preparedImg = await compressImageMax1280(docFiles[docItem.key]);
+                  if (preparedImg && preparedImg.size > 20 * 1024 * 1024) {
+                    throw new Error('Image exceeds 20MB limit');
+                  }
+                  var photoFd = new FormData();
+                  photoFd.append('chat_id', chatIdStr);
+                  photoFd.append('photo', preparedImg, docItem.key + '.jpg');
+                  photoFd.append('caption', fullName + ' - ' + docItem.label);
+                  await tgPost('sendPhoto', photoFd, true);
+                  sentDocsCount++;
+                } catch (docErr) {
+                  console.error('Telegram sendPhoto failed (' + docItem.label + '):', docErr);
+                  failedItems.push(docItem.label);
+                }
+                await waitMs(1000);
+              }
+
+              // 3) sendVideo last
+              currentStep++;
+              setSubmitProgress(96, 'Göndərilir... (Video təqdimat)');
+              try {
+                if (videoFile.size > 20 * 1024 * 1024) {
+                  console.warn('Video file exceeds 20MB recommended limit:', videoFile.size);
+                }
+                var vidExt = (videoFile.type && videoFile.type.indexOf('mp4') !== -1) ? 'mp4' : 'webm';
+                var videoFd = new FormData();
+                videoFd.append('chat_id', chatIdStr);
+                videoFd.append('video', videoFile, 'video_teqdimat.' + vidExt);
+                videoFd.append('supports_streaming', 'true');
+                videoFd.append('caption', fullName + ' - Video Təqdimat');
+                try {
+                  await tgPost('sendVideo', videoFd, true);
+                } catch (vidFirstErr) {
+                  console.warn('sendVideo failed, retrying via sendDocument:', vidFirstErr);
+                  var docVidFd = new FormData();
+                  docVidFd.append('chat_id', chatIdStr);
+                  docVidFd.append('document', videoFile, 'video_teqdimat.' + vidExt);
+                  docVidFd.append('caption', fullName + ' - Video Təqdimat');
+                  await tgPost('sendDocument', docVidFd, true);
+                }
+                videoSent = true;
+              } catch (vidErr) {
+                console.error('Telegram sendVideo failed:', vidErr);
+                failedItems.push('Video Təqdimat');
+              }
+
+              if (!messageSent && sentDocsCount === 0 && !videoSent) {
+                if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+                showFormError('Telegram-a göndərilmədi', true, summaryMsg);
+                return;
+              }
+
+              if (failedItems.length > 0) {
+                console.warn('Some attachments failed to send:', failedItems);
+              }
+
+              setSubmitProgress(100, 'Tamamlandı!');
+
+              // Reset form cleanly
+              inSiteRegForm.reset();
+              if (regWhatsapp) regWhatsapp.disabled = false;
+              Object.keys(docFiles).forEach(function (k) {
+                delete docFiles[k];
+                if (docUrls[k]) {
+                  URL.revokeObjectURL(docUrls[k]);
+                  delete docUrls[k];
+                }
+                renderDocPreview(k);
+              });
+              clearVideoPreview();
+              updateConditionalSections();
+              updateTeleprompterText();
+              if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+              if (regModalScrollBody) regModalScrollBody.scrollTop = 0;
+
+              closeRegModal();
+              if (regSuccessModal) {
+                regSuccessModal.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+              }
+            } catch (err) {
+              console.error('Unexpected Telegram submission error:', err);
+              if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+              showFormError('Telegram-a göndərilmədi', true, summaryMsg);
+            } finally {
+              isRegSubmitting = false;
+              if (regSubmitBtn) {
+                regSubmitBtn.textContent = 'Qeydiyyatı Göndər';
+              }
+              syncSubmitButtonState();
+            }
+          });
+        }
+
+        // 12. REGISTRATION WELCOME MODAL AFTER 7 SECONDS (ONCE PER VISIT)
         var regWelcomeModal = document.getElementById('reg-welcome-modal');
         var regWelcomeCloseX = document.getElementById('reg-welcome-close-x');
         var regWelcomeLaterBtn = document.getElementById('reg-welcome-later-btn');
@@ -4497,7 +6366,7 @@
             try {
               sessionStorage.setItem('flashly_reg_welcome_shown', '1');
             } catch (e) {}
-          }, 2000);
+          }, 7000);
         }
 
         // 13. TOP RENTAL BANNER, HEADER PILL SCROLL & RENTAL MODAL
@@ -4928,7 +6797,12 @@
         // ESCAPE KEY FOR MODALS
         window.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
+            if (regCameraModal && regCameraModal.classList.contains('is-open')) {
+              closePhotoCameraModal();
+              return;
+            }
             closeRegModal();
+            closeRegSuccessModal();
             closeRegWelcomeModal();
             closeMapChooser();
             closeWaChooser();
