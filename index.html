@@ -4302,6 +4302,9 @@
                   <div class="reg-doc-preview"></div>
                 </div>
               </div>
+              <p style="margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--text-gold);">
+                Şəkli yaxşı işıqda, düz çəkin, məlumatlar oxunaqlı olsun.
+              </p>
             </div>
 
             <!-- SECTION 3: ONLY IF Avtomobil SELECTED -->
@@ -4344,6 +4347,9 @@
                   <div class="reg-doc-preview"></div>
                 </div>
               </div>
+              <p style="margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--text-gold);">
+                Şəkli yaxşı işıqda, düz çəkin, məlumatlar oxunaqlı olsun.
+              </p>
             </div>
 
             <!-- SECTION 4: ONLY IF 15-18 SELECTED -->
@@ -4360,11 +4366,19 @@
                 </div>
                 <div class="reg-doc-preview"></div>
               </div>
+              <p style="margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--text-gold);">
+                Şəkli yaxşı işıqda, düz çəkin, məlumatlar oxunaqlı olsun.
+              </p>
             </div>
 
             <!-- SECTION 5: VİDEO TƏQDİMAT - TELEPROMPTER -->
             <div class="reg-sec-card">
-              <div class="reg-sec-heading">5. Video Təqdimat <span class="reg-req">*</span></div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+                <div class="reg-sec-heading" style="margin-bottom: 0;">5. Video Təqdimat <span class="reg-req">*</span></div>
+                <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.5); color: var(--text-gold); font-size: 11.5px; font-weight: 800;">
+                  HD keyfiyyətdə çəkilir
+                </span>
+              </div>
               <div class="reg-warning-box" style="margin-bottom: 12px;">
                 Videoda qarşınızda çıxan sözləri təkrar edin. Sözlər aşağıdan yuxarıya doğru hərəkət edəcək, siz oxuduqca video çəkiləcək.
               </div>
@@ -5550,13 +5564,33 @@
           if (regCameraModal) regCameraModal.classList.add('is-open');
 
           navigator.mediaDevices
-            .getUserMedia({ video: { facingMode: facing }, audio: false })
+            .getUserMedia({
+              video: {
+                facingMode: facing,
+                width: { ideal: 4032 },
+                height: { ideal: 3024 },
+              },
+              audio: false,
+            })
             .then(function (stream) {
               photoStream = stream;
               if (regCameraLive) regCameraLive.srcObject = stream;
             })
-            .catch(function () {
-              if (regCameraErr) {
+            .catch(function (err) {
+              if (err && (err.name === 'OverconstrainedError' || err.name === 'ConstraintNotSatisfiedError')) {
+                navigator.mediaDevices
+                  .getUserMedia({ video: { facingMode: facing }, audio: false })
+                  .then(function (stream) {
+                    photoStream = stream;
+                    if (regCameraLive) regCameraLive.srcObject = stream;
+                  })
+                  .catch(function () {
+                    if (regCameraErr) {
+                      regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Cihazdan Yüklə" istifadə edin.';
+                      regCameraErr.style.display = 'block';
+                    }
+                  });
+              } else if (regCameraErr) {
                 regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Cihazdan Yüklə" istifadə edin.';
                 regCameraErr.style.display = 'block';
               }
@@ -5585,8 +5619,8 @@
         if (regCameraSnapBtn) {
           regCameraSnapBtn.addEventListener('click', function () {
             if (!regCameraLive || !photoStream || !activeDocTarget) return;
-            var w = regCameraLive.videoWidth || 1280;
-            var h = regCameraLive.videoHeight || 960;
+            var w = regCameraLive.videoWidth || 1920;
+            var h = regCameraLive.videoHeight || 1440;
             var canvas = document.createElement('canvas');
             canvas.width = w;
             canvas.height = h;
@@ -5606,7 +5640,7 @@
                 closePhotoCameraModal();
               },
               'image/jpeg',
-              0.9
+              0.95
             );
           });
         }
@@ -5844,14 +5878,37 @@
           }
 
           navigator.mediaDevices
-            .getUserMedia({ video: { facingMode: 'user', width: 720 }, audio: true })
+            .getUserMedia({
+              video: {
+                facingMode: 'user',
+                width: { min: 1280, ideal: 1920 },
+                height: { min: 720, ideal: 1080 },
+              },
+              audio: true,
+            })
             .then(handleStreamSuccess)
             .catch(function (err) {
               if (err && (err.name === 'OverconstrainedError' || err.name === 'ConstraintNotSatisfiedError')) {
                 navigator.mediaDevices
-                  .getUserMedia({ video: true, audio: true })
+                  .getUserMedia({
+                    video: {
+                      facingMode: 'user',
+                      width: { ideal: 1920 },
+                      height: { ideal: 1080 },
+                    },
+                    audio: true,
+                  })
                   .then(handleStreamSuccess)
-                  .catch(handleCameraError);
+                  .catch(function (err2) {
+                    if (err2 && (err2.name === 'OverconstrainedError' || err2.name === 'ConstraintNotSatisfiedError')) {
+                      navigator.mediaDevices
+                        .getUserMedia({ video: true, audio: true })
+                        .then(handleStreamSuccess)
+                        .catch(handleCameraError);
+                    } else {
+                      handleCameraError(err2);
+                    }
+                  });
               } else {
                 handleCameraError(err);
               }
@@ -5888,7 +5945,7 @@
             recordedChunks = [];
             discardOnStop = false;
 
-            var mimeOpts = { videoBitsPerSecond: 1000000 };
+            var mimeOpts = { videoBitsPerSecond: 5000000 };
             var mimeCandidates = [
               'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
               'video/mp4;codecs=avc1,mp4a.40.2',
@@ -6099,9 +6156,9 @@
           });
         }
 
-        function compressImageMax1280(file) {
+        function prepareDocumentHD(file) {
           return new Promise(function (resolve) {
-            if (!file) {
+            if (!file || file.size <= 20 * 1024 * 1024) {
               resolve(file);
               return;
             }
@@ -6109,7 +6166,7 @@
             var url = URL.createObjectURL(file);
             img.onload = function () {
               URL.revokeObjectURL(url);
-              var maxWidth = 1280;
+              var maxWidth = 2560;
               var w = img.width;
               var h = img.height;
               if (w > maxWidth) {
@@ -6126,7 +6183,7 @@
                   resolve(blob ? new File([blob], baseName, { type: 'image/jpeg' }) : file);
                 },
                 'image/jpeg',
-                0.8
+                0.95
               );
             };
             img.onerror = function () {
@@ -6312,7 +6369,7 @@
               }
               await waitMs(1000);
 
-              // 2) sendPhoto each doc, wait 1 sec (continue even if one fails)
+              // 2) sendDocument each doc in original HD quality, wait 1 sec (continue even if one fails)
               for (var dIdx = 0; dIdx < requiredDocs.length; dIdx++) {
                 var docItem = requiredDocs[dIdx];
                 currentStep++;
@@ -6321,18 +6378,18 @@
                   'Göndərilir... (Sənəd ' + (dIdx + 1) + '/' + requiredDocs.length + ')'
                 );
                 try {
-                  var preparedImg = await compressImageMax1280(docFiles[docItem.key]);
-                  if (preparedImg && preparedImg.size > 20 * 1024 * 1024) {
-                    throw new Error('Image exceeds 20MB limit');
-                  }
-                  var photoFd = new FormData();
-                  photoFd.append('chat_id', chatIdStr);
-                  photoFd.append('photo', preparedImg, docItem.key + '.jpg');
-                  photoFd.append('caption', fullName + ' - ' + docItem.label);
-                  await tgPost('sendPhoto', photoFd, true);
+                  var origDoc = docFiles[docItem.key];
+                  var preparedDoc = await prepareDocumentHD(origDoc);
+                  var origExtMatch = preparedDoc && preparedDoc.name ? preparedDoc.name.match(/\.([a-zA-Z0-9]+)$/) : null;
+                  var docExt = origExtMatch ? origExtMatch[1].toLowerCase() : 'jpg';
+                  var docFd = new FormData();
+                  docFd.append('chat_id', chatIdStr);
+                  docFd.append('document', preparedDoc, docItem.key + '.' + docExt);
+                  docFd.append('caption', fullName + ' - ' + docItem.label);
+                  await tgPost('sendDocument', docFd, true);
                   sentDocsCount++;
                 } catch (docErr) {
-                  console.error('Telegram sendPhoto failed (' + docItem.label + '):', docErr);
+                  console.error('Telegram sendDocument failed (' + docItem.label + '):', docErr);
                   failedItems.push(docItem.label);
                 }
                 await waitMs(1000);
@@ -6342,8 +6399,8 @@
               currentStep++;
               setSubmitProgress(96, 'Göndərilir... (Video təqdimat)');
               try {
-                if (videoFile.size > 20 * 1024 * 1024) {
-                  console.warn('Video file exceeds 20MB recommended limit:', videoFile.size);
+                if (videoFile.size > 50 * 1024 * 1024) {
+                  console.warn('Video file exceeds 50MB Bot API limit:', videoFile.size);
                 }
 
                 var vidMeta = await new Promise(function (resolveMeta) {
@@ -6360,8 +6417,8 @@
                     URL.revokeObjectURL(probeUrl);
                     resolveMeta({
                       thumbBlob: null,
-                      width: 720,
-                      height: 960,
+                      width: 1280,
+                      height: 720,
                       duration: videoDurationSec || 25,
                     });
                   }, 2500);
