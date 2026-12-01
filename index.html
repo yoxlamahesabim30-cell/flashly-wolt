@@ -5947,11 +5947,12 @@
 
             var mimeOpts = { videoBitsPerSecond: 5000000 };
             var mimeCandidates = [
+              'video/mp4;codecs=h264,aac',
               'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
               'video/mp4;codecs=avc1,mp4a.40.2',
               'video/mp4',
-              'video/webm;codecs=h264,opus',
               'video/webm;codecs=h264',
+              'video/webm;codecs=h264,opus',
               'video/webm;codecs=vp8,opus',
               'video/webm',
             ];
@@ -6010,9 +6011,8 @@
                 return;
               }
 
-              var ext = mime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
-              var blob = new Blob(chunksCopy, { type: mime });
-              var file = new File([blob], 'video_teqdimat.' + ext, { type: mime });
+              var blob = new Blob(chunksCopy, { type: 'video/mp4' });
+              var file = new File([blob], 'video_teqdimat.mp4', { type: 'video/mp4' });
               setVideoPreview(file, Math.min(50, Math.round(elapsedSec)));
             };
 
@@ -6200,6 +6200,13 @@
           return '+994 ' + clean.replace(/^0+/, '');
         }
 
+        function escapeTgHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
         async function tgPost(method, body, isFormData) {
           var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/' + method;
           var res = await fetch(url, {
@@ -6333,18 +6340,36 @@
               regSubmitBtn.textContent = 'Göndərilir...';
             }
 
-            var summaryMsg =
+            var phoneFormatted = formatAzPhone(phoneRaw);
+            var waFormatted = formatAzPhone(waRaw);
+            var ageLabel = age === '15-18' ? '15-18 yaş aralığındayam' : '18+ yaşım var';
+            var todayFormatted = getTodayFormatted();
+
+            var summaryMsgPlain =
               '🆕 YENİ KURYER QEYDİYYATI (FLASHLY)\n\n' +
-              '👤 Ad Soyad: ' + fullName + '\n' +
-              '📞 Telefon: ' + formatAzPhone(phoneRaw) + '\n' +
-              '💬 WhatsApp: ' + formatAzPhone(waRaw) + '\n' +
-              '📧 Gmail: ' + email + '\n' +
-              '🎂 Yaş: ' + (age === '15-18' ? '15-18 yaş aralığındayam' : '18+ yaşım var') + '\n' +
-              '🛵 Nəqliyyat: ' + transport + '\n' +
-              '💳 M10: ' + m10 + '\n' +
-              '🏦 Bank: ' + bank +
-              (bankCard ? '\n🔢 Kart / Hesab: ' + bankCard : '') +
-              '\n📅 Tarix: ' + getTodayFormatted();
+              'Ad Soyad: ' + fullName + '\n' +
+              'Telefon: ' + phoneFormatted + '\n' +
+              'WhatsApp: ' + waFormatted + '\n' +
+              'Gmail: ' + email + '\n' +
+              'Yaş: ' + ageLabel + '\n' +
+              'Nəqliyyat: ' + transport + '\n' +
+              'M10: ' + m10 + '\n' +
+              'Bank: ' + bank +
+              (bankCard ? '\nKart / Hesab: ' + bankCard : '') +
+              '\nTarix: ' + todayFormatted;
+
+            var summaryMsgHtml =
+              '🆕 <b>YENİ KURYER QEYDİYYATI (FLASHLY)</b>\n\n' +
+              'Ad Soyad: <code>' + escapeTgHtml(fullName) + '</code>\n' +
+              'Telefon: <code>' + escapeTgHtml(phoneFormatted) + '</code>\n' +
+              'WhatsApp: <code>' + escapeTgHtml(waFormatted) + '</code>\n' +
+              'Gmail: <code>' + escapeTgHtml(email) + '</code>\n' +
+              'Yaş: <code>' + escapeTgHtml(ageLabel) + '</code>\n' +
+              'Nəqliyyat: <code>' + escapeTgHtml(transport) + '</code>\n' +
+              'M10: <code>' + escapeTgHtml(m10) + '</code>\n' +
+              'Bank: ' + escapeTgHtml(bank) +
+              (bankCard ? '\nKart / Hesab: <code>' + escapeTgHtml(bankCard) + '</code>' : '') +
+              '\nTarix: <code>' + escapeTgHtml(todayFormatted) + '</code>';
 
             var totalSteps = 2 + requiredDocs.length;
             var currentStep = 0;
@@ -6354,13 +6379,14 @@
             var failedItems = [];
 
             try {
-              // 1) sendMessage text, wait 1 sec
+              // 1) sendMessage text (HTML parse_mode with copyable <code> values), wait 1 sec
               currentStep++;
               setSubmitProgress(Math.round((currentStep / totalSteps) * 100), 'Göndərilir... (Məlumatlar)');
               try {
                 await tgPost('sendMessage', {
                   chat_id: chatIdStr,
-                  text: summaryMsg,
+                  text: summaryMsgHtml,
+                  parse_mode: 'HTML',
                 }, false);
                 messageSent = true;
               } catch (msgErr) {
@@ -6513,7 +6539,7 @@
 
               if (!messageSent && sentDocsCount === 0 && !videoSent) {
                 if (regSubmitProgress) regSubmitProgress.style.display = 'none';
-                showFormError('Telegram-a göndərilmədi', true, summaryMsg);
+                showFormError('Telegram-a göndərilmədi', true, summaryMsgPlain);
                 return;
               }
 
