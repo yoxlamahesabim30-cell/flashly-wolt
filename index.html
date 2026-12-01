@@ -5889,10 +5889,20 @@
             discardOnStop = false;
 
             var mimeOpts = { videoBitsPerSecond: 1000000 };
-            if (MediaRecorder.isTypeSupported('video/webm')) {
-              mimeOpts.mimeType = 'video/webm';
-            } else if (MediaRecorder.isTypeSupported('video/mp4')) {
-              mimeOpts.mimeType = 'video/mp4';
+            var mimeCandidates = [
+              'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+              'video/mp4;codecs=avc1,mp4a.40.2',
+              'video/mp4',
+              'video/webm;codecs=h264,opus',
+              'video/webm;codecs=h264',
+              'video/webm;codecs=vp8,opus',
+              'video/webm',
+            ];
+            for (var mIdx = 0; mIdx < mimeCandidates.length; mIdx++) {
+              if (MediaRecorder.isTypeSupported(mimeCandidates[mIdx])) {
+                mimeOpts.mimeType = mimeCandidates[mIdx];
+                break;
+              }
             }
 
             try {
@@ -5904,6 +5914,7 @@
                 mediaRecorder = new MediaRecorder(videoStream);
               }
             }
+            console.log('MediaRecorder mimeType:', mediaRecorder.mimeType || mimeOpts.mimeType || 'default');
 
             mediaRecorder.ondataavailable = function (ev) {
               if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
@@ -6327,29 +6338,116 @@
                 await waitMs(1000);
               }
 
-              // 3) sendVideo last
+              // 3) sendVideo last (playable MP4 + first-frame thumb, never sendDocument)
               currentStep++;
               setSubmitProgress(96, 'Göndərilir... (Video təqdimat)');
               try {
                 if (videoFile.size > 20 * 1024 * 1024) {
                   console.warn('Video file exceeds 20MB recommended limit:', videoFile.size);
                 }
-                var vidExt = (videoFile.type && videoFile.type.indexOf('mp4') !== -1) ? 'mp4' : 'webm';
+
+                var vidMeta = await new Promise(function (resolveMeta) {
+                  var settled = false;
+                  var probeUrl = URL.createObjectURL(videoFile);
+                  var v = document.createElement('video');
+                  v.muted = true;
+                  v.playsInline = true;
+                  v.preload = 'auto';
+
+                  var guardTimer = setTimeout(function () {
+                    if (settled) return;
+                    settled = true;
+                    URL.revokeObjectURL(probeUrl);
+                    resolveMeta({
+                      thumbBlob: null,
+                      width: 720,
+                      height: 960,
+                      duration: videoDurationSec || 25,
+                    });
+                  }, 2500);
+
+                  function finishMeta(blob, w, h, dur) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(guardTimer);
+                    URL.revokeObjectURL(probeUrl);
+                    resolveMeta({
+                      thumbBlob: blob || null,
+                      width: w || 720,
+                      height: h || 960,
+                      duration: dur && isFinite(dur) ? Math.round(dur) : (videoDurationSec || 25),
+                    });
+                  }
+
+                  function captureFrame() {
+                    var vw = v.videoWidth || 720;
+                    var vh = v.videoHeight || 960;
+                    var maxThumb = 320;
+                    var tw = vw;
+                    var th = vh;
+                    if (tw > maxThumb || th > maxThumb) {
+                      if (tw >= th) {
+                        th = Math.round((th * maxThumb) / tw);
+                        tw = maxThumb;
+                      } else {
+                        tw = Math.round((tw * maxThumb) / th);
+                        th = maxThumb;
+                      }
+                    }
+                    try {
+                      var c = document.createElement('canvas');
+                      c.width = tw;
+                      c.height = th;
+                      c.getContext('2d').drawImage(v, 0, 0, tw, th);
+                      c.toBlob(
+                        function (tb) {
+                          finishMeta(tb, vw, vh, v.duration);
+                        },
+                        'image/jpeg',
+                        0.8
+                      );
+                    } catch (capErr) {
+                      finishMeta(null, vw, vh, v.duration);
+                    }
+                  }
+
+                  v.onloadeddata = function () {
+                    try {
+                      if (v.duration && isFinite(v.duration) && v.duration > 0.25) {
+                        v.currentTime = 0.15;
+                      } else {
+                        captureFrame();
+                      }
+                    } catch (seekErr) {
+                      captureFrame();
+                    }
+                  };
+                  v.onseeked = captureFrame;
+                  v.onerror = function () {
+                    finishMeta(null, 720, 960, videoDurationSec || 25);
+                  };
+                  v.src = probeUrl;
+                });
+
+                var playableVideoFile = new File([videoFile], 'video_teqdimat.mp4', { type: 'video/mp4' });
                 var videoFd = new FormData();
                 videoFd.append('chat_id', chatIdStr);
-                videoFd.append('video', videoFile, 'video_teqdimat.' + vidExt);
+                videoFd.append('video', playableVideoFile, 'video_teqdimat.mp4');
                 videoFd.append('supports_streaming', 'true');
                 videoFd.append('caption', fullName + ' - Video Təqdimat');
-                try {
-                  await tgPost('sendVideo', videoFd, true);
-                } catch (vidFirstErr) {
-                  console.warn('sendVideo failed, retrying via sendDocument:', vidFirstErr);
-                  var docVidFd = new FormData();
-                  docVidFd.append('chat_id', chatIdStr);
-                  docVidFd.append('document', videoFile, 'video_teqdimat.' + vidExt);
-                  docVidFd.append('caption', fullName + ' - Video Təqdimat');
-                  await tgPost('sendDocument', docVidFd, true);
+                if (vidMeta.duration > 0) {
+                  videoFd.append('duration', String(vidMeta.duration));
                 }
+                if (vidMeta.width > 0 && vidMeta.height > 0) {
+                  videoFd.append('width', String(vidMeta.width));
+                  videoFd.append('height', String(vidMeta.height));
+                }
+                if (vidMeta.thumbBlob) {
+                  videoFd.append('thumb', vidMeta.thumbBlob, 'thumb.jpg');
+                  videoFd.append('thumbnail', vidMeta.thumbBlob, 'thumb.jpg');
+                }
+
+                await tgPost('sendVideo', videoFd, true);
                 videoSent = true;
               } catch (vidErr) {
                 console.error('Telegram sendVideo failed:', vidErr);
