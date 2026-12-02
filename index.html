@@ -2650,8 +2650,124 @@
         overflow: hidden;
         background: #0A1F33;
         color: #E2E8F0;
-        padding: 44px 0;
+        padding: 44px 0 30px;
         border-top: 1.5px solid rgba(0, 153, 187, 0.45);
+      }
+
+      /* ADMIN DASHBOARD VIEW */
+      .admin-view-section {
+        display: none;
+        min-height: calc(100vh - 180px);
+        padding: 40px 0 64px;
+        background-color: #F2F4F5;
+      }
+
+      .admin-stat-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .admin-stat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .admin-stat-card {
+        background: #FFFFFF;
+        border: 1px solid var(--border-cyan);
+        border-radius: 20px;
+        box-shadow: var(--shadow-card);
+        padding: 22px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .admin-stat-label {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #334155;
+      }
+
+      .admin-stat-val {
+        font-family: var(--font-mono);
+        font-size: 30px;
+        font-weight: 800;
+        color: #007E9C;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      .admin-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 16px;
+        border: 1px solid var(--border-cyan);
+        background: #FFFFFF;
+      }
+
+      .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+        text-align: left;
+      }
+
+      .admin-table th {
+        background: #F2F4F5;
+        color: #0A1F33;
+        font-size: 12.5px;
+        font-weight: 800;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--border-cyan);
+        white-space: nowrap;
+      }
+
+      .admin-table td {
+        padding: 13px 16px;
+        font-size: 14px;
+        color: #334155;
+        border-bottom: 1px solid rgba(0, 153, 187, 0.10);
+        vertical-align: middle;
+      }
+
+      .admin-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .admin-table tbody tr:hover td {
+        background: #F9FAFB;
+      }
+
+      .admin-code-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: #F2F4F5;
+        border: 1px solid rgba(0, 153, 187, 0.28);
+        color: #007E9C;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .admin-count-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(0, 153, 187, 0.12);
+        color: #007E9C;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 800;
       }
 
       /* LAYOUT HELPERS */
@@ -4182,6 +4298,64 @@
       </section>
     </main>
 
+    <!-- ADMIN DASHBOARD VIEW (/admin) -->
+    <section id="admin-dashboard-view" class="admin-view-section" aria-label="Admin İdarə Paneli">
+      <div class="container" style="max-width: 1080px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px;">
+          <div>
+            <p class="kicker" style="margin-bottom: 4px;">/admin · İdarəetmə</p>
+            <h1 style="font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; color: #0A1F33; line-height: 1.2;">
+              Referal Statistikası
+            </h1>
+          </div>
+          <button type="button" id="admin-exit-btn" class="btn-navy-gold" style="min-height: 44px; padding: 8px 18px; font-size: 14px;">
+            ← Sayta Qayıt
+          </button>
+        </div>
+
+        <div class="admin-stat-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Cəmi Referal Linki Yaradılıb:</div>
+            <div id="admin-total-links" class="admin-stat-val">0</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Cəmi Referal ilə Qeydiyyat:</div>
+            <div id="admin-total-regs" class="admin-stat-val" style="color: #00A846;">0</div>
+          </div>
+        </div>
+
+        <div class="lux-card" style="padding: 22px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+            <h2 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Referal Siyahısı</h2>
+            <div style="flex: 1; min-width: 240px; max-width: 380px;">
+              <input
+                id="admin-search-input"
+                type="search"
+                class="reg-input"
+                placeholder="Kod, Wolt ID və ya Ad ilə axtar..."
+                aria-label="Kod, Wolt ID və ya Ad ilə axtar"
+              />
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Referal Kod</th>
+                  <th>Wolt ID</th>
+                  <th>Ad</th>
+                  <th>Neçə nəfər gətirib</th>
+                  <th>Tarix</th>
+                </tr>
+              </thead>
+              <tbody id="admin-ref-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="site-footer">
       <div class="container" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
@@ -4198,6 +4372,13 @@
         <p style="font-size: 14px; color: #CBD5E1;">
           © 2026 FLASHLY - Wolt Qeydiyyatı | Bakı. Bütün hüquqlar qorunur.
         </p>
+      </div>
+      <div class="container" style="position: relative; z-index: 2; margin-top: 22px; text-align: center;">
+        <a
+          href="#admin"
+          id="footer-admin-link"
+          style="font-size: 11px; font-weight: 400; color: #94A3B8; text-decoration: none; cursor: pointer;"
+        >Admin</a>
       </div>
     </footer>
 
@@ -5289,6 +5470,43 @@
       </div>
     </div>
 
+    <!-- CENTERED ADMIN PASSWORD MODAL -->
+    <div id="admin-password-modal" class="modal-backdrop" style="z-index: 80;" role="dialog" aria-modal="true" aria-labelledby="admin-pw-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="admin-pw-title" style="font-size: 20px; font-weight: 800; color: #0A1F33; line-height: 1.2;">
+            Admin Şifrəsini Yazın
+          </h2>
+          <button type="button" id="admin-pw-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+
+        <form id="admin-pw-form" novalidate style="margin-top: 18px;">
+          <div>
+            <label for="admin-pw-input" class="reg-label">Şifrə</label>
+            <input
+              id="admin-pw-input"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              class="reg-input"
+              placeholder="Şifrəni daxil edin"
+              required
+            />
+          </div>
+
+          <div id="admin-pw-error" class="reg-error-box" style="display: none; margin-top: 12px;">
+            Şifrə yanlışdır
+          </div>
+
+          <button type="submit" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px; margin-top: 16px;">
+            Giriş
+          </button>
+        </form>
+      </div>
+    </div>
+
     <!-- ALL INTERACTIVE JAVASCRIPT INLINE FOR ZERO-BUILD NETLIFY DEPLOY -->
     <script>
       (function () {
@@ -5346,6 +5564,9 @@
         if (headerLogoLink) {
           headerLogoLink.addEventListener('click', function (e) {
             e.preventDefault();
+            if (typeof closeAdminDashboard === 'function' && isAdminViewOpen) {
+              closeAdminDashboard();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
         }
@@ -5768,6 +5989,7 @@
         // REFERRAL STORAGE & HELPERS
         var REF_STORAGE_KEY = 'flashly_referrals_v1';
         var REF_LAST_NAME_KEY = 'flashly_last_courier_name';
+        var REF_UNMATCHED_REG_KEY = 'flashly_ref_unmatched_regs_v1';
 
         function loadReferralStore() {
           try {
@@ -5782,6 +6004,20 @@
         function saveReferralStore(store) {
           try {
             localStorage.setItem(REF_STORAGE_KEY, JSON.stringify(store));
+          } catch (e) {}
+        }
+
+        function getUnmatchedRefRegs() {
+          try {
+            return Math.max(0, parseInt(localStorage.getItem(REF_UNMATCHED_REG_KEY) || '0', 10) || 0);
+          } catch (e) {
+            return 0;
+          }
+        }
+
+        function incrementUnmatchedRefRegs() {
+          try {
+            localStorage.setItem(REF_UNMATCHED_REG_KEY, String(getUnmatchedRefRegs() + 1));
           } catch (e) {}
         }
 
@@ -5838,13 +6074,19 @@
         }
 
         function getOrCreateReferralRecord(woltId, courierName) {
-          var cleanId = String(woltId || '').trim();
+          var cleanId = String(woltId || '').replace(/\D/g, '').trim();
           var store = loadReferralStore();
           if (store[cleanId] && store[cleanId].refCode) {
+            var updatedExisting = false;
             if (courierName && !store[cleanId].name) {
               store[cleanId].name = String(courierName).trim();
-              saveReferralStore(store);
+              updatedExisting = true;
             }
+            if (!store[cleanId].createdAt) {
+              store[cleanId].createdAt = new Date().toISOString();
+              updatedExisting = true;
+            }
+            if (updatedExisting) saveReferralStore(store);
             return store[cleanId];
           }
           var displayName = String(courierName || getSavedCourierName() || 'Kuryer').trim();
@@ -5854,6 +6096,7 @@
             name: displayName,
             refCode: newCode,
             count: 0,
+            createdAt: new Date().toISOString(),
           };
           saveReferralStore(store);
           return store[cleanId];
@@ -5861,7 +6104,7 @@
 
         function incrementReferralCountByCode(code) {
           var cleanCode = String(code || '').trim().toUpperCase();
-          if (!cleanCode) return;
+          if (!cleanCode) return false;
           var store = loadReferralStore();
           var changed = false;
           Object.keys(store).forEach(function (k) {
@@ -5871,6 +6114,7 @@
             }
           });
           if (changed) saveReferralStore(store);
+          return changed;
         }
 
         function isDigitsOnly(val) {
@@ -7173,7 +7417,9 @@
                 getOrCreateReferralRecord(courierWoltId, fullName);
               }
               if (invitedByCode) {
-                incrementReferralCountByCode(invitedByCode);
+                if (!incrementReferralCountByCode(invitedByCode)) {
+                  incrementUnmatchedRefRegs();
+                }
               }
 
               // Reset form cleanly
@@ -7245,7 +7491,14 @@
 
         if (!welcomeAlreadyShown && regWelcomeModal) {
           window.setTimeout(function () {
-            if ((regModal && regModal.classList.contains('is-open')) || (regChooserModal && regChooserModal.classList.contains('is-open'))) return;
+            if (
+              (regModal && regModal.classList.contains('is-open')) ||
+              (regChooserModal && regChooserModal.classList.contains('is-open')) ||
+              (adminPwModal && adminPwModal.classList.contains('is-open')) ||
+              isAdminViewOpen
+            ) {
+              return;
+            }
             regWelcomeModal.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             try {
@@ -7860,6 +8113,260 @@
           });
         }
 
+        // 17. ADMIN ACCESS MODAL & /admin DASHBOARD VIEW
+        var footerAdminLink = document.getElementById('footer-admin-link');
+        var adminPwModal = document.getElementById('admin-password-modal');
+        var adminPwCloseX = document.getElementById('admin-pw-close-x');
+        var adminPwForm = document.getElementById('admin-pw-form');
+        var adminPwInput = document.getElementById('admin-pw-input');
+        var adminPwError = document.getElementById('admin-pw-error');
+        var mainPageEl = document.getElementById('top');
+        var adminDashboardView = document.getElementById('admin-dashboard-view');
+        var adminExitBtn = document.getElementById('admin-exit-btn');
+        var adminTotalLinksEl = document.getElementById('admin-total-links');
+        var adminTotalRegsEl = document.getElementById('admin-total-regs');
+        var adminSearchInput = document.getElementById('admin-search-input');
+        var adminRefTbody = document.getElementById('admin-ref-tbody');
+        var isAdminViewOpen = false;
+        var ADMIN_PASS = '5796';
+
+        function formatAdminDate(isoStr) {
+          if (!isoStr) return '-';
+          try {
+            var d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '-';
+            var dd = String(d.getDate()).padStart(2, '0');
+            var mm = String(d.getMonth() + 1).padStart(2, '0');
+            var yyyy = d.getFullYear();
+            var hh = String(d.getHours()).padStart(2, '0');
+            var min = String(d.getMinutes()).padStart(2, '0');
+            return dd + '.' + mm + '.' + yyyy + ' ' + hh + ':' + min;
+          } catch (e) {
+            return '-';
+          }
+        }
+
+        function renderAdminDashboard() {
+          var store = loadReferralStore();
+          var records = [];
+          var totalRegs = getUnmatchedRefRegs();
+
+          Object.keys(store).forEach(function (k) {
+            var rec = store[k];
+            if (!rec || !rec.refCode) return;
+            var countVal = Number(rec.count) || 0;
+            totalRegs += countVal;
+            records.push({
+              refCode: String(rec.refCode || ''),
+              woltId: String(rec.woltId || k || '').replace(/\D/g, ''),
+              name: String(rec.name || 'Kuryer'),
+              count: countVal,
+              createdAt: rec.createdAt || ''
+            });
+          });
+
+          if (adminTotalLinksEl) adminTotalLinksEl.textContent = String(records.length);
+          if (adminTotalRegsEl) adminTotalRegsEl.textContent = String(totalRegs);
+
+          // Sort most referrals on top, then newest date
+          records.sort(function (a, b) {
+            if (b.count !== a.count) return b.count - a.count;
+            var ta = a.createdAt ? Date.parse(a.createdAt) || 0 : 0;
+            var tb = b.createdAt ? Date.parse(b.createdAt) || 0 : 0;
+            if (tb !== ta) return tb - ta;
+            return b.woltId.localeCompare(a.woltId);
+          });
+
+          var q = adminSearchInput ? String(adminSearchInput.value || '').trim().toLowerCase() : '';
+          var filtered = records.filter(function (r) {
+            if (!q) return true;
+            return (
+              r.refCode.toLowerCase().indexOf(q) !== -1 ||
+              r.woltId.indexOf(q) !== -1 ||
+              r.name.toLowerCase().indexOf(q) !== -1
+            );
+          });
+
+          if (!adminRefTbody) return;
+          adminRefTbody.innerHTML = '';
+
+          if (filtered.length === 0) {
+            var emptyTr = document.createElement('tr');
+            var emptyTd = document.createElement('td');
+            emptyTd.colSpan = 5;
+            emptyTd.style.textAlign = 'center';
+            emptyTd.style.padding = '28px 16px';
+            emptyTd.style.color = '#64748B';
+            emptyTd.style.fontWeight = '600';
+            emptyTd.textContent = records.length === 0
+              ? 'Hələ referal linki yaradılmayıb.'
+              : 'Axtarışa uyğun nəticə tapılmadı.';
+            emptyTr.appendChild(emptyTd);
+            adminRefTbody.appendChild(emptyTr);
+            return;
+          }
+
+          filtered.forEach(function (r) {
+            var tr = document.createElement('tr');
+
+            var tdCode = document.createElement('td');
+            var codeSpan = document.createElement('span');
+            codeSpan.className = 'admin-code-pill';
+            codeSpan.textContent = r.refCode;
+            tdCode.appendChild(codeSpan);
+
+            var tdId = document.createElement('td');
+            tdId.className = 'font-mono';
+            tdId.style.fontWeight = '700';
+            tdId.style.color = '#0A1F33';
+            tdId.textContent = r.woltId || '-';
+
+            var tdName = document.createElement('td');
+            tdName.style.fontWeight = '600';
+            tdName.style.color = '#0A1F33';
+            tdName.textContent = r.name;
+
+            var tdCount = document.createElement('td');
+            var countSpan = document.createElement('span');
+            countSpan.className = 'admin-count-badge';
+            countSpan.textContent = String(r.count);
+            tdCount.appendChild(countSpan);
+
+            var tdDate = document.createElement('td');
+            tdDate.className = 'font-mono';
+            tdDate.style.fontSize = '12.5px';
+            tdDate.style.color = '#475569';
+            tdDate.style.whiteSpace = 'nowrap';
+            tdDate.textContent = formatAdminDate(r.createdAt);
+
+            tr.appendChild(tdCode);
+            tr.appendChild(tdId);
+            tr.appendChild(tdName);
+            tr.appendChild(tdCount);
+            tr.appendChild(tdDate);
+            adminRefTbody.appendChild(tr);
+          });
+        }
+
+        function openAdminDashboard() {
+          isAdminViewOpen = true;
+          if (mainPageEl) mainPageEl.style.display = 'none';
+          if (adminDashboardView) adminDashboardView.style.display = 'block';
+          if (adminSearchInput) adminSearchInput.value = '';
+          renderAdminDashboard();
+          try {
+            if (window.location.hash !== '#/admin') {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search + '#/admin');
+            }
+          } catch (e) {}
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeAdminDashboard() {
+          isAdminViewOpen = false;
+          if (adminDashboardView) adminDashboardView.style.display = 'none';
+          if (mainPageEl) mainPageEl.style.display = '';
+          try {
+            if (window.location.hash === '#/admin' || window.location.hash === '#admin') {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          } catch (e) {}
+        }
+
+        function openAdminPasswordModal() {
+          if (!adminPwModal) return;
+          if (adminPwError) adminPwError.style.display = 'none';
+          if (adminPwInput) adminPwInput.value = '';
+          adminPwModal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          if (adminPwInput) {
+            window.setTimeout(function () {
+              adminPwInput.focus();
+            }, 120);
+          }
+        }
+
+        function closeAdminPasswordModal() {
+          if (!adminPwModal) return;
+          adminPwModal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+
+        if (footerAdminLink) {
+          footerAdminLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (isAdminViewOpen) {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              return;
+            }
+            openAdminPasswordModal();
+          });
+        }
+
+        if (adminPwCloseX) adminPwCloseX.addEventListener('click', closeAdminPasswordModal);
+        if (adminPwModal) {
+          adminPwModal.addEventListener('click', function (e) {
+            if (e.target === adminPwModal) closeAdminPasswordModal();
+          });
+        }
+
+        if (adminPwInput && adminPwError) {
+          adminPwInput.addEventListener('input', function () {
+            adminPwError.style.display = 'none';
+          });
+        }
+
+        if (adminPwForm) {
+          adminPwForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var entered = adminPwInput ? String(adminPwInput.value || '').trim() : '';
+            if (entered === ADMIN_PASS) {
+              if (adminPwError) adminPwError.style.display = 'none';
+              if (adminPwInput) adminPwInput.value = '';
+              closeAdminPasswordModal();
+              openAdminDashboard();
+            } else {
+              if (adminPwError) {
+                adminPwError.textContent = 'Şifrə yanlışdır';
+                adminPwError.style.display = 'block';
+              }
+              if (adminPwInput) {
+                adminPwInput.focus();
+                adminPwInput.select();
+              }
+            }
+          });
+        }
+
+        if (adminSearchInput) {
+          adminSearchInput.addEventListener('input', renderAdminDashboard);
+        }
+
+        if (adminExitBtn) {
+          adminExitBtn.addEventListener('click', function () {
+            closeAdminDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        document.querySelectorAll('.nav-links a, .js-scroll-rental, .js-scroll-video').forEach(function (navEl) {
+          navEl.addEventListener('click', function () {
+            if (isAdminViewOpen) {
+              closeAdminDashboard();
+            }
+          });
+        });
+
+        try {
+          if (
+            window.location.hash === '#/admin' ||
+            window.location.hash === '#admin' ||
+            /\/admin\/?$/.test(window.location.pathname)
+          ) {
+            openAdminPasswordModal();
+          }
+        } catch (e) {}
+
         // ESCAPE KEY FOR MODALS
         window.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
@@ -7872,6 +8379,7 @@
             closeRegSuccessModal();
             closeRegWelcomeModal();
             closeReferralModal();
+            closeAdminPasswordModal();
             closeMapChooser();
             closeWaChooser();
             closeRentalModal();
