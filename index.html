@@ -640,6 +640,77 @@
         color: #0A1F33;
       }
 
+      /* JOB INFO VIDEO SECTION & CENTERED MODAL */
+      .info-video-card {
+        background: #FFFFFF;
+        border: 1px solid var(--border-cyan);
+        border-radius: 20px;
+        box-shadow: var(--shadow-card);
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+
+      @media (min-width: 768px) {
+        .info-video-card {
+          grid-template-columns: 340px 1fr;
+          padding: 24px 28px;
+          gap: 28px;
+        }
+      }
+
+      .info-video-thumb-btn {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1.5px solid var(--border-cyan-strong);
+        background: #0A1F33;
+        padding: 0;
+        cursor: pointer;
+        display: block;
+      }
+
+      .info-video-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+
+      .info-video-thumb-btn:hover img {
+        transform: scale(1.03);
+      }
+
+      .info-video-sound-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 8px;
+        background: rgba(0, 153, 187, 0.12);
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        color: #007E9C;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .modal-card.modal-card-video {
+        max-width: 720px;
+        padding: 22px;
+      }
+
+      @media (min-width: 640px) {
+        .modal-card.modal-card-video {
+          max-width: 760px;
+          padding: 26px;
+        }
+      }
+
       .hero-desc {
         margin-top: 12px;
         font-size: 15.5px;
@@ -2713,7 +2784,7 @@
       .admin-table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 640px;
+        min-width: 780px;
         text-align: left;
       }
 
@@ -2768,6 +2839,141 @@
         font-family: var(--font-mono);
         font-size: 13px;
         font-weight: 800;
+      }
+
+      .admin-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .admin-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .admin-btn-clean {
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 153, 187, 0.45);
+        background: #FFFFFF;
+        color: #0A1F33;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+
+      .admin-btn-clean:hover {
+        background: #EEF6F8;
+        border-color: #0099BB;
+      }
+
+      .admin-btn-danger {
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(220, 38, 38, 0.35);
+        background: #FEF2F2;
+        color: #B91C1C;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+
+      .admin-btn-danger:hover {
+        background: #FEE2E2;
+        border-color: #DC2626;
+      }
+
+      .admin-row-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .admin-btn-edit {
+        padding: 6px 11px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 153, 187, 0.4);
+        background: #F2F4F5;
+        color: #0A1F33;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .admin-btn-edit:hover {
+        background: #E2EFF3;
+      }
+
+      .admin-btn-del {
+        padding: 6px 11px;
+        border-radius: 8px;
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        background: #FEF2F2;
+        color: #B91C1C;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .admin-btn-del:hover {
+        background: #FEE2E2;
+      }
+
+      .ref-exists-banner {
+        margin-bottom: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #EEF6F8;
+        border: 1px solid rgba(0, 153, 187, 0.45);
+        color: #007E9C;
+        font-size: 13.5px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .info-checklist {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .info-check-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 11px 13px;
+        border-radius: 12px;
+        background: #F2F4F5;
+        border: 1px solid rgba(0, 153, 187, 0.22);
+        color: #0A1F33;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+
+      .info-check-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgba(0, 153, 187, 0.14);
+        color: #0099BB;
+        font-weight: 800;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
       }
 
       /* LAYOUT HELPERS */
@@ -2945,9 +3151,9 @@
           <div class="hero-split">
             <div class="hero-copy">
               <div class="hero-eyebrow">FLASHLY · Rəsmi Wolt Kuryer Qeydiyyatı</div>
-              <h1 class="hero-title">Moto Kuryer <span class="hero-title-accent">Ol</span></h1>
+              <h1 class="hero-title">Wolt Kuryeri <span class="hero-title-accent">Ol</span></h1>
               <p class="hero-subheadline">
-                Rəsmi Qeydiyyat · Sürətli Başlanğıc · Sərbəst Qrafik
+                Rəsmi Qeydiyyat • Sürətli Başlanğıc • Sərbəst Qrafik
               </p>
               <p class="hero-desc">
                 Wolt tətbiqi ilə restorandan sifarişi götürüb müştəriyə çatdırırsan. İş saatı tam sərbəstdir, istədiyin vaxt işləyə bilərsən.
@@ -2965,9 +3171,9 @@
               </div>
 
               <div>
-                <button type="button" class="hero-video-link js-scroll-video">
+                <button type="button" class="hero-video-link js-open-job-info-video">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                  <span>Video İzahı İzlə</span>
+                  <span>İş Haqqında Məlumat Videosu</span>
                 </button>
               </div>
 
@@ -2983,7 +3189,7 @@
             <div class="hero-photo-frame">
               <img
                 src="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
-                alt="Bakıda moto kuryer"
+                alt="Bakıda Wolt kuryeri"
                 decoding="async"
                 referrerpolicy="no-referrer"
               />
@@ -3020,14 +3226,63 @@
         </div>
       </section>
 
+      <!-- JOB INFO VIDEO SECTION (UNDER HERO, AZERBAIJANI VOICEOVER WITH SOUND) -->
+      <section id="is-melumat-video" class="section section-alt" style="padding: 36px 0 22px;">
+        <div class="container">
+          <div class="info-video-card">
+            <button
+              type="button"
+              class="info-video-thumb-btn js-open-job-info-video"
+              aria-label="İş Haqqında Məlumat Videosunu izlə"
+            >
+              <img
+                src="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
+                alt="İş Haqqında Məlumat Videosu"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+              <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,31,51,0.72), rgba(10,31,51,0.22)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                <span class="play-circle-btn" style="width: 58px; height: 58px;" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </span>
+                <span style="color: #FFFFFF; font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em; background: rgba(10,31,51,0.78); padding: 4px 10px; border-radius: 8px;">00:32 · Səsli İzah</span>
+              </div>
+            </button>
+
+            <div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <span class="info-video-sound-badge">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span>Azərbaycan dilində səsli video</span>
+                </span>
+              </div>
+              <h2 style="font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: #0A1F33; line-height: 1.2;">
+                İş Haqqında Məlumat Videosu
+              </h2>
+              <p style="margin-top: 8px; font-size: 15px; color: var(--text-muted); line-height: 1.6;">
+                Wolt kuryeri kimi iş qaydası, sərbəst qrafik, gündəlik qazanc, 10 AZN qeydiyyat haqqı və 40 AZN depozit şərtləri barədə qısa, aydın məlumat videosunu izləyin.
+              </p>
+              <div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+                <button type="button" id="open-job-info-video-btn" class="btn-gold js-open-job-info-video" style="min-height: 46px; padding: 10px 22px; font-size: 14.5px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <span>Videoya Bax</span>
+                </button>
+                <span style="font-size: 13px; font-weight: 600; color: #64748B;">Alt yazı + səsli izah aktivdir</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- REFERRAL BONUS SECTION -->
-      <section id="referal-bonus" class="section section-alt" style="padding: 40px 0;">
+      <section id="referal-bonus" class="section section-alt" style="padding: 20px 0 40px;">
         <div class="container">
           <div class="ref-banner-card">
             <img
               class="bg-photo-layer is-card-blur"
-              src="src/assets/images/ref_couriers_friends_1796151191054.jpg"
-              alt="Dostunu dəvət edən kuryerlər"
+              src="src/assets/images/ref_couriers_wolt_1796324483106.jpg"
+              alt="Dostunu dəvət edən Wolt kuryerləri"
               loading="lazy"
               decoding="async"
               referrerpolicy="no-referrer"
@@ -3122,7 +3377,7 @@
       <section id="is-haqqinda" class="section section-alt">
         <img
           class="section-bg-photo"
-          src="src/assets/images/contact_courier_scooter_1796173360382.jpg"
+          src="src/assets/images/courier_scooter_wolt_1796324483423.jpg"
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -3534,28 +3789,14 @@
                 </li>
               </ul>
 
-              <div class="rental-btn-row">
-                <a
-                  href="https://wa.me/994505194419?text=Salam%2C%20icar%C9%99%20n%C9%99qliyyat%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-wa-green"
+              <div class="rental-btn-row" style="grid-template-columns: 1fr;">
+                <button
+                  type="button"
+                  class="btn-gold js-open-rental-terms"
+                  style="width: 100%; min-height: 48px; font-size: 15px;"
                 >
-                  <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                    <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.348.613 4.642 1.778 6.663L2.667 29.333l6.835-1.792A13.28 13.28 0 0 0 16.004 29.333c7.363 0 13.333-5.973 13.333-13.333S23.367 2.667 16.004 2.667zm7.768 18.88c-.326.917-1.91 1.753-2.646 1.863-.672.1-1.524.142-2.46-.156-.567-.181-1.294-.421-2.228-.824-3.92-1.693-6.48-5.641-6.676-5.902-.195-.261-1.594-2.12-1.594-4.045 0-1.925 1.008-2.87 1.366-3.261.358-.391.782-.489 1.042-.489.261 0 .521.002.749.014.24.012.562-.091.879.671.326.782 1.108 2.704 1.205 2.9.098.195.163.423.033.684-.13.261-.195.423-.391.651-.195.228-.412.51-.587.684-.195.195-.398.407-.171.798.228.391 1.013 1.671 2.176 2.707 1.495 1.333 2.755 1.747 3.146 1.942.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.879-.195.358.13 2.279 1.075 2.67 1.27.391.195.651.293.749.456.098.163.098.944-.228 1.861z"/>
-                  </svg>
-                  WhatsApp-la Yaz
-                </a>
-                <a
-                  href="tel:+994505194419"
-                  class="btn-navy-gold"
-                  style="min-height: 48px; padding: 12px 18px; font-size: 15px;"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                  </svg>
-                  Zəng Et
-                </a>
+                  İcarə Haqqında Məlumat Al
+                </button>
               </div>
             </article>
 
@@ -3649,28 +3890,14 @@
                 </li>
               </ul>
 
-              <div class="rental-btn-row">
-                <a
-                  href="https://wa.me/994505194419?text=Salam%2C%20icar%C9%99%20n%C9%99qliyyat%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-wa-green"
+              <div class="rental-btn-row" style="grid-template-columns: 1fr;">
+                <button
+                  type="button"
+                  class="btn-gold js-open-rental-terms"
+                  style="width: 100%; min-height: 48px; font-size: 15px;"
                 >
-                  <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                    <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.348.613 4.642 1.778 6.663L2.667 29.333l6.835-1.792A13.28 13.28 0 0 0 16.004 29.333c7.363 0 13.333-5.973 13.333-13.333S23.367 2.667 16.004 2.667zm7.768 18.88c-.326.917-1.91 1.753-2.646 1.863-.672.1-1.524.142-2.46-.156-.567-.181-1.294-.421-2.228-.824-3.92-1.693-6.48-5.641-6.676-5.902-.195-.261-1.594-2.12-1.594-4.045 0-1.925 1.008-2.87 1.366-3.261.358-.391.782-.489 1.042-.489.261 0 .521.002.749.014.24.012.562-.091.879.671.326.782 1.108 2.704 1.205 2.9.098.195.163.423.033.684-.13.261-.195.423-.391.651-.195.228-.412.51-.587.684-.195.195-.398.407-.171.798.228.391 1.013 1.671 2.176 2.707 1.495 1.333 2.755 1.747 3.146 1.942.391.195.619.163.847-.098.228-.261.977-1.14 1.238-1.531.261-.391.521-.326.879-.195.358.13 2.279 1.075 2.67 1.27.391.195.651.293.749.456.098.163.098.944-.228 1.861z"/>
-                  </svg>
-                  WhatsApp-la Yaz
-                </a>
-                <a
-                  href="tel:+994505194419"
-                  class="btn-navy-gold"
-                  style="min-height: 48px; padding: 12px 18px; font-size: 15px;"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                  </svg>
-                  Zəng Et
-                </a>
+                  İcarə Haqqında Məlumat Al
+                </button>
               </div>
             </article>
           </div>
@@ -3681,8 +3908,7 @@
             <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--text-muted);">
               <li>Skuter depozitsiz verilir - <strong style="color: var(--text-main);">gündəlik 10 AZN</strong></li>
               <li>Velosiped 20 AZN depozitlə verilir, depozit qaytarılır - <strong style="color: var(--text-main);">gündəlik 4 AZN</strong></li>
-              <li>Əlaqə: <a href="tel:+994505194419" class="font-mono" style="color: var(--brand-cyan-deep); font-weight: 800;">+994 50 519 44 19</a></li>
-              <li>Sifariş üçün WhatsApp-la yazın və ya zəng edin</li>
+              <li>İcarəçi nömrəsi qeydiyyatdan sonra görünəcək. Əvvəlcə qeydiyyatdan keçin.</li>
             </ul>
           </div>
         </div>
@@ -3812,8 +4038,9 @@
 
           <div id="video-container" class="video-shell">
             <img
-              src="src/assets/images/video_cover_courier_1795062336318.jpg"
+              src="src/assets/images/courier_scooter_wolt_1796324483423.jpg"
               alt="Wolt kuryer işi haqqında ətraflı video izah"
+              referrerpolicy="no-referrer"
             />
             <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,31,51,0.88), rgba(10,31,51,0.32)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;">
               <button type="button" id="play-youtube-btn" class="play-circle-btn" aria-label="Videonu oynat">
@@ -4081,7 +4308,7 @@
       <section id="elaqe" class="section">
         <img
           class="section-bg-photo"
-          src="src/assets/images/contact_courier_scooter_1796173360382.jpg"
+          src="src/assets/images/courier_scooter_wolt_1796324483423.jpg"
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -4162,27 +4389,27 @@
 
             <div class="ig-grid">
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/transport_piyada_baku_1795063395457.jpg" alt="Piyada kuryer kimi bu gün başla" />
+                <img src="src/assets/images/piyada_baku_wolt_1796324483341.jpg" alt="Piyada kuryer kimi bu gün başla" referrerpolicy="no-referrer" />
                 <div class="ig-post-overlay"><span>Piyada kuryer kimi bu gün başla</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/transport_velosiped_baku_1795063394711.jpg" alt="Velosipedlə Bakıda sərbəst qrafik" />
+                <img src="src/assets/images/velosiped_baku_wolt_1796324482594.jpg" alt="Velosipedlə Bakıda sərbəst qrafik" referrerpolicy="no-referrer" />
                 <div class="ig-post-overlay"><span>Velosipedlə Bakıda sərbəst qrafik</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/transport_moto_baku_1795063394664.jpg" alt="Moto kuryerlərə 80%-dək qazanc" />
+                <img src="src/assets/images/moto_baku_wolt_1796324483318.jpg" alt="Moto kuryerlərə 80%-dək qazanc" referrerpolicy="no-referrer" />
                 <div class="ig-post-overlay"><span>Moto kuryerlərə 80%-dək qazanc</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/transport_avto_baku_1795063395394.jpg" alt="Avto ilə böyük sifarişlər" />
+                <img src="src/assets/images/avto_baku_wolt_1796324482356.jpg" alt="Avto ilə böyük sifarişlər" referrerpolicy="no-referrer" />
                 <div class="ig-post-overlay"><span>Avto ilə böyük sifarişlər</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/wolt_bag_square_1796081318709.jpg" alt="Rəsmi termal çanta təminatı" />
+                <img src="src/assets/images/wolt_bag_square_1796081318709.jpg" alt="Rəsmi termal çanta təminatı" referrerpolicy="no-referrer" />
                 <div class="ig-post-overlay"><span>Rəsmi termal çanta təminatı</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/hero_baku_courier_1795062335677.jpg" alt="FLASHLY ilə rəsmi Wolt kuryer qeydiyyatı" />
+                <img src="src/assets/images/hero_moto_baku_day_1796151189984.jpg" alt="FLASHLY ilə rəsmi Wolt kuryer qeydiyyatı" referrerpolicy="no-referrer" />
                 <div class="ig-post-overlay"><span>FLASHLY ilə rəsmi Wolt kuryer qeydiyyatı</span></div>
               </a>
             </div>
@@ -4325,17 +4552,26 @@
         </div>
 
         <div class="lux-card" style="padding: 22px;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+          <div class="admin-toolbar">
             <h2 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Referal Siyahısı</h2>
-            <div style="flex: 1; min-width: 240px; max-width: 380px;">
-              <input
-                id="admin-search-input"
-                type="search"
-                class="reg-input"
-                placeholder="Kod, Wolt ID və ya Ad ilə axtar..."
-                aria-label="Kod, Wolt ID və ya Ad ilə axtar"
-              />
+            <div class="admin-toolbar-actions">
+              <button type="button" id="admin-clear-tests-btn" class="admin-btn-clean">
+                Testləri Təmizlə
+              </button>
+              <button type="button" id="admin-delete-all-btn" class="admin-btn-danger">
+                Hamısını Sil
+              </button>
             </div>
+          </div>
+
+          <div style="margin-bottom: 16px; max-width: 420px;">
+            <input
+              id="admin-search-input"
+              type="search"
+              class="reg-input"
+              placeholder="Kod, Wolt ID və ya Ad ilə axtar..."
+              aria-label="Kod, Wolt ID və ya Ad ilə axtar"
+            />
           </div>
 
           <div class="admin-table-wrap">
@@ -4347,6 +4583,7 @@
                   <th>Ad</th>
                   <th>Neçə nəfər gətirib</th>
                   <th>Tarix</th>
+                  <th>Əməliyyat</th>
                 </tr>
               </thead>
               <tbody id="admin-ref-tbody"></tbody>
@@ -4680,6 +4917,13 @@
                       <span>Avtomobil</span>
                     </label>
                   </div>
+
+                  <div id="reg-rental-need-wrap" style="margin-top: 10px; padding: 11px 14px; border-radius: 12px; background: #F2F4F5; border: 1px solid rgba(0, 153, 187, 0.3);">
+                    <label style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: #0A1F33; cursor: pointer;">
+                      <input id="reg-rental-need-check" type="checkbox" style="width: 18px; height: 18px; accent-color: #0099BB; flex-shrink: 0;" />
+                      <span>İcarə nəqliyyatı lazımdır</span>
+                    </label>
+                  </div>
                 </div>
 
                 <div>
@@ -4894,24 +5138,6 @@
               </div>
             </div>
 
-            <!-- REGISTRATION FEE CONFIRMATION -->
-            <div class="reg-sec-card" style="background: #FFFFFF; border: 1.5px solid rgba(0, 153, 187, 0.45); margin-bottom: 14px;">
-              <div class="reg-sec-heading" style="margin-bottom: 8px;">Qeydiyyat Haqqı <span class="reg-req">*</span></div>
-              <p style="font-size: 13.5px; line-height: 1.5; color: var(--text-main); font-weight: 600; margin-bottom: 12px;">
-                Qeydiyyat haqqı 10 AZN təşkil edir. Qeydiyyat zamanı əvvəlcədən heç bir ödəniş etmirsiniz. 10 AZN işləməyə başladıqdan sonra qazancınızdan tutulur. Bu şərti qəbul edirəm.
-              </p>
-              <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; font-weight: 800; color: var(--brand-cyan-deep); cursor: pointer;">
-                <input id="reg-fee-check" type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #0099BB;" required />
-                <span>10 AZN qeydiyyat haqqının qazancımdan tutulmasını qəbul edirəm. <span class="reg-req">*</span></span>
-              </label>
-            </div>
-
-            <!-- SUBMIT -->
-            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--text-main); cursor: pointer; margin-bottom: 14px;">
-              <input id="reg-terms-check" type="checkbox" style="width: 18px; height: 18px; accent-color: #0099BB;" required />
-              <span>Şərtlərlə razıyam <span class="reg-req">*</span></span>
-            </label>
-
             <div id="reg-form-error" class="reg-error-box" style="display: none; margin-bottom: 14px;">
               <div id="reg-form-error-msg"></div>
               <div id="reg-form-error-actions" style="display: none; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
@@ -4931,7 +5157,15 @@
               </div>
             </div>
 
-            <button type="submit" id="reg-submit-btn" class="btn-gold" style="width: 100%; min-height: 52px; font-size: 16px;" disabled>
+            <button
+              type="button"
+              class="btn-navy-gold js-open-info"
+              style="width: 100%; min-height: 48px; font-size: 15px; margin-bottom: 10px; background: #FFFFFF; color: #0A1F33; border: 1.5px solid #0099BB;"
+            >
+              Məlumatlarla Tanış Olmaq Üçün
+            </button>
+
+            <button type="submit" id="reg-submit-btn" class="btn-gold" style="width: 100%; min-height: 52px; font-size: 16px;">
               Qeydiyyatı Göndər
             </button>
           </form>
@@ -5024,6 +5258,32 @@
             <div id="reg-success-wolt-msg" style="display: none; margin-top: 6px; font-size: 12px; font-weight: 700;"></div>
           </div>
 
+          <!-- Extra Rental Box (ONLY when Skuter/Velosiped + İcarə nəqliyyatı lazımdır checked) -->
+          <div id="reg-success-rental-box" style="display: none; margin-top: 12px; text-align: left; padding: 14px 15px; border-radius: 14px; background: #F2F4F5; border: 1.5px solid #0099BB;">
+            <div style="font-size: 15px; font-weight: 800; color: #0A1F33; margin-bottom: 6px;">
+              İcarə üçün
+            </div>
+            <p style="font-size: 13.5px; color: #334155; font-weight: 600; line-height: 1.5; margin-bottom: 10px;">
+              Qeydiyyatınız qəbul olundu. İcarə üçün icarəçi ilə əlaqə saxlayın:
+            </p>
+            <a
+              id="reg-success-rental-wa-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-wa-green"
+              style="width: 100%; min-height: 46px; font-size: 14.5px;"
+            >
+              <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm7.5 18.2c-.3.9-1.8 1.6-2.5 1.7-.7.1-1.5.2-4.8-1.1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.1.9-.1.2-.3 1-1.1 1.3-1.5.3-.4.5-.3.9-.2.4.1 2.4 1.1 2.8 1.3.4.2.7.3.8.5.1.2.1 1.1-.2 2z" />
+              </svg>
+              <span>İcarəçi WhatsApp</span>
+            </a>
+            <p style="margin-top: 8px; font-size: 12.5px; color: #007E9C; font-weight: 700; line-height: 1.4;">
+              İcarəçiyə yazanda Adınızı və Wolt ID-nizi deyin.
+            </p>
+          </div>
+
           <!-- Action buttons -->
           <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
             <a
@@ -5046,7 +5306,7 @@
               class="btn-navy-gold"
               style="width: 100%; min-height: 44px; font-size: 14px;"
             >
-              Sonra
+              Ana Səhifəyə Qayıt
             </button>
           </div>
         </div>
@@ -5102,6 +5362,7 @@
 
         <!-- Step 2: Show ONLY 3 things + 3 share buttons -->
         <div id="ref-step-result" style="display: none; margin-top: 18px;">
+          <div id="ref-already-exists-note" class="ref-exists-banner" style="display: none;"></div>
           <div id="ref-res-greeting" style="font-size: 22px; font-weight: 800; color: var(--brand-cyan-deep); text-align: center;">
             Salam!
           </div>
@@ -5241,10 +5502,15 @@
 
         <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
           <button type="button" id="reg-welcome-start-btn" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px;">
-            İndi Qeydiyyatdan Keç
+            Qeydiyyatdan Keç
           </button>
-          <button type="button" id="reg-welcome-later-btn" class="btn-navy-gold" style="width: 100%; min-height: 44px; font-size: 14px;">
-            Sonra
+          <button
+            type="button"
+            id="reg-welcome-info-btn"
+            class="btn-navy-gold js-open-info"
+            style="width: 100%; min-height: 48px; font-size: 15px; background: #FFFFFF; color: #0A1F33; border: 1.5px solid #0099BB;"
+          >
+            Məlumatlarla Tanış Olmaq Üçün
           </button>
         </div>
 
@@ -5450,22 +5716,49 @@
         <div id="rental-modal-specs" class="rental-specs-wrap" style="margin-top: 10px;"></div>
         <ul id="rental-modal-features" class="rental-features" style="margin: 12px 0 18px;"></ul>
 
-        <div class="rental-btn-row" style="margin-top: 0;">
-          <a
-            href="https://wa.me/994505194419?text=Salam%2C%20icar%C9%99%20n%C9%99qliyyat%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-wa-green"
-          >
-            WhatsApp-la Yaz
-          </a>
-          <a href="tel:+994505194419" class="btn-navy-gold" style="min-height: 48px; padding: 12px 18px; font-size: 15px;">
-            Zəng Et
-          </a>
+        <div style="padding: 12px 14px; border-radius: 12px; background: #F2F4F5; border: 1px solid rgba(0, 153, 187, 0.3); font-size: 13.5px; font-weight: 700; color: #0A1F33; line-height: 1.5; text-align: center; margin-bottom: 12px;">
+          İcarəçi nömrəsi qeydiyyatdan sonra görünəcək. Əvvəlcə qeydiyyatdan keçin.
         </div>
 
-        <button type="button" id="rental-modal-close-btn" class="btn-navy-gold" style="width: 100%; margin-top: 12px; min-height: 44px; font-size: 14px; background: #F2F4F5; color: #0A1F33; border: 1px solid rgba(0, 153, 187, 0.35);">
+        <button type="button" id="rental-modal-continue-reg" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px;">
+          Qeydiyyata Davam Et
+        </button>
+
+        <button type="button" id="rental-modal-close-btn" class="btn-navy-gold" style="width: 100%; margin-top: 10px; min-height: 44px; font-size: 14px; background: #F2F4F5; color: #0A1F33; border: 1px solid rgba(0, 153, 187, 0.35);">
           Bağla
+        </button>
+      </div>
+    </div>
+
+    <!-- CENTERED RENTAL TERMS POPUP ("İCARƏ ŞƏRTLƏRİ") -->
+    <div id="rental-terms-modal" class="modal-backdrop" style="z-index: 77;" role="dialog" aria-modal="true" aria-labelledby="rental-terms-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="rental-terms-title" style="font-size: 22px; font-weight: 800; color: #0A1F33; line-height: 1.2;">
+            İcarə Şərtləri
+          </h2>
+          <button type="button" id="rental-terms-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+
+        <div class="info-checklist" style="margin-top: 16px;">
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Skuter: Günlük 10 AZN</span>
+          </div>
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Velosiped: Günlük 4 AZN, Depozit 20 AZN - qaytarılır</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; padding: 13px 14px; border-radius: 12px; background: #EEF6F8; border: 1px solid rgba(0, 153, 187, 0.4); color: #0A1F33; font-size: 13.5px; font-weight: 700; line-height: 1.5; text-align: center;">
+          İcarəçi nömrəsi qeydiyyatdan sonra görünəcək. Əvvəlcə qeydiyyatdan keçin.
+        </div>
+
+        <button type="button" id="rental-terms-continue-btn" class="btn-gold" style="width: 100%; min-height: 50px; font-size: 15px; margin-top: 16px;">
+          Qeydiyyata Davam Et
         </button>
       </div>
     </div>
@@ -5507,6 +5800,150 @@
       </div>
     </div>
 
+    <!-- CENTERED INFO MODAL ("MƏLUMATLAR") -->
+    <div id="reg-info-modal" class="modal-backdrop" style="z-index: 82;" role="dialog" aria-modal="true" aria-labelledby="reg-info-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="reg-info-title" style="font-size: 22px; font-weight: 800; color: #0A1F33; line-height: 1.2;">
+            Məlumatlar
+          </h2>
+          <button type="button" id="reg-info-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+
+        <div class="info-checklist">
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Qeydiyyat haqqı: 10 AZN</span>
+          </div>
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Öncədən ödəniş YOXDUR - Əl ilə ödəmirsiniz.</span>
+          </div>
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>10 AZN qazancınızdan tutulacaq - Qazancınızdan avtomatik çıxılacaq.</span>
+          </div>
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Depozit: -40 AZN qazancınızdan işləyib bağlanılır.</span>
+          </div>
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Bonus: Dostunu dəvət et, hər dəvətə 5 AZN - ancaq dəvət olunan -40-ı bağlayanda.</span>
+          </div>
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Sənədlər: Şəxsiyyət vəsiqəsi, selfie, lazım olsa sürücülük vəsiqəsi.</span>
+          </div>
+        </div>
+
+        <button type="button" id="reg-info-accept-btn" class="btn-gold" style="width: 100%; min-height: 50px; font-size: 15px; margin-top: 18px;">
+          Başa Düşdüm, Qeydiyyata Davam Et
+        </button>
+      </div>
+    </div>
+
+    <!-- CENTERED ADMIN EDIT ROW MODAL -->
+    <div id="admin-edit-modal" class="modal-backdrop" style="z-index: 84;" role="dialog" aria-modal="true" aria-labelledby="admin-edit-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="admin-edit-title" style="font-size: 20px; font-weight: 800; color: #0A1F33;">
+            Məlumatı Redaktə Et
+          </h2>
+          <button type="button" id="admin-edit-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+
+        <form id="admin-edit-form" novalidate style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <label for="admin-edit-name" class="reg-label">Ad</label>
+            <input id="admin-edit-name" type="text" class="reg-input" placeholder="Ad" required />
+          </div>
+          <div>
+            <label for="admin-edit-wolt-id" class="reg-label">Wolt ID</label>
+            <input id="admin-edit-wolt-id" type="number" inputmode="numeric" pattern="[0-9]*" class="reg-input" placeholder="Məs: 847392" required />
+          </div>
+          <div>
+            <label for="admin-edit-code" class="reg-label">Referal Kod</label>
+            <input id="admin-edit-code" type="text" class="reg-input" placeholder="FLASHLY-..." required />
+          </div>
+
+          <div id="admin-edit-error" class="reg-error-box" style="display: none;"></div>
+
+          <div style="display: flex; gap: 10px; margin-top: 4px;">
+            <button type="button" id="admin-edit-cancel-btn" class="btn-navy-gold" style="flex: 1; min-height: 46px; font-size: 14px; background: #F2F4F5; color: #0A1F33; border: 1px solid rgba(0, 153, 187, 0.35);">
+              Ləğv Et
+            </button>
+            <button type="submit" class="btn-gold" style="flex: 1; min-height: 46px; font-size: 14px;">
+              Yadda Saxla
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- CENTERED JOB INFO VIDEO MODAL ("İŞ HAQQINDA MƏLUMAT VİDEOSU") -->
+    <div id="job-info-video-modal" class="modal-backdrop" style="z-index: 88;" role="dialog" aria-modal="true" aria-labelledby="job-info-video-title">
+      <div class="modal-card modal-card-video">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+            <h2 id="job-info-video-title" style="font-size: clamp(18px, 2.5vw, 22px); font-weight: 800; color: #0A1F33; line-height: 1.2;">
+              İş Haqqında Məlumat Videosu
+            </h2>
+            <span class="info-video-sound-badge" style="flex-shrink: 0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Səsli · AZ</span>
+            </span>
+          </div>
+          <button type="button" id="job-info-video-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+
+        <div style="border-radius: 14px; overflow: hidden; border: 1.5px solid var(--border-cyan-strong); background: #0A1F33;">
+          <video
+            id="job-info-video-player"
+            controls
+            playsinline
+            preload="metadata"
+            poster="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
+            style="width: 100%; aspect-ratio: 16 / 9; display: block; background: #0A1F33;"
+          >
+            <source src="assets/job_info_az.mp4" type="video/mp4" />
+            Brauzeriniz video oynatmanı dəstəkləmir.
+          </video>
+        </div>
+
+        <div style="margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #F2F4F5; border: 1px solid var(--border-cyan); font-size: 13px; color: #334155; font-weight: 600; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <span>Qeydiyyat haqqı: 10 AZN (öncədən ödəniş yoxdur) · Depozit: 40 AZN</span>
+          <button type="button" id="job-info-video-reg-btn" class="btn-gold" style="min-height: 40px; padding: 8px 16px; font-size: 13.5px;">
+            Qeydiyyatdan Keç
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTERED ADMIN CONFIRM MODAL -->
+    <div id="admin-confirm-modal" class="modal-backdrop" style="z-index: 86;" role="dialog" aria-modal="true" aria-labelledby="admin-confirm-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px; text-align: center;">
+        <h2 id="admin-confirm-title" style="font-size: 20px; font-weight: 800; color: #0A1F33;">
+          Təsdiq
+        </h2>
+        <p id="admin-confirm-msg" style="margin-top: 10px; font-size: 14.5px; color: #334155; font-weight: 600; line-height: 1.5;"></p>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="button" id="admin-confirm-no" class="btn-navy-gold" style="flex: 1; min-height: 46px; font-size: 14px; background: #F2F4F5; color: #0A1F33; border: 1px solid rgba(0, 153, 187, 0.35);">
+            Ləğv Et
+          </button>
+          <button type="button" id="admin-confirm-yes" class="btn-gold" style="flex: 1; min-height: 46px; font-size: 14px;">
+            Bəli
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- ALL INTERACTIVE JAVASCRIPT INLINE FOR ZERO-BUILD NETLIFY DEPLOY -->
     <script>
       (function () {
@@ -5531,25 +5968,25 @@
             id: 'piyada',
             title: 'Piyada Kuryer',
             subtitle: 'Piyada işlə — əlavə xərc yoxdur',
-            imageUrl: 'src/assets/images/transport_piyada_baku_1795063395457.jpg',
+            imageUrl: 'src/assets/images/piyada_baku_wolt_1796324483341.jpg',
           },
           {
             id: 'velosiped',
             title: 'Velosiped Kuryer',
             subtitle: 'Şəhər daxilində çevik və sürətli çatdırılma',
-            imageUrl: 'src/assets/images/transport_velosiped_baku_1795063394711.jpg',
+            imageUrl: 'src/assets/images/velosiped_baku_wolt_1796324482594.jpg',
           },
           {
             id: 'moto',
             title: 'Moto Kuryer',
             subtitle: 'Daha çox sifariş qəbul et, gündəlik qazancını artır',
-            imageUrl: 'src/assets/images/transport_moto_baku_1795063394664.jpg',
+            imageUrl: 'src/assets/images/moto_baku_wolt_1796324483318.jpg',
           },
           {
             id: 'avto',
             title: 'Avto Kuryer',
             subtitle: 'Böyük sifarişlər və istənilən havada rahat iş',
-            imageUrl: 'src/assets/images/transport_avto_baku_1795063395394.jpg',
+            imageUrl: 'src/assets/images/avto_baku_wolt_1796324482356.jpg',
           },
         ];
 
@@ -5682,6 +6119,62 @@
             if (sec) sec.scrollIntoView({ behavior: 'smooth' });
           });
         });
+
+        // JOB INFO VIDEO MODAL ("İŞ HAQQINDA MƏLUMAT VİDEOSU")
+        var jobInfoVideoModal = document.getElementById('job-info-video-modal');
+        var jobInfoVideoPlayer = document.getElementById('job-info-video-player');
+        var jobInfoVideoCloseX = document.getElementById('job-info-video-close-x');
+        var jobInfoVideoRegBtn = document.getElementById('job-info-video-reg-btn');
+
+        function openJobInfoVideoModal() {
+          if (!jobInfoVideoModal) return;
+          jobInfoVideoModal.classList.add('is-open');
+          if (jobInfoVideoPlayer) {
+            try {
+              jobInfoVideoPlayer.muted = false;
+              jobInfoVideoPlayer.volume = 1.0;
+              jobInfoVideoPlayer.currentTime = 0;
+              var playPromise = jobInfoVideoPlayer.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(function () {});
+              }
+            } catch (err) {}
+          }
+        }
+
+        function closeJobInfoVideoModal() {
+          if (jobInfoVideoPlayer) {
+            try {
+              jobInfoVideoPlayer.pause();
+            } catch (err) {}
+          }
+          if (jobInfoVideoModal) {
+            jobInfoVideoModal.classList.remove('is-open');
+          }
+        }
+
+        document.querySelectorAll('.js-open-job-info-video').forEach(function (btn) {
+          btn.addEventListener('click', openJobInfoVideoModal);
+        });
+        if (jobInfoVideoCloseX) {
+          jobInfoVideoCloseX.addEventListener('click', closeJobInfoVideoModal);
+        }
+        if (jobInfoVideoModal) {
+          jobInfoVideoModal.addEventListener('click', function (e) {
+            if (e.target === jobInfoVideoModal) closeJobInfoVideoModal();
+          });
+        }
+        if (jobInfoVideoRegBtn) {
+          jobInfoVideoRegBtn.addEventListener('click', function () {
+            closeJobInfoVideoModal();
+            if (typeof openRegModal === 'function') {
+              openRegModal();
+            } else {
+              var regTrigger = document.querySelector('.js-open-reg');
+              if (regTrigger) regTrigger.click();
+            }
+          });
+        }
 
         // 8. COPY DECLARATION TEXT & PURE AZERBAIJANI AUDIO GUIDE
         var copyDeclBtn = document.getElementById('copy-declaration-btn');
@@ -5818,7 +6311,8 @@
         // 11. REGISTRATION MODAL
         // 11. IN-SITE REGISTRATION MODAL, DOCUMENT UPLOADS, TELEPROMPTER & TELEGRAM SUBMIT
         const TELEGRAM_BOT_TOKEN = "9198565526:AAFAGPHIQGt6wtNcmN8QL3rNDsmZVdPojjg";
-        const TELEGRAM_CHAT_ID = "9164110718";
+        const TELEGRAM_CHAT_ID = "-1005852024525";
+        const RENTAL_WHATSAPP_NUMBER = "994505194419";
 
         var regChooserModal = document.getElementById('reg-chooser-modal');
         var regChooserCloseX = document.getElementById('reg-chooser-close-x');
@@ -5874,6 +6368,8 @@
         var regSuccessWoltInput = document.getElementById('reg-success-wolt-id');
         var regSuccessWoltSaveBtn = document.getElementById('reg-success-wolt-save');
         var regSuccessWoltMsg = document.getElementById('reg-success-wolt-msg');
+        var regSuccessRentalBox = document.getElementById('reg-success-rental-box');
+        var regSuccessRentalWaBtn = document.getElementById('reg-success-rental-wa-btn');
         var lastRegisteredName = '';
 
         function launchSuccessConfetti() {
@@ -5891,7 +6387,7 @@
           }
         }
 
-        function openRegSuccessModal(courierName, initialWoltId) {
+        function openRegSuccessModal(courierName, initialWoltId, selectedTransport, wantsRental) {
           if (!regSuccessModal) return;
           var cleanName = String(courierName || '').trim();
           lastRegisteredName = cleanName;
@@ -5907,6 +6403,23 @@
           if (regSuccessWoltMsg) {
             regSuccessWoltMsg.style.display = 'none';
             regSuccessWoltMsg.textContent = '';
+          }
+          var isRentalTransport = selectedTransport === 'Skuter' || selectedTransport === 'Velosiped';
+          if (regSuccessRentalBox && regSuccessRentalWaBtn) {
+            if (isRentalTransport && wantsRental) {
+              var rentalMsg =
+                'Salam! Qeydiyyatdan keçdim, icarə ' +
+                selectedTransport +
+                ' lazımdır. Adım: ' +
+                cleanName +
+                (initialWoltId ? ', Wolt ID: ' + initialWoltId : '');
+              regSuccessRentalWaBtn.href =
+                'https://wa.me/' + RENTAL_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(rentalMsg);
+              regSuccessRentalBox.style.display = 'block';
+            } else {
+              regSuccessRentalWaBtn.href = '#';
+              regSuccessRentalBox.style.display = 'none';
+            }
           }
           launchSuccessConfetti();
           regSuccessModal.classList.add('is-open');
@@ -5981,24 +6494,20 @@
         var regBankCard = document.getElementById('reg-bank-card');
         var regRefCodeInput = document.getElementById('reg-ref-code');
         var regWoltIdInput = document.getElementById('reg-wolt-id');
-        var regFeeCheck = document.getElementById('reg-fee-check');
-        var regTermsCheck = document.getElementById('reg-terms-check');
         var regSecCar = document.getElementById('reg-sec-car');
         var regSecMinor = document.getElementById('reg-sec-minor');
+        var regRentalNeedWrap = document.getElementById('reg-rental-need-wrap');
+        var regRentalNeedCheck = document.getElementById('reg-rental-need-check');
 
-        // REFERRAL STORAGE & HELPERS
+        // REFERRAL STORAGE & HELPERS (STRICT PRIMARY KEY = NUMERIC WOLT ID)
         var REF_STORAGE_KEY = 'flashly_referrals_v1';
         var REF_LAST_NAME_KEY = 'flashly_last_courier_name';
         var REF_UNMATCHED_REG_KEY = 'flashly_ref_unmatched_regs_v1';
+        var REGISTERED_IDS_KEY = 'flashly_registered_wolt_ids_v1';
+        var REF_REGISTRATIONS_KEY = 'flashly_ref_registrations_v1';
 
-        function loadReferralStore() {
-          try {
-            var raw = localStorage.getItem(REF_STORAGE_KEY);
-            var parsed = raw ? JSON.parse(raw) : {};
-            return parsed && typeof parsed === 'object' ? parsed : {};
-          } catch (e) {
-            return {};
-          }
+        function cleanWoltDigits(val) {
+          return String(val || '').replace(/\D/g, '').trim();
         }
 
         function saveReferralStore(store) {
@@ -6006,6 +6515,156 @@
             localStorage.setItem(REF_STORAGE_KEY, JSON.stringify(store));
           } catch (e) {}
         }
+
+        function loadRegisteredWoltIds() {
+          try {
+            var raw = localStorage.getItem(REGISTERED_IDS_KEY);
+            var parsed = raw ? JSON.parse(raw) : {};
+            return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+          } catch (e) {
+            return {};
+          }
+        }
+
+        function saveRegisteredWoltIds(map) {
+          try {
+            localStorage.setItem(REGISTERED_IDS_KEY, JSON.stringify(map || {}));
+          } catch (e) {}
+        }
+
+        function isWoltIdRegistered(woltId) {
+          var cid = cleanWoltDigits(woltId);
+          if (!cid) return false;
+          var map = loadRegisteredWoltIds();
+          return Boolean(map[cid]);
+        }
+
+        function markWoltIdRegistered(woltId, name, invitedByCode) {
+          var cid = cleanWoltDigits(woltId);
+          if (!cid) return;
+          var map = loadRegisteredWoltIds();
+          if (!map[cid]) {
+            map[cid] = {
+              woltId: cid,
+              name: String(name || 'Kuryer').trim(),
+              invitedByCode: String(invitedByCode || '').trim().toUpperCase(),
+              createdAt: new Date().toISOString()
+            };
+            saveRegisteredWoltIds(map);
+          }
+        }
+
+        function loadRefRegistrations() {
+          try {
+            var raw = localStorage.getItem(REF_REGISTRATIONS_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveRefRegistrations(list) {
+          try {
+            localStorage.setItem(REF_REGISTRATIONS_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+          } catch (e) {}
+        }
+
+        function deduplicateReferralStore() {
+          var parsed = {};
+          var changed = false;
+          try {
+            var raw = localStorage.getItem(REF_STORAGE_KEY);
+            if (raw) {
+              parsed = JSON.parse(raw);
+            }
+          } catch (e) {
+            parsed = {};
+          }
+
+          var deduped = {};
+          var items = [];
+          if (Array.isArray(parsed)) {
+            items = parsed;
+            changed = true;
+          } else if (parsed && typeof parsed === 'object') {
+            Object.keys(parsed).forEach(function (k) {
+              var item = parsed[k];
+              if (item && typeof item === 'object') {
+                items.push({ key: k, rec: item });
+              } else {
+                changed = true;
+              }
+            });
+          } else {
+            changed = true;
+          }
+
+          items.forEach(function (entry) {
+            var rec = entry.rec ? entry.rec : entry;
+            var keyId = entry.key ? cleanWoltDigits(entry.key) : '';
+            var recId = cleanWoltDigits(rec && rec.woltId);
+            var cleanId = recId || keyId;
+            if (!cleanId || !rec || !rec.refCode) {
+              changed = true;
+              return;
+            }
+            if (deduped[cleanId]) {
+              // Keep FIRST record only, drop duplicates
+              changed = true;
+              return;
+            }
+            if ((entry.key && entry.key !== cleanId) || rec.woltId !== cleanId) {
+              changed = true;
+            }
+            deduped[cleanId] = {
+              woltId: cleanId,
+              name: String(rec.name || 'Kuryer').trim(),
+              refCode: String(rec.refCode || '').trim().toUpperCase(),
+              count: Math.max(0, Number(rec.count) || 0),
+              createdAt: rec.createdAt || new Date().toISOString(),
+            };
+          });
+
+          if (changed) {
+            saveReferralStore(deduped);
+          }
+
+          // Deduplicate unique referral registrations by invitedWoltId
+          var regs = loadRefRegistrations();
+          if (regs.length > 0) {
+            var seenInvitedIds = {};
+            var cleanRegs = [];
+            var regsChanged = false;
+            regs.forEach(function (r) {
+              if (!r || typeof r !== 'object') {
+                regsChanged = true;
+                return;
+              }
+              var invId = cleanWoltDigits(r.invitedWoltId);
+              if (invId) {
+                if (seenInvitedIds[invId]) {
+                  regsChanged = true;
+                  return;
+                }
+                seenInvitedIds[invId] = true;
+              }
+              cleanRegs.push(r);
+            });
+            if (regsChanged) {
+              saveRefRegistrations(cleanRegs);
+            }
+          }
+
+          return deduped;
+        }
+
+        function loadReferralStore() {
+          return deduplicateReferralStore();
+        }
+
+        // Deduplicate automatically on page load
+        deduplicateReferralStore();
 
         function getUnmatchedRefRegs() {
           try {
@@ -6053,12 +6712,12 @@
 
         function generateUniqueReferralCode(name, woltId, store) {
           var base = toAsciiCodeName(name);
-          var idDigits = String(woltId || '').replace(/\D/g, '');
+          var idDigits = cleanWoltDigits(woltId);
           var suffix = idDigits.length >= 2 ? idDigits.slice(-2) : String(Math.floor(10 + Math.random() * 90));
           var candidate = 'FLASHLY-' + base + suffix;
           var usedCodes = {};
           Object.keys(store || {}).forEach(function (k) {
-            if (store[k] && store[k].refCode) usedCodes[store[k].refCode] = true;
+            if (store[k] && store[k].refCode) usedCodes[String(store[k].refCode).toUpperCase()] = true;
           });
           var attempt = 0;
           while (usedCodes[candidate] && attempt < 50) {
@@ -6074,8 +6733,8 @@
         }
 
         function getOrCreateReferralRecord(woltId, courierName) {
-          var cleanId = String(woltId || '').replace(/\D/g, '').trim();
-          var store = loadReferralStore();
+          var cleanId = cleanWoltDigits(woltId);
+          var store = deduplicateReferralStore();
           if (store[cleanId] && store[cleanId].refCode) {
             var updatedExisting = false;
             if (courierName && !store[cleanId].name) {
@@ -6102,19 +6761,43 @@
           return store[cleanId];
         }
 
-        function incrementReferralCountByCode(code) {
+        function incrementReferralCountByCode(code, invitedWoltId) {
           var cleanCode = String(code || '').trim().toUpperCase();
           if (!cleanCode) return false;
-          var store = loadReferralStore();
-          var changed = false;
+          var cleanInvitedId = cleanWoltDigits(invitedWoltId);
+          var regs = loadRefRegistrations();
+          if (cleanInvitedId) {
+            for (var rIdx = 0; rIdx < regs.length; rIdx++) {
+              if (regs[rIdx] && cleanWoltDigits(regs[rIdx].invitedWoltId) === cleanInvitedId) {
+                // Invited Wolt ID already counted once
+                return true;
+              }
+            }
+          }
+
+          var store = deduplicateReferralStore();
+          var matchedInviterId = '';
           Object.keys(store).forEach(function (k) {
-            if (store[k] && String(store[k].refCode || '').toUpperCase() === cleanCode) {
+            if (!matchedInviterId && store[k] && String(store[k].refCode || '').toUpperCase() === cleanCode) {
               store[k].count = (Number(store[k].count) || 0) + 1;
-              changed = true;
+              matchedInviterId = k;
             }
           });
-          if (changed) saveReferralStore(store);
-          return changed;
+
+          regs.push({
+            id: 'reg_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+            inviterCode: cleanCode,
+            inviterWoltId: matchedInviterId,
+            invitedWoltId: cleanInvitedId,
+            createdAt: new Date().toISOString(),
+          });
+          saveRefRegistrations(regs);
+
+          if (matchedInviterId) {
+            saveReferralStore(store);
+            return true;
+          }
+          return false;
         }
 
         function isDigitsOnly(val) {
@@ -6234,9 +6917,22 @@
               }
               return;
             }
-            var rec = getOrCreateReferralRecord(wid, lastRegisteredName);
+            if (isWoltIdRegistered(wid)) {
+              if (regSuccessWoltMsg) {
+                regSuccessWoltMsg.textContent = 'Bu Wolt ID ilə artıq qeydiyyat var.';
+                regSuccessWoltMsg.style.color = '#EF4444';
+                regSuccessWoltMsg.style.display = 'block';
+              }
+              return;
+            }
+            markWoltIdRegistered(wid, lastRegisteredName, '');
+            var store = deduplicateReferralStore();
             if (regSuccessWoltMsg) {
-              regSuccessWoltMsg.textContent = 'Yadda saxlanıldı! Dəvət kodunuz: ' + rec.refCode;
+              if (store[wid] && store[wid].refCode) {
+                regSuccessWoltMsg.textContent = 'Bu ID ilə artıq kod var: ' + store[wid].refCode;
+              } else {
+                regSuccessWoltMsg.textContent = 'Wolt ID yadda saxlanıldı!';
+              }
               regSuccessWoltMsg.style.color = '#22C55E';
               regSuccessWoltMsg.style.display = 'block';
             }
@@ -6277,8 +6973,16 @@
         }
 
         function updateConditionalSections() {
+          var tr = getSelectedTransport();
+          var isRentalOption = tr === 'Skuter' || tr === 'Velosiped';
+          if (regRentalNeedWrap) {
+            regRentalNeedWrap.style.display = isRentalOption ? 'block' : 'none';
+          }
+          if (!isRentalOption && regRentalNeedCheck) {
+            regRentalNeedCheck.checked = false;
+          }
           if (regSecCar) {
-            regSecCar.style.display = getSelectedTransport() === 'Avtomobil' ? 'block' : 'none';
+            regSecCar.style.display = tr === 'Avtomobil' ? 'block' : 'none';
           }
           if (regSecMinor) {
             regSecMinor.style.display = getSelectedAge() === '15-18' ? 'block' : 'none';
@@ -6515,6 +7219,7 @@
         // SECTION 5: TELEPROMPTER VIDEO RECORDER & UPLOADER (20-50 SECONDS)
         var videoFile = null;
         var videoDurationSec = 0;
+        var videoSourceMode = 'record';
         var videoPreviewUrl = null;
         var videoStream = null;
         var mediaRecorder = null;
@@ -6548,10 +7253,18 @@
         var btnVideoDelete = document.getElementById('btn-video-delete');
 
         function formatSecClock(sec) {
-          var s = Math.max(0, Math.floor(sec));
+          var s = Math.max(0, Math.round(sec));
           var m = Math.floor(s / 60);
           var r = s % 60;
           return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        }
+
+        function formatVideoSizeMb(bytes) {
+          var mb = (Number(bytes) || 0) / (1024 * 1024);
+          if (mb < 1) {
+            return Math.max(0.1, Number(mb.toFixed(1))) + ' MB';
+          }
+          return Math.round(mb) + ' MB';
         }
 
         function getTodayFormatted() {
@@ -6599,19 +7312,26 @@
           if (regVideoErrorActions) regVideoErrorActions.style.display = 'none';
         }
 
-        function setVideoPreview(file, durationSec) {
+        function setVideoPreview(file, durationSec, sourceMode) {
           videoFile = file;
           videoDurationSec = Math.round(durationSec);
+          videoSourceMode = sourceMode || 'record';
           if (videoPreviewUrl) URL.revokeObjectURL(videoPreviewUrl);
           videoPreviewUrl = URL.createObjectURL(file);
           if (regVideoPreview) regVideoPreview.src = videoPreviewUrl;
-          if (regVideoMeta) regVideoMeta.textContent = 'Video hazırdır · ' + videoDurationSec + ' saniyə';
+          var dispName = (file && file.name) ? file.name : 'video.mp4';
+          var dispSize = formatVideoSizeMb(file && file.size);
+          var dispDur = formatSecClock(videoDurationSec);
+          if (regVideoMeta) {
+            regVideoMeta.textContent = dispName + ' - ' + dispSize + ' - ' + dispDur;
+          }
           if (regVideoPreviewBox) regVideoPreviewBox.style.display = 'block';
         }
 
         function clearVideoPreview() {
           videoFile = null;
           videoDurationSec = 0;
+          videoSourceMode = 'record';
           if (videoPreviewUrl) {
             URL.revokeObjectURL(videoPreviewUrl);
             videoPreviewUrl = null;
@@ -6862,7 +7582,7 @@
 
               var blob = new Blob(chunksCopy, { type: 'video/mp4' });
               var file = new File([blob], 'video_teqdimat.mp4', { type: 'video/mp4' });
-              setVideoPreview(file, Math.min(50, Math.round(elapsedSec)));
+              setVideoPreview(file, Math.min(50, Math.round(elapsedSec)), 'record');
             };
 
             recStartTs = Date.now();
@@ -6892,43 +7612,132 @@
           });
         }
 
+        async function parseMp4MovDuration(file) {
+          try {
+            var offset = 0;
+            var maxBoxes = 40;
+            while (offset + 8 <= file.size && maxBoxes-- > 0) {
+              var headBuf = await file.slice(offset, offset + 16).arrayBuffer();
+              var dv = new DataView(headBuf);
+              var size32 = dv.getUint32(0, false);
+              var type = String.fromCharCode(
+                dv.getUint8(4),
+                dv.getUint8(5),
+                dv.getUint8(6),
+                dv.getUint8(7)
+              );
+              var headerLen = 8;
+              var boxSize = size32;
+              if (size32 === 1 && headBuf.byteLength >= 16) {
+                var hi = dv.getUint32(8, false);
+                var lo = dv.getUint32(12, false);
+                boxSize = hi * 4294967296 + lo;
+                headerLen = 16;
+              } else if (size32 === 0) {
+                boxSize = file.size - offset;
+              }
+              if (!boxSize || boxSize < headerLen) break;
+              if (type === 'moov') {
+                var moovReadLen = Math.min(boxSize, 3 * 1024 * 1024);
+                var moovBuf = await file.slice(offset, offset + moovReadLen).arrayBuffer();
+                var mDv = new DataView(moovBuf);
+                var p = headerLen;
+                while (p + 8 <= moovBuf.byteLength) {
+                  var cSize = mDv.getUint32(p, false);
+                  var cType = String.fromCharCode(
+                    mDv.getUint8(p + 4),
+                    mDv.getUint8(p + 5),
+                    mDv.getUint8(p + 6),
+                    mDv.getUint8(p + 7)
+                  );
+                  if (cType === 'mvhd' && p + 32 <= moovBuf.byteLength) {
+                    var ver = mDv.getUint8(p + 8);
+                    var ts = 0;
+                    var rawDur = 0;
+                    if (ver === 1 && p + 40 <= moovBuf.byteLength) {
+                      ts = mDv.getUint32(p + 28, false);
+                      rawDur = mDv.getUint32(p + 32, false) * 4294967296 + mDv.getUint32(p + 36, false);
+                    } else if (ver === 0) {
+                      ts = mDv.getUint32(p + 20, false);
+                      rawDur = mDv.getUint32(p + 24, false);
+                    }
+                    if (ts > 0 && rawDur > 0) {
+                      return rawDur / ts;
+                    }
+                  }
+                  if (!cSize || cSize < 8) break;
+                  p += cSize;
+                }
+                break;
+              }
+              offset += boxSize;
+            }
+          } catch (e) {}
+          return null;
+        }
+
         function handlePickedVideoFile(file) {
           if (!file) return;
           clearVideoError();
+
+          if (file.size > 50 * 1024 * 1024) {
+            clearVideoPreview();
+            showVideoError(
+              'Video çox böyükdür (' + formatVideoSizeMb(file.size) + '), zəhmət olmasa daha qısa video seçin.',
+              false
+            );
+            return;
+          }
+
+          var settled = false;
           var tempUrl = URL.createObjectURL(file);
           var probe = document.createElement('video');
           probe.preload = 'metadata';
+          probe.muted = true;
+          probe.playsInline = true;
 
-          function validateDuration(dur) {
-            URL.revokeObjectURL(tempUrl);
-            if (!dur || isNaN(dur) || dur < 20) {
-              clearVideoPreview();
-              showVideoError('Video çox qısadır, 20 saniyədən çox olmalıdır', false);
-              return;
-            }
-            if (dur > 50) {
+          function finishDurationCheck(dur) {
+            if (settled) return;
+            settled = true;
+            try { URL.revokeObjectURL(tempUrl); } catch (e) {}
+            if (!dur || isNaN(dur) || dur < 20 || dur > 50) {
               clearVideoPreview();
               showVideoError('Video 20-50 saniyə arasında olmalıdır.', false);
               return;
             }
-            setVideoPreview(file, dur);
+            setVideoPreview(file, dur, 'upload');
           }
+
+          var fallbackTimer = window.setTimeout(function () {
+            if (settled) return;
+            parseMp4MovDuration(file).then(function (parsedDur) {
+              finishDurationCheck(parsedDur);
+            });
+          }, 3500);
 
           probe.onloadedmetadata = function () {
             if (probe.duration === Infinity) {
               probe.currentTime = 1e101;
               probe.ontimeupdate = function () {
                 probe.ontimeupdate = null;
-                validateDuration(probe.duration);
+                window.clearTimeout(fallbackTimer);
+                finishDurationCheck(probe.duration);
               };
+            } else if (probe.duration && isFinite(probe.duration) && probe.duration > 0) {
+              window.clearTimeout(fallbackTimer);
+              finishDurationCheck(probe.duration);
             } else {
-              validateDuration(probe.duration);
+              parseMp4MovDuration(file).then(function (parsedDur) {
+                window.clearTimeout(fallbackTimer);
+                finishDurationCheck(parsedDur);
+              });
             }
           };
           probe.onerror = function () {
-            URL.revokeObjectURL(tempUrl);
-            clearVideoPreview();
-            showVideoError('Video 20-50 saniyə arasında olmalıdır.', false);
+            parseMp4MovDuration(file).then(function (parsedDur) {
+              window.clearTimeout(fallbackTimer);
+              finishDurationCheck(parsedDur);
+            });
           };
           probe.src = tempUrl;
         }
@@ -6967,10 +7776,7 @@
 
         function syncSubmitButtonState() {
           if (!regSubmitBtn) return;
-          regSubmitBtn.disabled = isRegSubmitting || !(regFeeCheck && regFeeCheck.checked);
-        }
-        if (regFeeCheck) {
-          regFeeCheck.addEventListener('change', syncSubmitButtonState);
+          regSubmitBtn.disabled = isRegSubmitting;
         }
         syncSubmitButtonState();
 
@@ -6993,9 +7799,12 @@
           if (regFormError) regFormError.style.display = 'none';
         }
 
-        function setSubmitProgress(pct, label) {
+        function setSubmitProgress(pct, label, isSuccess) {
           if (regSubmitProgress) regSubmitProgress.style.display = 'block';
-          if (regProgressLabel) regProgressLabel.textContent = label || 'Göndərilir...';
+          if (regProgressLabel) {
+            regProgressLabel.textContent = label || 'Göndərilir...';
+            regProgressLabel.style.color = isSuccess ? '#16A34A' : 'var(--brand-cyan-deep)';
+          }
           if (regProgressFill) regProgressFill.style.width = pct + '%';
         }
 
@@ -7076,6 +7885,47 @@
           return data;
         }
 
+        function tgUploadWithProgress(method, formData, onProgress) {
+          return new Promise(function (resolve, reject) {
+            var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/' + method;
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', url, true);
+            xhr.timeout = 180000;
+
+            if (xhr.upload) {
+              xhr.upload.onprogress = function (evt) {
+                if (evt.lengthComputable && evt.total > 0 && typeof onProgress === 'function') {
+                  var pct = Math.min(99, Math.max(1, Math.round((evt.loaded / evt.total) * 100)));
+                  onProgress(pct);
+                }
+              };
+            }
+
+            xhr.onload = function () {
+              var data = null;
+              try {
+                data = JSON.parse(xhr.responseText || '{}');
+              } catch (e) {
+                data = { ok: false, description: 'Invalid JSON response' };
+              }
+              console.log('Telegram API XHR response (' + method + '):', xhr.status, data);
+              if (xhr.status >= 200 && xhr.status < 300 && data && data.ok) {
+                resolve(data);
+              } else {
+                reject(new Error((data && data.description) ? data.description : 'HTTP ' + xhr.status));
+              }
+            };
+
+            xhr.onerror = function () {
+              reject(new Error('Network error while uploading ' + method));
+            };
+            xhr.ontimeout = function () {
+              reject(new Error('Upload timeout for ' + method));
+            };
+            xhr.send(formData);
+          });
+        }
+
         if (regErrorRetryBtn && inSiteRegForm) {
           regErrorRetryBtn.addEventListener('click', function () {
             if (typeof inSiteRegForm.requestSubmit === 'function') {
@@ -7150,6 +8000,11 @@
               if (regWoltIdInput) regWoltIdInput.focus();
               return;
             }
+            if (courierWoltId && isWoltIdRegistered(courierWoltId)) {
+              showFormError('Bu Wolt ID ilə artıq qeydiyyat var.', false);
+              if (regWoltIdInput) regWoltIdInput.focus();
+              return;
+            }
 
             var requiredDocs = [
               { key: 'id_front', label: 'Şəxsiyyət vəsiqəsi ön şəkli' },
@@ -7179,14 +8034,15 @@
               showFormError('Zəhmət olmasa 20-50 saniyəlik Video Təqdimat çəkin və ya yükləyin.', false);
               return;
             }
-
-            if (!regFeeCheck || !regFeeCheck.checked) {
-              showFormError('Davam etmək üçün "10 AZN qeydiyyat haqqının qazancımdan tutulmasını qəbul edirəm." xanasını işarələyin.', false);
+            if (videoFile.size > 50 * 1024 * 1024) {
+              showFormError(
+                'Video çox böyükdür (' + formatVideoSizeMb(videoFile.size) + '), zəhmət olmasa daha qısa video seçin.',
+                false
+              );
               return;
             }
-
-            if (!regTermsCheck || !regTermsCheck.checked) {
-              showFormError('Davam etmək üçün "Şərtlərlə razıyam" xanasını işarələyin.', false);
+            if (videoDurationSec && (videoDurationSec < 20 || videoDurationSec > 50)) {
+              showFormError('Video 20-50 saniyə arasında olmalıdır.', false);
               return;
             }
 
@@ -7200,6 +8056,9 @@
             var waFormatted = formatAzPhone(waRaw);
             var ageLabel = age === '15-18' ? '15-18 yaş aralığındayam' : '18+ yaşım var';
             var todayFormatted = getTodayFormatted();
+            var wantsRentalChecked =
+              (transport === 'Skuter' || transport === 'Velosiped') &&
+              Boolean(regRentalNeedCheck && regRentalNeedCheck.checked);
 
             var summaryMsgPlain =
               '🆕 YENİ KURYER QEYDİYYATI (FLASHLY)\n\n' +
@@ -7283,120 +8142,152 @@
                 await waitMs(1000);
               }
 
-              // 3) sendVideo last (playable MP4 + first-frame thumb, never sendDocument)
+              // 3) Video last: sendVideo first, automatic fallback to sendDocument if sendVideo fails
               currentStep++;
-              setSubmitProgress(96, 'Göndərilir... (Video təqdimat)');
-              try {
-                if (videoFile.size > 50 * 1024 * 1024) {
-                  console.warn('Video file exceeds 50MB Bot API limit:', videoFile.size);
+              setSubmitProgress(5, 'Video göndərilir... 0%');
+              var videoCaption = 'Video Təqdimat - Ad Soyad: ' + fullName;
+              var uploadFileName = (videoFile && videoFile.name) ? videoFile.name : 'video_teqdimat.mp4';
+
+              var vidMeta = await new Promise(function (resolveMeta) {
+                var settled = false;
+                var probeUrl = URL.createObjectURL(videoFile);
+                var v = document.createElement('video');
+                v.muted = true;
+                v.playsInline = true;
+                v.preload = 'auto';
+
+                var guardTimer = setTimeout(function () {
+                  if (settled) return;
+                  settled = true;
+                  URL.revokeObjectURL(probeUrl);
+                  resolveMeta({
+                    thumbBlob: null,
+                    width: 0,
+                    height: 0,
+                    duration: videoDurationSec || 25,
+                  });
+                }, 2500);
+
+                function finishMeta(blob, w, h, dur) {
+                  if (settled) return;
+                  settled = true;
+                  clearTimeout(guardTimer);
+                  URL.revokeObjectURL(probeUrl);
+                  resolveMeta({
+                    thumbBlob: blob || null,
+                    width: w || 0,
+                    height: h || 0,
+                    duration: dur && isFinite(dur) ? Math.round(dur) : (videoDurationSec || 25),
+                  });
                 }
 
-                var vidMeta = await new Promise(function (resolveMeta) {
-                  var settled = false;
-                  var probeUrl = URL.createObjectURL(videoFile);
-                  var v = document.createElement('video');
-                  v.muted = true;
-                  v.playsInline = true;
-                  v.preload = 'auto';
-
-                  var guardTimer = setTimeout(function () {
-                    if (settled) return;
-                    settled = true;
-                    URL.revokeObjectURL(probeUrl);
-                    resolveMeta({
-                      thumbBlob: null,
-                      width: 1280,
-                      height: 720,
-                      duration: videoDurationSec || 25,
-                    });
-                  }, 2500);
-
-                  function finishMeta(blob, w, h, dur) {
-                    if (settled) return;
-                    settled = true;
-                    clearTimeout(guardTimer);
-                    URL.revokeObjectURL(probeUrl);
-                    resolveMeta({
-                      thumbBlob: blob || null,
-                      width: w || 720,
-                      height: h || 960,
-                      duration: dur && isFinite(dur) ? Math.round(dur) : (videoDurationSec || 25),
-                    });
+                function captureFrame() {
+                  var vw = v.videoWidth || 0;
+                  var vh = v.videoHeight || 0;
+                  if (!vw || !vh) {
+                    finishMeta(null, 0, 0, v.duration);
+                    return;
                   }
-
-                  function captureFrame() {
-                    var vw = v.videoWidth || 720;
-                    var vh = v.videoHeight || 960;
-                    var maxThumb = 320;
-                    var tw = vw;
-                    var th = vh;
-                    if (tw > maxThumb || th > maxThumb) {
-                      if (tw >= th) {
-                        th = Math.round((th * maxThumb) / tw);
-                        tw = maxThumb;
-                      } else {
-                        tw = Math.round((tw * maxThumb) / th);
-                        th = maxThumb;
-                      }
-                    }
-                    try {
-                      var c = document.createElement('canvas');
-                      c.width = tw;
-                      c.height = th;
-                      c.getContext('2d').drawImage(v, 0, 0, tw, th);
-                      c.toBlob(
-                        function (tb) {
-                          finishMeta(tb, vw, vh, v.duration);
-                        },
-                        'image/jpeg',
-                        0.8
-                      );
-                    } catch (capErr) {
-                      finishMeta(null, vw, vh, v.duration);
+                  var maxThumb = 320;
+                  var tw = vw;
+                  var th = vh;
+                  if (tw > maxThumb || th > maxThumb) {
+                    if (tw >= th) {
+                      th = Math.round((th * maxThumb) / tw);
+                      tw = maxThumb;
+                    } else {
+                      tw = Math.round((tw * maxThumb) / th);
+                      th = maxThumb;
                     }
                   }
+                  try {
+                    var c = document.createElement('canvas');
+                    c.width = tw;
+                    c.height = th;
+                    c.getContext('2d').drawImage(v, 0, 0, tw, th);
+                    c.toBlob(
+                      function (tb) {
+                        finishMeta(tb, vw, vh, v.duration);
+                      },
+                      'image/jpeg',
+                      0.8
+                    );
+                  } catch (capErr) {
+                    finishMeta(null, vw, vh, v.duration);
+                  }
+                }
 
-                  v.onloadeddata = function () {
-                    try {
-                      if (v.duration && isFinite(v.duration) && v.duration > 0.25) {
-                        v.currentTime = 0.15;
-                      } else {
-                        captureFrame();
-                      }
-                    } catch (seekErr) {
+                v.onloadeddata = function () {
+                  try {
+                    if (v.duration && isFinite(v.duration) && v.duration > 0.25) {
+                      v.currentTime = 0.15;
+                    } else {
                       captureFrame();
                     }
-                  };
-                  v.onseeked = captureFrame;
-                  v.onerror = function () {
-                    finishMeta(null, 720, 960, videoDurationSec || 25);
-                  };
-                  v.src = probeUrl;
+                  } catch (seekErr) {
+                    captureFrame();
+                  }
+                };
+                v.onseeked = captureFrame;
+                v.onerror = function () {
+                  finishMeta(null, 0, 0, videoDurationSec || 25);
+                };
+                v.src = probeUrl;
+              });
+
+              var videoPayload =
+                videoSourceMode === 'record'
+                  ? new File([videoFile], 'video_teqdimat.mp4', { type: 'video/mp4' })
+                  : videoFile;
+
+              var videoFd = new FormData();
+              videoFd.append('chat_id', chatIdStr);
+              videoFd.append('video', videoPayload, videoSourceMode === 'record' ? 'video_teqdimat.mp4' : uploadFileName);
+              videoFd.append('supports_streaming', 'true');
+              videoFd.append('caption', videoCaption);
+              if (vidMeta.duration > 0) {
+                videoFd.append('duration', String(vidMeta.duration));
+              }
+              if (vidMeta.width > 0 && vidMeta.height > 0) {
+                videoFd.append('width', String(vidMeta.width));
+                videoFd.append('height', String(vidMeta.height));
+              }
+              if (vidMeta.thumbBlob) {
+                videoFd.append('thumb', vidMeta.thumbBlob, 'thumb.jpg');
+                videoFd.append('thumbnail', vidMeta.thumbBlob, 'thumb.jpg');
+              }
+
+              try {
+                await tgUploadWithProgress('sendVideo', videoFd, function (pct) {
+                  setSubmitProgress(pct, 'Video göndərilir... ' + pct + '%');
                 });
-
-                var playableVideoFile = new File([videoFile], 'video_teqdimat.mp4', { type: 'video/mp4' });
-                var videoFd = new FormData();
-                videoFd.append('chat_id', chatIdStr);
-                videoFd.append('video', playableVideoFile, 'video_teqdimat.mp4');
-                videoFd.append('supports_streaming', 'true');
-                videoFd.append('caption', fullName + ' - Video Təqdimat');
-                if (vidMeta.duration > 0) {
-                  videoFd.append('duration', String(vidMeta.duration));
-                }
-                if (vidMeta.width > 0 && vidMeta.height > 0) {
-                  videoFd.append('width', String(vidMeta.width));
-                  videoFd.append('height', String(vidMeta.height));
-                }
-                if (vidMeta.thumbBlob) {
-                  videoFd.append('thumb', vidMeta.thumbBlob, 'thumb.jpg');
-                  videoFd.append('thumbnail', vidMeta.thumbBlob, 'thumb.jpg');
-                }
-
-                await tgPost('sendVideo', videoFd, true);
                 videoSent = true;
-              } catch (vidErr) {
-                console.error('Telegram sendVideo failed:', vidErr);
-                failedItems.push('Video Təqdimat');
+              } catch (sendVidErr) {
+                console.warn('Telegram sendVideo failed, retrying automatically with sendDocument:', sendVidErr);
+                try {
+                  setSubmitProgress(2, 'Video göndərilir... 0%');
+                  var docFallbackFd = new FormData();
+                  docFallbackFd.append('chat_id', chatIdStr);
+                  docFallbackFd.append('document', videoFile, uploadFileName);
+                  docFallbackFd.append('caption', videoCaption);
+                  await tgUploadWithProgress('sendDocument', docFallbackFd, function (pct) {
+                    setSubmitProgress(pct, 'Video göndərilir... ' + pct + '%');
+                  });
+                  videoSent = true;
+                } catch (sendDocVidErr) {
+                  console.error('Telegram sendDocument video fallback also failed:', sendDocVidErr);
+                  failedItems.push('Video Təqdimat');
+                }
+              }
+
+              if (!videoSent) {
+                if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+                showFormError(
+                  'Video göndərilmədi, ölçüsü böyükdür. Zəhmət olmasa videonu qısaldıb yenidən cəhd edin.',
+                  true,
+                  summaryMsgPlain
+                );
+                return;
               }
 
               if (!messageSent && sentDocsCount === 0 && !videoSent) {
@@ -7409,15 +8300,16 @@
                 console.warn('Some attachments failed to send:', failedItems);
               }
 
-              setSubmitProgress(100, 'Tamamlandı!');
+              setSubmitProgress(100, '✓ Video göndərildi', true);
+              await waitMs(500);
 
-              // Persist courier name, optional Wolt ID referral record, and increment inviter count locally if matched
+              // Persist courier name, mark Wolt ID registered (deduped), and increment ONLY inviter count if matched
               setSavedCourierName(fullName);
-              if (courierWoltId && isValidWoltIdFormat(courierWoltId)) {
-                getOrCreateReferralRecord(courierWoltId, fullName);
+              if (courierWoltId) {
+                markWoltIdRegistered(courierWoltId, fullName, invitedByCode);
               }
               if (invitedByCode) {
-                if (!incrementReferralCountByCode(invitedByCode)) {
+                if (!incrementReferralCountByCode(invitedByCode, courierWoltId)) {
                   incrementUnmatchedRefRegs();
                 }
               }
@@ -7441,7 +8333,7 @@
               if (regModalScrollBody) regModalScrollBody.scrollTop = 0;
 
               closeRegModal();
-              openRegSuccessModal(fullName, courierWoltId);
+              openRegSuccessModal(fullName, courierWoltId, transport, wantsRentalChecked);
             } catch (err) {
               console.error('Unexpected Telegram submission error:', err);
               if (regSubmitProgress) regSubmitProgress.style.display = 'none';
@@ -7456,22 +8348,61 @@
           });
         }
 
-        // 12. REGISTRATION WELCOME MODAL AFTER 7 SECONDS (ONCE PER VISIT)
+        // 12. REGISTRATION WELCOME MODAL + "MƏLUMATLAR" INFO MODAL
         var regWelcomeModal = document.getElementById('reg-welcome-modal');
         var regWelcomeCloseX = document.getElementById('reg-welcome-close-x');
-        var regWelcomeLaterBtn = document.getElementById('reg-welcome-later-btn');
         var regWelcomeStartBtn = document.getElementById('reg-welcome-start-btn');
+        var regInfoModal = document.getElementById('reg-info-modal');
+        var regInfoCloseX = document.getElementById('reg-info-close-x');
+        var regInfoAcceptBtn = document.getElementById('reg-info-accept-btn');
 
         function closeRegWelcomeModal() {
           if (!regWelcomeModal) return;
           regWelcomeModal.classList.remove('is-open');
-          if (!regModal || !regModal.classList.contains('is-open')) {
+          if ((!regModal || !regModal.classList.contains('is-open')) && (!regInfoModal || !regInfoModal.classList.contains('is-open'))) {
             document.body.style.overflow = '';
           }
         }
 
+        function openRegInfoModal() {
+          if (!regInfoModal) return;
+          regInfoModal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeRegInfoModal() {
+          if (!regInfoModal) return;
+          regInfoModal.classList.remove('is-open');
+          if (
+            (!regModal || !regModal.classList.contains('is-open')) &&
+            (!regChooserModal || !regChooserModal.classList.contains('is-open')) &&
+            (!regWelcomeModal || !regWelcomeModal.classList.contains('is-open'))
+          ) {
+            document.body.style.overflow = '';
+          }
+        }
+
+        document.querySelectorAll('.js-open-info').forEach(function (btn) {
+          btn.addEventListener('click', openRegInfoModal);
+        });
+        if (regInfoCloseX) regInfoCloseX.addEventListener('click', closeRegInfoModal);
+        if (regInfoModal) {
+          regInfoModal.addEventListener('click', function (e) {
+            if (e.target === regInfoModal) closeRegInfoModal();
+          });
+        }
+        if (regInfoAcceptBtn) {
+          regInfoAcceptBtn.addEventListener('click', function () {
+            closeRegInfoModal();
+            if (regModal && regModal.classList.contains('is-open')) {
+              return;
+            }
+            closeRegWelcomeModal();
+            openRegChooserModal();
+          });
+        }
+
         if (regWelcomeCloseX) regWelcomeCloseX.addEventListener('click', closeRegWelcomeModal);
-        if (regWelcomeLaterBtn) regWelcomeLaterBtn.addEventListener('click', closeRegWelcomeModal);
         if (regWelcomeStartBtn) {
           regWelcomeStartBtn.addEventListener('click', function () {
             closeRegWelcomeModal();
@@ -7494,6 +8425,7 @@
             if (
               (regModal && regModal.classList.contains('is-open')) ||
               (regChooserModal && regChooserModal.classList.contains('is-open')) ||
+              (regInfoModal && regInfoModal.classList.contains('is-open')) ||
               (adminPwModal && adminPwModal.classList.contains('is-open')) ||
               isAdminViewOpen
             ) {
@@ -7614,6 +8546,38 @@
         var rentalModalFeatures = document.getElementById('rental-modal-features');
         var rentalModalCloseX = document.getElementById('rental-modal-close-x');
         var rentalModalCloseBtn = document.getElementById('rental-modal-close-btn');
+        var rentalModalContinueReg = document.getElementById('rental-modal-continue-reg');
+        var rentalTermsModal = document.getElementById('rental-terms-modal');
+        var rentalTermsCloseX = document.getElementById('rental-terms-close-x');
+        var rentalTermsContinueBtn = document.getElementById('rental-terms-continue-btn');
+
+        function openRentalTermsModal() {
+          if (!rentalTermsModal) return;
+          rentalTermsModal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeRentalTermsModal() {
+          if (!rentalTermsModal) return;
+          rentalTermsModal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.js-open-rental-terms').forEach(function (btn) {
+          btn.addEventListener('click', openRentalTermsModal);
+        });
+        if (rentalTermsCloseX) rentalTermsCloseX.addEventListener('click', closeRentalTermsModal);
+        if (rentalTermsContinueBtn) {
+          rentalTermsContinueBtn.addEventListener('click', function () {
+            closeRentalTermsModal();
+            openRegChooserModal();
+          });
+        }
+        if (rentalTermsModal) {
+          rentalTermsModal.addEventListener('click', function (e) {
+            if (e.target === rentalTermsModal) closeRentalTermsModal();
+          });
+        }
 
         function openRentalModal(key) {
           var item = RENTAL_ITEMS[key];
@@ -7724,6 +8688,12 @@
           });
         });
 
+        if (rentalModalContinueReg) {
+          rentalModalContinueReg.addEventListener('click', function () {
+            closeRentalModal();
+            openRegChooserModal();
+          });
+        }
         if (rentalModalCloseX) rentalModalCloseX.addEventListener('click', closeRentalModal);
         if (rentalModalCloseBtn) rentalModalCloseBtn.addEventListener('click', closeRentalModal);
         if (rentalModal) {
@@ -7826,9 +8796,9 @@
         function getKnowledgeReply(questionText) {
           var q = normalizeAz(questionText);
 
-          if (/icare|skuter|velosiped|velo|neqliyyat|qiymet|50 519|519 44/.test(q)) {
+          if (/icare|skuter|velosiped|velo|neqliyyat|qiymet/.test(q)) {
             return {
-              text: 'Skuter depozitsiz gündəlik 10 AZN, Velosiped 20 AZN depozitlə gündəlik 4 AZN-dir. İcarə üçün əlaqə: +994 50 519 44 19.',
+              text: 'Skuter depozitsiz gündəlik 10 AZN, Velosiped 20 AZN depozitlə gündəlik 4 AZN-dir. İcarəçi nömrəsi qeydiyyatdan sonra görünəcək. Əvvəlcə qeydiyyatdan keçin.',
               fallback: false,
             };
           }
@@ -7863,7 +8833,7 @@
 
           if (/elaqe|nomre|telefon|whatsapp|zeng/.test(q)) {
             return {
-              text: 'Qeydiyyat üçün əlaqə: +994 99 800 75 65 və +994 60 446 64 04. İcarə nəqliyyat üçün: +994 50 519 44 19.',
+              text: 'Qeydiyyat üçün əlaqə: +994 99 800 75 65 və +994 60 446 64 04. İcarəçi nömrəsi qeydiyyatdan sonra görünəcək.',
               fallback: false,
             };
           }
@@ -7942,6 +8912,7 @@
         var refNameInput = document.getElementById('ref-name-input');
         var refIdError = document.getElementById('ref-id-error');
         var refStepResult = document.getElementById('ref-step-result');
+        var refAlreadyExistsNote = document.getElementById('ref-already-exists-note');
         var refResGreeting = document.getElementById('ref-res-greeting');
         var refResLink = document.getElementById('ref-res-link');
         var refResCount = document.getElementById('ref-res-count');
@@ -7964,6 +8935,7 @@
         function openReferralModal() {
           if (!referralModal) return;
           hideRefIdError();
+          if (refAlreadyExistsNote) refAlreadyExistsNote.style.display = 'none';
           if (refStepIdForm) refStepIdForm.style.display = 'block';
           if (refStepResult) refStepResult.style.display = 'none';
           if (refNameWrap) refNameWrap.style.display = 'none';
@@ -7984,12 +8956,21 @@
           document.body.style.overflow = '';
         }
 
-        function renderReferralResult(record) {
+        function renderReferralResult(record, isExisting) {
           if (!record) return;
           var firstName = String(record.name || 'Kuryer').trim().split(/\s+/)[0] || 'Kuryer';
           var link = buildReferralUrl(record.refCode);
           currentRefLink = link;
           var invitedCount = Number(record.count) || 0;
+
+          if (refAlreadyExistsNote) {
+            if (isExisting) {
+              refAlreadyExistsNote.textContent = 'Bu ID ilə artıq kod var: ' + record.refCode;
+              refAlreadyExistsNote.style.display = 'block';
+            } else {
+              refAlreadyExistsNote.style.display = 'none';
+            }
+          }
 
           if (refResGreeting) {
             refResGreeting.textContent = 'Salam, ' + firstName + '!';
@@ -8029,7 +9010,7 @@
           refStepIdForm.addEventListener('submit', function (e) {
             e.preventDefault();
             hideRefIdError();
-            var rawId = refWoltIdInput ? String(refWoltIdInput.value || '').trim() : '';
+            var rawId = refWoltIdInput ? cleanWoltDigits(refWoltIdInput.value) : '';
 
             if (!rawId) {
               showRefIdError('Bu ID tapılmadı, Wolt ID-nizi yoxlayın və ya adminlə əlaqə saxlayın.');
@@ -8047,9 +9028,9 @@
               return;
             }
 
-            var store = loadReferralStore();
+            var store = deduplicateReferralStore();
             if (store[rawId] && store[rawId].refCode) {
-              renderReferralResult(store[rawId]);
+              renderReferralResult(store[rawId], true);
               return;
             }
 
@@ -8065,7 +9046,7 @@
 
             setSavedCourierName(knownName);
             var rec = getOrCreateReferralRecord(rawId, knownName);
-            renderReferralResult(rec);
+            renderReferralResult(rec, false);
           });
         }
 
@@ -8127,8 +9108,39 @@
         var adminTotalRegsEl = document.getElementById('admin-total-regs');
         var adminSearchInput = document.getElementById('admin-search-input');
         var adminRefTbody = document.getElementById('admin-ref-tbody');
+        var adminClearTestsBtn = document.getElementById('admin-clear-tests-btn');
+        var adminDeleteAllBtn = document.getElementById('admin-delete-all-btn');
+        var adminEditModal = document.getElementById('admin-edit-modal');
+        var adminEditCloseX = document.getElementById('admin-edit-close-x');
+        var adminEditCancelBtn = document.getElementById('admin-edit-cancel-btn');
+        var adminEditForm = document.getElementById('admin-edit-form');
+        var adminEditNameInput = document.getElementById('admin-edit-name');
+        var adminEditWoltIdInput = document.getElementById('admin-edit-wolt-id');
+        var adminEditCodeInput = document.getElementById('admin-edit-code');
+        var adminEditError = document.getElementById('admin-edit-error');
+        var adminConfirmModal = document.getElementById('admin-confirm-modal');
+        var adminConfirmTitle = document.getElementById('admin-confirm-title');
+        var adminConfirmMsg = document.getElementById('admin-confirm-msg');
+        var adminConfirmYes = document.getElementById('admin-confirm-yes');
+        var adminConfirmNo = document.getElementById('admin-confirm-no');
+        var editingOriginalWoltId = '';
+        var pendingConfirmCallback = null;
         var isAdminViewOpen = false;
         var ADMIN_PASS = '5796';
+
+        function isTestReferralRecord(rec) {
+          var nameLower = String((rec && rec.name) || '').toLowerCase();
+          var idStr = cleanWoltDigits(rec && rec.woltId);
+          if (/(^|\s)(test|nümunə|numune|demo|sınaq|sinaq)(\s|$|\d)/i.test(nameLower) || nameLower.indexOf('test') !== -1) {
+            return true;
+          }
+          if (!idStr || idStr.length < 4) return true;
+          if (/^(\d)\1+$/.test(idStr)) return true;
+          if (/^(1234|12345|123456|1234567|12345678|123456789|012345|654321|123123|112233|987654)$/.test(idStr)) {
+            return true;
+          }
+          return false;
+        }
 
         function formatAdminDate(isoStr) {
           if (!isoStr) return '-';
@@ -8146,8 +9158,208 @@
           }
         }
 
+        function openAdminConfirmModal(title, msg, yesLabel, onYes, hideCancel) {
+          if (!adminConfirmModal) return;
+          if (adminConfirmTitle) adminConfirmTitle.textContent = title || 'Təsdiq';
+          if (adminConfirmMsg) adminConfirmMsg.textContent = msg || '';
+          if (adminConfirmYes) adminConfirmYes.textContent = yesLabel || 'Bəli';
+          if (adminConfirmNo) {
+            adminConfirmNo.style.display = hideCancel ? 'none' : '';
+          }
+          pendingConfirmCallback = typeof onYes === 'function' ? onYes : null;
+          adminConfirmModal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminConfirmModal() {
+          if (!adminConfirmModal) return;
+          adminConfirmModal.classList.remove('is-open');
+          pendingConfirmCallback = null;
+          if (!adminEditModal || !adminEditModal.classList.contains('is-open')) {
+            document.body.style.overflow = '';
+          }
+        }
+
+        if (adminConfirmNo) adminConfirmNo.addEventListener('click', closeAdminConfirmModal);
+        if (adminConfirmYes) {
+          adminConfirmYes.addEventListener('click', function () {
+            var cb = pendingConfirmCallback;
+            closeAdminConfirmModal();
+            if (cb) cb();
+          });
+        }
+        if (adminConfirmModal) {
+          adminConfirmModal.addEventListener('click', function (e) {
+            if (e.target === adminConfirmModal) closeAdminConfirmModal();
+          });
+        }
+
+        function openAdminEditModal(rec) {
+          if (!adminEditModal || !rec) return;
+          editingOriginalWoltId = cleanWoltDigits(rec.woltId);
+          if (adminEditNameInput) adminEditNameInput.value = rec.name || '';
+          if (adminEditWoltIdInput) adminEditWoltIdInput.value = editingOriginalWoltId;
+          if (adminEditCodeInput) adminEditCodeInput.value = rec.refCode || '';
+          if (adminEditError) {
+            adminEditError.style.display = 'none';
+            adminEditError.textContent = '';
+          }
+          adminEditModal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminEditModal() {
+          if (!adminEditModal) return;
+          adminEditModal.classList.remove('is-open');
+          editingOriginalWoltId = '';
+          document.body.style.overflow = '';
+        }
+
+        if (adminEditWoltIdInput) {
+          attachNumericOnlyGuard(adminEditWoltIdInput, function () {
+            if (adminEditError) {
+              adminEditError.textContent = 'Kuryer ID ancaq rəqəmlərdən ibarətdir.';
+              adminEditError.style.display = 'block';
+            }
+          });
+        }
+        if (adminEditCloseX) adminEditCloseX.addEventListener('click', closeAdminEditModal);
+        if (adminEditCancelBtn) adminEditCancelBtn.addEventListener('click', closeAdminEditModal);
+        if (adminEditModal) {
+          adminEditModal.addEventListener('click', function (e) {
+            if (e.target === adminEditModal) closeAdminEditModal();
+          });
+        }
+
+        if (adminEditForm) {
+          adminEditForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (adminEditError) adminEditError.style.display = 'none';
+            var newName = adminEditNameInput ? adminEditNameInput.value.trim() : '';
+            var newWoltId = adminEditWoltIdInput ? cleanWoltDigits(adminEditWoltIdInput.value) : '';
+            var newCode = adminEditCodeInput ? adminEditCodeInput.value.trim().toUpperCase() : '';
+
+            if (!newName) {
+              if (adminEditError) {
+                adminEditError.textContent = 'Ad boş ola bilməz.';
+                adminEditError.style.display = 'block';
+              }
+              return;
+            }
+            if (!newWoltId || !isDigitsOnly(newWoltId)) {
+              if (adminEditError) {
+                adminEditError.textContent = 'Kuryer ID ancaq rəqəmlərdən ibarətdir.';
+                adminEditError.style.display = 'block';
+              }
+              return;
+            }
+            if (!newCode) {
+              if (adminEditError) {
+                adminEditError.textContent = 'Referal kod boş ola bilməz.';
+                adminEditError.style.display = 'block';
+              }
+              return;
+            }
+
+            var store = deduplicateReferralStore();
+            if (newWoltId !== editingOriginalWoltId && store[newWoltId]) {
+              if (adminEditError) {
+                adminEditError.textContent = 'Bu Wolt ID artıq var.';
+                adminEditError.style.display = 'block';
+              }
+              return;
+            }
+
+            var duplicateCodeExists = false;
+            Object.keys(store).forEach(function (k) {
+              if (k !== editingOriginalWoltId && store[k] && String(store[k].refCode || '').toUpperCase() === newCode) {
+                duplicateCodeExists = true;
+              }
+            });
+            if (duplicateCodeExists) {
+              if (adminEditError) {
+                adminEditError.textContent = 'Bu Referal Kod artıq var.';
+                adminEditError.style.display = 'block';
+              }
+              return;
+            }
+
+            var existing = store[editingOriginalWoltId];
+            if (!existing) {
+              closeAdminEditModal();
+              renderAdminDashboard();
+              return;
+            }
+
+            var oldCode = String(existing.refCode || '').toUpperCase();
+            var updatedRecord = {
+              woltId: newWoltId,
+              name: newName,
+              refCode: newCode,
+              count: Number(existing.count) || 0,
+              createdAt: existing.createdAt || new Date().toISOString(),
+            };
+
+            if (newWoltId !== editingOriginalWoltId) {
+              delete store[editingOriginalWoltId];
+              var regMap = loadRegisteredWoltIds();
+              if (regMap[editingOriginalWoltId]) {
+                regMap[newWoltId] = regMap[editingOriginalWoltId];
+                regMap[newWoltId].woltId = newWoltId;
+                regMap[newWoltId].name = newName;
+                delete regMap[editingOriginalWoltId];
+                saveRegisteredWoltIds(regMap);
+              }
+            }
+            store[newWoltId] = updatedRecord;
+            saveReferralStore(store);
+
+            // Update linked referral registration events if code/id changed
+            var regs = loadRefRegistrations();
+            if (regs.length > 0) {
+              regs.forEach(function (r) {
+                if (!r) return;
+                if (cleanWoltDigits(r.inviterWoltId) === editingOriginalWoltId || String(r.inviterCode || '').toUpperCase() === oldCode) {
+                  r.inviterWoltId = newWoltId;
+                  r.inviterCode = newCode;
+                }
+              });
+              saveRefRegistrations(regs);
+            }
+
+            closeAdminEditModal();
+            renderAdminDashboard();
+          });
+        }
+
+        function deleteSingleReferralRow(woltId) {
+          var targetId = cleanWoltDigits(woltId);
+          if (!targetId) return;
+          var store = deduplicateReferralStore();
+          var targetRec = store[targetId];
+          var targetCode = targetRec ? String(targetRec.refCode || '').toUpperCase() : '';
+          delete store[targetId];
+          saveReferralStore(store);
+
+          var regs = loadRefRegistrations().filter(function (r) {
+            if (!r) return false;
+            var matchesInviter = cleanWoltDigits(r.inviterWoltId) === targetId || (targetCode && String(r.inviterCode || '').toUpperCase() === targetCode);
+            var matchesInvited = cleanWoltDigits(r.invitedWoltId) === targetId;
+            return !matchesInviter && !matchesInvited;
+          });
+          saveRefRegistrations(regs);
+
+          var regMap = loadRegisteredWoltIds();
+          if (regMap[targetId]) {
+            delete regMap[targetId];
+            saveRegisteredWoltIds(regMap);
+          }
+
+          renderAdminDashboard();
+        }
+
         function renderAdminDashboard() {
-          var store = loadReferralStore();
+          var store = deduplicateReferralStore();
           var records = [];
           var totalRegs = getUnmatchedRefRegs();
 
@@ -8158,7 +9370,7 @@
             totalRegs += countVal;
             records.push({
               refCode: String(rec.refCode || ''),
-              woltId: String(rec.woltId || k || '').replace(/\D/g, ''),
+              woltId: cleanWoltDigits(rec.woltId || k),
               name: String(rec.name || 'Kuryer'),
               count: countVal,
               createdAt: rec.createdAt || ''
@@ -8193,7 +9405,7 @@
           if (filtered.length === 0) {
             var emptyTr = document.createElement('tr');
             var emptyTd = document.createElement('td');
-            emptyTd.colSpan = 5;
+            emptyTd.colSpan = 6;
             emptyTd.style.textAlign = 'center';
             emptyTd.style.padding = '28px 16px';
             emptyTd.style.color = '#64748B';
@@ -8239,12 +9451,132 @@
             tdDate.style.whiteSpace = 'nowrap';
             tdDate.textContent = formatAdminDate(r.createdAt);
 
+            var tdActions = document.createElement('td');
+            var actWrap = document.createElement('div');
+            actWrap.className = 'admin-row-actions';
+
+            var editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'admin-btn-edit';
+            editBtn.textContent = 'Redaktə';
+            editBtn.addEventListener('click', function () {
+              openAdminEditModal(r);
+            });
+
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'admin-btn-del';
+            delBtn.textContent = 'Sil';
+            delBtn.addEventListener('click', function () {
+              openAdminConfirmModal(
+                'Sətri Sil',
+                'Bu sətri silmək istəyirsiniz? Bu geri alınmır.',
+                'Bəli, Sil',
+                function () {
+                  deleteSingleReferralRow(r.woltId);
+                },
+                false
+              );
+            });
+
+            actWrap.appendChild(editBtn);
+            actWrap.appendChild(delBtn);
+            tdActions.appendChild(actWrap);
+
             tr.appendChild(tdCode);
             tr.appendChild(tdId);
             tr.appendChild(tdName);
             tr.appendChild(tdCount);
             tr.appendChild(tdDate);
+            tr.appendChild(tdActions);
             adminRefTbody.appendChild(tr);
+          });
+        }
+
+        if (adminClearTestsBtn) {
+          adminClearTestsBtn.addEventListener('click', function () {
+            var store = deduplicateReferralStore();
+            var testIds = Object.keys(store).filter(function (k) {
+              return isTestReferralRecord(store[k]);
+            });
+            if (testIds.length === 0) {
+              openAdminConfirmModal(
+                'Testləri Təmizlə',
+                'Təmizlənəcək test qeydi tapılmadı.',
+                'Bağla',
+                null,
+                true
+              );
+              return;
+            }
+            openAdminConfirmModal(
+              'Testləri Təmizlə',
+              testIds.length + ' ədəd test qeydi tapıldı. Bütün test məlumatlarını silmək istəyirsiniz?',
+              'Bəli, Təmizlə',
+              function () {
+                var currentStore = deduplicateReferralStore();
+                var removedCodes = {};
+                var removedIds = {};
+                Object.keys(currentStore).forEach(function (k) {
+                  if (isTestReferralRecord(currentStore[k])) {
+                    removedIds[cleanWoltDigits(k)] = true;
+                    if (currentStore[k] && currentStore[k].refCode) {
+                      removedCodes[String(currentStore[k].refCode).toUpperCase()] = true;
+                    }
+                    delete currentStore[k];
+                  }
+                });
+                saveReferralStore(currentStore);
+
+                var regs = loadRefRegistrations().filter(function (r) {
+                  if (!r) return false;
+                  var inviterId = cleanWoltDigits(r.inviterWoltId);
+                  var invitedId = cleanWoltDigits(r.invitedWoltId);
+                  var inviterCode = String(r.inviterCode || '').toUpperCase();
+                  return !removedIds[inviterId] && !removedIds[invitedId] && !removedCodes[inviterCode];
+                });
+                saveRefRegistrations(regs);
+
+                var regMap = loadRegisteredWoltIds();
+                Object.keys(removedIds).forEach(function (rid) {
+                  delete regMap[rid];
+                });
+                saveRegisteredWoltIds(regMap);
+
+                renderAdminDashboard();
+              },
+              false
+            );
+          });
+        }
+
+        if (adminDeleteAllBtn) {
+          adminDeleteAllBtn.addEventListener('click', function () {
+            openAdminConfirmModal(
+              'Hamısını Sil (1/2)',
+              'Bütün referal linklərini və qeydiyyat siyahısını silmək istəyirsiniz?',
+              'Davam Et',
+              function () {
+                window.setTimeout(function () {
+                  openAdminConfirmModal(
+                    'Son Təsdiq (2/2)',
+                    'Bütün referal statistikası və cəmi saylar 0 olacaq. Bu əməliyyat geri alınmır. Təsdiq edirsiniz?',
+                    'Bəli, Hamısını Sil',
+                    function () {
+                      try {
+                        localStorage.removeItem(REF_STORAGE_KEY);
+                        localStorage.removeItem(REF_UNMATCHED_REG_KEY);
+                        localStorage.removeItem(REF_REGISTRATIONS_KEY);
+                        localStorage.removeItem(REGISTERED_IDS_KEY);
+                      } catch (e) {}
+                      renderAdminDashboard();
+                    },
+                    false
+                  );
+                }, 40);
+              },
+              false
+            );
           });
         }
 
@@ -8374,6 +9706,22 @@
               closePhotoCameraModal();
               return;
             }
+            if (jobInfoVideoModal && jobInfoVideoModal.classList.contains('is-open')) {
+              closeJobInfoVideoModal();
+              return;
+            }
+            if (adminConfirmModal && adminConfirmModal.classList.contains('is-open')) {
+              closeAdminConfirmModal();
+              return;
+            }
+            if (adminEditModal && adminEditModal.classList.contains('is-open')) {
+              closeAdminEditModal();
+              return;
+            }
+            if (regInfoModal && regInfoModal.classList.contains('is-open')) {
+              closeRegInfoModal();
+              return;
+            }
             closeRegChooserModal();
             closeRegModal();
             closeRegSuccessModal();
@@ -8383,6 +9731,7 @@
             closeMapChooser();
             closeWaChooser();
             closeRentalModal();
+            closeRentalTermsModal();
             closeAssistantModal();
           }
         });
