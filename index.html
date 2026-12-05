@@ -407,15 +407,34 @@
         background: rgba(10, 31, 51, 0.34);
       }
 
-      /* TOP ANNOUNCEMENT & HEADER */
-      .announcement-bar {
+      /* TOP TRUST BAR & HEADER */
+      .top-trust-bar {
         background: #0A1F33;
-        color: #E2EEF2;
+        color: #FFFFFF;
         text-align: center;
-        padding: 9px 16px;
-        font-size: 13px;
+        padding: 7px 14px;
+        font-size: 12px;
         font-weight: 600;
-        border-bottom: 1.5px solid rgba(0, 153, 187, 0.45);
+        letter-spacing: 0.01em;
+        line-height: 1.35;
+        border-bottom: 1px solid rgba(0, 153, 187, 0.35);
+      }
+
+      .top-trust-mobile {
+        display: inline;
+      }
+
+      .top-trust-desktop {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .top-trust-mobile {
+          display: none;
+        }
+        .top-trust-desktop {
+          display: inline;
+        }
       }
 
       .site-header {
@@ -545,7 +564,7 @@
         }
       }
 
-      /* HERO SECTION (WHITE + SUBTLE PATTERN + LOW-OPACITY BAKU COURIER BG) */
+      /* HERO SECTION (OPTION 2: SOFT BLURRED BAKU AMBIENCE + SMOOTH WHITE LEFT SCRIM) */
       .hero-section {
         position: relative;
         overflow: hidden;
@@ -553,17 +572,44 @@
         padding: 36px 0 56px;
       }
 
+      .hero-ambient-bg {
+        position: absolute;
+        inset: -12px;
+        background-image: url("src/assets/images/courier_scooter_wolt_1796324483423.jpg");
+        background-size: cover;
+        background-position: 78% center;
+        filter: blur(2.5px) saturate(0.95);
+        opacity: 0.32;
+        transform: scale(1.03);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-ambient-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 84%, rgba(242, 244, 245, 0.92) 100%),
+          linear-gradient(96deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.95) 44%, rgba(244, 250, 252, 0.72) 76%, rgba(242, 248, 251, 0.62) 100%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-section > .container {
+        position: relative;
+        z-index: 2;
+      }
+
       .hero-section::before {
         content: "";
         position: absolute;
         inset: 0;
         background-image:
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 Q 60 4 120 14 T 240 14' fill='none' stroke='%230099BB' stroke-opacity='0.06' stroke-width='1.1'/%3E%3C/svg%3E"),
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 Q 60 24 120 14 T 240 14' fill='none' stroke='%230099BB' stroke-opacity='0.06' stroke-width='1.1'/%3E%3C/svg%3E"),
-          radial-gradient(rgba(0, 153, 187, 0.04) 1.25px, transparent 1.25px);
-        background-repeat: repeat-x, repeat-x, repeat;
-        background-position: top center, bottom center, 0 0;
-        background-size: 240px 28px, 240px 28px, 26px 26px;
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 Q 60 4 120 14 T 240 14' fill='none' stroke='%230099BB' stroke-opacity='0.05' stroke-width='1.1'/%3E%3C/svg%3E"),
+          radial-gradient(rgba(0, 153, 187, 0.035) 1.25px, transparent 1.25px);
+        background-repeat: repeat-x, repeat;
+        background-position: top center, 0 0;
+        background-size: 240px 28px, 26px 26px;
         pointer-events: none;
         z-index: 1;
       }
@@ -605,19 +651,13 @@
       }
 
       .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        border-radius: 8px;
-        background: #FFFFFF;
-        border: 1px solid rgba(0, 153, 187, 0.25);
+        display: inline-block;
         color: #007E9C;
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 800;
-        letter-spacing: 0.03em;
-        margin-bottom: 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
       }
 
       .hero-title {
@@ -756,8 +796,92 @@
         color: #0099BB;
       }
 
-      .trust-line {
+      .hero-stats-row {
         margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(0, 153, 187, 0.16);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-stat-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .hero-stat-num {
+        font-weight: 800;
+        color: #0A1F33;
+      }
+
+      .hero-stat-star {
+        color: #0099BB;
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .hero-stat-sep {
+        color: rgba(10, 31, 51, 0.25);
+        font-weight: 400;
+      }
+
+      .trust-official-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(0, 153, 187, 0.18);
+        border-radius: 16px;
+        padding: 24px 22px;
+        box-shadow: 0 4px 16px rgba(10, 31, 51, 0.04);
+      }
+
+      .trust-official-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #F2F9FB;
+        border: 1px solid rgba(0, 153, 187, 0.22);
+        color: #0099BB;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+      }
+
+      .testimonial-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(0, 153, 187, 0.18);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 16px rgba(10, 31, 51, 0.04);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .testimonial-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        background: #E8F6F9;
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        color: #007E9C;
+        font-size: 17px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .trust-line {
+        margin-top: 18px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -1268,6 +1392,793 @@
       .play-circle-btn:hover {
         background: #0082A0;
         transform: scale(1.05);
+      }
+
+      /* INTERACTIVE VIDEO EXPLANATION PLAYER */
+      .interactive-player-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      @media (min-width: 960px) {
+        .interactive-player-grid {
+          grid-template-columns: 320px 1fr;
+          gap: 32px;
+        }
+      }
+
+      .phone-mockup-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      @media (min-width: 960px) {
+        .phone-mockup-col {
+          position: sticky;
+          top: 96px;
+        }
+      }
+
+      .phone-frame {
+        width: 100%;
+        max-width: 308px;
+        background: #0A1F33;
+        border-radius: 36px;
+        padding: 12px;
+        border: 3px solid #1E3A5F;
+        box-shadow: 0 18px 42px rgba(10, 31, 51, 0.16);
+      }
+
+      .phone-notch {
+        width: 88px;
+        height: 6px;
+        border-radius: 999px;
+        background: #1E3A5F;
+        margin: 0 auto 10px;
+      }
+
+      .phone-screen {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #0A1F33;
+      }
+
+      .phone-screen video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        background: #0A1F33;
+      }
+
+      .phone-play-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: rgba(10, 31, 51, 0.36);
+        border: none;
+        cursor: pointer;
+        z-index: 4;
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+      }
+
+      .phone-play-overlay:hover {
+        background: rgba(10, 31, 51, 0.48);
+      }
+
+      .phone-play-overlay.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .phone-play-circle {
+        width: 72px;
+        height: 72px;
+        border-radius: 999px;
+        background: #0099BB;
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 4px;
+        box-shadow: 0 10px 26px rgba(10, 31, 51, 0.34);
+        border: 3px solid rgba(255, 255, 255, 0.92);
+        transition: transform 0.16s ease, background-color 0.16s ease;
+      }
+
+      .phone-play-overlay:hover .phone-play-circle {
+        transform: scale(1.06);
+        background: #0082A0;
+      }
+
+      .phone-play-label {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(10, 31, 51, 0.85);
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .video-unmute-pill {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 5;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(10, 31, 51, 0.9);
+        border: 1.5px solid #0099BB;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      }
+
+      .video-unmute-pill.is-visible {
+        display: inline-flex;
+      }
+
+      .video-fallback-box {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        z-index: 6;
+        background: #0A1F33;
+      }
+
+      .video-fallback-box.is-visible {
+        display: flex;
+      }
+
+      .video-fallback-box img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .video-fallback-msg {
+        position: relative;
+        z-index: 2;
+        width: calc(100% - 24px);
+        margin: 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(10, 31, 51, 0.9);
+        border: 1px solid rgba(0, 153, 187, 0.6);
+        color: #FFFFFF;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.45;
+      }
+
+      .player-action-stack {
+        width: 100%;
+        max-width: 308px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .player-wa-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .scenes-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .scene-card {
+        background: #FFFFFF;
+        border: 1.5px solid var(--border-cyan);
+        border-radius: 18px;
+        padding: 18px 20px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      }
+
+      .scene-card.is-active {
+        border-color: #0099BB;
+        background: #F4FAFC;
+        box-shadow: 0 10px 26px rgba(0, 153, 187, 0.12);
+      }
+
+      .scene-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .scene-title-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .scene-actions-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .scene-listened-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 10px;
+        border-radius: 9px;
+        background: #ECFDF5;
+        border: 1px solid #A7F3D0;
+        color: #047857;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .scene-time-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: #F2F4F5;
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        color: #007E9C;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .scene-card.is-active .scene-time-pill {
+        background: #0099BB;
+        border-color: #0099BB;
+        color: #FFFFFF;
+      }
+
+      .scene-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #0A1F33;
+      }
+
+      .scene-listen-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 10px;
+        border: none;
+        background: #0099BB;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .scene-listen-btn:hover {
+        background: #0082A0;
+      }
+
+      .scene-voice-box {
+        margin-top: 12px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background: #F2F4F5;
+        border: 1px solid rgba(10, 31, 51, 0.08);
+        font-size: 14px;
+        color: #0A1F33;
+        font-weight: 600;
+        line-height: 1.55;
+      }
+
+      .scene-meta-grid {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 640px) {
+        .scene-meta-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+      }
+
+      .scene-meta-item {
+        font-size: 12.5px;
+        color: #334155;
+        line-height: 1.45;
+      }
+
+      .scene-meta-label {
+        font-weight: 800;
+        color: #007E9C;
+      }
+
+      /* STUDIO SHELL & CONTROLS (SCREENSHOT LAYOUT IN WOLT BLUE PALETTE) */
+      .studio-shell {
+        background: #FFFFFF;
+        border: 1.5px solid rgba(0, 153, 187, 0.25);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 10px 32px rgba(10, 31, 51, 0.06);
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+
+      @media (min-width: 768px) {
+        .studio-shell {
+          padding: 28px;
+        }
+      }
+
+      .studio-header-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid rgba(0, 153, 187, 0.18);
+      }
+
+      .studio-brand-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .studio-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(0, 153, 187, 0.12);
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        color: #0099BB;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .studio-title-main {
+        font-size: clamp(20px, 2.8vw, 26px);
+        font-weight: 900;
+        color: #0A1F33;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+      }
+
+      .studio-title-sub {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #007E9C;
+        margin-top: 2px;
+      }
+
+      .studio-badges-inline {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+      .studio-badge-new {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #0099BB;
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .studio-format-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #F2F4F5;
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        color: #007E9C;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+      }
+
+      .studio-lead-desc {
+        margin-top: 6px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #475569;
+        line-height: 1.5;
+        max-width: 660px;
+      }
+
+      .studio-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .studio-btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 14px;
+        border-radius: 12px;
+        background: #F2F4F5;
+        border: 1px solid rgba(0, 153, 187, 0.32);
+        color: #0A1F33;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .studio-btn-ghost:hover {
+        background: #E6F5F8;
+        border-color: #0099BB;
+      }
+
+      .studio-col-head {
+        width: 100%;
+        max-width: 308px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #007E9C;
+        letter-spacing: 0.04em;
+      }
+
+      .studio-phone-controls {
+        width: 100%;
+        max-width: 308px;
+        background: #F7FBFC;
+        border: 1px solid rgba(0, 153, 187, 0.25);
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .studio-progress-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .studio-play-mini {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: none;
+        background: #0099BB;
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .studio-progress-track {
+        position: relative;
+        flex: 1;
+        height: 8px;
+        border-radius: 999px;
+        background: #DCE8EC;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .studio-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #0099BB;
+        border-radius: 999px;
+        transition: width 0.15s linear;
+      }
+
+      .studio-time-text {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #0A1F33;
+        white-space: nowrap;
+      }
+
+      .studio-scene-pills {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .studio-jump-pill {
+        padding: 6px 3px;
+        border-radius: 9px;
+        background: #FFFFFF;
+        border: 1px solid rgba(0, 153, 187, 0.28);
+        color: #0A1F33;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.2;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .studio-jump-pill span {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 700;
+        color: #64748B;
+        margin-top: 2px;
+      }
+
+      .studio-jump-pill.is-active {
+        background: #0099BB;
+        border-color: #0099BB;
+        color: #FFFFFF;
+      }
+
+      .studio-jump-pill.is-active span {
+        color: #E0F7FC;
+      }
+
+      .studio-tabs-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 16px;
+        background: #F2F4F5;
+        border: 1px solid rgba(0, 153, 187, 0.2);
+        margin-bottom: 14px;
+      }
+
+      .studio-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 14px;
+        border-radius: 11px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .studio-tab-btn.is-active {
+        background: #0099BB;
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(0, 153, 187, 0.22);
+      }
+
+      .studio-tab-panel {
+        display: none;
+        background: #F7FBFC;
+        border: 1.5px solid rgba(0, 153, 187, 0.25);
+        border-radius: 18px;
+        padding: 20px;
+      }
+
+      .studio-tab-panel.is-active {
+        display: block;
+      }
+
+      .scene-num-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: rgba(0, 153, 187, 0.14);
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        color: #007E9C;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .scene-card.is-active .scene-num-badge {
+        background: #0099BB;
+        border-color: #0099BB;
+        color: #FFFFFF;
+      }
+
+      .scene-voice-label {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: #007E9C;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .scene-meta-box {
+        background: #F7FBFC;
+        border: 1px solid rgba(10, 31, 51, 0.09);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+
+      .studio-bottom-bar {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(0, 153, 187, 0.18);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .studio-useful-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* STUDIO DARK MODE TOGGLE */
+      .studio-shell.is-dark {
+        background: #0A1F33;
+        border-color: rgba(0, 153, 187, 0.45);
+        color: #F1F5F9;
+      }
+
+      .studio-shell.is-dark .studio-title-main {
+        color: #FFFFFF;
+      }
+
+      .studio-shell.is-dark .studio-title-sub,
+      .studio-shell.is-dark .studio-col-head,
+      .studio-shell.is-dark .studio-format-pill {
+        color: #56C2DA;
+      }
+
+      .studio-shell.is-dark .studio-format-pill,
+      .studio-shell.is-dark .studio-btn-ghost,
+      .studio-shell.is-dark .studio-tabs-row,
+      .studio-shell.is-dark .studio-phone-controls,
+      .studio-shell.is-dark .studio-tab-panel {
+        background: #102A44;
+        border-color: rgba(0, 153, 187, 0.35);
+        color: #F1F5F9;
+      }
+
+      .studio-shell.is-dark .studio-lead-desc,
+      .studio-shell.is-dark .studio-tab-btn,
+      .studio-shell.is-dark .scene-meta-item {
+        color: #CBD5E1;
+      }
+
+      .studio-shell.is-dark .studio-tab-btn.is-active {
+        background: #0099BB;
+        color: #FFFFFF;
+      }
+
+      .studio-shell.is-dark .studio-time-text {
+        color: #FFFFFF;
+      }
+
+      .studio-shell.is-dark .studio-jump-pill {
+        background: #0A1F33;
+        border-color: rgba(0, 153, 187, 0.35);
+        color: #E2E8F0;
+      }
+
+      .studio-shell.is-dark .studio-jump-pill.is-active {
+        background: #0099BB;
+        color: #FFFFFF;
+      }
+
+      .studio-shell.is-dark .scene-card {
+        background: #102A44;
+        border-color: rgba(0, 153, 187, 0.32);
+      }
+
+      .studio-shell.is-dark .scene-card.is-active {
+        background: #143352;
+        border-color: #0099BB;
+      }
+
+      .studio-shell.is-dark .scene-title {
+        color: #FFFFFF;
+      }
+
+      .studio-shell.is-dark .scene-voice-box,
+      .studio-shell.is-dark .scene-meta-box {
+        background: #0A1F33;
+        border-color: rgba(0, 153, 187, 0.25);
+        color: #F1F5F9;
+      }
+
+      .studio-shell.is-dark .scene-voice-label,
+      .studio-shell.is-dark .scene-meta-label {
+        color: #56C2DA;
+      }
+
+      /* WHATSAPP INFO GROUP JOIN CARD (REGISTRATION + SUCCESS ONLY) */
+      .wa-group-join-card {
+        background: #FFFFFF;
+        border: 1.5px solid #16A34A;
+        border-radius: 16px;
+        padding: 18px 16px;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(22, 163, 74, 0.08);
+      }
+
+      .wa-group-join-title {
+        font-size: 17px;
+        font-weight: 800;
+        color: #0099BB;
+        line-height: 1.25;
+      }
+
+      .wa-group-join-text {
+        margin-top: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #0A1F33;
+        line-height: 1.55;
+      }
+
+      .wa-group-join-note {
+        margin-top: 9px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        line-height: 1.45;
       }
 
       /* INSTAGRAM GRID */
@@ -2719,10 +3630,104 @@
       .site-footer {
         position: relative;
         overflow: hidden;
-        background: #0A1F33;
-        color: #E2E8F0;
-        padding: 44px 0 30px;
-        border-top: 1.5px solid rgba(0, 153, 187, 0.45);
+        background: #F2F4F5;
+        color: #0A1F33;
+        padding: 50px 0 28px;
+        border-top: 1px solid rgba(0, 153, 187, 0.28);
+      }
+
+      .footer-grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      @media (min-width: 820px) {
+        .footer-grid-3 {
+          grid-template-columns: 1fr 1.25fr 0.9fr;
+          gap: 36px;
+        }
+      }
+
+      .footer-col-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: #0A1F33;
+        margin-bottom: 14px;
+      }
+
+      .footer-link-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-link-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0099BB;
+        text-decoration: none;
+        cursor: pointer;
+        text-align: left;
+        transition: color 0.15s ease;
+      }
+
+      .footer-link-item:hover {
+        color: #007E9C;
+        text-decoration: underline;
+      }
+
+      .footer-contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0A1F33;
+      }
+
+      .footer-wa-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 9px;
+        background: #16A34A;
+        color: #FFFFFF;
+        font-size: 12.5px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .footer-wa-btn:hover {
+        background: #15803D;
+      }
+
+      .footer-meta-text {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #334155;
+        line-height: 1.55;
+      }
+
+      .footer-bottom-bar {
+        margin-top: 32px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(10, 31, 51, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
       }
 
       /* ADMIN DASHBOARD VIEW */
@@ -3079,9 +4084,10 @@
       </button>
     </div>
 
-    <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="announcement-bar">
-      Rəsmi Wolt Kuryer Qeydiyyatı — Sürətli Başlanğıc və Sərbəst Qrafik!
+    <!-- TOP TRUST BAR -->
+    <div class="top-trust-bar" role="region" aria-label="Rəsmi məlumat zolağı">
+      <span class="top-trust-mobile">Rəsmi Qeydiyyat • Bakı</span>
+      <span class="top-trust-desktop">Rəsmi Qeydiyyat • Bakı, Məmməd Araz 25A • Bazar ertəsi - Cümə 10:00-18:00 • +994 99 800 75 65</span>
     </div>
 
     <!-- 3-ZONE HEADER -->
@@ -3135,18 +4141,8 @@
     <main id="top">
       <!-- HERO SECTION -->
       <section class="hero-section">
-        <img
-          class="section-bg-photo"
-          src="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          referrerpolicy="no-referrer"
-          onerror="this.style.display='none'"
-        />
-        <div class="section-bg-overlay is-white-scrim" aria-hidden="true"></div>
-        <div class="deco-blob" style="width: 320px; height: 320px; top: -110px; left: -100px;" aria-hidden="true"></div>
-        <div class="deco-blob" style="width: 340px; height: 340px; bottom: -120px; right: -100px;" aria-hidden="true"></div>
+        <div class="hero-ambient-bg" aria-hidden="true"></div>
+        <div class="hero-ambient-scrim" aria-hidden="true"></div>
         <div class="container">
           <div class="hero-split">
             <div class="hero-copy">
@@ -3170,58 +4166,94 @@
                 </button>
               </div>
 
+              <div class="hero-stats-row" aria-label="Əsas göstəricilər">
+                <span class="hero-stat-item"><span class="hero-stat-num">500+</span> Qeydiyyat</span>
+                <span class="hero-stat-sep" aria-hidden="true">|</span>
+                <span class="hero-stat-item"><span class="hero-stat-num">120+</span> Aktiv Kuryer</span>
+                <span class="hero-stat-sep" aria-hidden="true">|</span>
+                <span class="hero-stat-item"><span class="hero-stat-num">4.9</span><span class="hero-stat-star" aria-hidden="true">★</span> Reytinq</span>
+              </div>
+
               <div>
                 <button type="button" class="hero-video-link js-open-job-info-video">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                   <span>İş Haqqında Məlumat Videosu</span>
                 </button>
               </div>
-
-              <div class="trust-line">
-                <span>Sürətli Başlanğıc</span>
-                <span class="trust-dot" aria-hidden="true">·</span>
-                <span>Rəsmi Qeydiyyat</span>
-                <span class="trust-dot" aria-hidden="true">·</span>
-                <span>Gündəlik Qazanc</span>
-              </div>
             </div>
 
             <div class="hero-photo-frame">
               <img
                 src="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
-                alt="Bakıda Wolt kuryeri"
+                alt="Bakıda mavi Wolt çantalı skuter kuryeri"
                 decoding="async"
                 referrerpolicy="no-referrer"
               />
-              <div class="hero-photo-badge">
-                <img
-                  src="assets/aistudio/flashly_logo_icon.png"
-                  alt="FLASHLY"
-                  style="width: 34px; height: 34px; border-radius: 8px; object-fit: cover;"
-                />
-                <div>
-                  <div style="font-size: 13px; font-weight: 800; color: #0A1F33; line-height: 1.1;">Wolt Kuryer · Bakı</div>
-                  <div style="font-size: 11.5px; font-weight: 700; color: #007E9C; margin-top: 2px;">80% kuryer payı</div>
-                </div>
-              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- TRANSPORT CAROUSEL -->
-          <div id="transport-carousel" class="carousel-wrap" aria-label="Kuryer nəqliyyat növləri">
-            <div class="carousel-viewport">
-              <div id="carousel-track" class="carousel-track"></div>
-              <button type="button" id="carousel-prev" class="carousel-arrow carousel-prev" aria-label="Əvvəlki slayd">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button type="button" id="carousel-next" class="carousel-arrow carousel-next" aria-label="Növbəti slayd">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
-            <div class="carousel-bar">
-              <div id="carousel-tabs" class="carousel-tabs"></div>
-              <div id="carousel-dots" class="carousel-dots"></div>
-            </div>
+      <!-- TRUST SECTION: NİYƏ BİZƏ İNANMALISINIZ? -->
+      <section id="niye-inanmalisiniz" class="section section-alt" style="padding: 52px 0;">
+        <div class="container">
+          <div style="text-align: center; max-width: 640px; margin: 0 auto 32px;">
+            <p class="kicker">Rəsmi Zəmanət</p>
+            <h2 class="section-title">Niyə Bizə İnanmalısınız?</h2>
+          </div>
+
+          <div class="grid-4">
+            <article class="trust-official-card">
+              <div class="trust-official-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="m9 15 2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Rəsmi Müqavilə ilə</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+                Qeydiyyat rəsmi qaydada, sənədlərlə
+              </p>
+            </article>
+
+            <article class="trust-official-card">
+              <div class="trust-official-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              </div>
+              <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Gündəlik Qazanc</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+                Qazancınız gündəlik hesablanır, şəffaf
+              </p>
+            </article>
+
+            <article class="trust-official-card">
+              <div class="trust-official-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Ofisdə Görüş</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+                Məmməd Araz 25A, 2-ci mərtəbə, 7-ci ofis
+              </p>
+            </article>
+
+            <article class="trust-official-card">
+              <div class="trust-official-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+                </svg>
+              </div>
+              <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Həmişə Dəstək</h3>
+              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+                WhatsApp ilə hər gün dəstək
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -3281,7 +4313,7 @@
           <div class="ref-banner-card">
             <img
               class="bg-photo-layer is-card-blur"
-              src="src/assets/images/ref_couriers_wolt_1796324483106.jpg"
+              src="src/assets/images/ref_couriers_fresh_wolt_1796343391825.jpg"
               alt="Dostunu dəvət edən Wolt kuryerləri"
               loading="lazy"
               decoding="async"
@@ -3911,6 +4943,29 @@
               <li>İcarəçi nömrəsi qeydiyyatdan sonra görünəcək. Əvvəlcə qeydiyyatdan keçin.</li>
             </ul>
           </div>
+
+          <!-- TRANSPORT CAROUSEL (MOVED FROM HERO TO RENTAL SECTION) -->
+          <div style="max-width: 980px; margin: 36px auto 0;">
+            <div style="text-align: center; margin-bottom: 18px;">
+              <p class="kicker">Nəqliyyat Qalereyası</p>
+              <h3 style="font-size: clamp(20px, 2.5vw, 24px); font-weight: 800; color: #0A1F33;">Çatdırılma Nəqliyyat Növləri</h3>
+            </div>
+            <div id="transport-carousel" class="carousel-wrap" style="margin-top: 0;" aria-label="Kuryer nəqliyyat növləri">
+              <div class="carousel-viewport">
+                <div id="carousel-track" class="carousel-track"></div>
+                <button type="button" id="carousel-prev" class="carousel-arrow carousel-prev" aria-label="Əvvəlki slayd">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" id="carousel-next" class="carousel-arrow carousel-next" aria-label="Növbəti slayd">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="carousel-bar">
+                <div id="carousel-tabs" class="carousel-tabs"></div>
+                <div id="carousel-dots" class="carousel-dots"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -4025,28 +5080,408 @@
         </div>
       </section>
 
-      <!-- 8. VİDEO İZAH -->
+      <!-- 8. İŞ HAQQINDA MƏLUMAT VİDEOSU - İNTERAKTİV STUDİYA -->
       <section id="video-izah" class="section section-alt">
-        <div class="container" style="max-width: 960px;">
-          <div style="text-align: center; max-width: 640px; margin: 0 auto 36px;">
-            <p class="kicker">Video Təlimat</p>
-            <h2 class="section-title">İşi tam anlamayanlar üçün ətraflı video izah</h2>
-            <p class="section-desc" style="margin: 12px auto 0;">
-              Sifarişin qəbul edilməsi, restorandan təhvil alınması və müştəriyə çatdırılması prosesini videoda addım-addım izləyin.
-            </p>
-          </div>
+        <div class="container" style="max-width: 1160px;">
+          <div id="video-studio-shell" class="studio-shell">
+            <!-- STUDIO TOP HEADER -->
+            <div class="studio-header-bar">
+              <div class="studio-brand-row">
+                <div class="studio-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                    <line x1="7" y1="2" x2="7" y2="22"/>
+                    <line x1="17" y1="2" x2="17" y2="22"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <line x1="2" y1="7" x2="7" y2="7"/>
+                    <line x1="2" y1="17" x2="7" y2="17"/>
+                    <line x1="17" y1="17" x2="22" y2="17"/>
+                    <line x1="17" y1="7" x2="22" y2="7"/>
+                  </svg>
+                </div>
+                <div>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                    <h2 class="studio-title-main">FLASHLY FLEET</h2>
+                    <span class="studio-badges-inline">
+                      <span class="studio-badge-new">YENİ</span>
+                      <span class="studio-format-pill">9:16 ŞAQULİ FORMAT</span>
+                    </span>
+                  </div>
+                  <div class="studio-title-sub">Reklam Videosu Studiyası</div>
+                  <p class="studio-lead-desc">
+                    Qeydiyyat prosesini 6 səhnəlik peşəkar reklam videosu ilə təqdim et. Hər bir səhnə üçün səsli izahları dinləyə bilərsiniz.
+                  </p>
+                </div>
+              </div>
 
-          <div id="video-container" class="video-shell">
-            <img
-              src="src/assets/images/courier_scooter_wolt_1796324483423.jpg"
-              alt="Wolt kuryer işi haqqında ətraflı video izah"
-              referrerpolicy="no-referrer"
-            />
-            <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,31,51,0.88), rgba(10,31,51,0.32)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;">
-              <button type="button" id="play-youtube-btn" class="play-circle-btn" aria-label="Videonu oynat">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 4px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <div class="studio-header-actions">
+                <button type="button" id="studio-copy-script-top" class="studio-btn-ghost">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Tam Ssenarini Kopyala</span>
+                </button>
+                <button type="button" id="studio-theme-toggle-btn" class="studio-btn-ghost">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  <span>Qaranlıq rejimə keç</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="interactive-player-grid">
+              <!-- LEFT: CLEAN PHONE MOCKUP + PROGRESS BAR + JUMP PILLS + ACTION BUTTONS -->
+              <div class="phone-mockup-col">
+                <div class="studio-col-head">
+                  <span>İNTERAKTİV PLEYER</span>
+                  <span style="font-family: var(--font-mono);">60 Saniyə · az-AZ</span>
+                </div>
+
+                <div class="phone-frame">
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div class="phone-screen">
+                    <video
+                      id="interactive-guide-video"
+                      src="assets/interactive_guide_az.mp4"
+                      controls
+                      playsinline
+                      webkit-playsinline="true"
+                      x-webkit-airplay="allow"
+                      preload="metadata"
+                      poster="assets/interactive_guide_poster.jpg"
+                    >
+                      <source src="assets/interactive_guide_az.mp4" type="video/mp4" />
+                      Brauzeriniz video oynatmanı dəstəkləmir.
+                    </video>
+                    <button
+                      type="button"
+                      id="interactive-unmute-pill"
+                      class="video-unmute-pill"
+                      aria-label="Videonun səsini aç"
+                    >
+                      <span>🔊 Səsi Aç</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="interactive-video-play-overlay"
+                      class="phone-play-overlay"
+                      aria-label="Videonu oynat"
+                    >
+                      <span class="phone-play-circle" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                      </span>
+                      <span class="phone-play-label">Videonu İzlə</span>
+                    </button>
+                    <div id="interactive-video-fallback" class="video-fallback-box">
+                      <img src="assets/interactive_guide_poster.jpg" alt="Wolt kuryer" />
+                      <div class="video-fallback-msg">Video açılmadısa, Qeydiyyatdan Keç düyməsini basın</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PROGRESS BAR, TIME & QUICK SCENE JUMP PILLS -->
+                <div class="studio-phone-controls">
+                  <div class="studio-progress-row">
+                    <button type="button" id="studio-play-toggle-btn" class="studio-play-mini" aria-label="Videonu oynat və ya dayandır">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                    </button>
+                    <div id="studio-progress-track" class="studio-progress-track" role="slider" aria-label="Video irəliləyişi" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" tabindex="0">
+                      <div id="studio-progress-fill" class="studio-progress-fill"></div>
+                    </div>
+                    <span id="studio-time-display" class="studio-time-text">0s / 60s</span>
+                  </div>
+
+                  <div class="studio-scene-pills">
+                    <button type="button" class="studio-jump-pill js-play-scene is-active" data-scene-idx="0">1-ci<span>0s</span></button>
+                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="1">2-ci<span>7s</span></button>
+                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="2">3-cü<span>16s</span></button>
+                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="3">4-cü<span>26s</span></button>
+                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="4">5-ci<span>36s</span></button>
+                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="5">6-cı<span>46s</span></button>
+                  </div>
+                </div>
+
+                <div class="player-action-stack">
+                  <button type="button" class="btn-gold js-open-reg" style="width: 100%; min-height: 50px; font-size: 14.5px;">
+                    <span>Kuryer Qeydiyyatına Keç</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <div class="player-wa-row">
+                    <a
+                      href="https://wa.me/994998007565"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-wa-green"
+                      style="min-height: 44px; font-size: 13.5px; padding: 8px 10px;"
+                    >
+                      <span>WhatsApp 1</span>
+                    </a>
+                    <a
+                      href="https://wa.me/994604466404"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-wa-green"
+                      style="min-height: 44px; font-size: 13.5px; padding: 8px 10px;"
+                    >
+                      <span>WhatsApp 2</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: STUDIO TABS + 6 SCENES LIST -->
+              <div>
+                <div class="studio-tabs-row" role="tablist" aria-label="Studiyanın bölmələri">
+                  <button type="button" class="studio-tab-btn is-active" data-studio-tab="scenes" role="tab" aria-selected="true">
+                    <span>6 Səhnə &amp; Ssenari</span>
+                  </button>
+                  <button type="button" class="studio-tab-btn" data-studio-tab="voice" role="tab" aria-selected="false">
+                    <span>Səs &amp; Diktor (az-AZ)</span>
+                  </button>
+                  <button type="button" class="studio-tab-btn" data-studio-tab="terms" role="tab" aria-selected="false">
+                    <span>Rəsmi Şərtlər</span>
+                  </button>
+                </div>
+
+                <div id="studio-panel-scenes">
+                  <div id="interactive-scenes-list" class="scenes-list">
+                    <!-- Scene 1 -->
+                    <article class="scene-card is-active" data-scene-idx="0">
+                      <div class="scene-head">
+                        <div class="scene-title-wrap">
+                          <span class="scene-num-badge">01</span>
+                          <div>
+                            <h3 class="scene-title">1. Giriş və Kuryer Çağırışı</h3>
+                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">0s - 7s (7 saniyə)</span>
+                          </div>
+                        </div>
+                        <div class="scene-actions-group">
+                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
+                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="0">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span>Dinlə</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="scene-voice-box">
+                        <span class="scene-voice-label">Danışıq Mətni:</span>
+                        "Salam! Kuryer kimi işləmək istəyirsiniz? FLASHLY komandasına qoşul və qeydiyyata başla."
+                      </div>
+                      <div class="scene-meta-grid">
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Ekran yazısı:</span><br>
+                          Wolt kuryeri ol! / FLASHLY ilə qeydiyyata başla! / Bakı - Sürətli Qeydiyyat
+                        </div>
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Kamera qeydi:</span><br>
+                          Bakı küçəsində Alov Qüllələri fonunda mavi "Wolt" çantalı skuterli kuryer planı.
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- Scene 2 -->
+                    <article class="scene-card" data-scene-idx="1">
+                      <div class="scene-head">
+                        <div class="scene-title-wrap">
+                          <span class="scene-num-badge">02</span>
+                          <div>
+                            <h3 class="scene-title">2. İlkin Sənədlər və Təqdimat</h3>
+                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">7s - 16s (9 saniyə)</span>
+                          </div>
+                        </div>
+                        <div class="scene-actions-group">
+                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
+                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="1">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span>Dinlə</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="scene-voice-box">
+                        <span class="scene-voice-label">Danışıq Mətni:</span>
+                        "İlk olaraq şəxsiyyət vəsiqənizin ön və arxa tərəfinin şəklini, vəsiqə ilə birlikdə selfi və qısa video təqdimatınızı hazırlayın."
+                      </div>
+                      <div class="scene-meta-grid">
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Ekran yazısı:</span><br>
+                          Şəxsiyyət vəsiqəsi (ön və arxa) / Şəxsiyyət vəsiqəsi ilə selfi / 30-50 saniyəlik video təqdimat
+                        </div>
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Kamera qeydi:</span><br>
+                          Skuterin yanında telefonda sənəd hazırlayan mavi "Wolt" çantalı kuryer kadrı.
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- Scene 3 -->
+                    <article class="scene-card" data-scene-idx="2">
+                      <div class="scene-head">
+                        <div class="scene-title-wrap">
+                          <span class="scene-num-badge">03</span>
+                          <div>
+                            <h3 class="scene-title">3. Qeydiyyat və Sənədlər</h3>
+                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">16s - 26s (10 saniyə)</span>
+                          </div>
+                        </div>
+                        <div class="scene-actions-group">
+                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
+                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span>Dinlə</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="scene-voice-box">
+                        <span class="scene-voice-label">Danışıq Mətni:</span>
+                        "Qeydiyyat formunu doldurun, sənədlərinizi yükləyin. Qeydiyyat haqqı 10 AZN-dir, öncədən ödəniş yoxdur, qazancınızdan tutulacaq."
+                      </div>
+                      <div class="scene-meta-grid">
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Ekran yazısı:</span><br>
+                          Qeydiyyat Formu / 10 AZN qazancdan tutulur / Öncədən ödəniş yoxdur
+                        </div>
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Kamera qeydi:</span><br>
+                          Mavi "Wolt" çantalı gülərüz kuryerin müştəriyə bağlama təhvil verməsi.
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- Scene 4 -->
+                    <article class="scene-card" data-scene-idx="3">
+                      <div class="scene-head">
+                        <div class="scene-title-wrap">
+                          <span class="scene-num-badge">04</span>
+                          <div>
+                            <h3 class="scene-title">4. Qazanc və Ödəniş</h3>
+                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">26s - 36s (10 saniyə)</span>
+                          </div>
+                        </div>
+                        <div class="scene-actions-group">
+                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
+                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="3">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span>Dinlə</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="scene-voice-box">
+                        <span class="scene-voice-label">Danışıq Mətni:</span>
+                        "Qazancınız gündəlik hesablanır. Depozit 40 AZN-dir, qazancınızdan işləyib bağlanılır. Dostunu dəvət et, hər dəvətə 5 AZN qazan."
+                      </div>
+                      <div class="scene-meta-grid">
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Ekran yazısı:</span><br>
+                          Gündəlik Qazanc / Depozit 40 AZN / Referal 5 AZN
+                        </div>
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Kamera qeydi:</span><br>
+                          Rəsmi mavi "Wolt" termal çantası və gündəlik qazanc göstəricisi yaxın planı.
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- Scene 5 -->
+                    <article class="scene-card" data-scene-idx="4">
+                      <div class="scene-head">
+                        <div class="scene-title-wrap">
+                          <span class="scene-num-badge">05</span>
+                          <div>
+                            <h3 class="scene-title">5. İcarə və Nəqliyyat</h3>
+                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">36s - 46s (10 saniyə)</span>
+                          </div>
+                        </div>
+                        <div class="scene-actions-group">
+                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
+                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="4">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span>Dinlə</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="scene-voice-box">
+                        <span class="scene-voice-label">Danışıq Mətni:</span>
+                        "Nəqliyyatınız yoxdursa, bizdən skuter və ya velosiped icarəyə götürə bilərsiniz. İcarə üçün qeydiyyatdan sonra icarəçi ilə əlaqə saxlayın."
+                      </div>
+                      <div class="scene-meta-grid">
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Ekran yazısı:</span><br>
+                          Skuter 10 AZN / Velosiped 4 AZN / İcarə qeydiyyatdan sonra
+                        </div>
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Kamera qeydi:</span><br>
+                          Bakı prospektində mavi "Wolt" çantası ilə velosiped sürən kuryer planı.
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- Scene 6 -->
+                    <article class="scene-card" data-scene-idx="5">
+                      <div class="scene-head">
+                        <div class="scene-title-wrap">
+                          <span class="scene-num-badge">06</span>
+                          <div>
+                            <h3 class="scene-title">6. Başlanğıc və Dəstək</h3>
+                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">46s - 60s (14 saniyə)</span>
+                          </div>
+                        </div>
+                        <div class="scene-actions-group">
+                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
+                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            <span>Dinlə</span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="scene-voice-box">
+                        <span class="scene-voice-label">Danışıq Mətni:</span>
+                        "Sənədlərinizlə qeydiyyatdan keçin, sabah işə başlayın. Hər sualınızda bizə WhatsApp-la yazın, həmişə dəstək olacağıq."
+                      </div>
+                      <div class="scene-meta-grid">
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Ekran yazısı:</span><br>
+                          Sabah İşə Başla / WhatsApp Dəstək / FLASHLY
+                        </div>
+                        <div class="scene-meta-box scene-meta-item">
+                          <span class="scene-meta-label">Kamera qeydi:</span><br>
+                          Günəşli Bakı prospektində yola çıxan mavi "Wolt" çantalı moto kuryer finalı.
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <!-- STUDIO VOICE TAB PANEL -->
+                <div id="studio-panel-voice" class="studio-tab-panel">
+                  <h3 style="font-size: 17px; font-weight: 800; color: inherit;">Azərbaycan Dilində Canlı Səsləndirmə (az-AZ)</h3>
+                  <p style="margin-top: 8px; font-size: 14px; line-height: 1.6; opacity: 0.9;">
+                    Video ssenarisi 28–32 yaşlı sakit, özünəinamlı kişi diktor səsi ilə, təbii nəfəs fasilələri və aydın tələffüzlə səsləndirilmişdir. İstənilən səhnənin "Dinlə" düyməsini sıxaraq həmin bölməni dərhal dinləyə bilərsiniz.
+                  </p>
+                </div>
+
+                <!-- STUDIO TERMS TAB PANEL -->
+                <div id="studio-panel-terms" class="studio-tab-panel">
+                  <h3 style="font-size: 17px; font-weight: 800; color: inherit;">Rəsmi Qeydiyyat Şərtləri</h3>
+                  <ul style="margin-top: 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600;">
+                    <li>Qeydiyyat haqqı: 10 AZN (öncədən ödəniş yoxdur, qazancdan tutulur)</li>
+                    <li>Depozit: -40 AZN qazancınızdan işləyib bağlanılır</li>
+                    <li>Referal bonusu: Hər dəvətə 5 AZN (dəvət olunan -40 AZN depoziti bağladıqdan sonra)</li>
+                    <li>İcarə: Skuter 10 AZN / gün, Velosiped 4 AZN / gün (qeydiyyatdan sonra təqdim olunur)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- STUDIO BOTTOM BAR: FULL SCRIPT COPY + USEFUL LINKS -->
+            <div class="studio-bottom-bar">
+              <button type="button" id="studio-copy-script-bottom" class="studio-btn-ghost">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Tam Ssenarini Kopyala</span>
               </button>
-              <span style="color: #E2EEF2; font-weight: 700; font-size: 16px;">Videonu İzlə</span>
+
+              <div class="studio-useful-links">
+                <span style="font-size: 13px; font-weight: 800; color: #007E9C; margin-right: 4px;">Faydalı keçidlər:</span>
+                <button type="button" class="studio-btn-ghost js-open-reg">Qeydiyyat Formu</button>
+                <button type="button" id="studio-live-support-btn" class="studio-btn-ghost">Canlı Dəstək</button>
+                <button type="button" class="btn-wa-green js-open-wa-chooser" style="padding: 9px 14px; min-height: auto; font-size: 13px; border-radius: 12px;">WhatsApp</button>
+              </div>
             </div>
           </div>
         </div>
@@ -4123,45 +5558,44 @@
 
       <!-- 11. KURYERLƏRİMİZ NƏ DEYİR? -->
       <section id="reyler" class="section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 36px;">
+        <div class="container" style="max-width: 880px;">
+          <div style="text-align: center; margin-bottom: 32px;">
             <p class="kicker">Real Təcrübələr</p>
             <h2 class="section-title">Kuryerlərimiz Nə Deyir?</h2>
           </div>
 
-          <div class="grid-3">
-            <div class="white-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="grid-2">
+            <article class="testimonial-card">
               <div>
-                <div style="color: #0099BB; font-size: 15px; font-weight: 700; margin-bottom: 12px;">★★★★★ <span class="font-mono" style="font-size: 12px; color: #007E9C;">5/5</span></div>
-                <p style="color: var(--text-muted);">"Universitetdən sonra boş vaxtlarımda iş axtarırdım. FLASHLY ilə bir günə qeydiyyatdan keçdim, indi hər sifarişdən 80% pay alıram."</p>
+                <div style="color: #0099BB; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px;" aria-label="5 ulduz">★★★★★</div>
+                <p style="font-size: 15.5px; color: #0A1F33; font-weight: 500; line-height: 1.6;">
+                  "2 aydır işləyirəm, qazancım vaxtında gəlir."
+                </p>
               </div>
-              <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-cyan);">
-                <div style="font-weight: 700;">Elvin Məmmədov</div>
-                <div style="font-size: 12px; color: var(--brand-cyan-deep); font-weight: 700;">Moto Kuryer · Bakı</div>
+              <div style="display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(0, 153, 187, 0.14);">
+                <div class="testimonial-avatar" aria-hidden="true">Ə</div>
+                <div>
+                  <div style="font-size: 15px; font-weight: 800; color: #0A1F33;">Əli</div>
+                  <div style="font-size: 12.5px; font-weight: 700; color: #007E9C;">Wolt Kuryeri · Bakı</div>
+                </div>
               </div>
-            </div>
+            </article>
 
-            <div class="white-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <article class="testimonial-card">
               <div>
-                <div style="color: #0099BB; font-size: 15px; font-weight: 700; margin-bottom: 12px;">★★★★★ <span class="font-mono" style="font-size: 12px; color: #007E9C;">5/5</span></div>
-                <p style="color: var(--text-muted);">"Heç bir nəqliyyatım yox idi, piyada kuryer kimi başladım. Qeydiyyat komandası video təqdimatdan tutmuş M10 nömrəsinə qədər hər addımda kömək etdi."</p>
+                <div style="color: #0099BB; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px;" aria-label="5 ulduz">★★★★★</div>
+                <p style="font-size: 15.5px; color: #0A1F33; font-weight: 500; line-height: 1.6;">
+                  "Qeydiyyat 10 dəqiqə çəkdi, sabah işə başladım."
+                </p>
               </div>
-              <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-cyan);">
-                <div style="font-weight: 700;">Aysel Həsənova</div>
-                <div style="font-size: 12px; color: var(--brand-cyan-deep); font-weight: 700;">Piyada Kuryer · Bakı</div>
+              <div style="display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(0, 153, 187, 0.14);">
+                <div class="testimonial-avatar" aria-hidden="true">V</div>
+                <div>
+                  <div style="font-size: 15px; font-weight: 800; color: #0A1F33;">Vəli</div>
+                  <div style="font-size: 12.5px; font-weight: 700; color: #007E9C;">Wolt Kuryeri · Bakı</div>
+                </div>
               </div>
-            </div>
-
-            <div class="white-card" style="display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <div style="color: #0099BB; font-size: 15px; font-weight: 700; margin-bottom: 12px;">★★★★★ <span class="font-mono" style="font-size: 12px; color: #007E9C;">5/5</span></div>
-                <p style="color: var(--text-muted);">"Əvvəllər hesabımla bağlı çətinliyim vardı, WhatsApp-dan yazdım və dərhal həll etdilər. Qrafik tam sərbəstdir, nə vaxt istəsəm çıxıram."</p>
-              </div>
-              <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-cyan);">
-                <div style="font-weight: 700;">Tural Əliyev</div>
-                <div style="font-size: 12px; color: var(--brand-cyan-deep); font-weight: 700;">Velosiped Kuryer · Bakı</div>
-              </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
@@ -4595,27 +6029,77 @@
 
     <!-- FOOTER -->
     <footer class="site-footer">
-      <div class="container" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <div class="logo-coin" style="width: 54px; height: 54px;">
-            <img src="assets/aistudio/flashly_logo_icon.png" alt="FLASHLY loqosu" />
-          </div>
+      <div class="container" style="position: relative; z-index: 2;">
+        <div class="footer-grid-3">
+          <!-- COLUMN 1: BÖLMƏLƏR -->
           <div>
-            <div style="font-size: 22px; font-weight: 900; letter-spacing: 0.06em; color: #FFFFFF;">FLASHLY</div>
-            <div style="font-size: 12px; font-weight: 700; color: #56C2DA;">Wolt Kuryer Qeydiyyatı | Bakı</div>
+            <h3 class="footer-col-title">Bölmələr</h3>
+            <div class="footer-link-list">
+              <a href="#top" class="footer-link-item">Ana səhifə</a>
+              <a href="#niye-inanmalisiniz" class="footer-link-item">Niyə Biz?</a>
+              <a href="#icare" class="footer-link-item">İcarə Nəqliyyat</a>
+              <button type="button" class="footer-link-item js-open-reg">Qeydiyyat</button>
+              <button type="button" id="footer-training-btn" class="footer-link-item">Kuryer Təlimatı (8 Mövzu)</button>
+              <button type="button" id="footer-status-btn" class="footer-link-item">Müraciət statusunu yoxla</button>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: ƏLAQƏ -->
+          <div>
+            <h3 class="footer-col-title">Əlaqə</h3>
+            <div class="footer-link-list">
+              <div class="footer-contact-row">
+                <span>+994 99 800 75 65</span>
+                <a
+                  href="https://wa.me/994998007565"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-wa-btn"
+                >WhatsApp</a>
+              </div>
+              <div class="footer-contact-row">
+                <span>+994 60 446 64 04</span>
+                <a
+                  href="https://wa.me/994604466404"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-wa-btn"
+                >WhatsApp</a>
+              </div>
+              <div class="footer-meta-text">
+                <strong>E-poçt:</strong>
+                <a href="mailto:flashfleet6@gmail.com" class="footer-link-item" style="display: inline; font-size: 13.5px;">flashfleet6@gmail.com</a>
+              </div>
+              <div class="footer-meta-text">
+                <strong>Ünvan:</strong> Bakı, Məmməd Araz küçəsi 25A, 2-ci mərtəbə, 7-ci ofis
+              </div>
+              <div class="footer-meta-text">
+                <strong>İş saatı:</strong> Bazar ertəsi - Cümə 10:00-18:00
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 3: MƏXFİLİK -->
+          <div>
+            <h3 class="footer-col-title">Məxfilik</h3>
+            <div class="footer-link-list">
+              <button type="button" id="footer-privacy-btn" class="footer-link-item">Məxfilik Siyasəti</button>
+              <button type="button" class="footer-link-item js-open-wa-chooser">Dəstək</button>
+              <button type="button" id="footer-admin-entry-btn" class="footer-link-item">İnzibatçı Girişi</button>
+            </div>
           </div>
         </div>
 
-        <p style="font-size: 14px; color: #CBD5E1;">
-          © 2026 FLASHLY - Wolt Qeydiyyatı | Bakı. Bütün hüquqlar qorunur.
-        </p>
-      </div>
-      <div class="container" style="position: relative; z-index: 2; margin-top: 22px; text-align: center;">
-        <a
-          href="#admin"
-          id="footer-admin-link"
-          style="font-size: 11px; font-weight: 400; color: #94A3B8; text-decoration: none; cursor: pointer;"
-        >Admin</a>
+        <div class="footer-bottom-bar">
+          <p style="font-size: 13.5px; font-weight: 700; color: #334155;">
+            © 2026 FLASHLY · Rəsmi Wolt Kuryer Qeydiyyatı | Bakı
+          </p>
+          <a
+            href="#admin"
+            id="footer-admin-link"
+            style="font-size: 11px; font-weight: 400; color: #94A3B8; text-decoration: none; cursor: pointer;"
+          >Admin</a>
+        </div>
       </div>
     </footer>
 
@@ -4816,6 +6300,29 @@
 
           <!-- IN-SITE 5-SECTION REGISTRATION FORM -->
           <form id="in-site-reg-form" novalidate>
+            <!-- BEFORE REGISTRATION: WHATSAPP INFO GROUP JOIN REQUEST -->
+            <div id="reg-wa-group-join-box" class="wa-group-join-card" style="margin-bottom: 16px;">
+              <h3 class="wa-group-join-title">Məlumat Qrupumuza Qoşulun</h3>
+              <p class="wa-group-join-text">
+                Qeydiyyatdan əvvəl Məlumat Qrupumuza qoşulmaq üçün sorğu göndərin. Qrupda ancaq inzibatçılar yaza bilir, siz ancaq oxuyursunuz. Sualınız olsa, qrupa yox, adminə şəxsən WhatsApp-da yazın. Qrupda iş xəbərləri, qazanc məlumatları, icarə məlumatları, yeni qaydalar, dəstək paylaşılır.
+              </p>
+              <div style="margin-top: 12px;">
+                <a
+                  id="reg-wa-group-join-btn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-wa-green"
+                  style="width: 100%; min-height: 46px; font-size: 14px;"
+                >
+                  Qrupa Qoşulmaq Üçün Sorğu Göndər
+                </a>
+              </div>
+              <p class="wa-group-join-note">
+                Sorğunu göndərin, qeydiyyatınız tamamlandıqdan sonra inzibatçı sizi qrupa əlavə edəcək. Qeydiyyatdan keçməyən sorğular təsdiqlənmir.
+              </p>
+            </div>
+
             <!-- SECTION 1: ŞƏXSİ MƏLUMAT -->
             <div class="reg-sec-card">
               <div class="reg-sec-heading">1. ŞƏXSİ MƏLUMAT</div>
@@ -5282,6 +6789,26 @@
             <p style="margin-top: 8px; font-size: 12.5px; color: #007E9C; font-weight: 700; line-height: 1.4;">
               İcarəçiyə yazanda Adınızı və Wolt ID-nizi deyin.
             </p>
+          </div>
+
+          <!-- AFTER REGISTRATION SUCCESS: WHATSAPP GROUP REMINDER -->
+          <div id="reg-success-group-reminder" class="wa-group-join-card" style="margin-top: 12px;">
+            <h3 class="wa-group-join-title">Qrupa Sorğunuzu Göndərdinizmi?</h3>
+            <p class="wa-group-join-text">
+              Əgər hələ göndərməmisinizsə, indi göndərin. Qeydiyyatınız təsdiqləndikdən sonra inzibatçı sizi qrupa əlavə edəcək.
+            </p>
+            <div style="margin-top: 12px;">
+              <a
+                id="reg-success-group-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-wa-green"
+                style="width: 100%; min-height: 44px; font-size: 14px;"
+              >
+                Sorğu Göndər
+              </a>
+            </div>
           </div>
 
           <!-- Action buttons -->
@@ -5903,18 +7430,44 @@
           </button>
         </div>
 
-        <div style="border-radius: 14px; overflow: hidden; border: 1.5px solid var(--border-cyan-strong); background: #0A1F33;">
+        <div style="position: relative; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--border-cyan-strong); background: #0A1F33;">
           <video
             id="job-info-video-player"
+            src="assets/job_info_az.mp4"
             controls
             playsinline
+            webkit-playsinline="true"
+            x-webkit-airplay="allow"
             preload="metadata"
-            poster="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
-            style="width: 100%; aspect-ratio: 16 / 9; display: block; background: #0A1F33;"
+            poster="assets/courier-poster.jpg"
+            style="width: 100%; min-height: 190px; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #0A1F33;"
           >
             <source src="assets/job_info_az.mp4" type="video/mp4" />
             Brauzeriniz video oynatmanı dəstəkləmir.
           </video>
+          <button
+            type="button"
+            id="job-info-unmute-pill"
+            class="video-unmute-pill"
+            aria-label="Videonun səsini aç"
+          >
+            <span>🔊 Səsi Aç</span>
+          </button>
+          <button
+            type="button"
+            id="job-info-play-overlay"
+            class="phone-play-overlay"
+            aria-label="Videonu oynat"
+          >
+            <span class="phone-play-circle" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </span>
+            <span class="phone-play-label">Videonu İzlə</span>
+          </button>
+          <div id="job-info-video-fallback" class="video-fallback-box">
+            <img src="assets/courier-poster.jpg" alt="Bakıda mavi Wolt çantalı kuryer" />
+            <div class="video-fallback-msg">Video açılmadısa, Qeydiyyatdan Keç düyməsini basın</div>
+          </div>
         </div>
 
         <div style="margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #F2F4F5; border: 1px solid var(--border-cyan); font-size: 13px; color: #334155; font-weight: 600; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
@@ -5941,6 +7494,85 @@
             Bəli
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- CENTERED KURYER TƏLİMATI (8 MÖVZU) MODAL -->
+    <div id="training-topics-modal" class="modal-backdrop" style="z-index: 84;" role="dialog" aria-modal="true" aria-labelledby="training-topics-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px; max-width: 560px; max-height: 88vh; overflow-y: auto;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="training-topics-title" style="font-size: 20px; font-weight: 800; color: #0A1F33; line-height: 1.25;">
+            Kuryer Təlimatı (8 Mövzu)
+          </h2>
+          <button type="button" id="training-topics-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+        <div class="info-checklist" style="margin-top: 16px;">
+          <div class="info-check-row"><span class="info-check-icon">1</span><span><strong>Rəsmi Qeydiyyat:</strong> Şəxsiyyət vəsiqəsi, selfi və 20-50 saniyəlik video təqdimat.</span></div>
+          <div class="info-check-row"><span class="info-check-icon">2</span><span><strong>Qeydiyyat Haqqı və Depozit:</strong> Qeydiyyat haqqı 10 AZN qazancdan tutulur, depozit -40 AZN işləyib bağlanılır.</span></div>
+          <div class="info-check-row"><span class="info-check-icon">3</span><span><strong>Wolt Partner Tətbiqi:</strong> Hesab aktiv olduqdan sonra tətbiqə giriş və onlayn rejim.</span></div>
+          <div class="info-check-row"><span class="info-check-icon">4</span><span><strong>Termal Çanta Qaydaları:</strong> Rəsmi mavi Wolt termal çantasından düzgün istifadə.</span></div>
+          <div class="info-check-row"><span class="info-check-icon">5</span><span><strong>Sifariş Qəbulu və Təhvil:</strong> Restorandan vaxtında götürmə və müştəriyə nəzakətli təhvil.</span></div>
+          <div class="info-check-row"><span class="info-check-icon">6</span><span><strong>Gündəlik Qazanc Sistemi:</strong> Tamamlanan çatdırılmalara görə gündəlik hesablama.</span></div>
+          <div class="info-check-row"><span class="info-check-icon">7</span><span><strong>Referal Bonusu:</strong> Dostunu dəvət et, o -40 AZN depoziti bağladıqdan sonra 5 AZN qazan.</span></div>
+          <div class="info-check-row"><span class="info-check-icon">8</span><span><strong>Canlı Dəstək:</strong> İş saatlarında WhatsApp vasitəsilə operativ yardım.</span></div>
+        </div>
+        <button type="button" id="training-topics-reg-btn" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px; margin-top: 18px;">
+          Qeydiyyata Keç
+        </button>
+      </div>
+    </div>
+
+    <!-- CENTERED MÜRACİƏT STATUSUNU YOXLA MODAL -->
+    <div id="status-check-modal" class="modal-backdrop" style="z-index: 84;" role="dialog" aria-modal="true" aria-labelledby="status-check-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px; max-width: 460px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="status-check-title" style="font-size: 20px; font-weight: 800; color: #0A1F33; line-height: 1.25;">
+            Müraciət Statusunu Yoxla
+          </h2>
+          <button type="button" id="status-check-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+        <form id="status-check-form" novalidate style="margin-top: 16px;">
+          <label for="status-check-wolt-id" class="reg-label">Wolt ID (Yalnız rəqəmlər)</label>
+          <input
+            id="status-check-wolt-id"
+            type="number"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            class="reg-input"
+            placeholder="Məs: 847392"
+            required
+          />
+          <button type="submit" class="btn-gold" style="width: 100%; min-height: 46px; font-size: 14.5px; margin-top: 12px;">
+            Statusu Yoxla
+          </button>
+        </form>
+        <div id="status-check-result" style="display: none; margin-top: 14px; padding: 13px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700; line-height: 1.5;"></div>
+      </div>
+    </div>
+
+    <!-- CENTERED MƏXFİLİK SİYASƏTİ MODAL -->
+    <div id="privacy-policy-modal" class="modal-backdrop" style="z-index: 84;" role="dialog" aria-modal="true" aria-labelledby="privacy-policy-title">
+      <div class="modal-card modal-card-welcome" style="padding: 24px 22px; max-width: 520px; max-height: 85vh; overflow-y: auto;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <h2 id="privacy-policy-title" style="font-size: 20px; font-weight: 800; color: #0A1F33;">
+            Məxfilik Siyasəti
+          </h2>
+          <button type="button" id="privacy-policy-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #334155; line-height: 1.6; font-weight: 600;">
+          <p>FLASHLY tərəfindən toplanan məlumatlar (ad, telefon nömrəsi, Wolt ID, şəxsiyyət vəsiqəsi və video təqdimat) yalnız Wolt kuryer qeydiyyatı və rəsmi hesab aktivləşdirilməsi məqsədilə istifadə olunur.</p>
+          <p>Təqdim etdiyiniz sənədlər və şəxsi məlumatlar üçüncü şəxslərə satılmır, reklam məqsədilə paylaşılmır və təhlükəsiz şəkildə emal olunur.</p>
+          <p>İcarə xidməti ilə bağlı əlaqə nömrəsi yalnız qeydiyyat forması təsdiqləndikdən sonra təqdim edilir. Sualınız olduqda rəsmi WhatsApp dəstək xəttimizlə əlaqə saxlaya bilərsiniz.</p>
+        </div>
+        <button type="button" id="privacy-policy-ok-btn" class="btn-gold" style="width: 100%; min-height: 46px; font-size: 14.5px; margin-top: 18px;">
+          Bağla
+        </button>
       </div>
     </div>
 
@@ -6103,14 +7735,285 @@
         if (dailyInput) dailyInput.addEventListener('input', updateCalculator);
         updateCalculator();
 
-        // 7. YOUTUBE VIDEO PLAYER
-        var playYoutubeBtn = document.getElementById('play-youtube-btn');
-        var videoContainer = document.getElementById('video-container');
-        if (playYoutubeBtn && videoContainer) {
-          playYoutubeBtn.addEventListener('click', function () {
-            videoContainer.innerHTML =
-              '<iframe src="https://www.youtube.com/embed/Q3ZB9hiLd6g?autoplay=1&rel=0&hl=az" title="İşi tam anlamayanlar üçün ətraflı video izah" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        // 7. INTERACTIVE VIDEO EXPLANATION PLAYER (6 SCENES)
+        var interactiveGuideVideo = document.getElementById('interactive-guide-video');
+        var interactivePlayOverlay = document.getElementById('interactive-video-play-overlay');
+        var sceneCards = document.querySelectorAll('#interactive-scenes-list .scene-card');
+        var scenePlayBtns = document.querySelectorAll('.js-play-scene');
+        var sceneListenBtns = document.querySelectorAll('.scene-listen-btn');
+        var playedScenes = [false, false, false, false, false, false];
+        var INTERACTIVE_SCENE_RANGES = [
+          { start: 0, end: 7 },
+          { start: 7, end: 16 },
+          { start: 16, end: 26 },
+          { start: 26, end: 36 },
+          { start: 36, end: 46 },
+          { start: 46, end: 60 },
+        ];
+
+        function markSceneListened(idx) {
+          if (idx < 0 || idx >= playedScenes.length) return;
+          playedScenes[idx] = true;
+          var card = sceneCards[idx];
+          if (card) {
+            var badge = card.querySelector('.scene-listened-badge');
+            if (badge) badge.style.display = 'inline-flex';
+          }
+        }
+
+        function highlightInteractiveScene(idx, markAsListened) {
+          if (markAsListened) {
+            markSceneListened(idx);
+          }
+          sceneCards.forEach(function (card, i) {
+            card.classList.toggle('is-active', i === idx);
           });
+          sceneListenBtns.forEach(function (btn, i) {
+            var spanEl = btn.querySelector('span');
+            if (spanEl) {
+              spanEl.textContent =
+                i === idx && interactiveGuideVideo && !interactiveGuideVideo.paused
+                  ? 'Oynadılır'
+                  : 'Dinlə';
+            }
+          });
+        }
+
+        var interactiveUnmutePill = document.getElementById('interactive-unmute-pill');
+        var pendingInteractiveSeek = null;
+
+        function applyPendingInteractiveSeek() {
+          if (!interactiveGuideVideo || pendingInteractiveSeek === null) return;
+          if (interactiveGuideVideo.readyState >= 1) {
+            try {
+              interactiveGuideVideo.currentTime = pendingInteractiveSeek;
+              pendingInteractiveSeek = null;
+            } catch (e) {}
+          }
+        }
+
+        if (interactiveUnmutePill && interactiveGuideVideo) {
+          interactiveUnmutePill.addEventListener('click', function (e) {
+            e.stopPropagation();
+            interactiveGuideVideo.muted = false;
+            interactiveGuideVideo.volume = 1.0;
+            interactiveUnmutePill.classList.remove('is-visible');
+          });
+        }
+
+        function startInteractiveVideoAt(seconds) {
+          if (!interactiveGuideVideo) return;
+          if (interactivePlayOverlay) interactivePlayOverlay.classList.add('is-hidden');
+          try {
+            if (typeof jobInfoVideoPlayer !== 'undefined' && jobInfoVideoPlayer && !jobInfoVideoPlayer.paused) {
+              jobInfoVideoPlayer.pause();
+            }
+            if (typeof seconds === 'number') {
+              pendingInteractiveSeek = seconds;
+            }
+            if (interactiveGuideVideo.readyState === 0) {
+              interactiveGuideVideo.load();
+            } else {
+              applyPendingInteractiveSeek();
+            }
+            interactiveGuideVideo.muted = false;
+            interactiveGuideVideo.volume = 1.0;
+            if (interactiveUnmutePill) interactiveUnmutePill.classList.remove('is-visible');
+            var p = interactiveGuideVideo.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () {
+                try {
+                  interactiveGuideVideo.muted = true;
+                  if (interactiveUnmutePill) interactiveUnmutePill.classList.add('is-visible');
+                  var pm = interactiveGuideVideo.play();
+                  if (pm && typeof pm.catch === 'function') pm.catch(function () {});
+                } catch (e2) {}
+              });
+            }
+          } catch (err) {}
+        }
+
+        if (interactiveGuideVideo) {
+          interactiveGuideVideo.addEventListener('loadedmetadata', applyPendingInteractiveSeek);
+          interactiveGuideVideo.addEventListener('playing', applyPendingInteractiveSeek);
+        }
+
+        if (interactivePlayOverlay) {
+          interactivePlayOverlay.addEventListener('click', function () {
+            startInteractiveVideoAt();
+          });
+        }
+
+        scenePlayBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-scene-idx') || 0);
+            var range = INTERACTIVE_SCENE_RANGES[idx] || INTERACTIVE_SCENE_RANGES[0];
+            startInteractiveVideoAt(range.start);
+            highlightInteractiveScene(idx, true);
+          });
+        });
+
+        if (interactiveGuideVideo) {
+          interactiveGuideVideo.muted = false;
+          var interactiveFallback = document.getElementById('interactive-video-fallback');
+          var studioShellEl = document.getElementById('video-studio-shell');
+          var studioThemeBtn = document.getElementById('studio-theme-toggle-btn');
+          var studioCopyTopBtn = document.getElementById('studio-copy-script-top');
+          var studioCopyBottomBtn = document.getElementById('studio-copy-script-bottom');
+          var studioPlayToggleBtn = document.getElementById('studio-play-toggle-btn');
+          var studioProgressTrack = document.getElementById('studio-progress-track');
+          var studioProgressFill = document.getElementById('studio-progress-fill');
+          var studioTimeDisplay = document.getElementById('studio-time-display');
+          var studioJumpPills = document.querySelectorAll('.studio-jump-pill');
+          var studioTabBtns = document.querySelectorAll('.studio-tab-btn');
+          var studioPanelScenes = document.getElementById('studio-panel-scenes');
+          var studioPanelVoice = document.getElementById('studio-panel-voice');
+          var studioPanelTerms = document.getElementById('studio-panel-terms');
+          var studioLiveSupportBtn = document.getElementById('studio-live-support-btn');
+
+          function showInteractiveFallback() {
+            if (interactivePlayOverlay) interactivePlayOverlay.classList.add('is-hidden');
+            if (interactiveFallback) interactiveFallback.classList.add('is-visible');
+          }
+          interactiveGuideVideo.addEventListener('error', showInteractiveFallback);
+          var interSource = interactiveGuideVideo.querySelector('source');
+          if (interSource) interSource.addEventListener('error', showInteractiveFallback);
+
+          function getSceneIdxForTime(t) {
+            for (var i = 0; i < INTERACTIVE_SCENE_RANGES.length; i++) {
+              if (t >= INTERACTIVE_SCENE_RANGES[i].start && t < INTERACTIVE_SCENE_RANGES[i].end) {
+                return i;
+              }
+            }
+            return t >= INTERACTIVE_SCENE_RANGES[INTERACTIVE_SCENE_RANGES.length - 1].start
+              ? INTERACTIVE_SCENE_RANGES.length - 1
+              : 0;
+          }
+
+          function syncStudioProgressUI() {
+            var cur = Math.min(60, Math.max(0, interactiveGuideVideo.currentTime || 0));
+            var pct = Math.min(100, Math.max(0, (cur / 60) * 100));
+            if (studioProgressFill) studioProgressFill.style.width = pct.toFixed(1) + '%';
+            if (studioProgressTrack) studioProgressTrack.setAttribute('aria-valuenow', String(Math.round(cur)));
+            if (studioTimeDisplay) studioTimeDisplay.textContent = Math.floor(cur) + 's / 60s';
+            var activeIdx = getSceneIdxForTime(cur);
+            studioJumpPills.forEach(function (pill, i) {
+              pill.classList.toggle('is-active', i === activeIdx);
+            });
+          }
+
+          interactiveGuideVideo.addEventListener('timeupdate', function () {
+            var activeIdx = getSceneIdxForTime(interactiveGuideVideo.currentTime || 0);
+            highlightInteractiveScene(activeIdx, !interactiveGuideVideo.paused);
+            syncStudioProgressUI();
+          });
+          interactiveGuideVideo.addEventListener('play', function () {
+            if (interactivePlayOverlay) interactivePlayOverlay.classList.add('is-hidden');
+            if (interactiveFallback) interactiveFallback.classList.remove('is-visible');
+            if (studioPlayToggleBtn) {
+              studioPlayToggleBtn.innerHTML =
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+            }
+            if (typeof jobInfoVideoPlayer !== 'undefined' && jobInfoVideoPlayer && !jobInfoVideoPlayer.paused) {
+              jobInfoVideoPlayer.pause();
+            }
+            highlightInteractiveScene(getSceneIdxForTime(interactiveGuideVideo.currentTime || 0), true);
+            syncStudioProgressUI();
+          });
+          interactiveGuideVideo.addEventListener('pause', function () {
+            if (studioPlayToggleBtn) {
+              studioPlayToggleBtn.innerHTML =
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+            }
+            sceneListenBtns.forEach(function (btn) {
+              var spanEl = btn.querySelector('span');
+              if (spanEl) spanEl.textContent = 'Dinlə';
+            });
+          });
+          interactiveGuideVideo.addEventListener('ended', function () {
+            if (interactivePlayOverlay) {
+              interactivePlayOverlay.classList.remove('is-hidden');
+            }
+            syncStudioProgressUI();
+          });
+
+          if (studioPlayToggleBtn) {
+            studioPlayToggleBtn.addEventListener('click', function () {
+              if (interactiveGuideVideo.paused) {
+                startInteractiveVideoAt();
+              } else {
+                interactiveGuideVideo.pause();
+              }
+            });
+          }
+
+          if (studioProgressTrack) {
+            studioProgressTrack.addEventListener('click', function (e) {
+              var rect = studioProgressTrack.getBoundingClientRect();
+              if (!rect.width) return;
+              var ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+              var seekSec = ratio * 60;
+              startInteractiveVideoAt(seekSec);
+              syncStudioProgressUI();
+            });
+          }
+
+          if (studioThemeBtn && studioShellEl) {
+            studioThemeBtn.addEventListener('click', function () {
+              var isDark = studioShellEl.classList.toggle('is-dark');
+              var sp = studioThemeBtn.querySelector('span');
+              if (sp) sp.textContent = isDark ? 'İşıqlı rejimə keç' : 'Qaranlıq rejimə keç';
+            });
+          }
+
+          studioTabBtns.forEach(function (tabBtn) {
+            tabBtn.addEventListener('click', function () {
+              var target = tabBtn.getAttribute('data-studio-tab');
+              studioTabBtns.forEach(function (b) {
+                var active = b === tabBtn;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+              if (studioPanelScenes) studioPanelScenes.style.display = target === 'scenes' ? 'block' : 'none';
+              if (studioPanelVoice) studioPanelVoice.classList.toggle('is-active', target === 'voice');
+              if (studioPanelTerms) studioPanelTerms.classList.toggle('is-active', target === 'terms');
+            });
+          });
+
+          function buildFullStudioScript() {
+            var lines = [];
+            sceneCards.forEach(function (card) {
+              var tEl = card.querySelector('.scene-title');
+              var vEl = card.querySelector('.scene-voice-box');
+              if (tEl && vEl) {
+                lines.push(tEl.textContent.trim() + ': ' + vEl.textContent.replace('Danışıq Mətni:', '').trim());
+              }
+            });
+            return lines.join('\n\n');
+          }
+
+          [studioCopyTopBtn, studioCopyBottomBtn].forEach(function (copyBtn) {
+            if (!copyBtn) return;
+            copyBtn.addEventListener('click', function () {
+              var sp = copyBtn.querySelector('span');
+              var fullScript = buildFullStudioScript();
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullScript).then(function () {
+                  if (sp) sp.textContent = '✓ Kopyalandı';
+                  window.setTimeout(function () {
+                    if (sp) sp.textContent = 'Tam Ssenarini Kopyala';
+                  }, 2200);
+                }).catch(function () {});
+              }
+            });
+          });
+
+          if (studioLiveSupportBtn) {
+            studioLiveSupportBtn.addEventListener('click', function () {
+              var assistBtn = document.getElementById('open-assistant-btn');
+              if (assistBtn) assistBtn.click();
+            });
+          }
         }
 
         document.querySelectorAll('.js-scroll-video').forEach(function (btn) {
@@ -6123,23 +8026,93 @@
         // JOB INFO VIDEO MODAL ("İŞ HAQQINDA MƏLUMAT VİDEOSU")
         var jobInfoVideoModal = document.getElementById('job-info-video-modal');
         var jobInfoVideoPlayer = document.getElementById('job-info-video-player');
+        var jobInfoPlayOverlay = document.getElementById('job-info-play-overlay');
+        var jobInfoUnmutePill = document.getElementById('job-info-unmute-pill');
+        var jobInfoVideoFallback = document.getElementById('job-info-video-fallback');
         var jobInfoVideoCloseX = document.getElementById('job-info-video-close-x');
         var jobInfoVideoRegBtn = document.getElementById('job-info-video-reg-btn');
 
-        function openJobInfoVideoModal() {
-          if (!jobInfoVideoModal) return;
-          jobInfoVideoModal.classList.add('is-open');
-          if (jobInfoVideoPlayer) {
+        function showJobInfoFallback() {
+          if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.add('is-hidden');
+          if (jobInfoUnmutePill) jobInfoUnmutePill.classList.remove('is-visible');
+          if (jobInfoVideoFallback) jobInfoVideoFallback.classList.add('is-visible');
+        }
+
+        if (jobInfoUnmutePill && jobInfoVideoPlayer) {
+          jobInfoUnmutePill.addEventListener('click', function (e) {
+            e.stopPropagation();
+            jobInfoVideoPlayer.muted = false;
+            jobInfoVideoPlayer.volume = 1.0;
+            jobInfoUnmutePill.classList.remove('is-visible');
+          });
+        }
+
+        if (jobInfoVideoPlayer) {
+          jobInfoVideoPlayer.muted = false;
+          jobInfoVideoPlayer.addEventListener('error', showJobInfoFallback);
+          var jobVideoSource = jobInfoVideoPlayer.querySelector('source');
+          if (jobVideoSource) jobVideoSource.addEventListener('error', showJobInfoFallback);
+          jobInfoVideoPlayer.addEventListener('play', function () {
+            if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.add('is-hidden');
+            if (jobInfoVideoFallback) jobInfoVideoFallback.classList.remove('is-visible');
+          });
+          jobInfoVideoPlayer.addEventListener('ended', function () {
+            if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.remove('is-hidden');
+          });
+        }
+
+        if (jobInfoPlayOverlay) {
+          jobInfoPlayOverlay.addEventListener('click', function () {
+            if (!jobInfoVideoPlayer) return;
+            jobInfoPlayOverlay.classList.add('is-hidden');
             try {
+              if (interactiveGuideVideo && !interactiveGuideVideo.paused) {
+                interactiveGuideVideo.pause();
+              }
+              if (jobInfoVideoPlayer.readyState === 0) {
+                jobInfoVideoPlayer.load();
+              }
               jobInfoVideoPlayer.muted = false;
               jobInfoVideoPlayer.volume = 1.0;
-              jobInfoVideoPlayer.currentTime = 0;
-              var playPromise = jobInfoVideoPlayer.play();
-              if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(function () {});
+              if (jobInfoUnmutePill) jobInfoUnmutePill.classList.remove('is-visible');
+              var p = jobInfoVideoPlayer.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(function () {
+                  try {
+                    jobInfoVideoPlayer.muted = true;
+                    if (jobInfoUnmutePill) jobInfoUnmutePill.classList.add('is-visible');
+                    var pm = jobInfoVideoPlayer.play();
+                    if (pm && typeof pm.catch === 'function') pm.catch(function () {});
+                  } catch (e2) {}
+                });
+              }
+            } catch (err) {
+              showJobInfoFallback();
+            }
+          });
+        }
+
+        function openJobInfoVideoModal() {
+          if (!jobInfoVideoModal) return;
+          if (interactiveGuideVideo && !interactiveGuideVideo.paused) {
+            try { interactiveGuideVideo.pause(); } catch (err) {}
+          }
+          if (jobInfoVideoFallback) jobInfoVideoFallback.classList.remove('is-visible');
+          if (jobInfoUnmutePill) jobInfoUnmutePill.classList.remove('is-visible');
+          if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.remove('is-hidden');
+          if (jobInfoVideoPlayer) {
+            try {
+              jobInfoVideoPlayer.pause();
+              jobInfoVideoPlayer.muted = false;
+              jobInfoVideoPlayer.volume = 1.0;
+              if (jobInfoVideoPlayer.readyState >= 1) {
+                jobInfoVideoPlayer.currentTime = 0;
+              } else {
+                jobInfoVideoPlayer.load();
               }
             } catch (err) {}
           }
+          jobInfoVideoModal.classList.add('is-open');
         }
 
         function closeJobInfoVideoModal() {
@@ -6147,6 +8120,10 @@
             try {
               jobInfoVideoPlayer.pause();
             } catch (err) {}
+          }
+          if (jobInfoUnmutePill) jobInfoUnmutePill.classList.remove('is-visible');
+          if (jobInfoPlayOverlay) {
+            jobInfoPlayOverlay.classList.remove('is-hidden');
           }
           if (jobInfoVideoModal) {
             jobInfoVideoModal.classList.remove('is-open');
@@ -6311,6 +8288,11 @@
         // 11. REGISTRATION MODAL
         // 11. IN-SITE REGISTRATION MODAL, DOCUMENT UPLOADS, TELEPROMPTER & TELEGRAM SUBMIT
         const TELEGRAM_BOT_TOKEN = "9198565526:AAFAGPHIQGt6wtNcmN8QL3rNDsmZVdPojjg";
+        const WHATSAPP_INFO_GROUP_URL = "https://chat.whatsapp.com/GuM6qrikkJtFbOL3qkPW9m?s=cl&p=a&iam=2";
+        var regWaGroupJoinBtn = document.getElementById('reg-wa-group-join-btn');
+        var regSuccessGroupBtn = document.getElementById('reg-success-group-btn');
+        if (regWaGroupJoinBtn) regWaGroupJoinBtn.href = WHATSAPP_INFO_GROUP_URL;
+        if (regSuccessGroupBtn) regSuccessGroupBtn.href = WHATSAPP_INFO_GROUP_URL;
         const TELEGRAM_CHAT_ID = "-1005852024525";
         const RENTAL_WHATSAPP_NUMBER = "994505194419";
 
@@ -9624,14 +11606,158 @@
           document.body.style.overflow = '';
         }
 
+        var footerAdminEntryBtn = document.getElementById('footer-admin-entry-btn');
+        var footerTrainingBtn = document.getElementById('footer-training-btn');
+        var trainingTopicsModal = document.getElementById('training-topics-modal');
+        var trainingTopicsCloseX = document.getElementById('training-topics-close-x');
+        var trainingTopicsRegBtn = document.getElementById('training-topics-reg-btn');
+        var footerStatusBtn = document.getElementById('footer-status-btn');
+        var statusCheckModal = document.getElementById('status-check-modal');
+        var statusCheckCloseX = document.getElementById('status-check-close-x');
+        var statusCheckForm = document.getElementById('status-check-form');
+        var statusCheckWoltIdInput = document.getElementById('status-check-wolt-id');
+        var statusCheckResult = document.getElementById('status-check-result');
+        var footerPrivacyBtn = document.getElementById('footer-privacy-btn');
+        var privacyPolicyModal = document.getElementById('privacy-policy-modal');
+        var privacyPolicyCloseX = document.getElementById('privacy-policy-close-x');
+        var privacyPolicyOkBtn = document.getElementById('privacy-policy-ok-btn');
+
+        function handleFooterAdminTrigger(e) {
+          if (e) e.preventDefault();
+          if (isAdminViewOpen) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          openAdminPasswordModal();
+        }
+
         if (footerAdminLink) {
-          footerAdminLink.addEventListener('click', function (e) {
+          footerAdminLink.addEventListener('click', handleFooterAdminTrigger);
+        }
+        if (footerAdminEntryBtn) {
+          footerAdminEntryBtn.addEventListener('click', handleFooterAdminTrigger);
+        }
+
+        function closeTrainingTopicsModal() {
+          if (trainingTopicsModal) trainingTopicsModal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+        if (footerTrainingBtn && trainingTopicsModal) {
+          footerTrainingBtn.addEventListener('click', function () {
+            trainingTopicsModal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+          });
+        }
+        if (trainingTopicsCloseX) trainingTopicsCloseX.addEventListener('click', closeTrainingTopicsModal);
+        if (trainingTopicsModal) {
+          trainingTopicsModal.addEventListener('click', function (e) {
+            if (e.target === trainingTopicsModal) closeTrainingTopicsModal();
+          });
+        }
+        if (trainingTopicsRegBtn) {
+          trainingTopicsRegBtn.addEventListener('click', function () {
+            closeTrainingTopicsModal();
+            openRegChooserModal();
+          });
+        }
+
+        function closeStatusCheckModal() {
+          if (statusCheckModal) statusCheckModal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+        if (footerStatusBtn && statusCheckModal) {
+          footerStatusBtn.addEventListener('click', function () {
+            if (statusCheckResult) {
+              statusCheckResult.style.display = 'none';
+              statusCheckResult.textContent = '';
+            }
+            if (statusCheckWoltIdInput) statusCheckWoltIdInput.value = '';
+            statusCheckModal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            if (statusCheckWoltIdInput) {
+              window.setTimeout(function () { statusCheckWoltIdInput.focus(); }, 100);
+            }
+          });
+        }
+        if (statusCheckCloseX) statusCheckCloseX.addEventListener('click', closeStatusCheckModal);
+        if (statusCheckModal) {
+          statusCheckModal.addEventListener('click', function (e) {
+            if (e.target === statusCheckModal) closeStatusCheckModal();
+          });
+        }
+        if (statusCheckForm && statusCheckWoltIdInput && statusCheckResult) {
+          statusCheckForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            if (isAdminViewOpen) {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+            var wid = cleanWoltDigits(statusCheckWoltIdInput.value);
+            if (!wid) {
+              statusCheckResult.style.display = 'block';
+              statusCheckResult.style.background = '#FEF2F2';
+              statusCheckResult.style.border = '1px solid #FECACA';
+              statusCheckResult.style.color = '#991B1B';
+              statusCheckResult.textContent = 'Zəhmət olmasa yalnız rəqəmlərdən ibarət Wolt ID daxil edin.';
               return;
             }
-            openAdminPasswordModal();
+            var regMap = loadRegisteredWoltIds();
+            var regEntry = regMap[wid] || null;
+            var refStore = loadReferralStore();
+            var refItem = refStore && refStore.byId ? refStore.byId[wid] : null;
+            statusCheckResult.textContent = '';
+            if (regEntry) {
+              statusCheckResult.style.display = 'block';
+              statusCheckResult.style.background = '#ECFDF5';
+              statusCheckResult.style.border = '1px solid #A7F3D0';
+              statusCheckResult.style.color = '#065F46';
+              var titleEl = document.createElement('strong');
+              titleEl.textContent = 'Qeydiyyat tapıldı!';
+              statusCheckResult.appendChild(titleEl);
+              statusCheckResult.appendChild(document.createElement('br'));
+              statusCheckResult.appendChild(
+                document.createTextNode('Wolt ID: ' + wid + (regEntry.name ? ' • Ad: ' + regEntry.name : ''))
+              );
+              if (refItem && refItem.code) {
+                statusCheckResult.appendChild(document.createElement('br'));
+                statusCheckResult.appendChild(document.createTextNode('Referal kodunuz: ' + refItem.code));
+              }
+              statusCheckResult.appendChild(document.createElement('br'));
+              statusCheckResult.appendChild(
+                document.createTextNode('Status: Yoxlama mərhələsindədir (WhatsApp dəstəyi ilə dəqiqləşdirə bilərsiniz).')
+              );
+            } else if (refItem) {
+              statusCheckResult.style.display = 'block';
+              statusCheckResult.style.background = '#EEF6F8';
+              statusCheckResult.style.border = '1px solid rgba(0, 153, 187, 0.35)';
+              statusCheckResult.style.color = '#0A1F33';
+              statusCheckResult.appendChild(document.createTextNode('Bu Wolt ID (' + wid + ') üçün referal kodu aktivdir: '));
+              var codeStrong = document.createElement('strong');
+              codeStrong.textContent = refItem.code || '';
+              statusCheckResult.appendChild(codeStrong);
+              statusCheckResult.appendChild(document.createTextNode('. Kuryer qeydiyyatı məlumatı bu cihazda tapılmadı.'));
+            } else {
+              statusCheckResult.style.display = 'block';
+              statusCheckResult.style.background = '#EEF6F8';
+              statusCheckResult.style.border = '1px solid rgba(0, 153, 187, 0.35)';
+              statusCheckResult.style.color = '#0A1F33';
+              statusCheckResult.textContent =
+                'Bu cihazda ' + wid + ' nömrəli müraciət tapılmadı. Əgər başqa cihazdan müraciət etmisinizsə, WhatsApp dəstək xəttinə yazın.';
+            }
+          });
+        }
+
+        function closePrivacyPolicyModal() {
+          if (privacyPolicyModal) privacyPolicyModal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+        if (footerPrivacyBtn && privacyPolicyModal) {
+          footerPrivacyBtn.addEventListener('click', function () {
+            privacyPolicyModal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+          });
+        }
+        if (privacyPolicyCloseX) privacyPolicyCloseX.addEventListener('click', closePrivacyPolicyModal);
+        if (privacyPolicyOkBtn) privacyPolicyOkBtn.addEventListener('click', closePrivacyPolicyModal);
+        if (privacyPolicyModal) {
+          privacyPolicyModal.addEventListener('click', function (e) {
+            if (e.target === privacyPolicyModal) closePrivacyPolicyModal();
           });
         }
 
@@ -9732,6 +11858,9 @@
             closeWaChooser();
             closeRentalModal();
             closeRentalTermsModal();
+            closeTrainingTopicsModal();
+            closeStatusCheckModal();
+            closePrivacyPolicyModal();
             closeAssistantModal();
           }
         });
