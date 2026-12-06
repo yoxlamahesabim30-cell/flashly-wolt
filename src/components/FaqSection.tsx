@@ -20,7 +20,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Qazanc necə hesablanır?',
     answer:
-      'Gündəlik 40 AZN-ə qədər 75% sənin, 25% şirkətin. 40 AZN-dən çox olduqda 80% sənin, 20% şirkətin. 15 günlük qazanc 80% sənin.',
+      'Gündəlik, həftəlik və 15 günlük sistemlərdə qazanc bölgüsü vahiddir: 80% sənin, 20% şirkətin.',
   },
   {
     question: 'Hansı sənədlər lazımdır?',

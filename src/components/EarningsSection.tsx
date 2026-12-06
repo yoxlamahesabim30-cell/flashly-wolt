@@ -12,20 +12,13 @@ interface TierRow {
 const EARNING_TIERS: TierRow[] = [
   {
     id: 'tier-1',
-    period: 'Gündəlik qazanc',
-    condition: '40 AZN-ə qədər olduqda',
-    courierPct: 75,
-    companyPct: 25,
-  },
-  {
-    id: 'tier-2',
-    period: 'Gündəlik qazanc',
-    condition: '40 AZN-dən çox olduqda',
+    period: 'Gündəlik və həftəlik qazanc',
+    condition: 'Bütün sifarişlər üzrə vahid qayda',
     courierPct: 80,
     companyPct: 20,
   },
   {
-    id: 'tier-3',
+    id: 'tier-2',
     period: '15 günlük qazanc',
     condition: 'Ümumi 15 günlük dövr üzrə',
     courierPct: 80,
@@ -49,30 +42,30 @@ export const EarningsSection: React.FC = () => {
               Qazanc Sistemi
             </h2>
             <p className="mt-4 text-[#E2DDD2] text-base sm:text-lg max-w-2xl leading-relaxed">
-              Nə qədər çox çatdırılma etsəniz, payınız bir o qədər yüksək olur.
-              Gündəlik 40 AZN həddini keçdikdə və ya 15 günlük hesablaşmada
-              qazancın 80%-i birbaşa sizə qalır.
+              Vahid və şəffaf bölgü qaydası: bütün sifarişlərdən əldə edilən ümumi
+              qazancın 80%-i birbaşa sizə qalır, 20%-i isə xidmət və sistem dəstəyi
+              üçün saxlanılır.
             </p>
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
             <div className="rounded-2xl bg-[#0B2340] border border-[#D4AF37]/30 p-5 shadow-lg">
               <div className="text-xs font-medium text-[#E2DDD2]">
-                40 AZN-dək gündəlik
+                Gündəlik və həftəlik
               </div>
               <div className="mt-2 font-mono text-4xl sm:text-5xl font-bold tabular-nums text-[#E8C766]">
-                75%
+                80%
               </div>
               <div className="mt-1 text-sm text-[#E2DDD2]">Kuryer payı</div>
             </div>
             <div className="rounded-2xl bg-gradient-to-br from-[#0B2340] to-[#132F54] border border-[#D4AF37]/60 p-5 shadow-lg">
               <div className="text-xs font-medium text-[#E8C766]">
-                40+ AZN və 15 günlük
+                Şirkət komissiyası
               </div>
               <div className="mt-2 font-mono text-4xl sm:text-5xl font-bold tabular-nums text-[#D4AF37]">
-                80%
+                20%
               </div>
-              <div className="mt-1 text-sm text-white">Kuryer payı</div>
+              <div className="mt-1 text-sm text-white">Xidmət və dəstək</div>
             </div>
           </div>
         </div>

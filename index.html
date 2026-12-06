@@ -36,12 +36,12 @@
          ===================================================================== */
       :root {
         --bg-primary: #F2F4F5;
-        --bg-white: #FFFFFF;
+        --bg-white: #F7FBFC;
         --bg-secondary: #F2F4F5;
         --bg-card: #FFFFFF;
         --bg-white-card: #FFFFFF;
         --bg-elevated: #F2F4F5;
-        --bg-header: rgba(255, 255, 255, 0.96);
+        --bg-header: rgba(247, 251, 252, 0.96);
         --text-main: #0A1F33;
         --text-muted: #334155;
         --brand-cyan: #0099BB;
@@ -121,7 +121,7 @@
         position: relative;
         z-index: 2;
         width: 100%;
-        max-width: 1152px;
+        max-width: 1200px;
         margin: 0 auto;
         padding: 0 16px;
       }
@@ -135,7 +135,7 @@
       .section {
         position: relative;
         overflow: hidden;
-        padding: 56px 0;
+        padding: 64px 0;
         background-color: var(--bg-white);
       }
 
@@ -168,7 +168,7 @@
 
       @media (min-width: 768px) {
         .section {
-          padding: 80px 0;
+          padding: 64px 0;
         }
       }
 
@@ -287,7 +287,7 @@
       .lux-card {
         background-color: var(--bg-card);
         border: 1px solid var(--border-cyan);
-        border-radius: 20px;
+        border-radius: 16px;
         box-shadow: var(--shadow-card);
         padding: 24px;
       }
@@ -295,7 +295,7 @@
       .white-card {
         background-color: #FFFFFF;
         border: 1px solid var(--border-cyan);
-        border-radius: 20px;
+        border-radius: 16px;
         box-shadow: var(--shadow-card);
         padding: 24px;
       }
@@ -348,64 +348,6 @@
         object-fit: cover;
       }
 
-      /* TOP RENTAL BANNER */
-      .top-rental-banner {
-        position: relative;
-        z-index: 35;
-        background: #008DAD;
-        color: #FFFFFF;
-        padding: 9px 42px 9px 14px;
-        text-align: center;
-        font-size: 13px;
-        font-weight: 700;
-        line-height: 1.3;
-        cursor: pointer;
-        border-bottom: 1px solid rgba(10, 31, 51, 0.12);
-        transition: background-color 0.16s ease;
-      }
-
-      .top-rental-banner:hover {
-        background: #007E9C;
-      }
-
-      .top-rental-banner-text {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        max-width: 960px;
-        margin: 0 auto;
-      }
-
-      @media (max-width: 639px) {
-        .top-rental-banner {
-          font-size: 12px;
-          padding: 8px 36px 8px 10px;
-        }
-      }
-
-      .top-rental-close {
-        position: absolute;
-        right: 8px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 24px;
-        height: 24px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        background: rgba(10, 31, 51, 0.18);
-        color: #FFFFFF;
-        font-size: 12px;
-        font-weight: 800;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        line-height: 1;
-      }
-
-      .top-rental-close:hover {
-        background: rgba(10, 31, 51, 0.34);
-      }
 
       /* TOP TRUST BAR & HEADER */
       .top-trust-bar {
@@ -522,22 +464,77 @@
       }
 
       .header-rental-pill {
+        position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         padding: 7px 12px;
-        border-radius: 10px;
-        background: #FFFFFF;
-        border: 1.5px solid rgba(0, 153, 187, 0.4);
+        border-radius: 12px;
+        background: #EEF8FB;
+        border: 1.5px solid #0099BB;
         color: #0A1F33;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 800;
         white-space: nowrap;
+        animation: rentalBeaconGlow 1.9s ease-in-out infinite;
         transition: background-color 0.15s ease, transform 0.15s ease;
       }
 
+      .header-rental-pill::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 70%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+        animation: rentalBeaconSweep 3.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .rental-beacon-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #0099BB;
+        flex-shrink: 0;
+        animation: rentalDotBlink 1.3s ease-in-out infinite;
+      }
+
+      @keyframes rentalBeaconGlow {
+        0%, 100% {
+          box-shadow: 0 0 0 0 rgba(0, 153, 187, 0.42), 0 2px 10px rgba(0, 153, 187, 0.16);
+          background: #FFFFFF;
+          border-color: rgba(0, 153, 187, 0.55);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgba(0, 153, 187, 0), 0 4px 16px rgba(0, 153, 187, 0.34);
+          background: #E4F6FA;
+          border-color: #0099BB;
+        }
+      }
+
+      @keyframes rentalDotBlink {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+          box-shadow: 0 0 0 2px rgba(0, 153, 187, 0.25);
+        }
+        50% {
+          opacity: 0.35;
+          transform: scale(0.8);
+          box-shadow: 0 0 0 5px rgba(0, 153, 187, 0);
+        }
+      }
+
+      @keyframes rentalBeaconSweep {
+        0%, 55% { left: -120%; }
+        100% { left: 150%; }
+      }
+
       .header-rental-pill:hover {
-        background: #F2F4F5;
+        background: #E0F4F8;
         transform: translateY(-1px);
       }
 
@@ -545,7 +542,7 @@
         .header-rental-pill {
           padding: 8px 14px;
           font-size: 12.5px;
-          gap: 6px;
+          gap: 7px;
         }
       }
 
@@ -553,7 +550,7 @@
         min-height: 38px;
         padding: 7px 14px;
         font-size: 12.5px;
-        border-radius: 10px;
+        border-radius: 12px;
       }
 
       @media (min-width: 640px) {
@@ -684,7 +681,7 @@
       .info-video-card {
         background: #FFFFFF;
         border: 1px solid var(--border-cyan);
-        border-radius: 20px;
+        border-radius: 16px;
         box-shadow: var(--shadow-card);
         padding: 20px;
         display: grid;
@@ -2493,14 +2490,14 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(10, 31, 51, 0.65);
-        backdrop-filter: blur(6px);
-        padding: 16px;
+        background: rgba(10, 31, 51, 0.72);
+        padding: 12px;
         overflow-y: auto;
+        overscroll-behavior: contain;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition: opacity 200ms ease, visibility 200ms ease;
+        transition: opacity 160ms ease, visibility 160ms ease;
       }
 
       .modal-backdrop.is-open {
@@ -2516,16 +2513,15 @@
         background: #FFFFFF;
         color: var(--text-main);
         border: 1.5px solid rgba(0, 153, 187, 0.35);
-        border-radius: 20px;
+        border-radius: 16px;
         padding: 24px;
         box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
-        transform: scale(0.92);
         opacity: 0;
-        transition: transform 200ms ease, opacity 200ms ease;
+        transition: opacity 160ms ease;
       }
 
       .modal-backdrop.is-open .modal-card {
-        transform: scale(1);
+        transform: none;
         opacity: 1;
       }
 
@@ -3098,8 +3094,8 @@
         width: 8px;
         height: 8px;
         border-radius: 999px;
-        background: #00C853;
-        box-shadow: 0 0 0 2px rgba(0, 200, 83, 0.25);
+        background: #0099BB;
+        box-shadow: 0 0 0 2px rgba(0, 153, 187, 0.25);
         display: inline-block;
       }
 
@@ -3208,11 +3204,13 @@
       .modal-card.reg-form-modal {
         width: 100%;
         max-width: 100%;
-        max-height: min(90vh, 880px);
+        max-height: 90vh;
+        max-height: 90dvh;
         padding: 0;
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        transform: none;
       }
 
       @media (min-width: 640px) {
@@ -3236,8 +3234,10 @@
 
       .reg-modal-body {
         flex: 1;
+        min-height: 0;
         overflow-y: auto;
-        padding: 18px;
+        overscroll-behavior: contain;
+        padding: 16px;
         background: #F2F4F5;
         -webkit-overflow-scrolling: touch;
       }
@@ -3364,24 +3364,37 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 11px 13px;
+        padding: 12px 13px;
         border-radius: 12px;
         background: #F2F4F5;
-        border: 1px solid var(--border-cyan);
+        border: 1.5px solid var(--border-cyan);
         cursor: pointer;
         font-size: 13.5px;
         font-weight: 700;
         color: var(--text-main);
-        transition: all 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       }
 
       .reg-radio-pill input {
         accent-color: #0099BB;
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
         flex-shrink: 0;
       }
 
+      .reg-pill-check {
+        margin-left: auto;
+        font-size: 13px;
+        font-weight: 900;
+        color: #0099BB;
+        display: none;
+        flex-shrink: 0;
+      }
+
+      .reg-radio-pill.is-selected,
       .reg-radio-pill:has(input:checked) {
         border-color: #0099BB;
         background: #FFFFFF;
@@ -3389,47 +3402,99 @@
         color: #007E9C;
       }
 
+      .reg-radio-pill.is-selected .reg-pill-check,
+      .reg-radio-pill:has(input:checked) .reg-pill-check {
+        display: inline-flex;
+      }
+
       .reg-transport-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        gap: 10px;
       }
 
-      @media (min-width: 560px) {
+      @media (min-width: 600px) {
         .reg-transport-grid {
-          grid-template-columns: repeat(5, minmax(0, 1fr));
+          grid-template-columns: repeat(4, minmax(0, 1fr));
         }
       }
 
       .reg-transport-card {
+        position: relative;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        padding: 12px 8px;
-        border-radius: 12px;
+        min-height: 78px;
+        padding: 14px 10px;
+        border-radius: 14px;
         background: #F2F4F5;
-        border: 1px solid var(--border-cyan);
+        border: 1.5px solid var(--border-cyan-strong);
         cursor: pointer;
         text-align: center;
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 700;
+        line-height: 1.25;
         color: var(--text-main);
-        transition: all 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       }
 
-      .reg-transport-card input {
+      .reg-transport-card input.reg-transport-input {
         position: absolute;
+        left: 8px;
+        top: 8px;
+        width: 1px;
+        height: 1px;
+        margin: 0;
         opacity: 0;
         pointer-events: none;
       }
 
+      .reg-tr-check {
+        position: absolute;
+        top: 7px;
+        right: 7px;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: #FFFFFF;
+        color: #0099BB;
+        font-size: 12px;
+        font-weight: 900;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 4px rgba(10, 31, 51, 0.2);
+      }
+
+      .reg-transport-card.is-selected,
       .reg-transport-card:has(input:checked) {
         background: #0099BB;
-        border-color: #0099BB;
+        border-color: #007E9C;
         color: #FFFFFF;
-        box-shadow: 0 4px 10px rgba(10, 31, 51, 0.12);
+        box-shadow: 0 4px 12px rgba(0, 153, 187, 0.26);
+      }
+
+      .reg-transport-card.is-selected .reg-tr-check,
+      .reg-transport-card:has(input:checked) .reg-tr-check {
+        display: inline-flex;
+      }
+
+      .reg-transport-feedback {
+        margin-top: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: #EEF6F8;
+        border: 1px solid rgba(0, 153, 187, 0.28);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #0A1F33;
+        line-height: 1.35;
       }
 
       .reg-upload-card {
@@ -3632,8 +3697,28 @@
         overflow: hidden;
         background: #F2F4F5;
         color: #0A1F33;
-        padding: 50px 0 28px;
-        border-top: 1px solid rgba(0, 153, 187, 0.28);
+        padding: 54px 0 30px;
+        border-top: 1.5px solid rgba(0, 153, 187, 0.32);
+      }
+
+      .footer-bg-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        opacity: 0.42;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .footer-bg-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(242, 244, 245, 0.88) 0%, rgba(247, 251, 252, 0.78) 55%, rgba(235, 245, 248, 0.84) 100%);
+        pointer-events: none;
+        z-index: 1;
       }
 
       .footer-grid-3 {
@@ -4040,8 +4125,164 @@
         }
       }
 
+      /* TIKTOK-STYLE SHORT VIDEOS ("QISA VİDEOLAR") & CENTERED POPUP PLAYER */
+      .short-videos-track {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 2px 12px;
+        scrollbar-width: none;
+      }
+
+      .short-videos-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .short-videos-track {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px;
+          overflow: visible;
+          padding: 0;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .short-videos-track {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
+        }
+      }
+
+      .short-video-card {
+        flex: 0 0 68%;
+        max-width: 248px;
+        scroll-snap-align: start;
+        background: #FFFFFF;
+        border: 1px solid rgba(0, 153, 187, 0.18);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 6px 22px rgba(10, 31, 51, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-align: left;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        cursor: pointer;
+      }
+
+      @media (min-width: 768px) {
+        .short-video-card {
+          flex: initial;
+          max-width: none;
+          padding: 12px;
+        }
+      }
+
+      .short-video-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(0, 153, 187, 0.45);
+        box-shadow: 0 12px 28px rgba(10, 31, 51, 0.10);
+      }
+
+      .short-video-poster {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #E8F3F6;
+      }
+
+      .short-video-poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.28s ease;
+      }
+
+      .short-video-card:hover .short-video-poster img {
+        transform: scale(1.03);
+      }
+
+      .short-video-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(10, 31, 51, 0.04) 0%, rgba(10, 31, 51, 0.26) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .short-video-play-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 999px;
+        background: #0099BB;
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 22px rgba(10, 31, 51, 0.28);
+        border: 2px solid rgba(255, 255, 255, 0.92);
+        transition: transform 0.18s ease, background-color 0.18s ease;
+      }
+
+      .short-video-card:hover .short-video-play-circle {
+        transform: scale(1.07);
+        background: #007E9C;
+      }
+
+      .short-video-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 2px 2px 4px;
+      }
+
+      .short-video-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: #0A1F33;
+        line-height: 1.3;
+      }
+
+      .short-video-dur {
+        font-size: 12px;
+        font-weight: 700;
+        color: #007E9C;
+      }
+
+      .modal-card.modal-card-short-video {
+        max-width: 400px;
+        padding: 18px;
+      }
+
+      .short-modal-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        max-height: 68vh;
+        margin: 0 auto;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0A1F33;
+        border: 1.5px solid rgba(0, 153, 187, 0.35);
+      }
+
+      .short-modal-stage video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .loading-glow, .floating-wa-ping, .top-rental-banner, .reg-confetti-piece {
+        .loading-glow, .floating-wa-ping, .header-rental-pill, .header-rental-pill::after, .rental-beacon-dot, .reg-confetti-piece {
           animation: none !important;
         }
       }
@@ -4069,20 +4310,6 @@
       </p>
     </div>
 
-    <!-- TOP FLASHING RENTAL BANNER -->
-    <div id="top-rental-banner" class="top-rental-banner" role="button" tabindex="0" aria-label="İcarə Nəqliyyat bölməsinə keç">
-      <div class="top-rental-banner-text">
-        İcarə Nəqliyyat Lazımdır? Skuter 10 AZN / Velosiped 4 AZN - Klik Et
-      </div>
-      <button
-        type="button"
-        id="top-rental-close"
-        class="top-rental-close"
-        aria-label="Banneri bağla"
-      >
-        ✕
-      </button>
-    </div>
 
     <!-- TOP TRUST BAR -->
     <div class="top-trust-bar" role="region" aria-label="Rəsmi məlumat zolağı">
@@ -4119,6 +4346,7 @@
             class="header-rental-pill js-scroll-rental"
             aria-label="İcarə Haqqında bölməsinə keç"
           >
+            <span class="rental-beacon-dot" aria-hidden="true"></span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="5.5" cy="17.5" r="2.5"></circle>
               <circle cx="18.5" cy="17.5" r="2.5"></circle>
@@ -4149,10 +4377,7 @@
               <div class="hero-eyebrow">FLASHLY · Rəsmi Wolt Kuryer Qeydiyyatı</div>
               <h1 class="hero-title">Wolt Kuryeri <span class="hero-title-accent">Ol</span></h1>
               <p class="hero-subheadline">
-                Rəsmi Qeydiyyat • Sürətli Başlanğıc • Sərbəst Qrafik
-              </p>
-              <p class="hero-desc">
-                Wolt tətbiqi ilə restorandan sifarişi götürüb müştəriyə çatdırırsan. İş saatı tam sərbəstdir, istədiyin vaxt işləyə bilərsən.
+                Gündəlik qazanc, sərbəst qrafik. Qeydiyyat cəmi 10 dəqiqə çəkir.
               </p>
 
               <div class="hero-buttons">
@@ -4194,8 +4419,87 @@
         </div>
       </section>
 
+      <!-- TIKTOK STYLE SHORT VIDEOS SECTION ("QISA VİDEOLAR") -->
+      <section id="qisa-videolar" class="section section-alt">
+        <div class="container">
+          <div style="text-align: center; max-width: 640px; margin: 0 auto 32px;">
+            <p class="kicker">Video İzahlar</p>
+            <h2 class="section-title">Qısa Videolar</h2>
+          </div>
+
+          <div class="short-videos-track" id="short-videos-track">
+            <button type="button" class="short-video-card js-open-short-video" data-short-idx="0">
+              <div class="short-video-poster">
+                <img src="assets/short_poster_1.jpg" alt="Qeydiyyat və Sənədlər" loading="lazy" decoding="async" />
+                <div class="short-video-scrim">
+                  <span class="short-video-play-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="short-video-meta">
+                <div class="short-video-title">1. Qeydiyyat və Sənədlər</div>
+                <div class="short-video-dur">0:22 · Səsli</div>
+              </div>
+            </button>
+
+            <button type="button" class="short-video-card js-open-short-video" data-short-idx="1">
+              <div class="short-video-poster">
+                <img src="assets/short_poster_2.jpg" alt="Dostunu Dəvət Et" loading="lazy" decoding="async" />
+                <div class="short-video-scrim">
+                  <span class="short-video-play-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="short-video-meta">
+                <div class="short-video-title">2. Dostunu Dəvət Et</div>
+                <div class="short-video-dur">0:20 · Səsli</div>
+              </div>
+            </button>
+
+            <button type="button" class="short-video-card js-open-short-video" data-short-idx="2">
+              <div class="short-video-poster">
+                <img src="assets/short_poster_3.jpg" alt="Nağd və Kart Sifarişləri" loading="lazy" decoding="async" />
+                <div class="short-video-scrim">
+                  <span class="short-video-play-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="short-video-meta">
+                <div class="short-video-title">3. Nağd və Kart Sifarişləri</div>
+                <div class="short-video-dur">0:20 · Səsli</div>
+              </div>
+            </button>
+
+            <button type="button" class="short-video-card js-open-short-video" data-short-idx="3">
+              <div class="short-video-poster">
+                <img src="assets/short_poster_4.jpg" alt="Termo Çanta və Depozit" loading="lazy" decoding="async" />
+                <div class="short-video-scrim">
+                  <span class="short-video-play-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="short-video-meta">
+                <div class="short-video-title">4. Termo Çanta və Depozit</div>
+                <div class="short-video-dur">0:24 · Səsli</div>
+              </div>
+            </button>
+          </div>
+
+          <div style="margin-top: 28px; text-align: center;">
+            <button type="button" id="more-short-videos-btn" class="btn-navy-gold">
+              <span>Daha çox video</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- TRUST SECTION: NİYƏ BİZƏ İNANMALISINIZ? -->
-      <section id="niye-inanmalisiniz" class="section section-alt" style="padding: 52px 0;">
+      <section id="niye-inanmalisiniz" class="section">
         <div class="container">
           <div style="text-align: center; max-width: 640px; margin: 0 auto 32px;">
             <p class="kicker">Rəsmi Zəmanət</p>
@@ -4226,7 +4530,7 @@
               </div>
               <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Gündəlik Qazanc</h3>
               <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
-                Qazancınız gündəlik hesablanır, şəffaf
+                Qazancınız gündəlik hesablanır, şəffaf - 80% sizin, 20% şirkət
               </p>
             </article>
 
@@ -4258,7 +4562,7 @@
         </div>
       </section>
 
-      <!-- JOB INFO VIDEO SECTION (UNDER HERO, AZERBAIJANI VOICEOVER WITH SOUND) -->
+      <!-- JOB INFO VIDEO SECTION (UNDER TRUST, AZERBAIJANI VOICEOVER WITH SOUND) -->
       <section id="is-melumat-video" class="section section-alt" style="padding: 36px 0 22px;">
         <div class="container">
           <div class="info-video-card">
@@ -4293,7 +4597,7 @@
                 İş Haqqında Məlumat Videosu
               </h2>
               <p style="margin-top: 8px; font-size: 15px; color: var(--text-muted); line-height: 1.6;">
-                Wolt kuryeri kimi iş qaydası, sərbəst qrafik, gündəlik qazanc, 10 AZN qeydiyyat haqqı və 40 AZN depozit şərtləri barədə qısa, aydın məlumat videosunu izləyin.
+                Wolt tətbiqində gündəlik iş axını, sərbəst iş saatları və 80% kuryer / 20% şirkət qazanc bölgüsü barədə ümumi icmal videosunu izləyin.
               </p>
               <div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
                 <button type="button" id="open-job-info-video-btn" class="btn-gold js-open-job-info-video" style="min-height: 46px; padding: 10px 22px; font-size: 14.5px;">
@@ -4802,7 +5106,7 @@
 
               <ul class="rental-features">
                 <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00C853" stroke-width="2.5" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0099BB" stroke-width="2.5" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                   </svg>
                   <span>Depozit yoxdur</span>
@@ -5369,7 +5673,7 @@
                       <div class="scene-meta-grid">
                         <div class="scene-meta-box scene-meta-item">
                           <span class="scene-meta-label">Ekran yazısı:</span><br>
-                          Gündəlik Qazanc / Depozit 40 AZN / Referal 5 AZN
+                          80% Kuryer / 20% Şirkət · Gündəlik Qazanc
                         </div>
                         <div class="scene-meta-box scene-meta-item">
                           <span class="scene-meta-label">Kamera qeydi:</span><br>
@@ -5487,43 +5791,8 @@
         </div>
       </section>
 
-      <!-- 9. VİDEO TƏQDİMAT TƏLƏBİ -->
-      <section id="video-teqdimat" class="section">
-        <div class="container" style="max-width: 860px;">
-          <div class="lux-card" style="padding: 32px;">
-            <p class="kicker">Rəsmi Təsdiq Mərhələsi</p>
-            <h2 class="section-title">VİDEO TƏQDİMAT TƏLƏBİ</h2>
-            <p style="margin-top: 10px; font-size: 16px; color: var(--text-muted);">
-              Qeydiyyatdan keçən şəxs qısa təqdimat videosu göndərməlidir.
-            </p>
-
-            <ul style="margin: 20px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-weight: 600;">
-              <li>Şəxsiyyət vəsiqəsi əlində olmalıdır</li>
-              <li>Üzü və vəsiqə üzərindəki məlumatlar aydın görünməlidir</li>
-              <li>Aşağıdakı mətni səsləndirməlidir:</li>
-            </ul>
-
-            <div style="border-radius: 14px; background: var(--bg-primary); border: 1.5px solid var(--border-cyan-strong); padding: 20px;">
-              <p id="legal-declaration-text" style="font-size: 16px; font-weight: 500; line-height: 1.65;">
-                "Adım Soyadım: ________. Mən //_____ tarixində Wolt KURYERİST MMC şirkətində kuryer qeydiyyatından keçdim. Qeydiyyat zamanı təqdim etdiyim məlumatların düzgün olduğunu təsdiq edirəm. Hesabımda yarana biləcək hər hansı problem, və ya qayda pozuntusuna görə məsuliyyət tam olaraq mənə aiddir."
-              </p>
-              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-cyan); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-                <span style="font-size: 13px; color: var(--text-muted);">Video çəkiliş zamanı bu mətni aydın Azərbaycan dilində oxuyun</span>
-                <button type="button" id="copy-declaration-btn" class="btn-gold" style="min-height: 44px; padding: 10px 18px; font-size: 14px;">
-                  Mətni Kopyala
-                </button>
-              </div>
-            </div>
-
-            <p style="margin-top: 16px; font-size: 15px; color: var(--text-muted);">
-              Bu video qeydiyyatın rəsmi təsdiqi hesab olunur və hesabın aktivləşdirilməsi üçün tələb edilir.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10. QEYDİYYAT ÜSULLARI -->
-      <section id="qeydiyyat-usullari" class="section section-alt">
+      <!-- QEYDİYYAT ÜSULLARI -->
+      <section id="qeydiyyat-usullari" class="section">
         <div class="container" style="max-width: 960px;">
           <div style="text-align: center; margin-bottom: 36px;">
             <p class="kicker">Müraciət Seçimləri</p>
@@ -5552,50 +5821,6 @@
                 Onlayn Qeydiyyatdan Keç
               </button>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 11. KURYERLƏRİMİZ NƏ DEYİR? -->
-      <section id="reyler" class="section">
-        <div class="container" style="max-width: 880px;">
-          <div style="text-align: center; margin-bottom: 32px;">
-            <p class="kicker">Real Təcrübələr</p>
-            <h2 class="section-title">Kuryerlərimiz Nə Deyir?</h2>
-          </div>
-
-          <div class="grid-2">
-            <article class="testimonial-card">
-              <div>
-                <div style="color: #0099BB; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px;" aria-label="5 ulduz">★★★★★</div>
-                <p style="font-size: 15.5px; color: #0A1F33; font-weight: 500; line-height: 1.6;">
-                  "2 aydır işləyirəm, qazancım vaxtında gəlir."
-                </p>
-              </div>
-              <div style="display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(0, 153, 187, 0.14);">
-                <div class="testimonial-avatar" aria-hidden="true">Ə</div>
-                <div>
-                  <div style="font-size: 15px; font-weight: 800; color: #0A1F33;">Əli</div>
-                  <div style="font-size: 12.5px; font-weight: 700; color: #007E9C;">Wolt Kuryeri · Bakı</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="testimonial-card">
-              <div>
-                <div style="color: #0099BB; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px;" aria-label="5 ulduz">★★★★★</div>
-                <p style="font-size: 15.5px; color: #0A1F33; font-weight: 500; line-height: 1.6;">
-                  "Qeydiyyat 10 dəqiqə çəkdi, sabah işə başladım."
-                </p>
-              </div>
-              <div style="display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(0, 153, 187, 0.14);">
-                <div class="testimonial-avatar" aria-hidden="true">V</div>
-                <div>
-                  <div style="font-size: 15px; font-weight: 800; color: #0A1F33;">Vəli</div>
-                  <div style="font-size: 12.5px; font-weight: 700; color: #007E9C;">Wolt Kuryeri · Bakı</div>
-                </div>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -5652,7 +5877,7 @@
               </button>
               <div class="faq-answer-wrap">
                 <div class="faq-answer-inner">
-                  <div class="faq-answer">Qazancınız gündəlik, həftəlik və 15 günlük sistemlə hesablanır. Gündəlik qazanc gecə saat 04:00-dan növbəti gün saat 04:00-a qədər hesablanır. Həftəlik ödənişlər həftə tamam olduqda növbəti gün göndərilir. 15 günlük qazancda ayın 1-dən 15-nə qədər olan qazanc ayın 16-sı - 18-i aralığında göndərilir. Ayın 16-dan ay sonuna qədər olan qazanc isə növbəti ayın 1-i - 4-ü aralığında göndərilir. Bölgü: Gündəlik qazanc 80% kuryerə / 20% şirkətə, Həftəlik qazanc 80% / 20%, 15 günlük qazanc 82% kuryerə / 18% şirkətə bölünür.</div>
+                  <div class="faq-answer">Qazancınız gündəlik, həftəlik və 15 günlük sistemlə hesablanır. Gündəlik qazanc gecə saat 04:00-dan növbəti gün saat 04:00-a qədər hesablanır. Həftəlik ödənişlər həftə tamam olduqda növbəti gün göndərilir. 15 günlük qazancda ayın 1-dən 15-nə qədər olan qazanc ayın 16-sı - 18-i aralığında göndərilir. Ayın 16-dan ay sonuna qədər olan qazanc isə növbəti ayın 1-i - 4-ü aralığında göndərilir. Bütün sistemlərdə bölgü vahiddir: 80% kuryerə, 20% şirkətə bölünür.</div>
                 </div>
               </div>
             </div>
@@ -5839,7 +6064,7 @@
                 <div class="ig-post-overlay"><span>Avto ilə böyük sifarişlər</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
-                <img src="src/assets/images/wolt_bag_square_1796081318709.jpg" alt="Rəsmi termal çanta təminatı" referrerpolicy="no-referrer" />
+                <img src="src/assets/images/wolt_blue_bag_square_1796081792977.jpg" alt="Rəsmi mavi Wolt termal çanta təminatı" referrerpolicy="no-referrer" />
                 <div class="ig-post-overlay"><span>Rəsmi termal çanta təminatı</span></div>
               </a>
               <a href="https://instagram.com/woltqeydiyyati" target="_blank" rel="noopener noreferrer" class="ig-post">
@@ -6029,6 +6254,15 @@
 
     <!-- FOOTER -->
     <footer class="site-footer">
+      <img
+        class="footer-bg-photo"
+        src="assets/footer_baku_bg.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="footer-bg-scrim" aria-hidden="true"></div>
       <div class="container" style="position: relative; z-index: 2;">
         <div class="footer-grid-3">
           <!-- COLUMN 1: BÖLMƏLƏR -->
@@ -6049,7 +6283,7 @@
             <h3 class="footer-col-title">Əlaqə</h3>
             <div class="footer-link-list">
               <div class="footer-contact-row">
-                <span>+994 99 800 75 65</span>
+                <span>+994 99 800 75 65 (Qeydiyyat)</span>
                 <a
                   href="https://wa.me/994998007565"
                   target="_blank"
@@ -6058,7 +6292,7 @@
                 >WhatsApp</a>
               </div>
               <div class="footer-contact-row">
-                <span>+994 60 446 64 04</span>
+                <span>+994 60 446 64 04 (Çanta götürmə)</span>
                 <a
                   href="https://wa.me/994604466404"
                   target="_blank"
@@ -6071,7 +6305,7 @@
                 <a href="mailto:flashfleet6@gmail.com" class="footer-link-item" style="display: inline; font-size: 13.5px;">flashfleet6@gmail.com</a>
               </div>
               <div class="footer-meta-text">
-                <strong>Ünvan:</strong> Bakı, Məmməd Araz küçəsi 25A, 2-ci mərtəbə, 7-ci ofis
+                <strong>Ünvan:</strong> Bakı, Məmməd Araz 25A, English Yard, 2-ci mərtəbə, 7-ci ofis
               </div>
               <div class="footer-meta-text">
                 <strong>İş saatı:</strong> Bazar ertəsi - Cümə 10:00-18:00
@@ -6365,22 +6599,25 @@
                 <div>
                   <div class="reg-label">Yaş seçimi <span class="reg-req">*</span></div>
                   <div class="reg-radio-group is-2">
-                    <label class="reg-radio-pill">
+                    <label class="reg-radio-pill is-selected">
                       <input type="radio" name="reg_age" value="18+" checked />
                       <span>18+ yaşım var</span>
+                      <span class="reg-pill-check" aria-hidden="true">✓</span>
                     </label>
                     <label class="reg-radio-pill">
                       <input type="radio" name="reg_age" value="15-18" />
                       <span>15-18 yaş aralığındayam</span>
+                      <span class="reg-pill-check" aria-hidden="true">✓</span>
                     </label>
                   </div>
                 </div>
 
                 <div>
-                  <div class="reg-label">Nəqliyyat seçimi <span class="reg-req">*</span></div>
-                  <div class="reg-transport-grid">
+                  <div class="reg-label">Nəqliyyat vasitəsi <span class="reg-req">*</span></div>
+                  <div id="reg-transport-group" class="reg-transport-grid" role="radiogroup" aria-label="Nəqliyyat vasitəsi">
                     <label class="reg-transport-card">
-                      <input type="radio" name="reg_transport" value="Piyada" />
+                      <input class="reg-transport-input" type="radio" name="reg_transport" value="Piyada" />
+                      <span class="reg-tr-check" aria-hidden="true">✓</span>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="12" cy="5" r="2"></circle>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 22l2-7 3 3v4M9 11l3-2 3 3 3-1"></path>
@@ -6388,7 +6625,8 @@
                       <span>Piyada</span>
                     </label>
                     <label class="reg-transport-card">
-                      <input type="radio" name="reg_transport" value="Velosiped" />
+                      <input class="reg-transport-input" type="radio" name="reg_transport" value="Velosiped" />
+                      <span class="reg-tr-check" aria-hidden="true">✓</span>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="5.5" cy="17.5" r="3.5"></circle>
                         <circle cx="18.5" cy="17.5" r="3.5"></circle>
@@ -6396,26 +6634,19 @@
                       </svg>
                       <span>Velosiped</span>
                     </label>
-                    <label class="reg-transport-card">
-                      <input type="radio" name="reg_transport" value="Skuter" checked />
+                    <label class="reg-transport-card is-selected">
+                      <input class="reg-transport-input" type="radio" name="reg_transport" value="Skuter / Motosiklet" checked />
+                      <span class="reg-tr-check" aria-hidden="true">✓</span>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="5.5" cy="17.5" r="2.5"></circle>
                         <circle cx="18.5" cy="17.5" r="2.5"></circle>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l2 6.5M5.5 17.5H15l2.5-6H9.5"></path>
                       </svg>
-                      <span>Skuter</span>
+                      <span>Skuter / Motosiklet</span>
                     </label>
                     <label class="reg-transport-card">
-                      <input type="radio" name="reg_transport" value="Motosiklet" />
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="5" cy="17" r="3"></circle>
-                        <circle cx="19" cy="17" r="3"></circle>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 17l4-7h4l3 7M14 7h3l2 4"></path>
-                      </svg>
-                      <span>Motosiklet</span>
-                    </label>
-                    <label class="reg-transport-card">
-                      <input type="radio" name="reg_transport" value="Avtomobil" />
+                      <input class="reg-transport-input" type="radio" name="reg_transport" value="Avtomobil" />
+                      <span class="reg-tr-check" aria-hidden="true">✓</span>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14v-5l-2-5H7l-2 5v5z"></path>
                         <circle cx="7.5" cy="17" r="1.5"></circle>
@@ -6424,6 +6655,10 @@
                       <span>Avtomobil</span>
                     </label>
                   </div>
+                  <div id="reg-transport-feedback" class="reg-transport-feedback" role="status" aria-live="polite">
+                    ✓ Seçildi: Skuter / Motosiklet — Şəxsiyyət vəsiqəsi + Sürücülük vəsiqəsi
+                  </div>
+                  <div id="reg-transport-error" class="reg-error-box" style="display: none; margin-top: 8px;" role="alert"></div>
 
                   <div id="reg-rental-need-wrap" style="margin-top: 10px; padding: 11px 14px; border-radius: 12px; background: #F2F4F5; border: 1px solid rgba(0, 153, 187, 0.3);">
                     <label style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: #0A1F33; cursor: pointer;">
@@ -6443,13 +6678,15 @@
                     <div>
                       <div class="reg-label">Bank kartı seçimi <span class="reg-req">*</span></div>
                       <div class="reg-radio-group is-2">
-                        <label class="reg-radio-pill">
+                        <label class="reg-radio-pill is-selected">
                           <input type="radio" name="reg_bank" value="ABB Beynəlxalq" checked />
                           <span>ABB Beynəlxalq</span>
+                          <span class="reg-pill-check" aria-hidden="true">✓</span>
                         </label>
                         <label class="reg-radio-pill">
                           <input type="radio" name="reg_bank" value="Kapital Bank" />
                           <span>Kapital Bank</span>
+                          <span class="reg-pill-check" aria-hidden="true">✓</span>
                         </label>
                       </div>
                     </div>
@@ -6512,10 +6749,10 @@
               </p>
             </div>
 
-            <!-- SECTION 3: ONLY IF Avtomobil SELECTED -->
-            <div id="reg-sec-car" class="reg-sec-card" style="display: none;">
-              <div class="reg-sec-heading">3. AVTOMOBİL SƏNƏDLƏRİ</div>
-              <div class="reg-field-grid">
+            <!-- SECTION 3: ONLY IF Skuter / Motosiklet (Sürücülük vəsiqəsi) OR Avtomobil (Sürücülük vəsiqəsi + Texpasport) SELECTED -->
+            <div id="reg-sec-car" class="reg-sec-card" style="display: block;">
+              <div id="reg-sec-car-heading" class="reg-sec-heading">3. SÜRÜCÜLÜK VƏSİQƏSİ</div>
+              <div id="reg-sec-dl-fields" class="reg-field-grid">
                 <div class="reg-upload-card" data-doc-key="dl_front" data-doc-label="Sürücülük vəsiqəsi ön şəkli" data-facing="environment">
                   <div class="reg-label" style="margin-bottom: 0;">Sürücülük vəsiqəsi ön şəkli <span class="reg-req">*</span></div>
                   <div class="reg-upload-actions">
@@ -6533,7 +6770,9 @@
                   </div>
                   <div class="reg-doc-preview"></div>
                 </div>
+              </div>
 
+              <div id="reg-sec-tech-fields" class="reg-field-grid" style="display: none; margin-top: 14px;">
                 <div class="reg-upload-card" data-doc-key="tech_front" data-doc-label="Texpasport ön şəkli" data-facing="environment">
                   <div class="reg-label" style="margin-bottom: 0;">Texpasport ön şəkli <span class="reg-req">*</span></div>
                   <div class="reg-upload-actions">
@@ -7412,6 +7651,57 @@
       </div>
     </div>
 
+    <!-- CENTERED SHORT VIDEO MODAL ("QISA VİDEOLAR") -->
+    <div id="short-video-modal" class="modal-backdrop" style="z-index: 89;" role="dialog" aria-modal="true" aria-labelledby="short-video-modal-title">
+      <div class="modal-card modal-card-short-video">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+          <h2 id="short-video-modal-title" style="font-size: 18px; font-weight: 800; color: #0A1F33; line-height: 1.25;">
+            Qısa Video
+          </h2>
+          <button type="button" id="short-video-close-x" aria-label="Bağla" style="width: 34px; height: 34px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 15px; font-weight: 700; flex-shrink: 0;">
+            ✕
+          </button>
+        </div>
+
+        <div class="short-modal-stage">
+          <video
+            id="short-video-player"
+            controls
+            playsinline
+            webkit-playsinline="true"
+            x-webkit-airplay="allow"
+            preload="metadata"
+            poster="assets/short_poster_1.jpg"
+          ></video>
+          <button
+            type="button"
+            id="short-video-unmute-pill"
+            class="video-unmute-pill"
+            aria-label="Videonun səsini aç"
+          >
+            <span>🔊 Səsi Aç</span>
+          </button>
+          <button
+            type="button"
+            id="short-video-play-overlay"
+            class="phone-play-overlay"
+            aria-label="Videonu oynat"
+          >
+            <span class="phone-play-circle" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </span>
+            <span class="phone-play-label">Videonu İzlə</span>
+          </button>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+          <button type="button" id="short-video-reg-btn" class="btn-gold" style="width: 100%; min-height: 44px; font-size: 14px;">
+            Qeydiyyatdan Keç
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- CENTERED JOB INFO VIDEO MODAL ("İŞ HAQQINDA MƏLUMAT VİDEOSU") -->
     <div id="job-info-video-modal" class="modal-backdrop" style="z-index: 88;" role="dialog" aria-modal="true" aria-labelledby="job-info-video-title">
       <div class="modal-card modal-card-video">
@@ -7808,6 +8098,9 @@
             if (typeof jobInfoVideoPlayer !== 'undefined' && jobInfoVideoPlayer && !jobInfoVideoPlayer.paused) {
               jobInfoVideoPlayer.pause();
             }
+            if (typeof shortVideoPlayer !== 'undefined' && shortVideoPlayer && !shortVideoPlayer.paused) {
+              shortVideoPlayer.pause();
+            }
             if (typeof seconds === 'number') {
               pendingInteractiveSeek = seconds;
             }
@@ -8113,6 +8406,7 @@
             } catch (err) {}
           }
           jobInfoVideoModal.classList.add('is-open');
+          syncBodyScrollLock();
         }
 
         function closeJobInfoVideoModal() {
@@ -8128,6 +8422,7 @@
           if (jobInfoVideoModal) {
             jobInfoVideoModal.classList.remove('is-open');
           }
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('.js-open-job-info-video').forEach(function (btn) {
@@ -8150,6 +8445,158 @@
               var regTrigger = document.querySelector('.js-open-reg');
               if (regTrigger) regTrigger.click();
             }
+          });
+        }
+
+        // TIKTOK-STYLE SHORT VIDEOS MODAL ("QISA VİDEOLAR")
+        var SHORT_VIDEOS_DATA = [
+          {
+            title: '1. Qeydiyyat və Sənədlər',
+            poster: 'assets/short_poster_1.jpg',
+            src: 'assets/short_1_qeydiyyat.mp4'
+          },
+          {
+            title: '2. Dostunu Dəvət Et',
+            poster: 'assets/short_poster_2.jpg',
+            src: 'assets/short_2_referal.mp4'
+          },
+          {
+            title: '3. Nağd və Kart Sifarişləri',
+            poster: 'assets/short_poster_3.jpg',
+            src: 'assets/short_3_nagd.mp4'
+          },
+          {
+            title: '4. Termo Çanta və Depozit',
+            poster: 'assets/short_poster_4.jpg',
+            src: 'assets/short_4_canta.mp4'
+          }
+        ];
+
+        var shortVideoModal = document.getElementById('short-video-modal');
+        var shortVideoModalTitle = document.getElementById('short-video-modal-title');
+        var shortVideoPlayer = document.getElementById('short-video-player');
+        var shortVideoPlayOverlay = document.getElementById('short-video-play-overlay');
+        var shortVideoUnmutePill = document.getElementById('short-video-unmute-pill');
+        var shortVideoCloseX = document.getElementById('short-video-close-x');
+        var shortVideoRegBtn = document.getElementById('short-video-reg-btn');
+        var moreShortVideosBtn = document.getElementById('more-short-videos-btn');
+
+        function startShortVideoPlayback() {
+          if (!shortVideoPlayer) return;
+          if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.add('is-hidden');
+          try {
+            if (typeof interactiveGuideVideo !== 'undefined' && interactiveGuideVideo && !interactiveGuideVideo.paused) {
+              interactiveGuideVideo.pause();
+            }
+            if (typeof jobInfoVideoPlayer !== 'undefined' && jobInfoVideoPlayer && !jobInfoVideoPlayer.paused) {
+              jobInfoVideoPlayer.pause();
+            }
+            if (shortVideoPlayer.readyState === 0) {
+              shortVideoPlayer.load();
+            }
+            shortVideoPlayer.muted = false;
+            shortVideoPlayer.volume = 1.0;
+            if (shortVideoUnmutePill) shortVideoUnmutePill.classList.remove('is-visible');
+            var p = shortVideoPlayer.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () {
+                try {
+                  shortVideoPlayer.muted = true;
+                  if (shortVideoUnmutePill) shortVideoUnmutePill.classList.add('is-visible');
+                  var pm = shortVideoPlayer.play();
+                  if (pm && typeof pm.catch === 'function') pm.catch(function () {});
+                } catch (e2) {}
+              });
+            }
+          } catch (err) {}
+        }
+
+        if (shortVideoUnmutePill && shortVideoPlayer) {
+          shortVideoUnmutePill.addEventListener('click', function (e) {
+            e.stopPropagation();
+            shortVideoPlayer.muted = false;
+            shortVideoPlayer.volume = 1.0;
+            shortVideoUnmutePill.classList.remove('is-visible');
+          });
+        }
+
+        if (shortVideoPlayer) {
+          shortVideoPlayer.addEventListener('play', function () {
+            if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.add('is-hidden');
+          });
+          shortVideoPlayer.addEventListener('ended', function () {
+            if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.remove('is-hidden');
+          });
+        }
+
+        if (shortVideoPlayOverlay) {
+          shortVideoPlayOverlay.addEventListener('click', startShortVideoPlayback);
+        }
+
+        function openShortVideoModal(idx) {
+          var item = SHORT_VIDEOS_DATA[idx];
+          if (!item || !shortVideoModal) return;
+          if (shortVideoModalTitle) shortVideoModalTitle.textContent = item.title;
+          if (shortVideoUnmutePill) shortVideoUnmutePill.classList.remove('is-visible');
+          if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.remove('is-hidden');
+          if (shortVideoPlayer) {
+            try { shortVideoPlayer.pause(); } catch (err) {}
+            shortVideoPlayer.poster = item.poster;
+            if (shortVideoPlayer.getAttribute('src') !== item.src) {
+              shortVideoPlayer.src = item.src;
+            }
+            try {
+              if (shortVideoPlayer.readyState >= 1) {
+                shortVideoPlayer.currentTime = 0;
+              }
+            } catch (e) {}
+            shortVideoPlayer.muted = false;
+            shortVideoPlayer.volume = 1.0;
+            shortVideoPlayer.load();
+          }
+          shortVideoModal.classList.add('is-open');
+          syncBodyScrollLock();
+        }
+
+        function closeShortVideoModal() {
+          if (shortVideoPlayer) {
+            try { shortVideoPlayer.pause(); } catch (err) {}
+          }
+          if (shortVideoUnmutePill) shortVideoUnmutePill.classList.remove('is-visible');
+          if (shortVideoModal) shortVideoModal.classList.remove('is-open');
+          syncBodyScrollLock();
+        }
+
+        document.querySelectorAll('.js-open-short-video').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var idx = Number(card.getAttribute('data-short-idx') || 0);
+            openShortVideoModal(idx);
+          });
+        });
+
+        if (shortVideoCloseX) {
+          shortVideoCloseX.addEventListener('click', closeShortVideoModal);
+        }
+        if (shortVideoModal) {
+          shortVideoModal.addEventListener('click', function (e) {
+            if (e.target === shortVideoModal) closeShortVideoModal();
+          });
+        }
+        if (shortVideoRegBtn) {
+          shortVideoRegBtn.addEventListener('click', function () {
+            closeShortVideoModal();
+            if (typeof openRegModal === 'function') {
+              openRegModal();
+            } else {
+              var regTrigger = document.querySelector('.js-open-reg');
+              if (regTrigger) regTrigger.click();
+            }
+          });
+        }
+        if (moreShortVideosBtn) {
+          moreShortVideosBtn.addEventListener('click', function () {
+            var sec = document.getElementById('video-izah');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
           });
         }
 
@@ -8202,16 +8649,25 @@
         var mapCloseX = document.getElementById('map-chooser-close-x');
         var mapCloseBtn = document.getElementById('map-chooser-close-btn');
 
+        function syncBodyScrollLock() {
+          try {
+            var anyOpen = document.querySelector('.modal-backdrop.is-open');
+            document.body.style.overflow = anyOpen ? 'hidden' : '';
+          } catch (e) {
+            document.body.style.overflow = '';
+          }
+        }
+
         function openMapChooser() {
           if (!mapChooserModal) return;
           mapChooserModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeMapChooser() {
           if (!mapChooserModal) return;
           mapChooserModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('.js-open-map-chooser').forEach(function (btn) {
@@ -8237,13 +8693,13 @@
         function openWaChooser() {
           if (!waChooserModal) return;
           waChooserModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeWaChooser() {
           if (!waChooserModal) return;
           waChooserModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('.js-open-wa-chooser').forEach(function (btn) {
@@ -8316,15 +8772,13 @@
             return;
           }
           regChooserModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeRegChooserModal() {
           if (!regChooserModal) return;
           regChooserModal.classList.remove('is-open');
-          if (!regModal || !regModal.classList.contains('is-open')) {
-            document.body.style.overflow = '';
-          }
+          syncBodyScrollLock();
         }
 
         function openRegModal() {
@@ -8332,8 +8786,14 @@
           if (regReturningView) regReturningView.style.display = 'none';
           if (inSiteRegForm) inSiteRegForm.style.display = 'block';
           if (regToggleSupportBtn) regToggleSupportBtn.style.display = 'inline-block';
+          if (typeof updateConditionalSections === 'function') updateConditionalSections();
           regModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
+          if (regModalScrollBody) {
+            window.requestAnimationFrame(function () {
+              regModalScrollBody.scrollTop = 0;
+            });
+          }
         }
 
         function closeRegModal() {
@@ -8341,7 +8801,7 @@
           stopPhotoCameraStream();
           stopVideoRecorderStream(true);
           regModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         var regSuccessWaBtn = document.getElementById('reg-success-wa-btn');
@@ -8386,7 +8846,11 @@
             regSuccessWoltMsg.style.display = 'none';
             regSuccessWoltMsg.textContent = '';
           }
-          var isRentalTransport = selectedTransport === 'Skuter' || selectedTransport === 'Velosiped';
+          var isRentalTransport =
+            selectedTransport === 'Skuter / Motosiklet' ||
+            selectedTransport === 'Skuter' ||
+            selectedTransport === 'Motosiklet' ||
+            selectedTransport === 'Velosiped';
           if (regSuccessRentalBox && regSuccessRentalWaBtn) {
             if (isRentalTransport && wantsRental) {
               var rentalMsg =
@@ -8405,13 +8869,13 @@
           }
           launchSuccessConfetti();
           regSuccessModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeRegSuccessModal() {
           if (!regSuccessModal) return;
           regSuccessModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('.js-open-reg').forEach(function (btn) {
@@ -8477,9 +8941,14 @@
         var regRefCodeInput = document.getElementById('reg-ref-code');
         var regWoltIdInput = document.getElementById('reg-wolt-id');
         var regSecCar = document.getElementById('reg-sec-car');
+        var regSecCarHeading = document.getElementById('reg-sec-car-heading');
+        var regSecDlFields = document.getElementById('reg-sec-dl-fields');
+        var regSecTechFields = document.getElementById('reg-sec-tech-fields');
         var regSecMinor = document.getElementById('reg-sec-minor');
         var regRentalNeedWrap = document.getElementById('reg-rental-need-wrap');
         var regRentalNeedCheck = document.getElementById('reg-rental-need-check');
+        var regTransportFeedback = document.getElementById('reg-transport-feedback');
+        var regTransportError = document.getElementById('reg-transport-error');
 
         // REFERRAL STORAGE & HELPERS (STRICT PRIMARY KEY = NUMERIC WOLT ID)
         var REF_STORAGE_KEY = 'flashly_referrals_v1';
@@ -8946,7 +9415,7 @@
 
         function getSelectedTransport() {
           var el = document.querySelector('input[name="reg_transport"]:checked');
-          return el ? el.value : 'Skuter';
+          return el ? el.value : 'Skuter / Motosiklet';
         }
 
         function getSelectedBank() {
@@ -8954,25 +9423,103 @@
           return el ? el.value : 'ABB Beynəlxalq';
         }
 
+        function syncSelectedCardClasses() {
+          document.querySelectorAll('.reg-transport-card').forEach(function (card) {
+            var input = card.querySelector('input[name="reg_transport"]');
+            if (input && input.checked) {
+              card.classList.add('is-selected');
+            } else {
+              card.classList.remove('is-selected');
+            }
+          });
+          document.querySelectorAll('.reg-radio-pill').forEach(function (pill) {
+            var input = pill.querySelector('input[type="radio"]');
+            if (input && input.checked) {
+              pill.classList.add('is-selected');
+            } else {
+              pill.classList.remove('is-selected');
+            }
+          });
+        }
+
         function updateConditionalSections() {
-          var tr = getSelectedTransport();
-          var isRentalOption = tr === 'Skuter' || tr === 'Velosiped';
-          if (regRentalNeedWrap) {
-            regRentalNeedWrap.style.display = isRentalOption ? 'block' : 'none';
-          }
-          if (!isRentalOption && regRentalNeedCheck) {
-            regRentalNeedCheck.checked = false;
-          }
-          if (regSecCar) {
-            regSecCar.style.display = tr === 'Avtomobil' ? 'block' : 'none';
-          }
-          if (regSecMinor) {
-            regSecMinor.style.display = getSelectedAge() === '15-18' ? 'block' : 'none';
+          try {
+            if (regTransportError) {
+              regTransportError.style.display = 'none';
+              regTransportError.textContent = '';
+            }
+            syncSelectedCardClasses();
+            var tr = getSelectedTransport();
+            var isSkuterMoto = tr === 'Skuter / Motosiklet' || tr === 'Skuter' || tr === 'Motosiklet';
+            var isRentalOption = isSkuterMoto || tr === 'Velosiped';
+            if (regRentalNeedWrap) {
+              regRentalNeedWrap.style.display = isRentalOption ? 'block' : 'none';
+            }
+            if (!isRentalOption && regRentalNeedCheck) {
+              regRentalNeedCheck.checked = false;
+            }
+            if (regSecCar) {
+              if (tr === 'Avtomobil') {
+                regSecCar.style.display = 'block';
+                if (regSecCarHeading) regSecCarHeading.textContent = '3. AVTOMOBİL SƏNƏDLƏRİ';
+                if (regSecDlFields) regSecDlFields.style.display = 'grid';
+                if (regSecTechFields) regSecTechFields.style.display = 'grid';
+              } else if (isSkuterMoto) {
+                regSecCar.style.display = 'block';
+                if (regSecCarHeading) regSecCarHeading.textContent = '3. SÜRÜCÜLÜK VƏSİQƏSİ';
+                if (regSecDlFields) regSecDlFields.style.display = 'grid';
+                if (regSecTechFields) regSecTechFields.style.display = 'none';
+              } else {
+                regSecCar.style.display = 'none';
+              }
+            }
+            if (regTransportFeedback) {
+              if (tr === 'Avtomobil') {
+                regTransportFeedback.textContent = '✓ Seçildi: Avtomobil — Şəxsiyyət vəsiqəsi + Sürücülük vəsiqəsi + Texpasport';
+              } else if (isSkuterMoto) {
+                regTransportFeedback.textContent = '✓ Seçildi: Skuter / Motosiklet — Şəxsiyyət vəsiqəsi + Sürücülük vəsiqəsi';
+              } else {
+                regTransportFeedback.textContent = '✓ Seçildi: ' + tr + ' — Yalnız Şəxsiyyət vəsiqəsi və Selfie';
+              }
+            }
+            if (regSecMinor) {
+              regSecMinor.style.display = getSelectedAge() === '15-18' ? 'block' : 'none';
+            }
+          } catch (err) {
+            if (regTransportError) {
+              regTransportError.textContent = 'Nəqliyyat seçimi yenilənərkən xəta baş verdi. Zəhmət olmasa yenidən seçin.';
+              regTransportError.style.display = 'block';
+            }
           }
         }
 
-        document.querySelectorAll('input[name="reg_transport"], input[name="reg_age"]').forEach(function (radio) {
+        document.querySelectorAll('input[name="reg_transport"], input[name="reg_age"], input[name="reg_bank"]').forEach(function (radio) {
           radio.addEventListener('change', updateConditionalSections);
+        });
+        document.querySelectorAll('.reg-radio-pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            var radio = pill.querySelector('input[type="radio"]');
+            if (radio && !radio.checked) {
+              radio.checked = true;
+            }
+            updateConditionalSections();
+          });
+        });
+        document.querySelectorAll('.reg-transport-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            try {
+              var radio = card.querySelector('input[name="reg_transport"]');
+              if (radio && !radio.checked) {
+                radio.checked = true;
+              }
+              updateConditionalSections();
+            } catch (err) {
+              if (regTransportError) {
+                regTransportError.textContent = 'Seçim tətbiq edilə bilmədi. Yenidən toxunun.';
+                regTransportError.style.display = 'block';
+              }
+            }
+          });
         });
         updateConditionalSections();
 
@@ -10000,6 +10547,11 @@
                 { key: 'tech_front', label: 'Texpasport ön şəkli' },
                 { key: 'tech_back', label: 'Texpasport arxa şəkli' }
               );
+            } else if (transport === 'Skuter / Motosiklet' || transport === 'Skuter' || transport === 'Motosiklet') {
+              requiredDocs.push(
+                { key: 'dl_front', label: 'Sürücülük vəsiqəsi ön şəkli' },
+                { key: 'dl_back', label: 'Sürücülük vəsiqəsi arxa şəkli' }
+              );
             }
             if (age === '15-18') {
               requiredDocs.push({ key: 'parent_consent', label: 'Valideyn icazə kağızı şəkli' });
@@ -10039,7 +10591,10 @@
             var ageLabel = age === '15-18' ? '15-18 yaş aralığındayam' : '18+ yaşım var';
             var todayFormatted = getTodayFormatted();
             var wantsRentalChecked =
-              (transport === 'Skuter' || transport === 'Velosiped') &&
+              (transport === 'Skuter / Motosiklet' ||
+                transport === 'Skuter' ||
+                transport === 'Motosiklet' ||
+                transport === 'Velosiped') &&
               Boolean(regRentalNeedCheck && regRentalNeedCheck.checked);
 
             var summaryMsgPlain =
@@ -10341,27 +10896,19 @@
         function closeRegWelcomeModal() {
           if (!regWelcomeModal) return;
           regWelcomeModal.classList.remove('is-open');
-          if ((!regModal || !regModal.classList.contains('is-open')) && (!regInfoModal || !regInfoModal.classList.contains('is-open'))) {
-            document.body.style.overflow = '';
-          }
+          syncBodyScrollLock();
         }
 
         function openRegInfoModal() {
           if (!regInfoModal) return;
           regInfoModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeRegInfoModal() {
           if (!regInfoModal) return;
           regInfoModal.classList.remove('is-open');
-          if (
-            (!regModal || !regModal.classList.contains('is-open')) &&
-            (!regChooserModal || !regChooserModal.classList.contains('is-open')) &&
-            (!regWelcomeModal || !regWelcomeModal.classList.contains('is-open'))
-          ) {
-            document.body.style.overflow = '';
-          }
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('.js-open-info').forEach(function (btn) {
@@ -10414,39 +10961,20 @@
               return;
             }
             regWelcomeModal.classList.add('is-open');
-            document.body.style.overflow = 'hidden';
+            syncBodyScrollLock();
             try {
               sessionStorage.setItem('flashly_reg_welcome_shown', '1');
             } catch (e) {}
           }, 7000);
         }
 
-        // 13. TOP RENTAL BANNER, HEADER PILL SCROLL & RENTAL MODAL
-        var topRentalBanner = document.getElementById('top-rental-banner');
-        var topRentalClose = document.getElementById('top-rental-close');
+        // 13. HEADER PILL SCROLL & RENTAL MODAL
         var rentalSection = document.getElementById('icare');
 
         function scrollToRentalSection() {
           if (rentalSection) {
             rentalSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-        }
-
-        if (topRentalBanner) {
-          topRentalBanner.addEventListener('click', scrollToRentalSection);
-          topRentalBanner.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              scrollToRentalSection();
-            }
-          });
-        }
-
-        if (topRentalClose && topRentalBanner) {
-          topRentalClose.addEventListener('click', function (e) {
-            e.stopPropagation();
-            topRentalBanner.style.display = 'none';
-          });
         }
 
         document.querySelectorAll('.js-scroll-rental').forEach(function (btn) {
@@ -10536,13 +11064,13 @@
         function openRentalTermsModal() {
           if (!rentalTermsModal) return;
           rentalTermsModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeRentalTermsModal() {
           if (!rentalTermsModal) return;
           rentalTermsModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('.js-open-rental-terms').forEach(function (btn) {
@@ -10649,13 +11177,13 @@
           }
 
           rentalModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeRentalModal() {
           if (!rentalModal) return;
           rentalModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('.js-open-rental-modal').forEach(function (trigger) {
@@ -10748,7 +11276,7 @@
         function openAssistantModal() {
           if (!assistantModal) return;
           assistantModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
           if (assistantInput) {
             window.setTimeout(function () {
               assistantInput.focus();
@@ -10759,7 +11287,7 @@
         function closeAssistantModal() {
           if (!assistantModal) return;
           assistantModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         function normalizeAz(str) {
@@ -10924,7 +11452,7 @@
           if (refWoltIdInput) refWoltIdInput.value = '';
           if (refNameInput) refNameInput.value = '';
           referralModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
           if (refWoltIdInput) {
             window.setTimeout(function () {
               refWoltIdInput.focus();
@@ -10935,7 +11463,7 @@
         function closeReferralModal() {
           if (!referralModal) return;
           referralModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         function renderReferralResult(record, isExisting) {
@@ -11150,16 +11678,14 @@
           }
           pendingConfirmCallback = typeof onYes === 'function' ? onYes : null;
           adminConfirmModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeAdminConfirmModal() {
           if (!adminConfirmModal) return;
           adminConfirmModal.classList.remove('is-open');
           pendingConfirmCallback = null;
-          if (!adminEditModal || !adminEditModal.classList.contains('is-open')) {
-            document.body.style.overflow = '';
-          }
+          syncBodyScrollLock();
         }
 
         if (adminConfirmNo) adminConfirmNo.addEventListener('click', closeAdminConfirmModal);
@@ -11187,14 +11713,14 @@
             adminEditError.textContent = '';
           }
           adminEditModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
         }
 
         function closeAdminEditModal() {
           if (!adminEditModal) return;
           adminEditModal.classList.remove('is-open');
           editingOriginalWoltId = '';
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         if (adminEditWoltIdInput) {
@@ -11592,7 +12118,7 @@
           if (adminPwError) adminPwError.style.display = 'none';
           if (adminPwInput) adminPwInput.value = '';
           adminPwModal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
+          syncBodyScrollLock();
           if (adminPwInput) {
             window.setTimeout(function () {
               adminPwInput.focus();
@@ -11603,7 +12129,7 @@
         function closeAdminPasswordModal() {
           if (!adminPwModal) return;
           adminPwModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
 
         var footerAdminEntryBtn = document.getElementById('footer-admin-entry-btn');
@@ -11640,12 +12166,12 @@
 
         function closeTrainingTopicsModal() {
           if (trainingTopicsModal) trainingTopicsModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
         if (footerTrainingBtn && trainingTopicsModal) {
           footerTrainingBtn.addEventListener('click', function () {
             trainingTopicsModal.classList.add('is-open');
-            document.body.style.overflow = 'hidden';
+            syncBodyScrollLock();
           });
         }
         if (trainingTopicsCloseX) trainingTopicsCloseX.addEventListener('click', closeTrainingTopicsModal);
@@ -11663,7 +12189,7 @@
 
         function closeStatusCheckModal() {
           if (statusCheckModal) statusCheckModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
         if (footerStatusBtn && statusCheckModal) {
           footerStatusBtn.addEventListener('click', function () {
@@ -11673,7 +12199,7 @@
             }
             if (statusCheckWoltIdInput) statusCheckWoltIdInput.value = '';
             statusCheckModal.classList.add('is-open');
-            document.body.style.overflow = 'hidden';
+            syncBodyScrollLock();
             if (statusCheckWoltIdInput) {
               window.setTimeout(function () { statusCheckWoltIdInput.focus(); }, 100);
             }
@@ -11745,12 +12271,12 @@
 
         function closePrivacyPolicyModal() {
           if (privacyPolicyModal) privacyPolicyModal.classList.remove('is-open');
-          document.body.style.overflow = '';
+          syncBodyScrollLock();
         }
         if (footerPrivacyBtn && privacyPolicyModal) {
           footerPrivacyBtn.addEventListener('click', function () {
             privacyPolicyModal.classList.add('is-open');
-            document.body.style.overflow = 'hidden';
+            syncBodyScrollLock();
           });
         }
         if (privacyPolicyCloseX) privacyPolicyCloseX.addEventListener('click', closePrivacyPolicyModal);
@@ -11830,6 +12356,10 @@
           if (e.key === 'Escape') {
             if (regCameraModal && regCameraModal.classList.contains('is-open')) {
               closePhotoCameraModal();
+              return;
+            }
+            if (shortVideoModal && shortVideoModal.classList.contains('is-open')) {
+              closeShortVideoModal();
               return;
             }
             if (jobInfoVideoModal && jobInfoVideoModal.classList.contains('is-open')) {

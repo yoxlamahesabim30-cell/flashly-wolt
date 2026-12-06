@@ -14,7 +14,7 @@ const REASONS = [
   },
   {
     title: 'Şəffaf Qazanc',
-    desc: '75%-dən 80%-dək kuryer payı ilə nə qədər qazandığınızı əvvəlcədən dəqiq bilirsiniz.',
+    desc: '80% kuryer payı və 20% şirkət payı ilə nə qədər qazandığınızı əvvəlcədən dəqiq bilirsiniz.',
     icon: Percent,
   },
   {
