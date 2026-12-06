@@ -32,27 +32,28 @@
     />
     <style>
       /* =====================================================================
-         FLASHLY BRAND THEME (SOFT GREY + WHITE + MUTED WOLT BLUE + NAVY)
+         FLASHLY CORPORATE DESIGN SYSTEM (NAVY + WHITE + CORPORATE BLUE)
          ===================================================================== */
       :root {
         --bg-primary: #F2F4F5;
-        --bg-white: #F7FBFC;
-        --bg-secondary: #F2F4F5;
+        --bg-white: #FFFFFF;
+        --bg-secondary: #F4F6F8;
         --bg-card: #FFFFFF;
         --bg-white-card: #FFFFFF;
-        --bg-elevated: #F2F4F5;
-        --bg-header: rgba(247, 251, 252, 0.96);
+        --bg-elevated: #F4F6F8;
+        --bg-header: rgba(255, 255, 255, 0.96);
         --text-main: #0A1F33;
-        --text-muted: #334155;
+        --text-muted: #475569;
         --brand-cyan: #0099BB;
         --brand-teal: #0089A8;
         --brand-cyan-deep: #007E9C;
         --brand-navy: #0A1F33;
         --bonus-green: #00C853;
-        --border-cyan: rgba(0, 153, 187, 0.14);
-        --border-cyan-strong: rgba(0, 153, 187, 0.28);
-        --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.05);
-        --shadow-cyan: 0 4px 12px rgba(10, 31, 51, 0.10);
+        --border-cyan: rgba(10, 31, 51, 0.09);
+        --border-cyan-strong: rgba(0, 153, 187, 0.34);
+        --shadow-card: 0 2px 12px rgba(10, 31, 51, 0.04), 0 1px 3px rgba(10, 31, 51, 0.025);
+        --shadow-card-hover: 0 12px 30px rgba(10, 31, 51, 0.08), 0 2px 8px rgba(10, 31, 51, 0.04);
+        --shadow-cyan: 0 4px 14px rgba(10, 31, 51, 0.10);
         --font-sans: "Golos Text", "Noto Sans", system-ui, -apple-system, sans-serif;
         --font-serif: "Golos Text", "Noto Sans", system-ui, -apple-system, sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -71,7 +72,7 @@
         margin: 0;
         background-color: var(--bg-primary);
         color: var(--text-main);
-        line-height: 1.6;
+        line-height: 1.62;
         -webkit-font-smoothing: antialiased;
         padding-bottom: 68px;
       }
@@ -109,7 +110,7 @@
 
       .font-serif {
         font-family: var(--font-sans);
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
       }
 
       .font-mono {
@@ -135,23 +136,12 @@
       .section {
         position: relative;
         overflow: hidden;
-        padding: 64px 0;
+        padding: 56px 0;
         background-color: var(--bg-white);
       }
 
       .section::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 Q 60 4 120 14 T 240 14' fill='none' stroke='%230099BB' stroke-opacity='0.06' stroke-width='1.1'/%3E%3C/svg%3E"),
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 Q 60 24 120 14 T 240 14' fill='none' stroke='%230099BB' stroke-opacity='0.06' stroke-width='1.1'/%3E%3C/svg%3E"),
-          radial-gradient(rgba(0, 153, 187, 0.04) 1.25px, transparent 1.25px);
-        background-repeat: repeat-x, repeat-x, repeat;
-        background-position: top center, bottom center, 0 0;
-        background-size: 240px 28px, 240px 28px, 26px 26px;
-        pointer-events: none;
-        z-index: 1;
+        display: none;
       }
 
       .section::after {
@@ -161,14 +151,14 @@
         right: 0;
         bottom: 0;
         height: 1px;
-        background: linear-gradient(90deg, transparent 0%, rgba(0, 153, 187, 0.18) 25%, rgba(0, 153, 187, 0.24) 50%, rgba(0, 153, 187, 0.18) 75%, transparent 100%);
+        background: rgba(10, 31, 51, 0.07);
         pointer-events: none;
         z-index: 1;
       }
 
       @media (min-width: 768px) {
         .section {
-          padding: 64px 0;
+          padding: 72px 0;
         }
       }
 
@@ -176,15 +166,11 @@
         background-color: var(--bg-secondary);
       }
 
-      .section-alt::before {
-        display: none;
-      }
-
       .section-dark-band {
-        background-color: #0A1F33;
+        background: linear-gradient(160deg, #0A1F33 0%, #0D2640 100%);
         color: #FFFFFF;
-        border-top: 1px solid rgba(0, 153, 187, 0.35);
-        border-bottom: 1px solid rgba(0, 153, 187, 0.35);
+        border-top: 1px solid rgba(0, 153, 187, 0.25);
+        border-bottom: 1px solid rgba(0, 153, 187, 0.25);
       }
 
       .section-dark-band::before,
@@ -207,10 +193,10 @@
       }
 
       .kicker {
-        font-size: 13.5px;
+        font-size: 12.5px;
         font-weight: 800;
         color: var(--brand-cyan-deep);
-        letter-spacing: 0.04em;
+        letter-spacing: 0.09em;
         text-transform: uppercase;
         margin-bottom: 8px;
       }
@@ -218,41 +204,44 @@
       .section-title {
         font-size: clamp(26px, 3.6vw, 38px);
         font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1.18;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
         color: var(--text-main);
       }
 
       .section-desc {
         margin-top: 12px;
         font-size: 16px;
+        line-height: 1.65;
         color: var(--text-muted);
         max-width: 660px;
       }
 
-      /* MUTED WOLT BLUE MATTE BUTTONS & SOFT ROUNDED WHITE CARDS */
+      /* CORPORATE BLUE & NAVY BUTTON SYSTEM */
       .btn-gold {
         background: #0099BB;
         color: #FFFFFF;
-        font-weight: 800;
-        border: none;
-        border-radius: 12px;
-        min-height: 52px;
-        padding: 12px 26px;
+        font-weight: 700;
+        border: 1px solid #0089A8;
+        border-radius: 10px;
+        min-height: 50px;
+        padding: 12px 24px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        font-size: 16px;
+        font-size: 15.5px;
+        letter-spacing: -0.005em;
         white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(10, 31, 51, 0.10);
-        transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+        box-shadow: 0 2px 8px rgba(0, 126, 156, 0.22);
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
       }
 
       .btn-gold:hover:not(:disabled) {
         background: #0082A0;
+        border-color: #007490;
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(10, 31, 51, 0.14);
+        box-shadow: 0 6px 16px rgba(0, 126, 156, 0.26);
       }
 
       .btn-gold:disabled {
@@ -265,39 +254,53 @@
         background: #FFFFFF;
         color: #0A1F33;
         font-weight: 700;
-        border: 1.5px solid #0099BB;
-        border-radius: 12px;
-        min-height: 52px;
-        padding: 12px 24px;
+        border: 1.5px solid rgba(10, 31, 51, 0.18);
+        border-radius: 10px;
+        min-height: 50px;
+        padding: 12px 22px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        font-size: 16px;
+        font-size: 15.5px;
         white-space: nowrap;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+        box-shadow: 0 1px 4px rgba(10, 31, 51, 0.04);
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
       }
 
       .btn-navy-gold:hover {
-        background: #F2F4F5;
+        background: #F4F6F8;
+        border-color: #0099BB;
+        color: #007E9C;
         transform: translateY(-1px);
       }
 
       .lux-card {
         background-color: var(--bg-card);
         border: 1px solid var(--border-cyan);
-        border-radius: 16px;
+        border-radius: 14px;
         box-shadow: var(--shadow-card);
         padding: 24px;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
       }
 
       .white-card {
         background-color: #FFFFFF;
         border: 1px solid var(--border-cyan);
-        border-radius: 16px;
+        border-radius: 14px;
         box-shadow: var(--shadow-card);
         padding: 24px;
+      }
+
+      .lux-card .white-card {
+        background-color: #F4F6F8;
+        box-shadow: none;
+        border: 1px solid rgba(10, 31, 51, 0.08);
+      }
+
+      .lux-card .white-card.calc-share-primary {
+        background-color: #F0F9FC;
+        border-color: rgba(0, 153, 187, 0.30);
       }
 
       /* LOADING SCREEN */
@@ -352,14 +355,14 @@
       /* TOP TRUST BAR & HEADER */
       .top-trust-bar {
         background: #0A1F33;
-        color: #FFFFFF;
+        color: #E2E8F0;
         text-align: center;
-        padding: 7px 14px;
+        padding: 8px 14px;
         font-size: 12px;
         font-weight: 600;
-        letter-spacing: 0.01em;
+        letter-spacing: 0.015em;
         line-height: 1.35;
-        border-bottom: 1px solid rgba(0, 153, 187, 0.35);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
 
       .top-trust-mobile {
@@ -383,8 +386,9 @@
         position: relative;
         z-index: 30;
         background: var(--bg-header);
-        backdrop-filter: blur(12px);
-        border-bottom: 1.5px solid var(--border-cyan);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(10, 31, 51, 0.08);
+        box-shadow: 0 1px 4px rgba(10, 31, 51, 0.03);
       }
 
       @media (min-width: 768px) {
@@ -406,10 +410,10 @@
 
       @media (min-width: 768px) {
         .header-inner {
-          height: 70px;
+          height: 72px;
           padding: 0;
           flex-wrap: nowrap;
-          gap: 20px;
+          gap: 24px;
         }
       }
 
@@ -434,19 +438,38 @@
       .nav-links {
         display: none;
         align-items: center;
-        gap: 22px;
+        gap: 28px;
         font-size: 14px;
         font-weight: 700;
         color: #0A1F33;
       }
 
       .nav-links a {
+        position: relative;
         white-space: nowrap;
+        padding: 4px 0;
         transition: color 0.15s ease;
       }
 
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: #0099BB;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.18s ease;
+      }
+
       .nav-links a:hover {
-        color: #0099BB;
+        color: #007E9C;
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
       }
 
       @media (min-width: 900px) {
@@ -458,7 +481,7 @@
       .header-actions {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
         flex-shrink: 0;
         flex-wrap: wrap;
       }
@@ -470,7 +493,7 @@
         align-items: center;
         gap: 6px;
         padding: 7px 12px;
-        border-radius: 12px;
+        border-radius: 10px;
         background: #EEF8FB;
         border: 1.5px solid #0099BB;
         color: #0A1F33;
@@ -550,7 +573,7 @@
         min-height: 38px;
         padding: 7px 14px;
         font-size: 12.5px;
-        border-radius: 12px;
+        border-radius: 10px;
       }
 
       @media (min-width: 640px) {
@@ -561,35 +584,49 @@
         }
       }
 
-      /* HERO SECTION (OPTION 2: SOFT BLURRED BAKU AMBIENCE + SMOOTH WHITE LEFT SCRIM) */
+      /* HERO SECTION (CORPORATE EXECUTIVE LOGISTICS PRESENTATION) */
       .hero-section {
         position: relative;
         overflow: hidden;
         background-color: #FFFFFF;
-        padding: 36px 0 56px;
+        padding: 28px 0 44px;
+        border-bottom: 1px solid rgba(10, 31, 51, 0.08);
       }
 
       .hero-ambient-bg {
         position: absolute;
-        inset: -12px;
+        inset: 0;
         background-image: url("src/assets/images/courier_scooter_wolt_1796324483423.jpg");
         background-size: cover;
-        background-position: 78% center;
-        filter: blur(2.5px) saturate(0.95);
-        opacity: 0.32;
-        transform: scale(1.03);
+        background-position: 78% 28%;
+        opacity: 0.14;
         pointer-events: none;
         z-index: 0;
+      }
+
+      @media (min-width: 768px) {
+        .hero-ambient-bg {
+          left: 28%;
+          background-position: center 26%;
+          opacity: 0.92;
+        }
       }
 
       .hero-ambient-scrim {
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 84%, rgba(242, 244, 245, 0.92) 100%),
-          linear-gradient(96deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.95) 44%, rgba(244, 250, 252, 0.72) 76%, rgba(242, 248, 251, 0.62) 100%);
+          linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.90) 70%, rgba(244, 246, 248, 0.96) 100%);
         pointer-events: none;
         z-index: 0;
+      }
+
+      @media (min-width: 768px) {
+        .hero-ambient-scrim {
+          background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 86%, rgba(244, 246, 248, 0.88) 100%),
+            linear-gradient(94deg, #FFFFFF 0%, #FFFFFF 36%, rgba(255, 255, 255, 0.94) 50%, rgba(255, 255, 255, 0.45) 70%, rgba(10, 31, 51, 0.08) 100%);
+        }
       }
 
       .hero-section > .container {
@@ -597,71 +634,80 @@
         z-index: 2;
       }
 
-      .hero-section::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14 Q 60 4 120 14 T 240 14' fill='none' stroke='%230099BB' stroke-opacity='0.05' stroke-width='1.1'/%3E%3C/svg%3E"),
-          radial-gradient(rgba(0, 153, 187, 0.035) 1.25px, transparent 1.25px);
-        background-repeat: repeat-x, repeat;
-        background-position: top center, 0 0;
-        background-size: 240px 28px, 26px 26px;
-        pointer-events: none;
-        z-index: 1;
-      }
-
+      .hero-section::before,
       .hero-section::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 1px;
-        background: linear-gradient(90deg, transparent 0%, rgba(0, 153, 187, 0.18) 25%, rgba(0, 153, 187, 0.24) 50%, rgba(0, 153, 187, 0.18) 75%, transparent 100%);
-        pointer-events: none;
-        z-index: 1;
+        display: none;
       }
 
       @media (min-width: 768px) {
         .hero-section {
-          padding: 56px 0 72px;
+          padding: 72px 0 84px;
         }
       }
 
       .hero-split {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 24px;
         align-items: center;
-      }
-
-      @media (min-width: 900px) {
-        .hero-split {
-          grid-template-columns: 1.08fr 0.92fr;
-          gap: 48px;
-        }
       }
 
       .hero-copy {
         text-align: left;
+        max-width: 630px;
+      }
+
+      .hero-mobile-photo-wrap {
+        display: block;
+        margin-top: 18px;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #F4F6F8;
+        border: 1px solid rgba(10, 31, 51, 0.10);
+        box-shadow: var(--shadow-card-hover);
+      }
+
+      .hero-mobile-photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+      }
+
+      @media (min-width: 768px) {
+        .hero-mobile-photo-wrap {
+          display: none;
+        }
       }
 
       .hero-eyebrow {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
         color: #007E9C;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 800;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.09em;
         text-transform: uppercase;
-        margin-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .hero-eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background: #0099BB;
+        border-radius: 2px;
       }
 
       .hero-title {
         font-family: var(--font-sans);
-        font-size: clamp(36px, 5vw, 58px);
+        font-size: clamp(38px, 5.2vw, 60px);
         font-weight: 900;
-        line-height: 1.08;
+        line-height: 1.06;
         letter-spacing: -0.03em;
         color: #0A1F33;
       }
@@ -671,10 +717,12 @@
       }
 
       .hero-subheadline {
-        margin-top: 14px;
-        font-size: clamp(16px, 2vw, 19px);
-        font-weight: 700;
-        color: #0A1F33;
+        margin-top: 16px;
+        font-size: clamp(16.5px, 2vw, 19.5px);
+        font-weight: 600;
+        line-height: 1.55;
+        color: #334155;
+        max-width: 540px;
       }
 
       /* JOB INFO VIDEO SECTION & CENTERED MODAL */
@@ -794,26 +842,28 @@
       }
 
       .hero-stats-row {
-        margin-top: 22px;
-        padding-top: 16px;
-        border-top: 1px solid rgba(0, 153, 187, 0.16);
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(10, 31, 51, 0.10);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px 14px;
+        gap: 10px 18px;
         font-size: 14px;
         font-weight: 600;
-        color: #334155;
+        color: #475569;
         font-variant-numeric: tabular-nums;
       }
 
       .hero-stat-item {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
       }
 
       .hero-stat-num {
+        font-family: var(--font-mono);
+        font-size: 15px;
         font-weight: 800;
         color: #0A1F33;
       }
@@ -825,37 +875,47 @@
       }
 
       .hero-stat-sep {
-        color: rgba(10, 31, 51, 0.25);
+        color: rgba(10, 31, 51, 0.22);
         font-weight: 400;
       }
 
       .trust-official-card {
         background: #FFFFFF;
-        border: 1px solid rgba(0, 153, 187, 0.18);
-        border-radius: 16px;
-        padding: 24px 22px;
-        box-shadow: 0 4px 16px rgba(10, 31, 51, 0.04);
+        border: 1px solid rgba(10, 31, 51, 0.09);
+        border-radius: 14px;
+        padding: 26px 24px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow-card);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      }
+
+      .trust-official-card:hover {
+        border-color: rgba(0, 153, 187, 0.35);
+        box-shadow: var(--shadow-card-hover);
+        transform: translateY(-2px);
       }
 
       .trust-official-icon {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
         border-radius: 12px;
-        background: #F2F9FB;
+        background: #F0F9FC;
         border: 1px solid rgba(0, 153, 187, 0.22);
-        color: #0099BB;
+        color: #007E9C;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
       }
 
       .testimonial-card {
         background: #FFFFFF;
-        border: 1px solid rgba(0, 153, 187, 0.18);
-        border-radius: 16px;
+        border: 1px solid rgba(10, 31, 51, 0.09);
+        border-radius: 14px;
         padding: 24px;
-        box-shadow: 0 4px 16px rgba(10, 31, 51, 0.04);
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -895,11 +955,11 @@
 
       .hero-photo-frame {
         position: relative;
-        border-radius: 20px;
+        border-radius: 16px;
         overflow: hidden;
-        background: #F2F4F5;
-        border: 1.5px solid rgba(0, 153, 187, 0.25);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        background: #F4F6F8;
+        border: 1px solid rgba(10, 31, 51, 0.10);
+        box-shadow: var(--shadow-card);
         aspect-ratio: 4 / 3;
       }
 
@@ -918,13 +978,13 @@
         align-items: center;
         gap: 10px;
         padding: 8px 14px;
-        border-radius: 14px;
+        border-radius: 12px;
         background: rgba(255, 255, 255, 0.96);
-        border: 1px solid rgba(0, 153, 187, 0.28);
+        border: 1px solid rgba(10, 31, 51, 0.10);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
       }
 
-      /* SUBTLE LOW-OPACITY BACKGROUND PHOTOS + 85% WHITE/GREY OVERLAYS */
+      /* SUBTLE CORPORATE BACKGROUND SCRIMS */
       .section-bg-photo {
         position: absolute;
         inset: 0;
@@ -932,9 +992,9 @@
         height: 100%;
         object-fit: cover;
         object-position: center center;
-        opacity: 0.58;
-        filter: blur(2px) saturate(0.95);
-        transform: scale(1.03);
+        opacity: 0.36;
+        filter: blur(1.5px) saturate(0.9);
+        transform: scale(1.02);
         pointer-events: none;
         z-index: 0;
       }
@@ -947,11 +1007,11 @@
       }
 
       .section-bg-overlay.is-white-scrim {
-        background: rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.91);
       }
 
       .section-bg-overlay.is-grey-scrim {
-        background: rgba(242, 244, 245, 0.85);
+        background: rgba(244, 246, 248, 0.90);
       }
 
       .bg-photo-layer {
@@ -960,12 +1020,12 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center center;
-        opacity: 0.58;
+        object-position: center 30%;
+        opacity: 0.56;
         pointer-events: none;
         z-index: 0;
-        filter: blur(2px) brightness(0.8) saturate(0.95);
-        transform: scale(1.03);
+        filter: brightness(0.76) saturate(0.95);
+        transform: scale(1.02);
       }
 
       .bg-photo-overlay {
@@ -976,7 +1036,7 @@
       }
 
       .bg-photo-overlay.is-ref-banner {
-        background: linear-gradient(135deg, rgba(10, 31, 51, 0.86) 0%, rgba(10, 31, 51, 0.82) 100%);
+        background: linear-gradient(104deg, rgba(10, 31, 51, 0.96) 0%, rgba(10, 31, 51, 0.88) 54%, rgba(10, 31, 51, 0.72) 100%);
       }
 
       .bg-photo-content {
@@ -990,11 +1050,11 @@
         z-index: 2;
         max-width: 1020px;
         margin: 44px auto 0;
-        border-radius: 20px;
+        border-radius: 16px;
         overflow: hidden;
-        border: 1.5px solid var(--border-cyan-strong);
+        border: 1px solid rgba(10, 31, 51, 0.10);
         background: #FFFFFF;
-        box-shadow: 0 18px 40px rgba(10, 31, 51, 0.10);
+        box-shadow: var(--shadow-card-hover);
       }
 
       .carousel-viewport {
@@ -1161,6 +1221,22 @@
         gap: 20px;
       }
 
+      .grid-2 > .lux-card,
+      .grid-3 > .lux-card,
+      .grid-4 > .lux-card,
+      .grid-who > .lux-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .grid-3 > .lux-card:hover,
+      .grid-4 > .lux-card:hover,
+      .grid-who > .lux-card:hover {
+        border-color: rgba(0, 153, 187, 0.35);
+        box-shadow: var(--shadow-card-hover);
+      }
+
       @media (min-width: 640px) {
         .grid-2 { grid-template-columns: repeat(2, 1fr); }
         .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -1182,14 +1258,13 @@
         width: 46px;
         height: 46px;
         border-radius: 12px;
-        background: #F2F4F5;
-        border: 1.5px solid rgba(0, 153, 187, 0.35);
-        color: #0099BB;
+        background: #F0F9FC;
+        border: 1px solid rgba(0, 153, 187, 0.22);
+        color: #007E9C;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         margin-bottom: 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       }
 
       /* EARNINGS TABLE */
@@ -1214,15 +1289,15 @@
       }
 
       .kpi-box {
-        border-radius: 20px;
+        border-radius: 14px;
         background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(0, 153, 187, 0.35);
-        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 22px 20px;
       }
 
       .kpi-num {
         font-family: var(--font-mono);
-        font-size: clamp(32px, 4vw, 46px);
+        font-size: clamp(32px, 4vw, 44px);
         font-weight: 800;
         color: #38B2CE;
         margin-top: 6px;
@@ -1230,21 +1305,23 @@
       }
 
       .tier-table {
-        border-radius: 20px;
+        border-radius: 16px;
         overflow: hidden;
         background: #FFFFFF;
         color: #0A1F33;
-        border: 1px solid var(--border-cyan);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
       }
 
       .tier-row-header {
         display: none;
-        padding: 16px 24px;
-        background: #F2F4F5;
-        border-bottom: 1px solid var(--border-cyan);
+        padding: 15px 24px;
+        background: #F4F6F8;
+        border-bottom: 1px solid rgba(10, 31, 51, 0.09);
         font-size: 12px;
         font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
         color: #007E9C;
       }
 
@@ -1253,7 +1330,7 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: 12px;
-        border-bottom: 1px solid var(--border-cyan);
+        border-bottom: 1px solid rgba(10, 31, 51, 0.08);
         align-items: center;
       }
 
@@ -1272,18 +1349,18 @@
       }
 
       .progress-track {
-        height: 12px;
+        height: 10px;
         width: 100%;
         border-radius: 999px;
-        background: #F2F4F5;
-        border: 1px solid var(--border-cyan);
+        background: #EEF2F5;
+        border: 1px solid rgba(10, 31, 51, 0.06);
         overflow: hidden;
       }
 
       .progress-fill {
         height: 100%;
         border-radius: 999px;
-        background: #0099BB;
+        background: linear-gradient(90deg, #0099BB 0%, #007E9C 100%);
       }
 
       /* CALCULATOR */
@@ -1291,9 +1368,9 @@
         width: 100%;
         min-height: 56px;
         padding: 12px 64px 12px 16px;
-        border-radius: 12px;
-        background: #F2F4F5;
-        border: 1.5px solid var(--border-cyan-strong);
+        border-radius: 10px;
+        background: #F8FAFC;
+        border: 1.5px solid rgba(10, 31, 51, 0.16);
         color: var(--text-main);
         font-family: var(--font-mono);
         font-size: 22px;
@@ -1314,7 +1391,7 @@
 
       /* CHECKLIST */
       .checklist {
-        border-radius: 20px;
+        border-radius: 16px;
         background: #FFFFFF;
         border: 1px solid var(--border-cyan);
         box-shadow: var(--shadow-card);
@@ -1476,6 +1553,7 @@
 
       .phone-play-overlay.is-hidden {
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
       }
 
@@ -2229,23 +2307,23 @@
       /* FAQ ACCORDION */
       .faq-item {
         background: #FFFFFF;
-        border: 1px solid var(--border-cyan);
-        border-radius: 20px;
+        border: 1px solid rgba(10, 31, 51, 0.09);
+        border-radius: 14px;
         overflow: hidden;
         margin-bottom: 12px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+        box-shadow: var(--shadow-card);
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
       }
 
       .faq-item.is-open {
-        border-color: rgba(0, 153, 187, 0.45);
+        border-color: rgba(0, 153, 187, 0.42);
         background: #FFFFFF;
-        box-shadow: var(--shadow-card);
+        box-shadow: var(--shadow-card-hover);
       }
 
       .faq-btn {
         width: 100%;
-        min-height: 60px;
+        min-height: 62px;
         padding: 16px 22px;
         background: transparent;
         border: none;
@@ -2263,8 +2341,8 @@
         width: 30px;
         height: 30px;
         border-radius: 8px;
-        background: #F2F4F5;
-        border: 1px solid rgba(0, 153, 187, 0.35);
+        background: #F4F6F8;
+        border: 1px solid rgba(10, 31, 51, 0.14);
         color: #007E9C;
         font-family: var(--font-mono);
         font-size: 18px;
@@ -2274,7 +2352,7 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       }
 
       .faq-item.is-open .faq-pm {
@@ -2298,9 +2376,9 @@
       }
 
       .faq-answer {
-        padding: 12px 22px 18px;
-        border-top: 1px solid var(--border-cyan);
-        color: var(--text-muted);
+        padding: 14px 22px 18px;
+        border-top: 1px solid rgba(10, 31, 51, 0.08);
+        color: #334155;
         font-size: 15px;
         line-height: 1.65;
       }
@@ -2320,8 +2398,8 @@
 
       .social-brand-card {
         background: #FFFFFF;
-        border: 1px solid var(--border-cyan);
-        border-radius: 20px;
+        border: 1px solid rgba(10, 31, 51, 0.09);
+        border-radius: 14px;
         padding: 24px 16px;
         display: flex;
         flex-direction: column;
@@ -2329,24 +2407,24 @@
         text-align: center;
         gap: 14px;
         box-shadow: var(--shadow-card);
-        transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       }
 
       .social-brand-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(0, 153, 187, 0.45);
-        background: #FFFFFF;
+        transform: translateY(-2px);
+        border-color: rgba(0, 153, 187, 0.42);
+        box-shadow: var(--shadow-card-hover);
       }
 
       .social-circle {
-        width: 68px;
-        height: 68px;
+        width: 64px;
+        height: 64px;
         border-radius: 999px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         color: #FFFFFF;
-        box-shadow: 0 6px 18px rgba(10, 31, 51, 0.14);
+        box-shadow: 0 6px 16px rgba(10, 31, 51, 0.12);
         transition: transform 0.18s ease;
       }
 
@@ -2371,16 +2449,18 @@
         background: #1877F2;
       }
 
-      /* FLOATING WHATSAPP BUTTON */
+      /* FLOATING WHATSAPP BUTTON (DESKTOP ONLY SO MOBILE BOTTOM-RIGHT STAYS CLEAR) */
       .floating-wa-wrap {
+        display: none;
         position: fixed;
-        right: 16px;
-        bottom: 80px;
+        right: 24px;
+        bottom: 24px;
         z-index: 35;
       }
 
       @media (min-width: 768px) {
         .floating-wa-wrap {
+          display: block;
           right: 24px;
           bottom: 24px;
         }
@@ -2465,8 +2545,8 @@
 
       .mobile-sticky-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
 
       .mobile-sticky-grid > * {
@@ -2497,7 +2577,7 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition: opacity 160ms ease, visibility 160ms ease;
+        transition: opacity 140ms ease;
       }
 
       .modal-backdrop.is-open {
@@ -2512,10 +2592,10 @@
         margin: auto;
         background: #FFFFFF;
         color: var(--text-main);
-        border: 1.5px solid rgba(0, 153, 187, 0.35);
+        border: 1px solid rgba(10, 31, 51, 0.12);
         border-radius: 16px;
         padding: 24px;
-        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+        box-shadow: 0 22px 54px rgba(10, 31, 51, 0.22);
         opacity: 0;
         transition: opacity 160ms ease;
       }
@@ -2842,9 +2922,9 @@
       .fc-opt-btn {
         min-height: 46px;
         padding: 10px 12px;
-        border-radius: 12px;
-        background: #F2F4F5;
-        border: 1px solid var(--border-cyan);
+        border-radius: 10px;
+        background: #F4F6F8;
+        border: 1px solid rgba(10, 31, 51, 0.12);
         color: var(--text-main);
         font-size: 13.5px;
         font-weight: 700;
@@ -2863,8 +2943,8 @@
       .fc-opt-btn.is-active {
         background: #0099BB;
         color: #FFFFFF;
-        border-color: #0099BB;
-        box-shadow: 0 4px 10px rgba(10, 31, 51, 0.12);
+        border-color: #0089A8;
+        box-shadow: 0 4px 12px rgba(0, 126, 156, 0.22);
       }
 
       .fc-opt-sub {
@@ -2906,10 +2986,10 @@
       }
 
       .fc-result-box {
-        background: #0A1F33;
+        background: linear-gradient(160deg, #0A1F33 0%, #0E2945 100%);
         color: #FFFFFF;
-        border: 1.5px solid rgba(0, 153, 187, 0.45);
-        border-radius: 20px;
+        border: 1px solid rgba(56, 178, 206, 0.35);
+        border-radius: 16px;
         padding: 24px;
         display: flex;
         flex-direction: column;
@@ -2938,14 +3018,14 @@
         position: relative;
         overflow: hidden;
         background: #0A1F33;
-        border: 1.5px solid rgba(0, 153, 187, 0.45);
-        border-radius: 20px;
-        padding: 28px 24px;
+        border: 1px solid rgba(56, 178, 206, 0.36);
+        border-radius: 18px;
+        padding: 32px 24px;
         color: #FFFFFF;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 14px 36px rgba(10, 31, 51, 0.14);
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 22px;
       }
 
       @media (min-width: 820px) {
@@ -2953,24 +3033,45 @@
           flex-direction: row;
           align-items: center;
           justify-content: space-between;
-          padding: 32px 36px;
-          gap: 32px;
+          padding: 40px 44px;
+          gap: 36px;
         }
+      }
+
+      .ref-banner-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #56C2DA;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.10em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .ref-banner-kicker::before {
+        content: "";
+        width: 20px;
+        height: 2px;
+        background: #56C2DA;
+        border-radius: 2px;
       }
 
       .ref-banner-title {
         font-family: var(--font-sans);
-        font-size: clamp(23px, 3vw, 31px);
+        font-size: clamp(24px, 3.2vw, 33px);
         font-weight: 800;
+        letter-spacing: -0.02em;
         color: #FFFFFF;
-        line-height: 1.2;
+        line-height: 1.18;
       }
 
       .ref-banner-sub {
-        margin-top: 10px;
-        font-size: 14.5px;
-        line-height: 1.6;
-        color: #E2E8F0;
+        margin-top: 12px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #CBD5E1;
         max-width: 680px;
       }
 
@@ -3251,8 +3352,8 @@
       .reg-sec-card {
         background: #FFFFFF;
         border: 1px solid var(--border-cyan);
-        border-radius: 20px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        border-radius: 16px;
+        box-shadow: var(--shadow-card);
         padding: 16px;
         margin-bottom: 16px;
       }
@@ -3695,10 +3796,10 @@
       .site-footer {
         position: relative;
         overflow: hidden;
-        background: #F2F4F5;
+        background: #F4F6F8;
         color: #0A1F33;
-        padding: 54px 0 30px;
-        border-top: 1.5px solid rgba(0, 153, 187, 0.32);
+        padding: 56px 0 32px;
+        border-top: 1px solid rgba(10, 31, 51, 0.10);
       }
 
       .footer-bg-photo {
@@ -3708,7 +3809,7 @@
         height: 100%;
         object-fit: cover;
         object-position: center bottom;
-        opacity: 0.42;
+        opacity: 0.34;
         pointer-events: none;
         z-index: 0;
       }
@@ -3716,7 +3817,7 @@
       .footer-bg-scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(242, 244, 245, 0.88) 0%, rgba(247, 251, 252, 0.78) 55%, rgba(235, 245, 248, 0.84) 100%);
+        background: linear-gradient(180deg, rgba(244, 246, 248, 0.92) 0%, rgba(247, 250, 252, 0.84) 55%, rgba(238, 246, 250, 0.88) 100%);
         pointer-events: none;
         z-index: 1;
       }
@@ -4125,14 +4226,14 @@
         }
       }
 
-      /* TIKTOK-STYLE SHORT VIDEOS ("QISA VİDEOLAR") & CENTERED POPUP PLAYER */
+      /* SHORT VIDEOS SHOWCASE ("QISA VİDEOLAR") & CENTERED POPUP PLAYER */
       .short-videos-track {
         display: flex;
         gap: 16px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
-        padding: 4px 2px 12px;
+        padding: 4px 2px 14px;
         scrollbar-width: none;
       }
 
@@ -4142,33 +4243,28 @@
 
       @media (min-width: 768px) {
         .short-videos-track {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 20px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 22px;
           overflow: visible;
           padding: 0;
         }
       }
 
-      @media (min-width: 1024px) {
-        .short-videos-track {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 20px;
-        }
-      }
-
       .short-video-card {
-        flex: 0 0 68%;
-        max-width: 248px;
+        flex: 0 0 76%;
+        max-width: 288px;
         scroll-snap-align: start;
         background: #FFFFFF;
-        border: 1px solid rgba(0, 153, 187, 0.18);
+        border: 1px solid rgba(10, 31, 51, 0.10);
         border-radius: 16px;
-        padding: 12px;
-        box-shadow: 0 6px 22px rgba(10, 31, 51, 0.06);
+        padding: 0;
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 0;
         text-align: left;
         transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         cursor: pointer;
@@ -4176,25 +4272,32 @@
 
       @media (min-width: 768px) {
         .short-video-card {
-          flex: initial;
-          max-width: none;
-          padding: 12px;
+          flex: 0 0 calc(50% - 11px);
+          max-width: 290px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .short-video-card {
+          flex: 0 0 calc(25% - 17px);
+          max-width: 284px;
         }
       }
 
       .short-video-card:hover {
-        transform: translateY(-2px);
+        transform: translateY(-3px);
         border-color: rgba(0, 153, 187, 0.45);
-        box-shadow: 0 12px 28px rgba(10, 31, 51, 0.10);
+        box-shadow: var(--shadow-card-hover);
       }
 
       .short-video-poster {
         position: relative;
         width: 100%;
+        flex-shrink: 0;
         aspect-ratio: 9 / 16;
-        border-radius: 12px;
+        border-radius: 0;
         overflow: hidden;
-        background: #E8F3F6;
+        background: #0A1F33;
       }
 
       .short-video-poster img {
@@ -4202,7 +4305,7 @@
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.28s ease;
+        transition: transform 0.3s ease;
       }
 
       .short-video-card:hover .short-video-poster img {
@@ -4212,23 +4315,23 @@
       .short-video-scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(10, 31, 51, 0.04) 0%, rgba(10, 31, 51, 0.26) 100%);
+        background: linear-gradient(180deg, rgba(10, 31, 51, 0.05) 0%, rgba(10, 31, 51, 0.16) 55%, rgba(10, 31, 51, 0.42) 100%);
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
       .short-video-play-circle {
-        width: 56px;
-        height: 56px;
+        width: 60px;
+        height: 60px;
         border-radius: 999px;
-        background: #0099BB;
+        background: rgba(0, 153, 187, 0.94);
         color: #FFFFFF;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 8px 22px rgba(10, 31, 51, 0.28);
-        border: 2px solid rgba(255, 255, 255, 0.92);
+        box-shadow: 0 10px 26px rgba(10, 31, 51, 0.32);
+        border: 2px solid rgba(255, 255, 255, 0.95);
         transition: transform 0.18s ease, background-color 0.18s ease;
       }
 
@@ -4240,18 +4343,21 @@
       .short-video-meta {
         display: flex;
         flex-direction: column;
-        gap: 3px;
-        padding: 2px 2px 4px;
+        gap: 4px;
+        padding: 14px 16px 16px;
+        background: #FFFFFF;
+        border-top: 1px solid rgba(10, 31, 51, 0.06);
       }
 
       .short-video-title {
-        font-size: 15px;
+        font-size: 15.5px;
         font-weight: 800;
         color: #0A1F33;
-        line-height: 1.3;
+        line-height: 1.32;
       }
 
       .short-video-dur {
+        font-family: var(--font-mono);
         font-size: 12px;
         font-weight: 700;
         color: #007E9C;
@@ -4279,6 +4385,28 @@
         height: 100%;
         object-fit: cover;
         display: block;
+      }
+
+      @media (max-width: 639px) {
+        .section {
+          padding: 44px 0;
+        }
+        .lux-card,
+        .white-card,
+        .trust-official-card,
+        .rental-card {
+          padding: 20px;
+        }
+        .ref-banner-card {
+          padding: 26px 20px;
+        }
+        .kpi-box {
+          padding: 18px 14px;
+        }
+        .hero-buttons .btn-gold,
+        .hero-buttons .btn-navy-gold {
+          width: 100%;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -4380,6 +4508,16 @@
                 Gündəlik qazanc, sərbəst qrafik. Qeydiyyat cəmi 10 dəqiqə çəkir.
               </p>
 
+              <div class="hero-mobile-photo-wrap">
+                <img
+                  src="src/assets/images/courier_scooter_wolt_1796324483423.jpg"
+                  alt="Bakıda Wolt termo çantalı kuryer"
+                  class="hero-mobile-photo"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+
               <div class="hero-buttons">
                 <button type="button" class="btn-gold js-open-reg">
                   <span>Qeydiyyatdan Keç</span>
@@ -4405,15 +4543,6 @@
                   <span>İş Haqqında Məlumat Videosu</span>
                 </button>
               </div>
-            </div>
-
-            <div class="hero-photo-frame">
-              <img
-                src="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
-                alt="Bakıda mavi Wolt çantalı skuter kuryeri"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              />
             </div>
           </div>
         </div>
@@ -4487,12 +4616,49 @@
                 <div class="short-video-dur">0:24 · Səsli</div>
               </div>
             </button>
-          </div>
+            <button type="button" class="short-video-card js-open-short-video" data-short-idx="4">
+              <div class="short-video-poster">
+                <img src="assets/short_poster_5.jpg" alt="80% / 20% Qazanc və Ödənişlər" loading="lazy" decoding="async" />
+                <div class="short-video-scrim">
+                  <span class="short-video-play-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="short-video-meta">
+                <div class="short-video-title">5. 80% / 20% Qazanc və Ödənişlər</div>
+                <div class="short-video-dur">0:22 · Səsli</div>
+              </div>
+            </button>
 
-          <div style="margin-top: 28px; text-align: center;">
-            <button type="button" id="more-short-videos-btn" class="btn-navy-gold">
-              <span>Daha çox video</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <button type="button" class="short-video-card js-open-short-video" data-short-idx="5">
+              <div class="short-video-poster">
+                <img src="assets/short_poster_6.jpg" alt="İcarə və Sənəd Qaydaları" loading="lazy" decoding="async" />
+                <div class="short-video-scrim">
+                  <span class="short-video-play-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="short-video-meta">
+                <div class="short-video-title">6. İcarə və Sənəd Qaydaları</div>
+                <div class="short-video-dur">0:25 · Səsli</div>
+              </div>
+            </button>
+
+            <button type="button" class="short-video-card js-open-short-video" data-short-idx="6">
+              <div class="short-video-poster">
+                <img src="assets/short_poster_7.jpg" alt="Ofis Ünvanı, Yaş və Dəstək" loading="lazy" decoding="async" />
+                <div class="short-video-scrim">
+                  <span class="short-video-play-circle" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="short-video-meta">
+                <div class="short-video-title">7. Ofis Ünvanı, Yaş və Dəstək</div>
+                <div class="short-video-dur">0:27 · Səsli</div>
+              </div>
             </button>
           </div>
         </div>
@@ -4516,7 +4682,7 @@
                 </svg>
               </div>
               <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Rəsmi Müqavilə ilə</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+              <p style="margin-top: 8px; font-size: 15px; color: #334155; line-height: 1.62;">
                 Qeydiyyat rəsmi qaydada, sənədlərlə
               </p>
             </article>
@@ -4529,7 +4695,7 @@
                 </svg>
               </div>
               <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Gündəlik Qazanc</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+              <p style="margin-top: 8px; font-size: 15px; color: #334155; line-height: 1.62;">
                 Qazancınız gündəlik hesablanır, şəffaf - 80% sizin, 20% şirkət
               </p>
             </article>
@@ -4542,7 +4708,7 @@
                 </svg>
               </div>
               <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Ofisdə Görüş</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+              <p style="margin-top: 8px; font-size: 15px; color: #334155; line-height: 1.62;">
                 Məmməd Araz 25A, 2-ci mərtəbə, 7-ci ofis
               </p>
             </article>
@@ -4554,7 +4720,7 @@
                 </svg>
               </div>
               <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Həmişə Dəstək</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted); line-height: 1.55;">
+              <p style="margin-top: 8px; font-size: 15px; color: #334155; line-height: 1.62;">
                 WhatsApp ilə hər gün dəstək
               </p>
             </article>
@@ -4562,57 +4728,8 @@
         </div>
       </section>
 
-      <!-- JOB INFO VIDEO SECTION (UNDER TRUST, AZERBAIJANI VOICEOVER WITH SOUND) -->
-      <section id="is-melumat-video" class="section section-alt" style="padding: 36px 0 22px;">
-        <div class="container">
-          <div class="info-video-card">
-            <button
-              type="button"
-              class="info-video-thumb-btn js-open-job-info-video"
-              aria-label="İş Haqqında Məlumat Videosunu izlə"
-            >
-              <img
-                src="src/assets/images/hero_moto_baku_day_1796151189984.jpg"
-                alt="İş Haqqında Məlumat Videosu"
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              />
-              <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,31,51,0.72), rgba(10,31,51,0.22)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
-                <span class="play-circle-btn" style="width: 58px; height: 58px;" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                </span>
-                <span style="color: #FFFFFF; font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em; background: rgba(10,31,51,0.78); padding: 4px 10px; border-radius: 8px;">00:32 · Səsli İzah</span>
-              </div>
-            </button>
-
-            <div>
-              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px;">
-                <span class="info-video-sound-badge">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                  <span>Azərbaycan dilində səsli video</span>
-                </span>
-              </div>
-              <h2 style="font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: #0A1F33; line-height: 1.2;">
-                İş Haqqında Məlumat Videosu
-              </h2>
-              <p style="margin-top: 8px; font-size: 15px; color: var(--text-muted); line-height: 1.6;">
-                Wolt tətbiqində gündəlik iş axını, sərbəst iş saatları və 80% kuryer / 20% şirkət qazanc bölgüsü barədə ümumi icmal videosunu izləyin.
-              </p>
-              <div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-                <button type="button" id="open-job-info-video-btn" class="btn-gold js-open-job-info-video" style="min-height: 46px; padding: 10px 22px; font-size: 14.5px;">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                  <span>Videoya Bax</span>
-                </button>
-                <span style="font-size: 13px; font-weight: 600; color: #64748B;">Alt yazı + səsli izah aktivdir</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- REFERRAL BONUS SECTION -->
-      <section id="referal-bonus" class="section section-alt" style="padding: 20px 0 40px;">
+      <section id="referal-bonus" class="section section-alt" style="padding: 28px 0 44px;">
         <div class="container">
           <div class="ref-banner-card">
             <img
@@ -4625,13 +4742,9 @@
               onerror="this.style.display='none'"
             />
             <div class="bg-photo-overlay is-ref-banner" aria-hidden="true"></div>
-            <div class="deco-blob" style="width: 240px; height: 240px; top: -80px; right: -60px; z-index: 1;" aria-hidden="true"></div>
-            <div class="deco-blob" style="width: 220px; height: 220px; bottom: -90px; left: -60px; z-index: 1;" aria-hidden="true"></div>
             <div class="bg-photo-content" style="flex: 1; min-width: 0;">
-              <div style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(0, 153, 187, 0.16); border: 1px solid rgba(0, 153, 187, 0.45); color: #56C2DA; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px;">
-                Referal Proqramı
-              </div>
-              <h2 class="ref-banner-title">🎁 Dostunu Dəvət Et, <span style="color: #00C853;">5 AZN</span> Qazan</h2>
+              <div class="ref-banner-kicker">Referal Proqramı</div>
+              <h2 class="ref-banner-title">Dostunu Dəvət Et, <span style="color: #00C853;">5 AZN</span> Qazan</h2>
               <p class="ref-banner-sub">
                 Hər dəvətə <strong style="color: #00C853;">5 AZN</strong> bonus. Qeydiyyat haqqı 10 AZN-dir. Bonus o vaxt verilir ki, dəvət etdiyin adam qeydiyyatdan keçib, -40 AZN depoziti işləyib bağlasın. Adam sadəcə qeydiyyatdan keçsə, bonus düşmür.
               </p>
@@ -4647,18 +4760,7 @@
       </section>
 
       <!-- WHY CHOOSE US -->
-      <section id="niye-biz" class="section">
-        <img
-          class="section-bg-photo"
-          src="src/assets/images/about_courier_handover_1796151192590.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          referrerpolicy="no-referrer"
-          onerror="this.style.display='none'"
-        />
-        <div class="section-bg-overlay is-white-scrim" aria-hidden="true"></div>
+      <section id="niye-biz" class="section" style="background-color: #FFFFFF;">
         <div class="container">
           <div style="text-align: center; max-width: 640px; margin: 0 auto 40px;">
             <p class="kicker">Üstünlüklərimiz</p>
@@ -4670,8 +4772,8 @@
               <div class="icon-badge">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
-              <h3 style="font-size: 18px; font-weight: 700;">Sürətli Qeydiyyat</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted);">
+              <h3 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Sürətli Qeydiyyat</h3>
+              <p style="margin-top: 10px; font-size: 15px; line-height: 1.62; color: #334155;">
                 Sənədlərinizi göndərdikdən sonra müraciətiniz dərhal yoxlanılır və hesabınız qısa müddətdə aktivləşdirilir.
               </p>
             </div>
@@ -4680,8 +4782,8 @@
               <div class="icon-badge">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
               </div>
-              <h3 style="font-size: 18px; font-weight: 700;">Sərbəst Qrafik</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted);">
+              <h3 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Sərbəst Qrafik</h3>
+              <p style="margin-top: 10px; font-size: 15px; line-height: 1.62; color: #334155;">
                 Sabit iş saatı məcburiyyəti yoxdur — günün istənilən saatında tətbiqi açaraq işə başlaya bilərsiniz.
               </p>
             </div>
@@ -4690,8 +4792,8 @@
               <div class="icon-badge">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
               </div>
-              <h3 style="font-size: 18px; font-weight: 700;">Şəffaf Qazanc</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted);">
+              <h3 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Şəffaf Qazanc</h3>
+              <p style="margin-top: 10px; font-size: 15px; line-height: 1.62; color: #334155;">
                 80% kuryer payı və 20% saxlanılan hissə ilə nə qədər qazandığınızı əvvəlcədən dəqiq bilirsiniz.
               </p>
             </div>
@@ -4700,8 +4802,8 @@
               <div class="icon-badge">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
               </div>
-              <h3 style="font-size: 18px; font-weight: 700;">Həmişə Dəstək</h3>
-              <p style="margin-top: 8px; font-size: 14px; color: var(--text-muted);">
+              <h3 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Həmişə Dəstək</h3>
+              <p style="margin-top: 10px; font-size: 15px; line-height: 1.62; color: #334155;">
                 Qeydiyyatdan iş prosesinə qədər bütün suallarınızda Bakı ofisimiz və WhatsApp komandamız yanınızdadır.
               </p>
             </div>
@@ -4923,7 +5025,7 @@
             </div>
 
             <div class="grid-2" style="margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border-cyan);">
-              <div class="white-card" style="border-color: var(--border-cyan-strong);">
+              <div class="white-card calc-share-primary">
                 <div style="font-size: 14px; font-weight: 700; color: var(--brand-cyan-deep);">Sizin payınız: 80%</div>
                 <div class="font-mono" style="margin-top: 8px; font-size: 36px; font-weight: 800;">
                   <span id="calc-courier-val">80</span> <span style="font-size: 16px; color: var(--brand-cyan-deep);">AZN</span>
@@ -5384,413 +5486,6 @@
         </div>
       </section>
 
-      <!-- 8. İŞ HAQQINDA MƏLUMAT VİDEOSU - İNTERAKTİV STUDİYA -->
-      <section id="video-izah" class="section section-alt">
-        <div class="container" style="max-width: 1160px;">
-          <div id="video-studio-shell" class="studio-shell">
-            <!-- STUDIO TOP HEADER -->
-            <div class="studio-header-bar">
-              <div class="studio-brand-row">
-                <div class="studio-icon-box" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
-                    <line x1="7" y1="2" x2="7" y2="22"/>
-                    <line x1="17" y1="2" x2="17" y2="22"/>
-                    <line x1="2" y1="12" x2="22" y2="12"/>
-                    <line x1="2" y1="7" x2="7" y2="7"/>
-                    <line x1="2" y1="17" x2="7" y2="17"/>
-                    <line x1="17" y1="17" x2="22" y2="17"/>
-                    <line x1="17" y1="7" x2="22" y2="7"/>
-                  </svg>
-                </div>
-                <div>
-                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
-                    <h2 class="studio-title-main">FLASHLY FLEET</h2>
-                    <span class="studio-badges-inline">
-                      <span class="studio-badge-new">YENİ</span>
-                      <span class="studio-format-pill">9:16 ŞAQULİ FORMAT</span>
-                    </span>
-                  </div>
-                  <div class="studio-title-sub">Reklam Videosu Studiyası</div>
-                  <p class="studio-lead-desc">
-                    Qeydiyyat prosesini 6 səhnəlik peşəkar reklam videosu ilə təqdim et. Hər bir səhnə üçün səsli izahları dinləyə bilərsiniz.
-                  </p>
-                </div>
-              </div>
-
-              <div class="studio-header-actions">
-                <button type="button" id="studio-copy-script-top" class="studio-btn-ghost">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span>Tam Ssenarini Kopyala</span>
-                </button>
-                <button type="button" id="studio-theme-toggle-btn" class="studio-btn-ghost">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                  <span>Qaranlıq rejimə keç</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="interactive-player-grid">
-              <!-- LEFT: CLEAN PHONE MOCKUP + PROGRESS BAR + JUMP PILLS + ACTION BUTTONS -->
-              <div class="phone-mockup-col">
-                <div class="studio-col-head">
-                  <span>İNTERAKTİV PLEYER</span>
-                  <span style="font-family: var(--font-mono);">60 Saniyə · az-AZ</span>
-                </div>
-
-                <div class="phone-frame">
-                  <div class="phone-notch" aria-hidden="true"></div>
-                  <div class="phone-screen">
-                    <video
-                      id="interactive-guide-video"
-                      src="assets/interactive_guide_az.mp4"
-                      controls
-                      playsinline
-                      webkit-playsinline="true"
-                      x-webkit-airplay="allow"
-                      preload="metadata"
-                      poster="assets/interactive_guide_poster.jpg"
-                    >
-                      <source src="assets/interactive_guide_az.mp4" type="video/mp4" />
-                      Brauzeriniz video oynatmanı dəstəkləmir.
-                    </video>
-                    <button
-                      type="button"
-                      id="interactive-unmute-pill"
-                      class="video-unmute-pill"
-                      aria-label="Videonun səsini aç"
-                    >
-                      <span>🔊 Səsi Aç</span>
-                    </button>
-                    <button
-                      type="button"
-                      id="interactive-video-play-overlay"
-                      class="phone-play-overlay"
-                      aria-label="Videonu oynat"
-                    >
-                      <span class="phone-play-circle" aria-hidden="true">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                      </span>
-                      <span class="phone-play-label">Videonu İzlə</span>
-                    </button>
-                    <div id="interactive-video-fallback" class="video-fallback-box">
-                      <img src="assets/interactive_guide_poster.jpg" alt="Wolt kuryer" />
-                      <div class="video-fallback-msg">Video açılmadısa, Qeydiyyatdan Keç düyməsini basın</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- PROGRESS BAR, TIME & QUICK SCENE JUMP PILLS -->
-                <div class="studio-phone-controls">
-                  <div class="studio-progress-row">
-                    <button type="button" id="studio-play-toggle-btn" class="studio-play-mini" aria-label="Videonu oynat və ya dayandır">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                    </button>
-                    <div id="studio-progress-track" class="studio-progress-track" role="slider" aria-label="Video irəliləyişi" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" tabindex="0">
-                      <div id="studio-progress-fill" class="studio-progress-fill"></div>
-                    </div>
-                    <span id="studio-time-display" class="studio-time-text">0s / 60s</span>
-                  </div>
-
-                  <div class="studio-scene-pills">
-                    <button type="button" class="studio-jump-pill js-play-scene is-active" data-scene-idx="0">1-ci<span>0s</span></button>
-                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="1">2-ci<span>7s</span></button>
-                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="2">3-cü<span>16s</span></button>
-                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="3">4-cü<span>26s</span></button>
-                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="4">5-ci<span>36s</span></button>
-                    <button type="button" class="studio-jump-pill js-play-scene" data-scene-idx="5">6-cı<span>46s</span></button>
-                  </div>
-                </div>
-
-                <div class="player-action-stack">
-                  <button type="button" class="btn-gold js-open-reg" style="width: 100%; min-height: 50px; font-size: 14.5px;">
-                    <span>Kuryer Qeydiyyatına Keç</span>
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                  </button>
-                  <div class="player-wa-row">
-                    <a
-                      href="https://wa.me/994998007565"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-wa-green"
-                      style="min-height: 44px; font-size: 13.5px; padding: 8px 10px;"
-                    >
-                      <span>WhatsApp 1</span>
-                    </a>
-                    <a
-                      href="https://wa.me/994604466404"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-wa-green"
-                      style="min-height: 44px; font-size: 13.5px; padding: 8px 10px;"
-                    >
-                      <span>WhatsApp 2</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- RIGHT: STUDIO TABS + 6 SCENES LIST -->
-              <div>
-                <div class="studio-tabs-row" role="tablist" aria-label="Studiyanın bölmələri">
-                  <button type="button" class="studio-tab-btn is-active" data-studio-tab="scenes" role="tab" aria-selected="true">
-                    <span>6 Səhnə &amp; Ssenari</span>
-                  </button>
-                  <button type="button" class="studio-tab-btn" data-studio-tab="voice" role="tab" aria-selected="false">
-                    <span>Səs &amp; Diktor (az-AZ)</span>
-                  </button>
-                  <button type="button" class="studio-tab-btn" data-studio-tab="terms" role="tab" aria-selected="false">
-                    <span>Rəsmi Şərtlər</span>
-                  </button>
-                </div>
-
-                <div id="studio-panel-scenes">
-                  <div id="interactive-scenes-list" class="scenes-list">
-                    <!-- Scene 1 -->
-                    <article class="scene-card is-active" data-scene-idx="0">
-                      <div class="scene-head">
-                        <div class="scene-title-wrap">
-                          <span class="scene-num-badge">01</span>
-                          <div>
-                            <h3 class="scene-title">1. Giriş və Kuryer Çağırışı</h3>
-                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">0s - 7s (7 saniyə)</span>
-                          </div>
-                        </div>
-                        <div class="scene-actions-group">
-                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
-                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="0">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                            <span>Dinlə</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="scene-voice-box">
-                        <span class="scene-voice-label">Danışıq Mətni:</span>
-                        "Salam! Kuryer kimi işləmək istəyirsiniz? FLASHLY komandasına qoşul və qeydiyyata başla."
-                      </div>
-                      <div class="scene-meta-grid">
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Ekran yazısı:</span><br>
-                          Wolt kuryeri ol! / FLASHLY ilə qeydiyyata başla! / Bakı - Sürətli Qeydiyyat
-                        </div>
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Kamera qeydi:</span><br>
-                          Bakı küçəsində Alov Qüllələri fonunda mavi "Wolt" çantalı skuterli kuryer planı.
-                        </div>
-                      </div>
-                    </article>
-
-                    <!-- Scene 2 -->
-                    <article class="scene-card" data-scene-idx="1">
-                      <div class="scene-head">
-                        <div class="scene-title-wrap">
-                          <span class="scene-num-badge">02</span>
-                          <div>
-                            <h3 class="scene-title">2. İlkin Sənədlər və Təqdimat</h3>
-                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">7s - 16s (9 saniyə)</span>
-                          </div>
-                        </div>
-                        <div class="scene-actions-group">
-                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
-                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="1">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                            <span>Dinlə</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="scene-voice-box">
-                        <span class="scene-voice-label">Danışıq Mətni:</span>
-                        "İlk olaraq şəxsiyyət vəsiqənizin ön və arxa tərəfinin şəklini, vəsiqə ilə birlikdə selfi və qısa video təqdimatınızı hazırlayın."
-                      </div>
-                      <div class="scene-meta-grid">
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Ekran yazısı:</span><br>
-                          Şəxsiyyət vəsiqəsi (ön və arxa) / Şəxsiyyət vəsiqəsi ilə selfi / 30-50 saniyəlik video təqdimat
-                        </div>
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Kamera qeydi:</span><br>
-                          Skuterin yanında telefonda sənəd hazırlayan mavi "Wolt" çantalı kuryer kadrı.
-                        </div>
-                      </div>
-                    </article>
-
-                    <!-- Scene 3 -->
-                    <article class="scene-card" data-scene-idx="2">
-                      <div class="scene-head">
-                        <div class="scene-title-wrap">
-                          <span class="scene-num-badge">03</span>
-                          <div>
-                            <h3 class="scene-title">3. Qeydiyyat və Sənədlər</h3>
-                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">16s - 26s (10 saniyə)</span>
-                          </div>
-                        </div>
-                        <div class="scene-actions-group">
-                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
-                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="2">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                            <span>Dinlə</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="scene-voice-box">
-                        <span class="scene-voice-label">Danışıq Mətni:</span>
-                        "Qeydiyyat formunu doldurun, sənədlərinizi yükləyin. Qeydiyyat haqqı 10 AZN-dir, öncədən ödəniş yoxdur, qazancınızdan tutulacaq."
-                      </div>
-                      <div class="scene-meta-grid">
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Ekran yazısı:</span><br>
-                          Qeydiyyat Formu / 10 AZN qazancdan tutulur / Öncədən ödəniş yoxdur
-                        </div>
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Kamera qeydi:</span><br>
-                          Mavi "Wolt" çantalı gülərüz kuryerin müştəriyə bağlama təhvil verməsi.
-                        </div>
-                      </div>
-                    </article>
-
-                    <!-- Scene 4 -->
-                    <article class="scene-card" data-scene-idx="3">
-                      <div class="scene-head">
-                        <div class="scene-title-wrap">
-                          <span class="scene-num-badge">04</span>
-                          <div>
-                            <h3 class="scene-title">4. Qazanc və Ödəniş</h3>
-                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">26s - 36s (10 saniyə)</span>
-                          </div>
-                        </div>
-                        <div class="scene-actions-group">
-                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
-                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="3">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                            <span>Dinlə</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="scene-voice-box">
-                        <span class="scene-voice-label">Danışıq Mətni:</span>
-                        "Qazancınız gündəlik hesablanır. Depozit 40 AZN-dir, qazancınızdan işləyib bağlanılır. Dostunu dəvət et, hər dəvətə 5 AZN qazan."
-                      </div>
-                      <div class="scene-meta-grid">
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Ekran yazısı:</span><br>
-                          80% Kuryer / 20% Şirkət · Gündəlik Qazanc
-                        </div>
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Kamera qeydi:</span><br>
-                          Rəsmi mavi "Wolt" termal çantası və gündəlik qazanc göstəricisi yaxın planı.
-                        </div>
-                      </div>
-                    </article>
-
-                    <!-- Scene 5 -->
-                    <article class="scene-card" data-scene-idx="4">
-                      <div class="scene-head">
-                        <div class="scene-title-wrap">
-                          <span class="scene-num-badge">05</span>
-                          <div>
-                            <h3 class="scene-title">5. İcarə və Nəqliyyat</h3>
-                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">36s - 46s (10 saniyə)</span>
-                          </div>
-                        </div>
-                        <div class="scene-actions-group">
-                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
-                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="4">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                            <span>Dinlə</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="scene-voice-box">
-                        <span class="scene-voice-label">Danışıq Mətni:</span>
-                        "Nəqliyyatınız yoxdursa, bizdən skuter və ya velosiped icarəyə götürə bilərsiniz. İcarə üçün qeydiyyatdan sonra icarəçi ilə əlaqə saxlayın."
-                      </div>
-                      <div class="scene-meta-grid">
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Ekran yazısı:</span><br>
-                          Skuter 10 AZN / Velosiped 4 AZN / İcarə qeydiyyatdan sonra
-                        </div>
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Kamera qeydi:</span><br>
-                          Bakı prospektində mavi "Wolt" çantası ilə velosiped sürən kuryer planı.
-                        </div>
-                      </div>
-                    </article>
-
-                    <!-- Scene 6 -->
-                    <article class="scene-card" data-scene-idx="5">
-                      <div class="scene-head">
-                        <div class="scene-title-wrap">
-                          <span class="scene-num-badge">06</span>
-                          <div>
-                            <h3 class="scene-title">6. Başlanğıc və Dəstək</h3>
-                            <span style="font-size: 12px; font-weight: 700; color: #64748B;">46s - 60s (14 saniyə)</span>
-                          </div>
-                        </div>
-                        <div class="scene-actions-group">
-                          <span class="scene-listened-badge" style="display: none;">✓ Dinlənildi</span>
-                          <button type="button" class="scene-listen-btn js-play-scene" data-scene-idx="5">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                            <span>Dinlə</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="scene-voice-box">
-                        <span class="scene-voice-label">Danışıq Mətni:</span>
-                        "Sənədlərinizlə qeydiyyatdan keçin, sabah işə başlayın. Hər sualınızda bizə WhatsApp-la yazın, həmişə dəstək olacağıq."
-                      </div>
-                      <div class="scene-meta-grid">
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Ekran yazısı:</span><br>
-                          Sabah İşə Başla / WhatsApp Dəstək / FLASHLY
-                        </div>
-                        <div class="scene-meta-box scene-meta-item">
-                          <span class="scene-meta-label">Kamera qeydi:</span><br>
-                          Günəşli Bakı prospektində yola çıxan mavi "Wolt" çantalı moto kuryer finalı.
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                </div>
-
-                <!-- STUDIO VOICE TAB PANEL -->
-                <div id="studio-panel-voice" class="studio-tab-panel">
-                  <h3 style="font-size: 17px; font-weight: 800; color: inherit;">Azərbaycan Dilində Canlı Səsləndirmə (az-AZ)</h3>
-                  <p style="margin-top: 8px; font-size: 14px; line-height: 1.6; opacity: 0.9;">
-                    Video ssenarisi 28–32 yaşlı sakit, özünəinamlı kişi diktor səsi ilə, təbii nəfəs fasilələri və aydın tələffüzlə səsləndirilmişdir. İstənilən səhnənin "Dinlə" düyməsini sıxaraq həmin bölməni dərhal dinləyə bilərsiniz.
-                  </p>
-                </div>
-
-                <!-- STUDIO TERMS TAB PANEL -->
-                <div id="studio-panel-terms" class="studio-tab-panel">
-                  <h3 style="font-size: 17px; font-weight: 800; color: inherit;">Rəsmi Qeydiyyat Şərtləri</h3>
-                  <ul style="margin-top: 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600;">
-                    <li>Qeydiyyat haqqı: 10 AZN (öncədən ödəniş yoxdur, qazancdan tutulur)</li>
-                    <li>Depozit: -40 AZN qazancınızdan işləyib bağlanılır</li>
-                    <li>Referal bonusu: Hər dəvətə 5 AZN (dəvət olunan -40 AZN depoziti bağladıqdan sonra)</li>
-                    <li>İcarə: Skuter 10 AZN / gün, Velosiped 4 AZN / gün (qeydiyyatdan sonra təqdim olunur)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- STUDIO BOTTOM BAR: FULL SCRIPT COPY + USEFUL LINKS -->
-            <div class="studio-bottom-bar">
-              <button type="button" id="studio-copy-script-bottom" class="studio-btn-ghost">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Tam Ssenarini Kopyala</span>
-              </button>
-
-              <div class="studio-useful-links">
-                <span style="font-size: 13px; font-weight: 800; color: #007E9C; margin-right: 4px;">Faydalı keçidlər:</span>
-                <button type="button" class="studio-btn-ghost js-open-reg">Qeydiyyat Formu</button>
-                <button type="button" id="studio-live-support-btn" class="studio-btn-ghost">Canlı Dəstək</button>
-                <button type="button" class="btn-wa-green js-open-wa-chooser" style="padding: 9px 14px; min-height: auto; font-size: 13px; border-radius: 12px;">WhatsApp</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- QEYDİYYAT ÜSULLARI -->
       <section id="qeydiyyat-usullari" class="section">
         <div class="container" style="max-width: 960px;">
@@ -5853,7 +5548,7 @@
               </button>
               <div class="faq-answer-wrap">
                 <div class="faq-answer-inner">
-                  <div class="faq-answer">Şəxsiyyət vəsiqəsi mütləqdir. Avtomobillə işləyəcəksinizsə, sürücülük vəsiqəsi və texpasport da lazımdır. Motosikletlə işləyəcəksinizsə, sürücülük vəsiqəsi bəs edir, başqa sənədə ehtiyac yoxdur. Piyada və Velosiped üçün ancaq şəxsiyyət vəsiqəsi kifayətdir.</div>
+                  <div class="faq-answer">Şəxsiyyət vəsiqəsi mütləqdir. Avtomobillə işləyəcəksinizsə, sürücülük vəsiqəsi və texpasport da lazımdır. Piyada, Velosiped və Skuter / Motosiklet üçün ancaq şəxsiyyət vəsiqəsi kifayətdir.</div>
                 </div>
               </div>
             </div>
@@ -6326,7 +6021,7 @@
 
         <div class="footer-bottom-bar">
           <p style="font-size: 13.5px; font-weight: 700; color: #334155;">
-            © 2026 FLASHLY · Rəsmi Wolt Kuryer Qeydiyyatı | Bakı
+            © 2026 FLASHLY • Wolt Kuryer Qeydiyyatı • Bakı, Məmməd Araz 25A
           </p>
           <a
             href="#admin"
@@ -6340,15 +6035,12 @@
     <!-- STICKY MOBILE BOTTOM MENU -->
     <nav class="mobile-sticky-bar" aria-label="Mobil sürətli menyu">
       <div class="mobile-sticky-grid">
-        <button type="button" class="btn-gold js-open-reg" style="padding: 8px 6px; font-size: 13px; border-radius: 10px;">
+        <button type="button" class="btn-gold js-open-reg" style="padding: 10px 12px; font-size: 14px; border-radius: 12px;">
           <span>Qeydiyyat</span>
         </button>
-        <button type="button" class="btn-navy-gold js-scroll-video" style="padding: 8px 6px; font-size: 13px; border-radius: 10px;">
-          <span>Video</span>
+        <button type="button" class="btn-wa-green js-open-wa-chooser" style="padding: 10px 12px; font-size: 14px; border-radius: 12px;">
+          <span>WhatsApp</span>
         </button>
-        <a href="tel:+994998007565" class="btn-navy-gold" style="padding: 8px 6px; font-size: 13px; border-radius: 10px;">
-          <span>Zəng Et</span>
-        </a>
       </div>
     </nav>
 
@@ -6656,7 +6348,7 @@
                     </label>
                   </div>
                   <div id="reg-transport-feedback" class="reg-transport-feedback" role="status" aria-live="polite">
-                    ✓ Seçildi: Skuter / Motosiklet — Şəxsiyyət vəsiqəsi + Sürücülük vəsiqəsi
+                    ✓ Seçildi: Skuter / Motosiklet — Yalnız Şəxsiyyət vəsiqəsi və Selfie
                   </div>
                   <div id="reg-transport-error" class="reg-error-box" style="display: none; margin-top: 8px;" role="alert"></div>
 
@@ -6676,32 +6368,13 @@
                       <input id="reg-m10" type="text" class="reg-input" placeholder="+994 50 123 45 67" required />
                     </div>
                     <div>
-                      <div class="reg-label">Bank kartı seçimi <span class="reg-req">*</span></div>
-                      <div class="reg-radio-group is-2">
-                        <label class="reg-radio-pill is-selected">
-                          <input type="radio" name="reg_bank" value="ABB Beynəlxalq" checked />
-                          <span>ABB Beynəlxalq</span>
-                          <span class="reg-pill-check" aria-hidden="true">✓</span>
-                        </label>
-                        <label class="reg-radio-pill">
-                          <input type="radio" name="reg_bank" value="Kapital Bank" />
-                          <span>Kapital Bank</span>
-                          <span class="reg-pill-check" aria-hidden="true">✓</span>
-                        </label>
-                      </div>
-                    </div>
-                    <div>
                       <label for="reg-bank-card" class="reg-label">Bank kartı nömrəsi / hesab (istəyə bağlı)</label>
                       <input id="reg-bank-card" type="text" class="reg-input" placeholder="XXXX XXXX XXXX XXXX" />
                     </div>
                   </div>
                 </div>
 
-                <div class="reg-field-grid is-2col">
-                  <div>
-                    <label for="reg-ref-code" class="reg-label">Referal kodu (varsa)</label>
-                    <input id="reg-ref-code" type="text" class="reg-input" placeholder="Məs: FLASHLY-ALI12" />
-                  </div>
+                <div class="reg-field-grid">
                   <div>
                     <label for="reg-wolt-id" class="reg-label">Wolt Kuryer ID-niz (varsa)</label>
                     <input id="reg-wolt-id" type="number" inputmode="numeric" pattern="[0-9]*" class="reg-input" placeholder="Məs: 847392" />
@@ -6749,9 +6422,9 @@
               </p>
             </div>
 
-            <!-- SECTION 3: ONLY IF Skuter / Motosiklet (Sürücülük vəsiqəsi) OR Avtomobil (Sürücülük vəsiqəsi + Texpasport) SELECTED -->
-            <div id="reg-sec-car" class="reg-sec-card" style="display: block;">
-              <div id="reg-sec-car-heading" class="reg-sec-heading">3. SÜRÜCÜLÜK VƏSİQƏSİ</div>
+            <!-- SECTION 3: ONLY IF Avtomobil SELECTED -->
+            <div id="reg-sec-car" class="reg-sec-card" style="display: none;">
+              <div id="reg-sec-car-heading" class="reg-sec-heading">3. AVTOMOBİL SƏNƏDLƏRİ</div>
               <div id="reg-sec-dl-fields" class="reg-field-grid">
                 <div class="reg-upload-card" data-doc-key="dl_front" data-doc-label="Sürücülük vəsiqəsi ön şəkli" data-facing="environment">
                   <div class="reg-label" style="margin-bottom: 0;">Sürücülük vəsiqəsi ön şəkli <span class="reg-req">*</span></div>
@@ -6772,7 +6445,7 @@
                 </div>
               </div>
 
-              <div id="reg-sec-tech-fields" class="reg-field-grid" style="display: none; margin-top: 14px;">
+              <div id="reg-sec-tech-fields" class="reg-field-grid" style="display: grid; margin-top: 14px;">
                 <div class="reg-upload-card" data-doc-key="tech_front" data-doc-label="Texpasport ön şəkli" data-facing="environment">
                   <div class="reg-label" style="margin-bottom: 0;">Texpasport ön şəkli <span class="reg-req">*</span></div>
                   <div class="reg-upload-actions">
@@ -7669,8 +7342,9 @@
             controls
             playsinline
             webkit-playsinline="true"
+            x5-playsinline="true"
             x-webkit-airplay="allow"
-            preload="metadata"
+            preload="auto"
             poster="assets/short_poster_1.jpg"
           ></video>
           <button
@@ -7692,6 +7366,15 @@
             </span>
             <span class="phone-play-label">Videonu İzlə</span>
           </button>
+          <div id="short-video-fallback" class="video-fallback-box">
+            <img id="short-video-fallback-poster" src="assets/short_poster_1.jpg" alt="Qısa Video" />
+            <div class="video-fallback-msg" style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+              <span>Video açılmadısa yenidən yoxlayın:</span>
+              <a id="short-video-direct-link" href="assets/short_1_qeydiyyat.mp4" target="_blank" rel="noopener noreferrer" class="btn-gold" style="min-height: 38px; padding: 6px 14px; font-size: 13px;">
+                Videonu Aç
+              </a>
+            </div>
+          </div>
         </div>
 
         <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
@@ -7727,14 +7410,12 @@
             controls
             playsinline
             webkit-playsinline="true"
+            x5-playsinline="true"
             x-webkit-airplay="allow"
             preload="metadata"
             poster="assets/courier-poster.jpg"
             style="width: 100%; min-height: 190px; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #0A1F33;"
-          >
-            <source src="assets/job_info_az.mp4" type="video/mp4" />
-            Brauzeriniz video oynatmanı dəstəkləmir.
-          </video>
+          ></video>
           <button
             type="button"
             id="job-info-unmute-pill"
@@ -7866,7 +7547,7 @@
       </div>
     </div>
 
-    <!-- ALL INTERACTIVE JAVASCRIPT INLINE FOR ZERO-BUILD NETLIFY DEPLOY -->
+    <!-- ALL INTERACTIVE JAVASCRIPT INLINE -->
     <script>
       (function () {
         'use strict';
@@ -8104,9 +7785,7 @@
             if (typeof seconds === 'number') {
               pendingInteractiveSeek = seconds;
             }
-            if (interactiveGuideVideo.readyState === 0) {
-              interactiveGuideVideo.load();
-            } else {
+            if (interactiveGuideVideo.readyState >= 1) {
               applyPendingInteractiveSeek();
             }
             interactiveGuideVideo.muted = false;
@@ -8119,7 +7798,11 @@
                   interactiveGuideVideo.muted = true;
                   if (interactiveUnmutePill) interactiveUnmutePill.classList.add('is-visible');
                   var pm = interactiveGuideVideo.play();
-                  if (pm && typeof pm.catch === 'function') pm.catch(function () {});
+                  if (pm && typeof pm.catch === 'function') {
+                    pm.catch(function () {
+                      if (interactivePlayOverlay) interactivePlayOverlay.classList.remove('is-hidden');
+                    });
+                  }
                 } catch (e2) {}
               });
             }
@@ -8128,6 +7811,7 @@
 
         if (interactiveGuideVideo) {
           interactiveGuideVideo.addEventListener('loadedmetadata', applyPendingInteractiveSeek);
+          interactiveGuideVideo.addEventListener('canplay', applyPendingInteractiveSeek);
           interactiveGuideVideo.addEventListener('playing', applyPendingInteractiveSeek);
         }
 
@@ -8169,8 +7853,6 @@
             if (interactiveFallback) interactiveFallback.classList.add('is-visible');
           }
           interactiveGuideVideo.addEventListener('error', showInteractiveFallback);
-          var interSource = interactiveGuideVideo.querySelector('source');
-          if (interSource) interSource.addEventListener('error', showInteractiveFallback);
 
           function getSceneIdxForTime(t) {
             for (var i = 0; i < INTERACTIVE_SCENE_RANGES.length; i++) {
@@ -8311,7 +7993,7 @@
 
         document.querySelectorAll('.js-scroll-video').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var sec = document.getElementById('video-izah');
+            var sec = document.getElementById('qisa-videolar');
             if (sec) sec.scrollIntoView({ behavior: 'smooth' });
           });
         });
@@ -8343,8 +8025,6 @@
         if (jobInfoVideoPlayer) {
           jobInfoVideoPlayer.muted = false;
           jobInfoVideoPlayer.addEventListener('error', showJobInfoFallback);
-          var jobVideoSource = jobInfoVideoPlayer.querySelector('source');
-          if (jobVideoSource) jobVideoSource.addEventListener('error', showJobInfoFallback);
           jobInfoVideoPlayer.addEventListener('play', function () {
             if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.add('is-hidden');
             if (jobInfoVideoFallback) jobInfoVideoFallback.classList.remove('is-visible');
@@ -8354,35 +8034,38 @@
           });
         }
 
-        if (jobInfoPlayOverlay) {
-          jobInfoPlayOverlay.addEventListener('click', function () {
-            if (!jobInfoVideoPlayer) return;
-            jobInfoPlayOverlay.classList.add('is-hidden');
-            try {
-              if (interactiveGuideVideo && !interactiveGuideVideo.paused) {
-                interactiveGuideVideo.pause();
-              }
-              if (jobInfoVideoPlayer.readyState === 0) {
-                jobInfoVideoPlayer.load();
-              }
-              jobInfoVideoPlayer.muted = false;
-              jobInfoVideoPlayer.volume = 1.0;
-              if (jobInfoUnmutePill) jobInfoUnmutePill.classList.remove('is-visible');
-              var p = jobInfoVideoPlayer.play();
-              if (p && typeof p.catch === 'function') {
-                p.catch(function () {
-                  try {
-                    jobInfoVideoPlayer.muted = true;
-                    if (jobInfoUnmutePill) jobInfoUnmutePill.classList.add('is-visible');
-                    var pm = jobInfoVideoPlayer.play();
-                    if (pm && typeof pm.catch === 'function') pm.catch(function () {});
-                  } catch (e2) {}
-                });
-              }
-            } catch (err) {
-              showJobInfoFallback();
+        function startJobInfoPlayback() {
+          if (!jobInfoVideoPlayer) return;
+          if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.add('is-hidden');
+          try {
+            if (interactiveGuideVideo && !interactiveGuideVideo.paused) {
+              interactiveGuideVideo.pause();
             }
-          });
+            jobInfoVideoPlayer.muted = false;
+            jobInfoVideoPlayer.volume = 1.0;
+            if (jobInfoUnmutePill) jobInfoUnmutePill.classList.remove('is-visible');
+            var p = jobInfoVideoPlayer.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () {
+                try {
+                  jobInfoVideoPlayer.muted = true;
+                  if (jobInfoUnmutePill) jobInfoUnmutePill.classList.add('is-visible');
+                  var pm = jobInfoVideoPlayer.play();
+                  if (pm && typeof pm.catch === 'function') {
+                    pm.catch(function () {
+                      if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.remove('is-hidden');
+                    });
+                  }
+                } catch (e2) {}
+              });
+            }
+          } catch (err) {
+            showJobInfoFallback();
+          }
+        }
+
+        if (jobInfoPlayOverlay) {
+          jobInfoPlayOverlay.addEventListener('click', startJobInfoPlayback);
         }
 
         function openJobInfoVideoModal() {
@@ -8393,20 +8076,16 @@
           if (jobInfoVideoFallback) jobInfoVideoFallback.classList.remove('is-visible');
           if (jobInfoUnmutePill) jobInfoUnmutePill.classList.remove('is-visible');
           if (jobInfoPlayOverlay) jobInfoPlayOverlay.classList.remove('is-hidden');
-          if (jobInfoVideoPlayer) {
-            try {
-              jobInfoVideoPlayer.pause();
-              jobInfoVideoPlayer.muted = false;
-              jobInfoVideoPlayer.volume = 1.0;
-              if (jobInfoVideoPlayer.readyState >= 1) {
-                jobInfoVideoPlayer.currentTime = 0;
-              } else {
-                jobInfoVideoPlayer.load();
-              }
-            } catch (err) {}
-          }
           jobInfoVideoModal.classList.add('is-open');
           syncBodyScrollLock();
+          if (jobInfoVideoPlayer) {
+            try {
+              if (jobInfoVideoPlayer.readyState >= 1) {
+                jobInfoVideoPlayer.currentTime = 0;
+              }
+            } catch (err) {}
+            startJobInfoPlayback();
+          }
         }
 
         function closeJobInfoVideoModal() {
@@ -8469,6 +8148,21 @@
             title: '4. Termo Çanta və Depozit',
             poster: 'assets/short_poster_4.jpg',
             src: 'assets/short_4_canta.mp4'
+          },
+          {
+            title: '5. 80% / 20% Qazanc və Ödənişlər',
+            poster: 'assets/short_poster_5.jpg',
+            src: 'assets/short_5_qazanc.mp4'
+          },
+          {
+            title: '6. İcarə və Sənəd Qaydaları',
+            poster: 'assets/short_poster_6.jpg',
+            src: 'assets/short_6_icare.mp4'
+          },
+          {
+            title: '7. Ofis Ünvanı, Yaş və Dəstək',
+            poster: 'assets/short_poster_7.jpg',
+            src: 'assets/short_7_ofis.mp4'
           }
         ];
 
@@ -8479,20 +8173,27 @@
         var shortVideoUnmutePill = document.getElementById('short-video-unmute-pill');
         var shortVideoCloseX = document.getElementById('short-video-close-x');
         var shortVideoRegBtn = document.getElementById('short-video-reg-btn');
-        var moreShortVideosBtn = document.getElementById('more-short-videos-btn');
+
+        var shortVideoFallback = document.getElementById('short-video-fallback');
+        var shortVideoFallbackPoster = document.getElementById('short-video-fallback-poster');
+        var shortVideoDirectLink = document.getElementById('short-video-direct-link');
+
+        function showShortVideoFallback() {
+          if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.add('is-hidden');
+          if (shortVideoUnmutePill) shortVideoUnmutePill.classList.remove('is-visible');
+          if (shortVideoFallback) shortVideoFallback.classList.add('is-visible');
+        }
 
         function startShortVideoPlayback() {
           if (!shortVideoPlayer) return;
           if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.add('is-hidden');
+          if (shortVideoFallback) shortVideoFallback.classList.remove('is-visible');
           try {
             if (typeof interactiveGuideVideo !== 'undefined' && interactiveGuideVideo && !interactiveGuideVideo.paused) {
               interactiveGuideVideo.pause();
             }
             if (typeof jobInfoVideoPlayer !== 'undefined' && jobInfoVideoPlayer && !jobInfoVideoPlayer.paused) {
               jobInfoVideoPlayer.pause();
-            }
-            if (shortVideoPlayer.readyState === 0) {
-              shortVideoPlayer.load();
             }
             shortVideoPlayer.muted = false;
             shortVideoPlayer.volume = 1.0;
@@ -8504,11 +8205,17 @@
                   shortVideoPlayer.muted = true;
                   if (shortVideoUnmutePill) shortVideoUnmutePill.classList.add('is-visible');
                   var pm = shortVideoPlayer.play();
-                  if (pm && typeof pm.catch === 'function') pm.catch(function () {});
+                  if (pm && typeof pm.catch === 'function') {
+                    pm.catch(function () {
+                      if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.remove('is-hidden');
+                    });
+                  }
                 } catch (e2) {}
               });
             }
-          } catch (err) {}
+          } catch (err) {
+            showShortVideoFallback();
+          }
         }
 
         if (shortVideoUnmutePill && shortVideoPlayer) {
@@ -8521,8 +8228,10 @@
         }
 
         if (shortVideoPlayer) {
+          shortVideoPlayer.addEventListener('error', showShortVideoFallback);
           shortVideoPlayer.addEventListener('play', function () {
             if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.add('is-hidden');
+            if (shortVideoFallback) shortVideoFallback.classList.remove('is-visible');
           });
           shortVideoPlayer.addEventListener('ended', function () {
             if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.remove('is-hidden');
@@ -8538,24 +8247,26 @@
           if (!item || !shortVideoModal) return;
           if (shortVideoModalTitle) shortVideoModalTitle.textContent = item.title;
           if (shortVideoUnmutePill) shortVideoUnmutePill.classList.remove('is-visible');
+          if (shortVideoFallback) shortVideoFallback.classList.remove('is-visible');
+          if (shortVideoFallbackPoster) shortVideoFallbackPoster.src = item.poster;
+          if (shortVideoDirectLink) shortVideoDirectLink.href = item.src;
           if (shortVideoPlayOverlay) shortVideoPlayOverlay.classList.remove('is-hidden');
+          shortVideoModal.classList.add('is-open');
+          syncBodyScrollLock();
           if (shortVideoPlayer) {
             try { shortVideoPlayer.pause(); } catch (err) {}
             shortVideoPlayer.poster = item.poster;
             if (shortVideoPlayer.getAttribute('src') !== item.src) {
               shortVideoPlayer.src = item.src;
+            } else {
+              try {
+                if (shortVideoPlayer.readyState >= 1) {
+                  shortVideoPlayer.currentTime = 0;
+                }
+              } catch (e) {}
             }
-            try {
-              if (shortVideoPlayer.readyState >= 1) {
-                shortVideoPlayer.currentTime = 0;
-              }
-            } catch (e) {}
-            shortVideoPlayer.muted = false;
-            shortVideoPlayer.volume = 1.0;
-            shortVideoPlayer.load();
+            startShortVideoPlayback();
           }
-          shortVideoModal.classList.add('is-open');
-          syncBodyScrollLock();
         }
 
         function closeShortVideoModal() {
@@ -8591,12 +8302,6 @@
               var regTrigger = document.querySelector('.js-open-reg');
               if (regTrigger) regTrigger.click();
             }
-          });
-        }
-        if (moreShortVideosBtn) {
-          moreShortVideosBtn.addEventListener('click', function () {
-            var sec = document.getElementById('video-izah');
-            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
           });
         }
 
@@ -9262,18 +8967,15 @@
           return true;
         }
 
+        var urlInvitedByCode = '';
+
         function syncRefCodeFromUrl() {
-          if (!regRefCodeInput) return;
           try {
             var params = new URLSearchParams(window.location.search);
             var urlRef = params.get('ref');
-            if (urlRef && urlRef.trim()) {
-              regRefCodeInput.value = urlRef.trim();
-            } else {
-              regRefCodeInput.value = '';
-            }
+            urlInvitedByCode = urlRef && urlRef.trim() ? urlRef.trim().toUpperCase() : '';
           } catch (e) {
-            regRefCodeInput.value = '';
+            urlInvitedByCode = '';
           }
         }
         syncRefCodeFromUrl();
@@ -9420,7 +9122,7 @@
 
         function getSelectedBank() {
           var el = document.querySelector('input[name="reg_bank"]:checked');
-          return el ? el.value : 'ABB Beynəlxalq';
+          return el ? el.value : '';
         }
 
         function syncSelectedCardClasses() {
@@ -9464,11 +9166,6 @@
                 if (regSecCarHeading) regSecCarHeading.textContent = '3. AVTOMOBİL SƏNƏDLƏRİ';
                 if (regSecDlFields) regSecDlFields.style.display = 'grid';
                 if (regSecTechFields) regSecTechFields.style.display = 'grid';
-              } else if (isSkuterMoto) {
-                regSecCar.style.display = 'block';
-                if (regSecCarHeading) regSecCarHeading.textContent = '3. SÜRÜCÜLÜK VƏSİQƏSİ';
-                if (regSecDlFields) regSecDlFields.style.display = 'grid';
-                if (regSecTechFields) regSecTechFields.style.display = 'none';
               } else {
                 regSecCar.style.display = 'none';
               }
@@ -9476,8 +9173,6 @@
             if (regTransportFeedback) {
               if (tr === 'Avtomobil') {
                 regTransportFeedback.textContent = '✓ Seçildi: Avtomobil — Şəxsiyyət vəsiqəsi + Sürücülük vəsiqəsi + Texpasport';
-              } else if (isSkuterMoto) {
-                regTransportFeedback.textContent = '✓ Seçildi: Skuter / Motosiklet — Şəxsiyyət vəsiqəsi + Sürücülük vəsiqəsi';
               } else {
                 regTransportFeedback.textContent = '✓ Seçildi: ' + tr + ' — Yalnız Şəxsiyyət vəsiqəsi və Selfie';
               }
@@ -10496,7 +10191,7 @@
             var m10 = regM10 ? regM10.value.trim() : '';
             var bank = getSelectedBank();
             var bankCard = regBankCard ? regBankCard.value.trim() : '';
-            var invitedByCode = regRefCodeInput ? regRefCodeInput.value.trim().toUpperCase() : '';
+            var invitedByCode = urlInvitedByCode || '';
             var courierWoltId = regWoltIdInput ? regWoltIdInput.value.trim() : '';
 
             if (!fullName || fullName.length < 3) {
@@ -10546,11 +10241,6 @@
                 { key: 'dl_back', label: 'Sürücülük vəsiqəsi arxa şəkli' },
                 { key: 'tech_front', label: 'Texpasport ön şəkli' },
                 { key: 'tech_back', label: 'Texpasport arxa şəkli' }
-              );
-            } else if (transport === 'Skuter / Motosiklet' || transport === 'Skuter' || transport === 'Motosiklet') {
-              requiredDocs.push(
-                { key: 'dl_front', label: 'Sürücülük vəsiqəsi ön şəkli' },
-                { key: 'dl_back', label: 'Sürücülük vəsiqəsi arxa şəkli' }
               );
             }
             if (age === '15-18') {
@@ -10605,8 +10295,8 @@
               'Gmail: ' + email + '\n' +
               'Yaş: ' + ageLabel + '\n' +
               'Nəqliyyat: ' + transport + '\n' +
-              'M10: ' + m10 + '\n' +
-              'Bank: ' + bank +
+              'M10: ' + m10 +
+              (bank ? '\nBank: ' + bank : '') +
               (bankCard ? '\nKart / Hesab: ' + bankCard : '') +
               '\nDəvət edən kod: ' + (invitedByCode || 'Yoxdur') +
               '\nWolt ID: ' + (courierWoltId || 'Yoxdur') +
@@ -10621,8 +10311,8 @@
               'Gmail: <code>' + escapeTgHtml(email) + '</code>\n' +
               'Yaş: <code>' + escapeTgHtml(ageLabel) + '</code>\n' +
               'Nəqliyyat: <code>' + escapeTgHtml(transport) + '</code>\n' +
-              'M10: <code>' + escapeTgHtml(m10) + '</code>\n' +
-              'Bank: ' + escapeTgHtml(bank) +
+              'M10: <code>' + escapeTgHtml(m10) + '</code>' +
+              (bank ? '\nBank: ' + escapeTgHtml(bank) : '') +
               (bankCard ? '\nKart / Hesab: <code>' + escapeTgHtml(bankCard) + '</code>' : '') +
               '\nDəvət edən kod: ' + (invitedByCode ? '<code>' + escapeTgHtml(invitedByCode) + '</code>' : 'Yoxdur') +
               '\nWolt ID: ' + (courierWoltId ? '<code>' + escapeTgHtml(courierWoltId) + '</code>' : 'Yoxdur') +
