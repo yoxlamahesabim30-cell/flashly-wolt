@@ -4616,50 +4616,6 @@
                 <div class="short-video-dur">0:24 · Səsli</div>
               </div>
             </button>
-            <button type="button" class="short-video-card js-open-short-video" data-short-idx="4">
-              <div class="short-video-poster">
-                <img src="assets/short_poster_5.jpg" alt="80% / 20% Qazanc və Ödənişlər" loading="lazy" decoding="async" />
-                <div class="short-video-scrim">
-                  <span class="short-video-play-circle" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                  </span>
-                </div>
-              </div>
-              <div class="short-video-meta">
-                <div class="short-video-title">5. 80% / 20% Qazanc və Ödənişlər</div>
-                <div class="short-video-dur">0:22 · Səsli</div>
-              </div>
-            </button>
-
-            <button type="button" class="short-video-card js-open-short-video" data-short-idx="5">
-              <div class="short-video-poster">
-                <img src="assets/short_poster_6.jpg" alt="İcarə və Sənəd Qaydaları" loading="lazy" decoding="async" />
-                <div class="short-video-scrim">
-                  <span class="short-video-play-circle" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                  </span>
-                </div>
-              </div>
-              <div class="short-video-meta">
-                <div class="short-video-title">6. İcarə və Sənəd Qaydaları</div>
-                <div class="short-video-dur">0:25 · Səsli</div>
-              </div>
-            </button>
-
-            <button type="button" class="short-video-card js-open-short-video" data-short-idx="6">
-              <div class="short-video-poster">
-                <img src="assets/short_poster_7.jpg" alt="Ofis Ünvanı, Yaş və Dəstək" loading="lazy" decoding="async" />
-                <div class="short-video-scrim">
-                  <span class="short-video-play-circle" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                  </span>
-                </div>
-              </div>
-              <div class="short-video-meta">
-                <div class="short-video-title">7. Ofis Ünvanı, Yaş və Dəstək</div>
-                <div class="short-video-dur">0:27 · Səsli</div>
-              </div>
-            </button>
           </div>
         </div>
       </section>
@@ -4669,7 +4625,7 @@
         <div class="container">
           <div style="text-align: center; max-width: 640px; margin: 0 auto 32px;">
             <p class="kicker">Rəsmi Zəmanət</p>
-            <h2 class="section-title">Niyə Bizə İnanmalısınız?</h2>
+            <h2 class="section-title">Niyə FLASHLY?</h2>
           </div>
 
           <div class="grid-4">
@@ -8148,21 +8104,6 @@
             title: '4. Termo Çanta və Depozit',
             poster: 'assets/short_poster_4.jpg',
             src: 'assets/short_4_canta.mp4'
-          },
-          {
-            title: '5. 80% / 20% Qazanc və Ödənişlər',
-            poster: 'assets/short_poster_5.jpg',
-            src: 'assets/short_5_qazanc.mp4'
-          },
-          {
-            title: '6. İcarə və Sənəd Qaydaları',
-            poster: 'assets/short_poster_6.jpg',
-            src: 'assets/short_6_icare.mp4'
-          },
-          {
-            title: '7. Ofis Ünvanı, Yaş və Dəstək',
-            poster: 'assets/short_poster_7.jpg',
-            src: 'assets/short_7_ofis.mp4'
           }
         ];
 
@@ -8194,6 +8135,9 @@
             }
             if (typeof jobInfoVideoPlayer !== 'undefined' && jobInfoVideoPlayer && !jobInfoVideoPlayer.paused) {
               jobInfoVideoPlayer.pause();
+            }
+            if (shortVideoPlayer.networkState === 3 || shortVideoPlayer.error) {
+              shortVideoPlayer.load();
             }
             shortVideoPlayer.muted = false;
             shortVideoPlayer.volume = 1.0;
@@ -8257,7 +8201,8 @@
             try { shortVideoPlayer.pause(); } catch (err) {}
             shortVideoPlayer.poster = item.poster;
             if (shortVideoPlayer.getAttribute('src') !== item.src) {
-              shortVideoPlayer.src = item.src;
+              shortVideoPlayer.setAttribute('src', item.src);
+              try { shortVideoPlayer.load(); } catch (e) {}
             } else {
               try {
                 if (shortVideoPlayer.readyState >= 1) {
