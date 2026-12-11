@@ -2613,31 +2613,179 @@
       }
 
       .modal-card.modal-card-welcome {
-        max-width: 440px;
-        padding: 24px;
+        max-width: 488px;
+        padding: 20px;
+        max-height: 92dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* VÖEN-FREE OFFICIAL ENTRY NOTIFICATION & PULSING INDICATORS */
+      @keyframes voenDotBlink {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+        }
+        50% {
+          opacity: 0.35;
+          transform: scale(0.84);
+          box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+        }
+      }
+
+      @keyframes voenBannerPulse {
+        0%, 100% {
+          border-color: rgba(16, 185, 129, 0.85);
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.38), 0 6px 18px rgba(10, 31, 51, 0.14);
+        }
+        50% {
+          border-color: rgba(0, 184, 217, 0.95);
+          box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.16), 0 8px 24px rgba(0, 153, 187, 0.25);
+        }
+      }
+
+      @keyframes voenDocGlow {
+        0%, 100% {
+          border-color: rgba(0, 153, 187, 0.55);
+          box-shadow: 0 6px 18px rgba(10, 31, 51, 0.12), 0 0 0 0 rgba(0, 153, 187, 0.28);
+        }
+        50% {
+          border-color: rgba(16, 185, 129, 0.88);
+          box-shadow: 0 10px 26px rgba(0, 153, 187, 0.22), 0 0 0 4px rgba(16, 185, 129, 0.18);
+        }
+      }
+
+      @keyframes voenSweep {
+        0% {
+          left: -120%;
+        }
+        55%, 100% {
+          left: 145%;
+        }
+      }
+
+      .voen-beacon-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #10B981;
+        flex-shrink: 0;
+        display: inline-block;
+        animation: voenDotBlink 1.05s ease-in-out infinite;
+      }
+
+      .voen-beacon-banner {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0A1F33 0%, #0F3554 100%);
+        border: 2px solid rgba(16, 185, 129, 0.85);
+        color: #FFFFFF;
+        animation: voenBannerPulse 1.5s ease-in-out infinite;
+      }
+
+      .voen-beacon-banner::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 65%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+        animation: voenSweep 2.6s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .voen-doc-card {
+        margin-top: 12px;
+        border-radius: 14px;
+        background: #F4F7FA;
+        border: 1.5px solid rgba(0, 153, 187, 0.35);
+        padding: 10px;
+      }
+
+      .voen-doc-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #0A1F33;
+        border: 2px solid rgba(0, 153, 187, 0.65);
+        animation: voenDocGlow 1.7s ease-in-out infinite;
+      }
+
+      .voen-doc-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .voen-doc-seal-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: rgba(10, 31, 51, 0.92);
+        border: 1px solid rgba(16, 185, 129, 0.85);
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        box-shadow: 0 4px 12px rgba(10, 31, 51, 0.28);
+      }
+
+      .voen-doc-caption {
+        margin-top: 9px;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: #1E293B;
+        font-weight: 600;
       }
 
       .welcome-steps {
-        margin-top: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 440px) {
+        .welcome-steps {
+          grid-template-columns: 1fr 1fr;
+        }
       }
 
       .welcome-step-row {
         display: flex;
         align-items: flex-start;
-        gap: 12px;
-        padding: 11px 13px;
-        border-radius: 14px;
+        gap: 9px;
+        padding: 9px 10px;
+        border-radius: 12px;
         background: #F2F4F5;
         border: 1px solid var(--border-cyan);
       }
 
       .welcome-step-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
         background: #FFFFFF;
         border: 1px solid rgba(0, 153, 187, 0.35);
         color: #0099BB;
@@ -2645,6 +2793,60 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+      }
+
+      .hero-voen-notice {
+        position: relative;
+        overflow: hidden;
+        margin-top: 16px;
+        width: 100%;
+        max-width: 510px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #0A1F33;
+        border: 2px solid rgba(16, 185, 129, 0.85);
+        color: #FFFFFF;
+        text-align: left;
+        cursor: pointer;
+        animation: voenBannerPulse 1.6s ease-in-out infinite;
+        transition: transform 0.16s ease;
+      }
+
+      .hero-voen-notice:hover {
+        transform: translateY(-1px);
+      }
+
+      .hero-voen-notice::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+        animation: voenSweep 2.8s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .hero-voen-thumb {
+        width: 48px;
+        height: 36px;
+        border-radius: 7px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: #13314D;
+        flex-shrink: 0;
+      }
+
+      .hero-voen-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
 
       .chooser-option {
@@ -4410,7 +4612,7 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .loading-glow, .floating-wa-ping, .header-rental-pill, .header-rental-pill::after, .rental-beacon-dot, .reg-confetti-piece {
+        .loading-glow, .floating-wa-ping, .header-rental-pill, .header-rental-pill::after, .rental-beacon-dot, .reg-confetti-piece, .voen-beacon-dot, .voen-beacon-banner, .voen-beacon-banner::after, .voen-doc-frame, .hero-voen-notice, .hero-voen-notice::after {
           animation: none !important;
         }
       }
@@ -4507,6 +4709,23 @@
               <p class="hero-subheadline">
                 Gündəlik qazanc, sərbəst qrafik. Qeydiyyat cəmi 10 dəqiqə çəkir.
               </p>
+
+              <button type="button" id="hero-voen-free-trigger" class="hero-voen-notice js-open-voen-notice" aria-label="VÖEN-ə ehtiyac yoxdur rəsmi bildirişinə və sənədə bax">
+                <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                  <span class="voen-beacon-dot" aria-hidden="true"></span>
+                  <div class="hero-voen-thumb" aria-hidden="true">
+                    <img src="assets/voen_free_doc.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                  <div style="min-width: 0;">
+                    <div style="font-size: 13px; font-weight: 800; color: #FFFFFF; line-height: 1.25;">
+                      VÖEN-ə Ehtiyac Yoxdur · Rəsmi Fəaliyyət
+                    </div>
+                    <div style="font-size: 11.5px; color: #7EE8C8; font-weight: 600; margin-top: 2px;">
+                      Bizim Fleet-ə qoşul, sərbəst işlə · Sənədə bax →
+                    </div>
+                  </div>
+                </div>
+              </button>
 
               <div class="hero-mobile-photo-wrap">
                 <img
@@ -4757,9 +4976,9 @@
                   <path d="m9 15 2 2 4-4"/>
                 </svg>
               </div>
-              <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Rəsmi Müqavilə ilə</h3>
+              <h3 style="font-size: 17px; font-weight: 800; color: #0A1F33;">Rəsmi Müqavilə (VÖEN-siz)</h3>
               <p style="margin-top: 8px; font-size: 15px; color: #334155; line-height: 1.62;">
-                Qeydiyyat rəsmi qaydada, sənədlərlə
+                Şəxsi VÖEN açmağa ehtiyac yoxdur — qeydiyyat rəsmi şirkət sənədləri ilə aparılır
               </p>
             </article>
 
@@ -5985,6 +6204,9 @@
           <div class="admin-toolbar">
             <h2 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Referal Siyahısı</h2>
             <div class="admin-toolbar-actions">
+              <button type="button" id="admin-add-inviter-btn" class="btn-gold" style="min-height: 38px; padding: 6px 14px; font-size: 13px; border-radius: 10px;">
+                + Dəvətçi Əlavə Et
+              </button>
               <button type="button" id="admin-clear-tests-btn" class="admin-btn-clean">
                 Testləri Təmizlə
               </button>
@@ -6724,9 +6946,24 @@
             </p>
           </div>
 
-          <!-- Address box -->
+          <!-- Address & Office WhatsApp box -->
           <div style="margin-top: 10px; text-align: left; padding: 12px 14px; border-radius: 14px; background: #F2F4F5; border: 1.5px solid rgba(0, 153, 187, 0.35); font-size: 13px; font-weight: 700; color: var(--text-main); line-height: 1.45;">
-            📍 Ofis: Məmməd Araz 25A, English Yard, 2-ci mərtəbə, 7-ci ofis, Soldan 3-cü otaq
+            <div>📍 Ofis: Məmməd Araz 25A, English Yard, 2-ci mərtəbə, 7-ci ofis, Soldan 3-cü otaq</div>
+            <div style="margin-top: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12.5px;">
+              <span style="color: var(--text-muted); font-weight: 700;">Ofisə yaxınlaşmaq üçün WhatsApp:</span>
+              <a
+                href="https://wa.me/994604466404"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp +994 60 446 64 04 nömrəsinə keç"
+                style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #22C55E; color: #FFFFFF; font-weight: 800; font-size: 12.5px; text-decoration: none;"
+              >
+                <svg width="15" height="15" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm7.5 18.2c-.3.9-1.8 1.6-2.5 1.7-.7.1-1.5.2-4.8-1.1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.1.9-.1.2-.3 1-1.1 1.3-1.5.3-.4.5-.3.9-.2.4.1 2.4 1.1 2.8 1.3.4.2.7.3.8.5.1.2.1 1.1-.2 2z" />
+                </svg>
+                <span>+994 60 446 64 04</span>
+              </a>
+            </div>
           </div>
 
           <!-- Optional Wolt ID Box after registration (hidden for new registrations without Wolt ID) -->
@@ -6848,8 +7085,8 @@
             />
           </div>
 
-          <div id="ref-name-wrap" style="display: none; margin-top: 12px;">
-            <label for="ref-name-input" class="reg-label">Adınız (dəvət linki üçün)</label>
+          <div id="ref-name-wrap" style="margin-top: 12px;">
+            <label for="ref-name-input" class="reg-label">Adınız (istəyə bağlı — siyahı üçün)</label>
             <input
               id="ref-name-input"
               type="text"
@@ -6911,34 +7148,73 @@
       </div>
     </div>
 
-    <!-- REGISTRATION WELCOME MODAL (2 SECONDS AFTER VISIT, ONCE PER VISIT) -->
+    <!-- REGISTRATION WELCOME & OFFICIAL VÖEN-FREE ENTRY MODAL -->
     <div id="reg-welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reg-welcome-heading">
       <div class="modal-card modal-card-welcome">
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div class="logo-coin" style="width: 48px; height: 48px;">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <div class="logo-coin" style="width: 44px; height: 44px;">
               <img src="assets/aistudio/flashly_logo_icon.png" alt="FLASHLY" />
             </div>
             <div>
-              <h2 id="reg-welcome-heading" style="font-size: 22px; font-weight: 800; color: #0A1F33; line-height: 1.15;">
-                İndi Qeydiyyatdan Keçin
+              <h2 id="reg-welcome-heading" style="font-size: 19px; font-weight: 900; color: #0A1F33; line-height: 1.15;">
+                VÖEN-ə Ehtiyac Yoxdur!
               </h2>
-              <p style="margin-top: 3px; font-size: 13.5px; font-weight: 600; color: var(--brand-cyan-deep);">
-                Çantanızı götürün, işə başlayın
+              <p style="margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--brand-cyan-deep);">
+                Rəsmi Şirkət Tərəfdaşlığı · FLASHLY
               </p>
             </div>
           </div>
 
-          <button type="button" id="reg-welcome-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
+          <button type="button" id="reg-welcome-close-x" aria-label="Bağla" style="width: 34px; height: 34px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
             ✕
           </button>
         </div>
 
+        <!-- EYE-CATCHING BLINKING OFFICIAL NOTICE -->
+        <div class="voen-beacon-banner">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span class="voen-beacon-dot" aria-hidden="true"></span>
+            <span style="font-size: 12.5px; font-weight: 900; letter-spacing: 0.03em; color: #FFFFFF;">
+              RƏSMİ BİLDİRİŞ · VÖEN TƏLƏB OLUNMUR
+            </span>
+          </div>
+          <span style="font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.65); color: #7EE8C8; flex-shrink: 0;">
+            100% RƏSMİ
+          </span>
+        </div>
+
+        <!-- OFFICIAL DOCUMENT IMAGE & LEGAL PROOF -->
+        <div class="voen-doc-card">
+          <div class="voen-doc-frame">
+            <img
+              src="assets/voen_free_doc.jpg"
+              alt="FLASHLY rəsmi fleet tərəfdaşlıq sənədi və kuryer dəsti"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+            <div class="voen-doc-seal-tag">
+              <span class="voen-beacon-dot" style="width: 8px; height: 8px;" aria-hidden="true"></span>
+              <span>RƏSMİ FLEET SƏNƏDİ</span>
+            </div>
+          </div>
+          <div class="voen-doc-caption">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <div>
+              <strong>Bizim Fleet-ə qoşul, sərbəst işlə:</strong> VÖEN-ə və əlavə sənədlərə ehtiyac yoxdur — komandamıza qoşulub 100% rəsmi şəkildə fəaliyyət göstər.
+            </div>
+          </div>
+        </div>
+
         <div class="welcome-steps">
-          <!-- Step 1: Form -->
+          <!-- Step 1 -->
           <div class="welcome-step-row">
             <span class="welcome-step-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
                 <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -6946,81 +7222,98 @@
               </svg>
             </span>
             <div>
-              <div style="font-size: 14px; font-weight: 800; color: var(--text-main);">1. Qeydiyyatdan keçin</div>
-              <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Formu doldurun, 1 dəqiqə çəkir</div>
+              <div style="font-size: 13px; font-weight: 800; color: var(--text-main);">1. Qeydiyyat</div>
+              <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 1px;">1 dəqiqəlik onlayn form</div>
             </div>
           </div>
 
-          <!-- Step 2: Office / Pin -->
+          <!-- Step 2 -->
           <div class="welcome-step-row">
-            <span class="welcome-step-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
+            <a
+              href="https://wa.me/994604466404"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ofisə yaxınlaşmaq üçün WhatsApp +994 60 446 64 04 nömrəsinə yazın"
+              class="welcome-step-icon"
+              style="background: #22C55E; border-color: #16A34A; color: #FFFFFF; text-decoration: none;"
+            >
+              <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm7.5 18.2c-.3.9-1.8 1.6-2.5 1.7-.7.1-1.5.2-4.8-1.1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.1.9-.1.2-.3 1-1.1 1.3-1.5.3-.4.5-.3.9-.2.4.1 2.4 1.1 2.8 1.3.4.2.7.3.8.5.1.2.1 1.1-.2 2z" />
               </svg>
-            </span>
-            <div>
-              <div style="font-size: 14px; font-weight: 800; color: var(--text-main);">2. Ofisə yaxınlaşın</div>
-              <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Məmməd Araz 25A, English Yard, 2-ci mərtəbə</div>
+            </a>
+            <div style="min-width: 0;">
+              <div style="font-size: 13px; font-weight: 800; color: var(--text-main);">2. Ofisə yaxınlaşın</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 1px;">Qeydiyyatdan sonra WhatsApp:</div>
+              <a
+                href="https://wa.me/994604466404"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 3px 8px; border-radius: 7px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(22, 163, 74, 0.35); color: #15803D; font-size: 11px; font-weight: 800; text-decoration: none;"
+              >
+                <svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm7.5 18.2c-.3.9-1.8 1.6-2.5 1.7-.7.1-1.5.2-4.8-1.1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.1.9-.1.2-.3 1-1.1 1.3-1.5.3-.4.5-.3.9-.2.4.1 2.4 1.1 2.8 1.3.4.2.7.3.8.5.1.2.1 1.1-.2 2z" />
+                </svg>
+                <span>+994 60 446 64 04</span>
+              </a>
             </div>
           </div>
 
-          <!-- Step 3: Bag -->
+          <!-- Step 3 -->
           <div class="welcome-step-row">
             <span class="welcome-step-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <path d="M16 10a4 4 0 0 1-8 0"></path>
               </svg>
             </span>
             <div>
-              <div style="font-size: 14px; font-weight: 800; color: var(--text-main);">3. Çantanızı təhvil alın</div>
-              <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Çanta ofisdə verilir</div>
+              <div style="font-size: 13px; font-weight: 800; color: var(--text-main);">3. Çantanızı alın</div>
+              <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 1px;">Çanta ofisdə verilir</div>
             </div>
           </div>
 
-          <!-- Step 4: Moto / Play -->
+          <!-- Step 4 -->
           <div class="welcome-step-row">
             <span class="welcome-step-icon" aria-hidden="true">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
             </span>
             <div>
-              <div style="font-size: 14px; font-weight: 800; color: var(--text-main);">4. İşə başlayın</div>
-              <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Elə həmin gün qazanc əldə edin</div>
+              <div style="font-size: 13px; font-weight: 800; color: var(--text-main);">4. İşə başlayın</div>
+              <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 1px;">Elə həmin gün qazanc</div>
             </div>
           </div>
         </div>
 
-        <div style="margin-top: 14px; padding: 13px 15px; border-radius: 14px; background: #F2F4F5; color: #0A1F33; border: 1.5px solid #0099BB; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; align-items: flex-start; gap: 10px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0099BB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;" aria-hidden="true">
+        <div style="margin-top: 11px; padding: 10px 12px; border-radius: 12px; background: #F2F4F5; color: #0A1F33; border: 1.5px solid #0099BB; display: flex; align-items: flex-start; gap: 9px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0099BB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;" aria-hidden="true">
             <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
             <line x1="12" y1="9" x2="12" y2="13"></line>
             <line x1="12" y1="17" x2="12.01" y2="17"></line>
           </svg>
-          <div style="font-size: 13px; font-weight: 800; line-height: 1.45;">
-            Xəbərdarlıq: Qeydiyyat haqqı 10 AZN-dir. Əvvəlcədən ödəniş etmirsiniz. 10 AZN işləməyə başladıqdan sonra qazancınızdan tutulur.
+          <div style="font-size: 12px; font-weight: 800; line-height: 1.4;">
+            Qeydiyyat haqqı 10 AZN-dir. Əvvəlcədən ödəniş etmirsiniz — işləməyə başladıqdan sonra qazancınızdan tutulur.
           </div>
         </div>
 
-        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
-          <button type="button" id="reg-welcome-start-btn" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px;">
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+          <button type="button" id="reg-welcome-start-btn" class="btn-gold" style="width: 100%; min-height: 46px; font-size: 14.5px;">
             Qeydiyyatdan Keç
           </button>
           <button
             type="button"
             id="reg-welcome-info-btn"
             class="btn-navy-gold js-open-info"
-            style="width: 100%; min-height: 48px; font-size: 15px; background: #FFFFFF; color: #0A1F33; border: 1.5px solid #0099BB;"
+            style="width: 100%; min-height: 44px; font-size: 14px; background: #FFFFFF; color: #0A1F33; border: 1.5px solid #0099BB;"
           >
             Məlumatlarla Tanış Olmaq Üçün
           </button>
         </div>
 
-        <p style="margin-top: 14px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted);">
-          FLASHLY • Wolt Qeydiyyatı | Bakı
+        <p style="margin-top: 10px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--text-muted);">
+          FLASHLY · Rəsmi Fleet | Bakı
         </p>
       </div>
     </div>
@@ -8863,32 +9156,30 @@
             var keyId = entry.key ? cleanWoltDigits(entry.key) : '';
             var recId = cleanWoltDigits(rec && rec.woltId);
             var cleanId = recId || keyId;
-            if (!cleanId || !rec || !rec.refCode) {
+            var cleanCode = rec && rec.refCode ? String(rec.refCode).trim().toUpperCase() : '';
+            if (!rec || !cleanCode) {
               changed = true;
               return;
             }
-            if (deduped[cleanId]) {
+            var storeKey = cleanId || ('CODE_' + cleanCode);
+            if (deduped[storeKey]) {
               // Keep FIRST record only, drop duplicates
               changed = true;
               return;
             }
-            if ((entry.key && entry.key !== cleanId) || rec.woltId !== cleanId) {
+            if ((entry.key && entry.key !== storeKey) || (cleanId && rec.woltId !== cleanId)) {
               changed = true;
             }
-            deduped[cleanId] = {
+            deduped[storeKey] = {
               woltId: cleanId,
-              name: String(rec.name || 'Kuryer').trim(),
-              refCode: String(rec.refCode || '').trim().toUpperCase(),
+              name: String(rec.name || (cleanId ? 'Kuryer #' + cleanId : 'Dəvətçi')).trim(),
+              refCode: cleanCode,
               count: Math.max(0, Number(rec.count) || 0),
               createdAt: rec.createdAt || new Date().toISOString(),
             };
           });
 
-          if (changed) {
-            saveReferralStore(deduped);
-          }
-
-          // Deduplicate unique referral registrations by invitedWoltId
+          // Reconcile any referral registration logs whose inviter isn't yet in deduped store
           var regs = loadRefRegistrations();
           if (regs.length > 0) {
             var seenInvitedIds = {};
@@ -8912,6 +9203,34 @@
             if (regsChanged) {
               saveRefRegistrations(cleanRegs);
             }
+
+            cleanRegs.forEach(function (r) {
+              var code = String(r.inviterCode || '').trim().toUpperCase();
+              if (!code) return;
+              var rInvId = cleanWoltDigits(r.inviterWoltId);
+              var matchedKey = '';
+              Object.keys(deduped).forEach(function (dk) {
+                if (matchedKey) return;
+                if ((rInvId && deduped[dk].woltId === rInvId) || deduped[dk].refCode === code) {
+                  matchedKey = dk;
+                }
+              });
+              if (!matchedKey) {
+                var newKey = rInvId || ('CODE_' + code);
+                deduped[newKey] = {
+                  woltId: rInvId,
+                  name: String(r.inviterName || (rInvId ? 'Kuryer #' + rInvId : 'Dəvətçi (' + code + ')')).trim(),
+                  refCode: code,
+                  count: 1,
+                  createdAt: r.createdAt || new Date().toISOString(),
+                };
+                changed = true;
+              }
+            });
+          }
+
+          if (changed) {
+            saveReferralStore(deduped);
           }
 
           return deduped;
@@ -8985,9 +9304,18 @@
           return candidate;
         }
 
-        function buildReferralUrl(refCode) {
+        function buildReferralUrl(refCode, woltId, name) {
           var baseUrl = window.location.origin + window.location.pathname;
-          return baseUrl + '?ref=' + encodeURIComponent(refCode);
+          var url = baseUrl + '?ref=' + encodeURIComponent(refCode);
+          var cleanId = cleanWoltDigits(woltId);
+          if (cleanId) {
+            url += '&rid=' + encodeURIComponent(cleanId);
+          }
+          var cleanName = String(name || '').trim();
+          if (cleanName && cleanName.indexOf('Kuryer #') !== 0 && cleanName !== 'Kuryer') {
+            url += '&rn=' + encodeURIComponent(cleanName);
+          }
+          return url;
         }
 
         function getOrCreateReferralRecord(woltId, courierName) {
@@ -8995,8 +9323,9 @@
           var store = deduplicateReferralStore();
           if (store[cleanId] && store[cleanId].refCode) {
             var updatedExisting = false;
-            if (courierName && !store[cleanId].name) {
-              store[cleanId].name = String(courierName).trim();
+            var trimmedName = String(courierName || '').trim();
+            if (trimmedName && (!store[cleanId].name || store[cleanId].name.indexOf('Kuryer #') === 0 || store[cleanId].name === 'Kuryer')) {
+              store[cleanId].name = trimmedName;
               updatedExisting = true;
             }
             if (!store[cleanId].createdAt) {
@@ -9006,7 +9335,7 @@
             if (updatedExisting) saveReferralStore(store);
             return store[cleanId];
           }
-          var displayName = String(courierName || getSavedCourierName() || 'Kuryer').trim();
+          var displayName = String(courierName || getSavedCourierName() || (cleanId ? 'Kuryer #' + cleanId : 'Kuryer')).trim();
           var newCode = generateUniqueReferralCode(displayName, cleanId, store);
           store[cleanId] = {
             woltId: cleanId,
@@ -9019,10 +9348,12 @@
           return store[cleanId];
         }
 
-        function incrementReferralCountByCode(code, invitedWoltId) {
+        function incrementReferralCountByCode(code, invitedWoltId, inviterWoltIdHint, inviterNameHint) {
           var cleanCode = String(code || '').trim().toUpperCase();
           if (!cleanCode) return false;
           var cleanInvitedId = cleanWoltDigits(invitedWoltId);
+          var cleanInviterHint = cleanWoltDigits(inviterWoltIdHint);
+          var cleanInviterName = String(inviterNameHint || '').trim();
           var regs = loadRefRegistrations();
           if (cleanInvitedId) {
             for (var rIdx = 0; rIdx < regs.length; rIdx++) {
@@ -9034,28 +9365,42 @@
           }
 
           var store = deduplicateReferralStore();
-          var matchedInviterId = '';
+          var matchedInviterKey = '';
           Object.keys(store).forEach(function (k) {
-            if (!matchedInviterId && store[k] && String(store[k].refCode || '').toUpperCase() === cleanCode) {
+            if (!matchedInviterKey && store[k] && (String(store[k].refCode || '').toUpperCase() === cleanCode || (cleanInviterHint && cleanWoltDigits(store[k].woltId) === cleanInviterHint))) {
               store[k].count = (Number(store[k].count) || 0) + 1;
-              matchedInviterId = k;
+              if (cleanInviterHint && !store[k].woltId) {
+                store[k].woltId = cleanInviterHint;
+              }
+              if (cleanInviterName && (!store[k].name || store[k].name.indexOf('Kuryer #') === 0 || store[k].name.indexOf('Dəvətçi') === 0)) {
+                store[k].name = cleanInviterName;
+              }
+              matchedInviterKey = k;
             }
           });
+
+          if (!matchedInviterKey) {
+            matchedInviterKey = cleanInviterHint || ('CODE_' + cleanCode);
+            store[matchedInviterKey] = {
+              woltId: cleanInviterHint,
+              name: cleanInviterName || (cleanInviterHint ? 'Kuryer #' + cleanInviterHint : 'Dəvətçi (' + cleanCode + ')'),
+              refCode: cleanCode,
+              count: 1,
+              createdAt: new Date().toISOString(),
+            };
+          }
 
           regs.push({
             id: 'reg_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
             inviterCode: cleanCode,
-            inviterWoltId: matchedInviterId,
+            inviterWoltId: store[matchedInviterKey].woltId || cleanInviterHint,
+            inviterName: store[matchedInviterKey].name || cleanInviterName,
             invitedWoltId: cleanInvitedId,
             createdAt: new Date().toISOString(),
           });
           saveRefRegistrations(regs);
-
-          if (matchedInviterId) {
-            saveReferralStore(store);
-            return true;
-          }
-          return false;
+          saveReferralStore(store);
+          return true;
         }
 
         function isDigitsOnly(val) {
@@ -9070,14 +9415,22 @@
         }
 
         var urlInvitedByCode = '';
+        var urlInviterWoltId = '';
+        var urlInviterName = '';
 
         function syncRefCodeFromUrl() {
           try {
             var params = new URLSearchParams(window.location.search);
             var urlRef = params.get('ref');
+            var urlRid = params.get('rid');
+            var urlRn = params.get('rn');
             urlInvitedByCode = urlRef && urlRef.trim() ? urlRef.trim().toUpperCase() : '';
+            urlInviterWoltId = urlRid ? cleanWoltDigits(urlRid) : '';
+            urlInviterName = urlRn && urlRn.trim() ? urlRn.trim() : '';
           } catch (e) {
             urlInvitedByCode = '';
+            urlInviterWoltId = '';
+            urlInviterName = '';
           }
         }
         syncRefCodeFromUrl();
@@ -10294,6 +10647,8 @@
             var bank = getSelectedBank();
             var bankCard = regBankCard ? regBankCard.value.trim() : '';
             var invitedByCode = urlInvitedByCode || '';
+            var invitedByWoltId = urlInviterWoltId || '';
+            var invitedByName = urlInviterName || '';
             var courierWoltId = regWoltIdInput ? regWoltIdInput.value.trim() : '';
 
             if (!fullName || fullName.length < 3) {
@@ -10401,6 +10756,8 @@
               (bank ? '\nBank: ' + bank : '') +
               (bankCard ? '\nKart / Hesab: ' + bankCard : '') +
               '\nDəvət edən kod: ' + (invitedByCode || 'Yoxdur') +
+              (invitedByWoltId ? '\nDəvət edən Wolt ID: ' + invitedByWoltId : '') +
+              (invitedByName ? '\nDəvət edən Ad: ' + invitedByName : '') +
               '\nWolt ID: ' + (courierWoltId || 'Yoxdur') +
               '\nReferal Kod: ' + (invitedByCode || 'Yoxdur') +
               '\nTarix: ' + todayFormatted;
@@ -10417,6 +10774,8 @@
               (bank ? '\nBank: ' + escapeTgHtml(bank) : '') +
               (bankCard ? '\nKart / Hesab: <code>' + escapeTgHtml(bankCard) + '</code>' : '') +
               '\nDəvət edən kod: ' + (invitedByCode ? '<code>' + escapeTgHtml(invitedByCode) + '</code>' : 'Yoxdur') +
+              (invitedByWoltId ? '\nDəvət edən Wolt ID: <code>' + escapeTgHtml(invitedByWoltId) + '</code>' : '') +
+              (invitedByName ? '\nDəvət edən Ad: <code>' + escapeTgHtml(invitedByName) + '</code>' : '') +
               '\nWolt ID: ' + (courierWoltId ? '<code>' + escapeTgHtml(courierWoltId) + '</code>' : 'Yoxdur') +
               '\nReferal Kod: ' + (invitedByCode ? '<code>' + escapeTgHtml(invitedByCode) + '</code>' : 'Yoxdur') +
               '\nTarix: <code>' + escapeTgHtml(todayFormatted) + '</code>';
@@ -10638,7 +10997,7 @@
                 markWoltIdRegistered(courierWoltId, fullName, invitedByCode);
               }
               if (invitedByCode) {
-                if (!incrementReferralCountByCode(invitedByCode, courierWoltId)) {
+                if (!incrementReferralCountByCode(invitedByCode, courierWoltId, invitedByWoltId, invitedByName)) {
                   incrementUnmatchedRefRegs();
                 }
               }
@@ -10686,11 +11045,21 @@
         var regInfoCloseX = document.getElementById('reg-info-close-x');
         var regInfoAcceptBtn = document.getElementById('reg-info-accept-btn');
 
+        function openRegWelcomeModal() {
+          if (!regWelcomeModal) return;
+          regWelcomeModal.classList.add('is-open');
+          syncBodyScrollLock();
+        }
+
         function closeRegWelcomeModal() {
           if (!regWelcomeModal) return;
           regWelcomeModal.classList.remove('is-open');
           syncBodyScrollLock();
         }
+
+        document.querySelectorAll('.js-open-voen-notice').forEach(function (btn) {
+          btn.addEventListener('click', openRegWelcomeModal);
+        });
 
         function openRegInfoModal() {
           if (!regInfoModal) return;
@@ -10753,12 +11122,11 @@
             ) {
               return;
             }
-            regWelcomeModal.classList.add('is-open');
-            syncBodyScrollLock();
+            openRegWelcomeModal();
             try {
               sessionStorage.setItem('flashly_reg_welcome_shown', '1');
             } catch (e) {}
-          }, 7000);
+          }, 1100);
         }
 
         // 13. HEADER PILL SCROLL & RENTAL MODAL
@@ -11241,9 +11609,9 @@
           if (refAlreadyExistsNote) refAlreadyExistsNote.style.display = 'none';
           if (refStepIdForm) refStepIdForm.style.display = 'block';
           if (refStepResult) refStepResult.style.display = 'none';
-          if (refNameWrap) refNameWrap.style.display = 'none';
+          if (refNameWrap) refNameWrap.style.display = 'block';
           if (refWoltIdInput) refWoltIdInput.value = '';
-          if (refNameInput) refNameInput.value = '';
+          if (refNameInput) refNameInput.value = getSavedCourierName() || '';
           referralModal.classList.add('is-open');
           syncBodyScrollLock();
           if (refWoltIdInput) {
@@ -11262,7 +11630,7 @@
         function renderReferralResult(record, isExisting) {
           if (!record) return;
           var firstName = String(record.name || 'Kuryer').trim().split(/\s+/)[0] || 'Kuryer';
-          var link = buildReferralUrl(record.refCode);
+          var link = buildReferralUrl(record.refCode, record.woltId, record.name);
           currentRefLink = link;
           var invitedCount = Number(record.count) || 0;
 
@@ -11332,23 +11700,36 @@
             }
 
             var store = deduplicateReferralStore();
+            var rawName = refNameInput ? refNameInput.value.trim() : '';
             if (store[rawId] && store[rawId].refCode) {
+              if (rawName && (!store[rawId].name || store[rawId].name.indexOf('Kuryer #') === 0 || store[rawId].name === 'Kuryer')) {
+                store[rawId].name = rawName;
+                saveReferralStore(store);
+              }
               renderReferralResult(store[rawId], true);
               return;
             }
 
-            var knownName = (refNameInput ? refNameInput.value.trim() : '') || getSavedCourierName();
-            if (!knownName) {
-              if (refNameWrap) {
-                refNameWrap.style.display = 'block';
-              }
-              if (refNameInput) refNameInput.focus();
-              showRefIdError('İlk dəfə link yaradılması üçün adınızı daxil edin.');
-              return;
+            var knownName = rawName || getSavedCourierName() || ('Kuryer #' + rawId);
+            if (rawName) {
+              setSavedCourierName(rawName);
             }
-
-            setSavedCourierName(knownName);
             var rec = getOrCreateReferralRecord(rawId, knownName);
+            try {
+              var tgTokenStr = String(TELEGRAM_BOT_TOKEN || '').trim();
+              var tgChatStr = String(TELEGRAM_CHAT_ID || '').trim();
+              if (tgTokenStr && tgTokenStr.indexOf('PASTE_') !== 0 && tgChatStr && tgChatStr.indexOf('PASTE_') !== 0) {
+                tgPost('sendMessage', {
+                  chat_id: tgChatStr,
+                  text:
+                    '🎁 <b>YENİ REFERAL LİNKİ YARADILDI (FLASHLY)</b>\n\n' +
+                    'Wolt ID: <code>' + escapeTgHtml(rec.woltId) + '</code>\n' +
+                    'Ad: <code>' + escapeTgHtml(rec.name) + '</code>\n' +
+                    'Referal Kod: <code>' + escapeTgHtml(rec.refCode) + '</code>',
+                  parse_mode: 'HTML',
+                }, false).catch(function () {});
+              }
+            } catch (tgRefErr) {}
             renderReferralResult(rec, false);
           });
         }
@@ -11411,9 +11792,11 @@
         var adminTotalRegsEl = document.getElementById('admin-total-regs');
         var adminSearchInput = document.getElementById('admin-search-input');
         var adminRefTbody = document.getElementById('admin-ref-tbody');
+        var adminAddInviterBtn = document.getElementById('admin-add-inviter-btn');
         var adminClearTestsBtn = document.getElementById('admin-clear-tests-btn');
         var adminDeleteAllBtn = document.getElementById('admin-delete-all-btn');
         var adminEditModal = document.getElementById('admin-edit-modal');
+        var adminEditTitle = document.getElementById('admin-edit-title');
         var adminEditCloseX = document.getElementById('admin-edit-close-x');
         var adminEditCancelBtn = document.getElementById('admin-edit-cancel-btn');
         var adminEditForm = document.getElementById('admin-edit-form');
@@ -11426,7 +11809,7 @@
         var adminConfirmMsg = document.getElementById('admin-confirm-msg');
         var adminConfirmYes = document.getElementById('admin-confirm-yes');
         var adminConfirmNo = document.getElementById('admin-confirm-no');
-        var editingOriginalWoltId = '';
+        var editingOriginalKey = '';
         var pendingConfirmCallback = null;
         var isAdminViewOpen = false;
         var ADMIN_PASS = '5796';
@@ -11497,9 +11880,10 @@
 
         function openAdminEditModal(rec) {
           if (!adminEditModal || !rec) return;
-          editingOriginalWoltId = cleanWoltDigits(rec.woltId);
+          editingOriginalKey = rec.storeKey || cleanWoltDigits(rec.woltId) || ('CODE_' + String(rec.refCode || '').toUpperCase());
+          if (adminEditTitle) adminEditTitle.textContent = 'Məlumatı Redaktə Et';
           if (adminEditNameInput) adminEditNameInput.value = rec.name || '';
-          if (adminEditWoltIdInput) adminEditWoltIdInput.value = editingOriginalWoltId;
+          if (adminEditWoltIdInput) adminEditWoltIdInput.value = cleanWoltDigits(rec.woltId);
           if (adminEditCodeInput) adminEditCodeInput.value = rec.refCode || '';
           if (adminEditError) {
             adminEditError.style.display = 'none';
@@ -11509,11 +11893,33 @@
           syncBodyScrollLock();
         }
 
+        function openAdminAddModal() {
+          if (!adminEditModal) return;
+          editingOriginalKey = '';
+          if (adminEditTitle) adminEditTitle.textContent = 'Yeni Dəvətçi Əlavə Et';
+          if (adminEditNameInput) adminEditNameInput.value = '';
+          if (adminEditWoltIdInput) adminEditWoltIdInput.value = '';
+          if (adminEditCodeInput) adminEditCodeInput.value = '';
+          if (adminEditError) {
+            adminEditError.style.display = 'none';
+            adminEditError.textContent = '';
+          }
+          adminEditModal.classList.add('is-open');
+          syncBodyScrollLock();
+          if (adminEditWoltIdInput) {
+            window.setTimeout(function () { adminEditWoltIdInput.focus(); }, 100);
+          }
+        }
+
         function closeAdminEditModal() {
           if (!adminEditModal) return;
           adminEditModal.classList.remove('is-open');
-          editingOriginalWoltId = '';
+          editingOriginalKey = '';
           syncBodyScrollLock();
+        }
+
+        if (adminAddInviterBtn) {
+          adminAddInviterBtn.addEventListener('click', openAdminAddModal);
         }
 
         if (adminEditWoltIdInput) {
@@ -11536,17 +11942,10 @@
           adminEditForm.addEventListener('submit', function (e) {
             e.preventDefault();
             if (adminEditError) adminEditError.style.display = 'none';
-            var newName = adminEditNameInput ? adminEditNameInput.value.trim() : '';
+            var newNameRaw = adminEditNameInput ? adminEditNameInput.value.trim() : '';
             var newWoltId = adminEditWoltIdInput ? cleanWoltDigits(adminEditWoltIdInput.value) : '';
-            var newCode = adminEditCodeInput ? adminEditCodeInput.value.trim().toUpperCase() : '';
+            var newCodeRaw = adminEditCodeInput ? adminEditCodeInput.value.trim().toUpperCase() : '';
 
-            if (!newName) {
-              if (adminEditError) {
-                adminEditError.textContent = 'Ad boş ola bilməz.';
-                adminEditError.style.display = 'block';
-              }
-              return;
-            }
             if (!newWoltId || !isDigitsOnly(newWoltId)) {
               if (adminEditError) {
                 adminEditError.textContent = 'Kuryer ID ancaq rəqəmlərdən ibarətdir.';
@@ -11554,16 +11953,12 @@
               }
               return;
             }
-            if (!newCode) {
-              if (adminEditError) {
-                adminEditError.textContent = 'Referal kod boş ola bilməz.';
-                adminEditError.style.display = 'block';
-              }
-              return;
-            }
 
             var store = deduplicateReferralStore();
-            if (newWoltId !== editingOriginalWoltId && store[newWoltId]) {
+            var newName = newNameRaw || ('Kuryer #' + newWoltId);
+            var newCode = newCodeRaw || generateUniqueReferralCode(newName, newWoltId, store);
+
+            if (newWoltId !== editingOriginalKey && store[newWoltId]) {
               if (adminEditError) {
                 adminEditError.textContent = 'Bu Wolt ID artıq var.';
                 adminEditError.style.display = 'block';
@@ -11573,7 +11968,7 @@
 
             var duplicateCodeExists = false;
             Object.keys(store).forEach(function (k) {
-              if (k !== editingOriginalWoltId && store[k] && String(store[k].refCode || '').toUpperCase() === newCode) {
+              if (k !== editingOriginalKey && store[k] && String(store[k].refCode || '').toUpperCase() === newCode) {
                 duplicateCodeExists = true;
               }
             });
@@ -11585,7 +11980,21 @@
               return;
             }
 
-            var existing = store[editingOriginalWoltId];
+            if (!editingOriginalKey) {
+              store[newWoltId] = {
+                woltId: newWoltId,
+                name: newName,
+                refCode: newCode,
+                count: 0,
+                createdAt: new Date().toISOString(),
+              };
+              saveReferralStore(store);
+              closeAdminEditModal();
+              renderAdminDashboard();
+              return;
+            }
+
+            var existing = store[editingOriginalKey];
             if (!existing) {
               closeAdminEditModal();
               renderAdminDashboard();
@@ -11601,14 +12010,14 @@
               createdAt: existing.createdAt || new Date().toISOString(),
             };
 
-            if (newWoltId !== editingOriginalWoltId) {
-              delete store[editingOriginalWoltId];
+            if (newWoltId !== editingOriginalKey) {
+              delete store[editingOriginalKey];
               var regMap = loadRegisteredWoltIds();
-              if (regMap[editingOriginalWoltId]) {
-                regMap[newWoltId] = regMap[editingOriginalWoltId];
+              if (regMap[editingOriginalKey]) {
+                regMap[newWoltId] = regMap[editingOriginalKey];
                 regMap[newWoltId].woltId = newWoltId;
                 regMap[newWoltId].name = newName;
-                delete regMap[editingOriginalWoltId];
+                delete regMap[editingOriginalKey];
                 saveRegisteredWoltIds(regMap);
               }
             }
@@ -11620,9 +12029,10 @@
             if (regs.length > 0) {
               regs.forEach(function (r) {
                 if (!r) return;
-                if (cleanWoltDigits(r.inviterWoltId) === editingOriginalWoltId || String(r.inviterCode || '').toUpperCase() === oldCode) {
+                if (cleanWoltDigits(r.inviterWoltId) === editingOriginalKey || String(r.inviterCode || '').toUpperCase() === oldCode) {
                   r.inviterWoltId = newWoltId;
                   r.inviterCode = newCode;
+                  r.inviterName = newName;
                 }
               });
               saveRefRegistrations(regs);
@@ -11633,27 +12043,31 @@
           });
         }
 
-        function deleteSingleReferralRow(woltId) {
-          var targetId = cleanWoltDigits(woltId);
-          if (!targetId) return;
+        function deleteSingleReferralRow(rowKey) {
+          var keyStr = String(rowKey || '').trim();
+          if (!keyStr) return;
+          var targetId = cleanWoltDigits(keyStr);
           var store = deduplicateReferralStore();
-          var targetRec = store[targetId];
+          var targetRec = store[keyStr] || (targetId ? store[targetId] : null);
           var targetCode = targetRec ? String(targetRec.refCode || '').toUpperCase() : '';
-          delete store[targetId];
+          delete store[keyStr];
+          if (targetId) delete store[targetId];
           saveReferralStore(store);
 
           var regs = loadRefRegistrations().filter(function (r) {
             if (!r) return false;
-            var matchesInviter = cleanWoltDigits(r.inviterWoltId) === targetId || (targetCode && String(r.inviterCode || '').toUpperCase() === targetCode);
-            var matchesInvited = cleanWoltDigits(r.invitedWoltId) === targetId;
+            var matchesInviter = (targetId && cleanWoltDigits(r.inviterWoltId) === targetId) || (targetCode && String(r.inviterCode || '').toUpperCase() === targetCode);
+            var matchesInvited = targetId && cleanWoltDigits(r.invitedWoltId) === targetId;
             return !matchesInviter && !matchesInvited;
           });
           saveRefRegistrations(regs);
 
-          var regMap = loadRegisteredWoltIds();
-          if (regMap[targetId]) {
-            delete regMap[targetId];
-            saveRegisteredWoltIds(regMap);
+          if (targetId) {
+            var regMap = loadRegisteredWoltIds();
+            if (regMap[targetId]) {
+              delete regMap[targetId];
+              saveRegisteredWoltIds(regMap);
+            }
           }
 
           renderAdminDashboard();
@@ -11670,8 +12084,9 @@
             var countVal = Number(rec.count) || 0;
             totalRegs += countVal;
             records.push({
+              storeKey: k,
               refCode: String(rec.refCode || ''),
-              woltId: cleanWoltDigits(rec.woltId || k),
+              woltId: cleanWoltDigits(rec.woltId || (k.indexOf('CODE_') === 0 ? '' : k)),
               name: String(rec.name || 'Kuryer'),
               count: countVal,
               createdAt: rec.createdAt || ''
@@ -11774,7 +12189,7 @@
                 'Bu sətri silmək istəyirsiniz? Bu geri alınmır.',
                 'Bəli, Sil',
                 function () {
-                  deleteSingleReferralRow(r.woltId);
+                  deleteSingleReferralRow(r.storeKey || r.woltId);
                 },
                 false
               );
@@ -12019,7 +12434,7 @@
             var regMap = loadRegisteredWoltIds();
             var regEntry = regMap[wid] || null;
             var refStore = loadReferralStore();
-            var refItem = refStore && refStore.byId ? refStore.byId[wid] : null;
+            var refItem = refStore && refStore[wid] ? refStore[wid] : null;
             statusCheckResult.textContent = '';
             if (regEntry) {
               statusCheckResult.style.display = 'block';
@@ -12033,9 +12448,9 @@
               statusCheckResult.appendChild(
                 document.createTextNode('Wolt ID: ' + wid + (regEntry.name ? ' • Ad: ' + regEntry.name : ''))
               );
-              if (refItem && refItem.code) {
+              if (refItem && refItem.refCode) {
                 statusCheckResult.appendChild(document.createElement('br'));
-                statusCheckResult.appendChild(document.createTextNode('Referal kodunuz: ' + refItem.code));
+                statusCheckResult.appendChild(document.createTextNode('Referal kodunuz: ' + refItem.refCode));
               }
               statusCheckResult.appendChild(document.createElement('br'));
               statusCheckResult.appendChild(
@@ -12048,7 +12463,7 @@
               statusCheckResult.style.color = '#0A1F33';
               statusCheckResult.appendChild(document.createTextNode('Bu Wolt ID (' + wid + ') üçün referal kodu aktivdir: '));
               var codeStrong = document.createElement('strong');
-              codeStrong.textContent = refItem.code || '';
+              codeStrong.textContent = refItem.refCode || '';
               statusCheckResult.appendChild(codeStrong);
               statusCheckResult.appendChild(document.createTextNode('. Kuryer qeydiyyatı məlumatı bu cihazda tapılmadı.'));
             } else {
