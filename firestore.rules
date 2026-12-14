@@ -1,0 +1,197 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRefCodeId(code) {
+      return code is string && code.size() >= 4 && code.size() <= 32 && code.matches('^[A-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'flashfleet6@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidRefCodeDoc(data, codePath) {
+      return data.keys().hasAll(['refCode', 'ownerUid', 'ownerFirstName', 'createdAt'])
+        && data.keys().hasOnly(['refCode', 'ownerUid', 'ownerFirstName', 'createdAt'])
+        && data.refCode is string
+        && data.refCode == codePath
+        && isValidRefCodeId(data.refCode)
+        && data.ownerUid is string
+        && isValidId(data.ownerUid)
+        && data.ownerFirstName is string
+        && data.ownerFirstName.size() >= 1
+        && data.ownerFirstName.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCourierDoc(data, uidPath) {
+      return data.keys().hasAll(['uid', 'fullName', 'phone', 'email', 'woltId', 'refCode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'phone', 'email', 'woltId', 'refCode', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == uidPath
+        && isValidId(data.uid)
+        && data.fullName is string
+        && data.fullName.size() >= 2
+        && data.fullName.size() <= 80
+        && data.phone is string
+        && data.phone.size() >= 7
+        && data.phone.size() <= 24
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 120
+        && data.woltId is string
+        && data.woltId.size() <= 16
+        && data.woltId.matches('^(\\d{4,12})?$')
+        && data.refCode is string
+        && isValidRefCodeId(data.refCode)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReferralDoc(data) {
+      return data.keys().hasAll([
+          'inviterUid',
+          'inviterCode',
+          'inviteeName',
+          'inviteeWoltId',
+          'transport',
+          'status',
+          'bonusAzn',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'inviterUid',
+          'inviterCode',
+          'inviteeName',
+          'inviteeWoltId',
+          'transport',
+          'status',
+          'bonusAzn',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.inviterUid is string
+        && isValidId(data.inviterUid)
+        && data.inviterCode is string
+        && isValidRefCodeId(data.inviterCode)
+        && data.inviteeName is string
+        && data.inviteeName.size() >= 2
+        && data.inviteeName.size() <= 50
+        && data.inviteeWoltId is string
+        && data.inviteeWoltId.size() <= 16
+        && data.inviteeWoltId.matches('^(\\d{4,12})?$')
+        && data.transport is string
+        && data.transport.size() >= 2
+        && data.transport.size() <= 32
+        && data.status is string
+        && data.status in ['registered', 'bag_picked', 'completed', 'rejected']
+        && (data.bonusAzn is int || data.bonusAzn is float)
+        && ((data.status == 'completed' && data.bonusAzn == 5) || (data.status != 'completed' && data.bonusAzn == 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isAdmin();
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    match /ref_codes/{refCode} {
+      allow get: if isValidRefCodeId(refCode);
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidRefCodeId(refCode)
+        && isValidRefCodeDoc(incoming(), refCode)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/ref_codes/$(refCode));
+      allow update: if isAdmin()
+        && isValidRefCodeId(refCode)
+        && isValidRefCodeDoc(incoming(), refCode)
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidRefCodeId(refCode) && isAdmin();
+    }
+
+    match /couriers/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isOwner(uid)
+        && isValidId(uid)
+        && isValidCourierDoc(incoming(), uid)
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/ref_codes/$(incoming().refCode))
+        && getAfter(/databases/$(database)/documents/ref_codes/$(incoming().refCode)).data.ownerUid == uid;
+      allow update: if isValidId(uid)
+        && isValidCourierDoc(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'refCode', 'updatedAt'])) ||
+          (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'updatedAt']))
+        );
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    match /referrals/{referralId} {
+      allow get: if isValidId(referralId) && isVerifiedUser() && (existing().inviterUid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.inviterUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(referralId)
+        && isValidReferralDoc(incoming())
+        && incoming().status == 'registered'
+        && incoming().bonusAzn == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/ref_codes/$(incoming().inviterCode))
+        && get(/databases/$(database)/documents/ref_codes/$(incoming().inviterCode)).data.ownerUid == incoming().inviterUid;
+      allow update: if isValidId(referralId)
+        && isValidReferralDoc(incoming())
+        && isAdmin()
+        && ((existing().status != 'completed' && existing().status != 'rejected') || isAdmin())
+        && incoming().inviterUid == existing().inviterUid
+        && incoming().inviterCode == existing().inviterCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'bonusAzn', 'updatedAt', 'inviteeName', 'inviteeWoltId']);
+      allow delete: if isValidId(referralId) && isAdmin();
+    }
+  }
+}

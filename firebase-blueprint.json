@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Flashly fleet administrator allowlist entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "ReferralCodeDirectory": {
+      "title": "ReferralCodeDirectory",
+      "description": "Public non-PII referral code mapping resolving a referral link code to its owner UID and first name.",
+      "type": "object",
+      "properties": {
+        "refCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerFirstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["refCode", "ownerUid", "ownerFirstName", "createdAt"]
+    },
+    "CourierAccount": {
+      "title": "CourierAccount",
+      "description": "Private courier profile document holding personal contact info, Wolt ID, and personal referral code.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "woltId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16,
+          "pattern": "^(\\d{4,12})?$"
+        },
+        "refCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "phone", "email", "woltId", "refCode", "createdAt", "updatedAt"]
+    },
+    "ReferralInvite": {
+      "title": "ReferralInvite",
+      "description": "Tracked referral registration linking an inviter courier to an invited applicant and deposit bonus verification state.",
+      "type": "object",
+      "properties": {
+        "inviterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inviterCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "inviteeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "inviteeWoltId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16,
+          "pattern": "^(\\d{4,12})?$"
+        },
+        "transport": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["registered", "bag_picked", "completed", "rejected"]
+        },
+        "bonusAzn": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "inviterUid",
+        "inviterCode",
+        "inviteeName",
+        "inviteeWoltId",
+        "transport",
+        "status",
+        "bonusAzn",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator allowlist documents."
+    },
+    "/ref_codes/{refCode}": {
+      "schema": { "$ref": "#/entities/ReferralCodeDirectory" },
+      "description": "Public referral code lookup mapping to inviter UID and display first name without PII."
+    },
+    "/couriers/{uid}": {
+      "schema": { "$ref": "#/entities/CourierAccount" },
+      "description": "Courier cabinet accounts partitioned by Firebase Auth UID."
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/ReferralInvite" },
+      "description": "Tracked referral invitations and admin-verified -40 AZN deposit bonus status."
+    }
+  }
+}

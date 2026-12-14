@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -56,7 +56,7 @@
         --shadow-cyan: 0 4px 14px rgba(10, 31, 51, 0.10);
         --font-sans: "Golos Text", "Noto Sans", system-ui, -apple-system, sans-serif;
         --font-serif: "Golos Text", "Noto Sans", system-ui, -apple-system, sans-serif;
-        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        --font-mono: "Golos Text", "Noto Sans", system-ui, -apple-system, sans-serif;
       }
 
       *, *::before, *::after {
@@ -66,6 +66,7 @@
       html {
         scroll-behavior: smooth;
         font-family: var(--font-sans);
+        font-feature-settings: "zero" 0;
       }
 
       body {
@@ -116,6 +117,7 @@
       .font-mono {
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
+        font-feature-settings: "zero" 0;
       }
 
       .container {
@@ -399,13 +401,27 @@
       }
 
       .header-inner {
-        min-height: 64px;
-        padding: 8px 0;
+        min-height: 56px;
+        height: 56px;
+        padding: 0;
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
-        gap: 10px 16px;
+        gap: 10px;
+      }
+
+      @media (max-width: 767px) {
+        .top-trust-bar {
+          padding: 5px 12px;
+          font-size: 11px;
+        }
+        .brand-top-logo {
+          height: 34px;
+        }
+        .header-cta {
+          display: none;
+        }
       }
 
       @media (min-width: 768px) {
@@ -2523,18 +2539,18 @@
         transform: scale(1.06);
       }
 
-      /* STICKY MOBILE BOTTOM MENU */
+      /* STICKY MOBILE BOTTOM MENU (3-ACTION BAR: QEYDIYYAT · WHATSAPP · GLOWING AI) */
       .mobile-sticky-bar {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
         z-index: 40;
-        background: var(--bg-header);
+        background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(12px);
-        border-top: 1px solid rgba(0, 153, 187, 0.25);
-        padding: 8px 12px;
-        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+        border-top: 1px solid rgba(10, 31, 51, 0.12);
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -6px 20px rgba(10, 31, 51, 0.09);
       }
 
       @media (min-width: 768px) {
@@ -2545,21 +2561,141 @@
 
       .mobile-sticky-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr) minmax(0, 1.18fr);
+        gap: 7px;
       }
 
       .mobile-sticky-grid > * {
-        min-height: 44px;
-        border-radius: 10px;
-        font-size: 13px;
+        min-height: 46px;
+        border-radius: 11px;
+        font-size: 12.5px;
         font-weight: 800;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        padding: 8px 6px;
+        gap: 5px;
+        padding: 6px 8px;
         white-space: nowrap;
+        min-width: 0;
+      }
+
+      .mobile-ai-btn {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #071A2E 0%, #0E355A 100%);
+        color: #FFFFFF;
+        border: 1.5px solid #56C2DA;
+        cursor: pointer;
+        text-align: left;
+        animation: mobileAiGlowPulse 1.7s ease-in-out infinite;
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+
+      .mobile-ai-btn:active {
+        transform: scale(0.97);
+      }
+
+      .mobile-ai-btn:focus-visible {
+        outline: 2px solid #7BE0F5;
+        outline-offset: 2px;
+      }
+
+      .mobile-ai-sheen {
+        position: absolute;
+        top: -20%;
+        left: -75%;
+        width: 50%;
+        height: 140%;
+        background: linear-gradient(
+          105deg,
+          transparent 0%,
+          rgba(140, 235, 255, 0.32) 50%,
+          transparent 100%
+        );
+        transform: skewX(-18deg);
+        pointer-events: none;
+        animation: mobileAiSheen 2.8s ease-in-out infinite;
+      }
+
+      .mobile-ai-beacon {
+        position: relative;
+        z-index: 1;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: #00F59B;
+        box-shadow: 0 0 8px rgba(0, 245, 155, 0.9);
+        animation: mobileAiLightBlink 1.05s ease-in-out infinite;
+      }
+
+      .mobile-ai-label-wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.08;
+        min-width: 0;
+      }
+
+      .mobile-ai-sub {
+        font-size: 9px;
+        font-weight: 800;
+        color: #82E6FA;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .mobile-ai-main {
+        font-size: 12px;
+        font-weight: 800;
+        color: #FFFFFF;
+        white-space: nowrap;
+      }
+
+      @keyframes mobileAiGlowPulse {
+        0%, 100% {
+          border-color: #3BB3D0;
+          box-shadow:
+            0 0 0 0 rgba(86, 194, 218, 0.72),
+            0 0 10px rgba(86, 194, 218, 0.38);
+        }
+        50% {
+          border-color: #9BF0FF;
+          box-shadow:
+            0 0 0 4px rgba(86, 194, 218, 0),
+            0 0 20px rgba(86, 194, 218, 0.88);
+        }
+      }
+
+      @keyframes mobileAiLightBlink {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1.08);
+          background: #00F59B;
+          box-shadow: 0 0 10px #00F59B, 0 0 0 2px rgba(0, 245, 155, 0.35);
+        }
+        50% {
+          opacity: 0.38;
+          transform: scale(0.82);
+          background: #66E8FF;
+          box-shadow: 0 0 3px rgba(102, 232, 255, 0.55);
+        }
+      }
+
+      @keyframes mobileAiSheen {
+        0%, 45% {
+          left: -75%;
+          opacity: 0;
+        }
+        58% {
+          opacity: 1;
+        }
+        92%, 100% {
+          left: 145%;
+          opacity: 0;
+        }
       }
 
       /* MODALS (CENTERED ON MOBILE & DESKTOP) */
@@ -2919,6 +3055,16 @@
         object-fit: contain;
       }
 
+      .rental-img-frame--studio {
+        padding: 0;
+        background: #F4F6F8;
+      }
+
+      .rental-img-frame--studio img {
+        object-fit: cover;
+        object-position: center;
+      }
+
       .rental-zoom-pill {
         position: absolute;
         right: 10px;
@@ -2942,11 +3088,11 @@
       }
 
       .rental-thumb-btn {
-        width: 62px;
+        width: 66px;
         height: 48px;
-        padding: 4px;
+        padding: 0;
         border-radius: 10px;
-        background: #FFFFFF;
+        background: #F4F6F8;
         border: 1.5px solid var(--border-cyan);
         overflow: hidden;
         transition: border-color 0.15s ease, transform 0.15s ease;
@@ -2955,7 +3101,7 @@
       .rental-thumb-btn img {
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        object-fit: cover;
       }
 
       .rental-thumb-btn.is-active {
@@ -3324,48 +3470,372 @@
         text-align: center;
       }
 
-      /* FLOATING AI ASSISTANT BUTTON (BOTTOM LEFT) */
+      .ref-account-bar {
+        margin-top: 14px;
+        padding: 11px 13px;
+        border-radius: 12px;
+        background: #F4F6F8;
+        border: 1px solid rgba(10, 31, 51, 0.09);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .ref-mini-btn {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(10, 31, 51, 0.14);
+        background: #FFFFFF;
+        color: #0A1F33;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .ref-mini-btn:hover {
+        background: #EEF6F8;
+        border-color: rgba(0, 153, 187, 0.45);
+      }
+
+      .ref-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .ref-kpi-card {
+        background: #F4F6F8;
+        border: 1px solid rgba(10, 31, 51, 0.08);
+        border-radius: 12px;
+        padding: 11px 8px;
+        text-align: center;
+      }
+
+      .ref-kpi-val {
+        font-size: 20px;
+        font-weight: 800;
+        color: #0A1F33;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ref-kpi-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #475569;
+        margin-top: 4px;
+        line-height: 1.25;
+      }
+
+      .ref-invite-list {
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 220px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .ref-invite-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: #FFFFFF;
+        border: 1px solid rgba(10, 31, 51, 0.09);
+      }
+
+      .ref-invite-status {
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .ref-invite-status.is-completed {
+        color: #065F46;
+      }
+
+      .ref-invite-status.is-bag {
+        color: #007E9C;
+      }
+
+      .ref-invite-status.is-registered {
+        color: #B45309;
+      }
+
+      .ref-invite-status.is-rejected {
+        color: #991B1B;
+      }
+
+      .btn-google-signin {
+        width: 100%;
+        min-height: 50px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(10, 31, 51, 0.16);
+        background: #FFFFFF;
+        color: #0A1F33;
+        font-size: 15px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 18px;
+        box-shadow: 0 3px 10px rgba(10, 31, 51, 0.07);
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
+      }
+
+      .btn-google-signin:hover:not(:disabled) {
+        background: #F8FAFC;
+        border-color: #0099BB;
+        transform: translateY(-1px);
+      }
+
+      .btn-google-signin:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      /* FLOATING AI ASSISTANT BUTTON (DESKTOP ONLY SO MOBILE USES 3RD STICKY BAR BUTTON) */
       .floating-ai-wrap {
+        display: none;
         position: fixed;
-        left: 16px;
-        bottom: 80px;
+        left: 24px;
+        bottom: 24px;
         z-index: 35;
       }
 
       @media (min-width: 768px) {
         .floating-ai-wrap {
+          display: block;
           left: 24px;
           bottom: 24px;
         }
       }
 
       .floating-ai-btn {
-        height: 54px;
-        padding: 0 18px;
-        border-radius: 999px;
-        background: #0099BB;
+        position: relative;
+        min-height: 54px;
+        padding: 8px 12px 8px 9px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #07192B 0%, #0F3152 60%, #0A2540 100%);
         color: #FFFFFF;
-        border: 2px solid #FFFFFF;
-        font-size: 14px;
-        font-weight: 800;
+        border: 1.5px solid rgba(86, 194, 218, 0.78);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-        transition: background-color 0.18s ease, transform 0.18s ease;
+        gap: 9px;
+        text-align: left;
+        cursor: pointer;
+        box-shadow:
+          0 10px 26px rgba(7, 25, 43, 0.34),
+          0 0 0 1px rgba(86, 194, 218, 0.16) inset;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+
+      @media (min-width: 768px) {
+        .floating-ai-btn {
+          min-height: 58px;
+          padding: 9px 14px 9px 10px;
+          gap: 11px;
+        }
+      }
+
+      .floating-ai-btn::before {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 18px;
+        border: 1.5px solid rgba(86, 194, 218, 0.55);
+        pointer-events: none;
+        animation: aiBeaconRing 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      .floating-ai-sheen {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .floating-ai-sheen::after {
+        content: "";
+        position: absolute;
+        top: -20%;
+        left: -60%;
+        width: 45%;
+        height: 140%;
+        background: linear-gradient(
+          105deg,
+          transparent 0%,
+          rgba(123, 224, 245, 0.22) 50%,
+          transparent 100%
+        );
+        transform: skewX(-18deg);
+        animation: aiSheenSweep 5.2s ease-in-out infinite;
       }
 
       .floating-ai-btn:hover {
-        background: #0082A0;
-        transform: scale(1.04);
+        border-color: #7BE0F5;
+        transform: translateY(-2px);
+        box-shadow:
+          0 14px 32px rgba(7, 25, 43, 0.42),
+          0 0 18px rgba(86, 194, 218, 0.28);
+      }
+
+      .floating-ai-btn:active {
+        transform: translateY(0) scale(0.985);
+      }
+
+      .floating-ai-btn:focus-visible {
+        outline: 2px solid #7BE0F5;
+        outline-offset: 3px;
+      }
+
+      .floating-ai-icon-box {
+        position: relative;
+        z-index: 1;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(86, 194, 218, 0.22), rgba(0, 153, 187, 0.1));
+        border: 1px solid rgba(86, 194, 218, 0.44);
+      }
+
+      .floating-ai-logo {
+        width: 23px;
+        height: 23px;
+        object-fit: contain;
+        display: block;
+        border-radius: 6px;
+      }
+
+      .floating-ai-status {
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #00E676;
+        border: 2px solid #081E34;
+        box-shadow: 0 0 8px rgba(0, 230, 118, 0.78);
+      }
+
+      .floating-ai-text {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.15;
+        gap: 2px;
+      }
+
+      .floating-ai-kicker {
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6CD4EA;
+        white-space: nowrap;
+      }
+
+      .floating-ai-title {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: #FFFFFF;
+        white-space: nowrap;
+      }
+
+      @media (min-width: 768px) {
+        .floating-ai-icon-box {
+          width: 38px;
+          height: 38px;
+        }
+        .floating-ai-kicker {
+          font-size: 9.5px;
+        }
+        .floating-ai-title {
+          font-size: 14px;
+        }
+      }
+
+      .floating-ai-arrow {
+        position: relative;
+        z-index: 1;
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: rgba(86, 194, 218, 0.14);
+        border: 1px solid rgba(86, 194, 218, 0.28);
+        color: #7BE0F5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .floating-ai-btn:hover .floating-ai-arrow {
+        transform: translateX(2px);
+        background: rgba(86, 194, 218, 0.24);
+      }
+
+      @keyframes aiBeaconRing {
+        0% {
+          opacity: 0.65;
+          transform: scale(1);
+        }
+        70%,
+        100% {
+          opacity: 0;
+          transform: scale(1.07, 1.2);
+        }
+      }
+
+      @keyframes aiSheenSweep {
+        0%,
+        55% {
+          left: -60%;
+          opacity: 0;
+        }
+        65% {
+          opacity: 1;
+        }
+        90%,
+        100% {
+          left: 135%;
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .floating-ai-btn::before,
+        .floating-ai-sheen::after {
+          animation: none;
+        }
       }
 
       /* CENTERED ASSISTANT CHAT MODAL */
       .modal-card.assistant-modal-card {
         width: 100%;
         max-width: 100%;
-        height: min(520px, 84vh);
+        height: min(560px, 86vh);
         padding: 0;
         display: flex;
         flex-direction: column;
@@ -3374,9 +3844,9 @@
 
       @media (min-width: 480px) {
         .modal-card.assistant-modal-card {
-          width: 380px;
-          max-width: 380px;
-          height: 520px;
+          width: 410px;
+          max-width: 410px;
+          height: min(580px, 86vh);
           padding: 0;
         }
       }
@@ -3397,8 +3867,8 @@
         width: 8px;
         height: 8px;
         border-radius: 999px;
-        background: #0099BB;
-        box-shadow: 0 0 0 2px rgba(0, 153, 187, 0.25);
+        background: #00C853;
+        box-shadow: 0 0 0 2px rgba(0, 200, 83, 0.25);
         display: inline-block;
       }
 
@@ -3423,10 +3893,15 @@
         transition: all 0.15s ease;
       }
 
-      .chat-chip-btn:hover {
+      .chat-chip-btn:hover:not(:disabled) {
         background: #0099BB;
         color: #FFFFFF;
         border-color: #0099BB;
+      }
+
+      .chat-chip-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
       }
 
       .chat-messages {
@@ -3440,12 +3915,16 @@
       }
 
       .chat-bubble {
-        max-width: 86%;
+        max-width: 88%;
         padding: 10px 13px;
         border-radius: 16px;
         font-size: 13.5px;
-        line-height: 1.45;
+        line-height: 1.5;
         word-wrap: break-word;
+      }
+
+      .chat-bubble-text {
+        white-space: pre-line;
       }
 
       .chat-bubble-bot {
@@ -3462,6 +3941,63 @@
         color: #FFFFFF;
         font-weight: 700;
         border-bottom-right-radius: 4px;
+      }
+
+      .chat-action-btn {
+        margin-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 7px 14px;
+        border-radius: 10px;
+        background: #0A1F33;
+        color: #FFFFFF;
+        font-size: 12.5px;
+        font-weight: 800;
+        border: 1px solid rgba(0, 153, 187, 0.45);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .chat-action-btn:hover {
+        background: #007E9C;
+      }
+
+      .chat-typing-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 2px;
+      }
+
+      .chat-typing-dots span {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #0099BB;
+        animation: chatDotPulse 1.1s infinite ease-in-out;
+      }
+
+      .chat-typing-dots span:nth-child(2) {
+        animation-delay: 0.18s;
+      }
+
+      .chat-typing-dots span:nth-child(3) {
+        animation-delay: 0.36s;
+      }
+
+      @keyframes chatDotPulse {
+        0%, 80%, 100% {
+          opacity: 0.3;
+          transform: scale(0.85);
+        }
+        40% {
+          opacity: 1;
+          transform: scale(1.1);
+        }
       }
 
       .chat-input-bar {
@@ -3501,6 +4037,12 @@
         font-weight: 800;
         border: none;
         flex-shrink: 0;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+      }
+
+      .chat-send-btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
       }
 
       /* IN-SITE REGISTRATION FORM MODAL */
@@ -4135,8 +4677,48 @@
 
       @media (min-width: 640px) {
         .admin-stat-grid {
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: repeat(3, 1fr);
         }
+      }
+
+      .admin-tab-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        background: #F2F4F5;
+        border: 1px solid rgba(10, 31, 51, 0.08);
+        margin-bottom: 14px;
+      }
+
+      .admin-tab-btn {
+        padding: 8px 14px;
+        border-radius: 9px;
+        border: none;
+        background: transparent;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .admin-tab-btn.is-active {
+        background: #FFFFFF;
+        color: #0A1F33;
+        box-shadow: 0 1px 3px rgba(10, 31, 51, 0.08);
+      }
+
+      .admin-status-select {
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        background: #FFFFFF;
+        color: #0A1F33;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
       }
 
       .admin-stat-card {
@@ -4589,6 +5171,82 @@
         display: block;
       }
 
+      @media (max-width: 767px) {
+        body {
+          padding-bottom: 66px;
+        }
+        .hero-section {
+          padding: 18px 0 32px;
+        }
+        .hero-copy {
+          display: flex;
+          flex-direction: column;
+        }
+        .hero-eyebrow {
+          order: 1;
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          margin-bottom: 8px;
+        }
+        .hero-title {
+          order: 2;
+          font-size: clamp(32px, 8.6vw, 40px);
+        }
+        .hero-subheadline {
+          order: 3;
+          margin-top: 8px;
+          font-size: 14.5px;
+          line-height: 1.45;
+        }
+        .hero-buttons {
+          order: 4;
+          margin-top: 14px;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .hero-buttons .btn-gold,
+        .hero-buttons .btn-navy-gold {
+          width: 100%;
+          min-height: 46px;
+          padding: 10px 8px;
+          font-size: 13px;
+          gap: 6px;
+        }
+        .hero-voen-notice {
+          order: 5;
+          margin-top: 12px;
+          padding: 8px 11px;
+          border-radius: 12px;
+          border-width: 1.5px;
+        }
+        .hero-voen-thumb {
+          width: 38px;
+          height: 28px;
+        }
+        .hero-mobile-photo-wrap {
+          order: 6;
+          margin-top: 12px;
+          aspect-ratio: 16 / 9;
+        }
+        .hero-stats-row {
+          order: 7;
+          margin-top: 14px;
+          padding-top: 12px;
+          font-size: 12.5px;
+          gap: 6px 12px;
+        }
+        .hero-copy > div:last-child {
+          order: 8;
+        }
+      }
+
+      @media (max-width: 359px) {
+        .hero-buttons {
+          grid-template-columns: 1fr;
+        }
+      }
+
       @media (max-width: 639px) {
         .section {
           padding: 44px 0;
@@ -4605,14 +5263,10 @@
         .kpi-box {
           padding: 18px 14px;
         }
-        .hero-buttons .btn-gold,
-        .hero-buttons .btn-navy-gold {
-          width: 100%;
-        }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .loading-glow, .floating-wa-ping, .header-rental-pill, .header-rental-pill::after, .rental-beacon-dot, .reg-confetti-piece, .voen-beacon-dot, .voen-beacon-banner, .voen-beacon-banner::after, .voen-doc-frame, .hero-voen-notice, .hero-voen-notice::after {
+        .loading-glow, .floating-wa-ping, .header-rental-pill, .header-rental-pill::after, .rental-beacon-dot, .reg-confetti-piece, .voen-beacon-dot, .voen-beacon-banner, .voen-beacon-banner::after, .voen-doc-frame, .hero-voen-notice, .hero-voen-notice::after, .mobile-ai-btn, .mobile-ai-beacon, .mobile-ai-sheen {
           animation: none !important;
         }
       }
@@ -4742,8 +5396,8 @@
                   <span>Qeydiyyatdan Keç</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
-                <button type="button" class="btn-navy-gold js-open-referral">
-                  <span>Dostunu Dəvət Et</span>
+                <button type="button" class="btn-navy-gold js-open-referral" style="white-space: nowrap;">
+                  <span>Kuryer Kabineti</span>
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
                 </button>
               </div>
@@ -5038,15 +5692,15 @@
             />
             <div class="bg-photo-overlay is-ref-banner" aria-hidden="true"></div>
             <div class="bg-photo-content" style="flex: 1; min-width: 0;">
-              <div class="ref-banner-kicker">Referal Proqramı</div>
+              <div class="ref-banner-kicker">Kuryer Kabineti · Referal Proqramı</div>
               <h2 class="ref-banner-title">Dostunu Dəvət Et, <span style="color: #00C853;">5 AZN</span> Qazan</h2>
               <p class="ref-banner-sub">
-                Hər dəvətə <strong style="color: #00C853;">5 AZN</strong> bonus. Qeydiyyat haqqı 10 AZN-dir. Bonus o vaxt verilir ki, dəvət etdiyin adam qeydiyyatdan keçib, -40 AZN depoziti işləyib bağlasın. Adam sadəcə qeydiyyatdan keçsə, bonus düşmür.
+                Öz şəxsi kuryer hesabını yarat, dəvət linkini paylaş və neçə nəfər dəvət etdiyini canlı izlə. Hər təsdiqlənən dəvətə <strong style="color: #00C853;">5 AZN</strong> bonus (-40 AZN depozit bağlandıqda hesablanır).
               </p>
             </div>
             <div class="bg-photo-content" style="flex-shrink: 0;">
-              <button type="button" id="open-referral-modal-btn" class="btn-gold" style="width: 100%; min-width: 220px; min-height: 54px; font-size: 16px;">
-                <span>Dostunu Dəvət Et</span>
+              <button type="button" id="open-referral-modal-btn" class="btn-gold" style="width: 100%; min-width: 230px; min-height: 54px; font-size: 16px; white-space: nowrap;">
+                <span>Kabinetə Gir / Hesab Yarat</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </div>
@@ -5419,7 +6073,7 @@
             <!-- CARD 1: SKUTER -->
             <article class="lux-card rental-card">
               <div
-                class="rental-img-frame js-open-rental-modal"
+                class="rental-img-frame rental-img-frame--studio js-open-rental-modal"
                 data-rental="skuter"
                 role="button"
                 tabindex="0"
@@ -5427,7 +6081,7 @@
               >
                 <img
                   id="skuter-main-img"
-                  src="assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50_d08e6a4c.jpeg"
+                  src="assets/rental_skuter_1.jpg"
                   alt="Xiaomi X9 Pro Skuter"
                 />
                 <span class="rental-zoom-pill">Ətraflı bax</span>
@@ -5437,18 +6091,18 @@
                 <button
                   type="button"
                   class="rental-thumb-btn js-skuter-thumb is-active"
-                  data-src="assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50_d08e6a4c.jpeg"
+                  data-src="assets/rental_skuter_1.jpg"
                   aria-label="Xiaomi X9 Pro Skuter ön görünüş"
                 >
-                  <img src="assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50_d08e6a4c.jpeg" alt="Skuter ön görünüş" />
+                  <img src="assets/rental_skuter_1.jpg" alt="Skuter ön görünüş" />
                 </button>
                 <button
                   type="button"
                   class="rental-thumb-btn js-skuter-thumb"
-                  data-src="assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50__2__17430c1f.jpeg"
+                  data-src="assets/rental_skuter_2.jpg"
                   aria-label="Xiaomi X9 Pro Skuter yan görünüş"
                 >
-                  <img src="assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50__2__17430c1f.jpeg" alt="Skuter yan görünüş" />
+                  <img src="assets/rental_skuter_2.jpg" alt="Skuter yan görünüş" />
                 </button>
               </div>
 
@@ -6177,11 +6831,11 @@
     <!-- ADMIN DASHBOARD VIEW (/admin) -->
     <section id="admin-dashboard-view" class="admin-view-section" aria-label="Admin İdarə Paneli">
       <div class="container" style="max-width: 1080px;">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px;">
           <div>
             <p class="kicker" style="margin-bottom: 4px;">/admin · İdarəetmə</p>
             <h1 style="font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; color: #0A1F33; line-height: 1.2;">
-              Referal Statistikası
+              Kuryer və Referal İdarəetməsi
             </h1>
           </div>
           <button type="button" id="admin-exit-btn" class="btn-navy-gold" style="min-height: 44px; padding: 8px 18px; font-size: 14px;">
@@ -6189,20 +6843,45 @@
           </button>
         </div>
 
+        <div id="admin-cloud-banner" class="lux-card" style="padding: 14px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div id="admin-cloud-status-text" style="font-size: 13.5px; font-weight: 700; color: #0A1F33;">
+            Canlı bulud bazasına qoşulmaq və kuryerlərin +5 AZN bonuslarını təsdiqləmək üçün admin Gmail ilə bağlanın.
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" id="admin-google-connect-btn" class="btn-gold" style="min-height: 38px; padding: 7px 14px; font-size: 13px; border-radius: 10px; white-space: nowrap;">
+              Google ilə Admin Girişi
+            </button>
+            <button type="button" id="admin-cloud-refresh-btn" class="admin-btn-clean" style="display: none;">
+              Yenilə
+            </button>
+          </div>
+        </div>
+
         <div class="admin-stat-grid">
           <div class="admin-stat-card">
-            <div class="admin-stat-label">Cəmi Referal Linki Yaradılıb:</div>
+            <div class="admin-stat-label">Kuryer Hesabları</div>
             <div id="admin-total-links" class="admin-stat-val">0</div>
           </div>
           <div class="admin-stat-card">
-            <div class="admin-stat-label">Cəmi Referal ilə Qeydiyyat:</div>
-            <div id="admin-total-regs" class="admin-stat-val" style="color: #00A846;">0</div>
+            <div class="admin-stat-label">Cəmi Dəvət Müraciəti</div>
+            <div id="admin-total-regs" class="admin-stat-val" style="color: #007E9C;">0</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-label">Təsdiqlənmiş Bonus</div>
+            <div id="admin-total-bonus" class="admin-stat-val" style="color: #00A846;">0 AZN</div>
           </div>
         </div>
 
         <div class="lux-card" style="padding: 22px;">
           <div class="admin-toolbar">
-            <h2 style="font-size: 18px; font-weight: 800; color: #0A1F33;">Referal Siyahısı</h2>
+            <div class="admin-tab-bar" role="tablist" aria-label="Admin bölmələri">
+              <button type="button" id="admin-tab-invites" class="admin-tab-btn is-active" role="tab" aria-selected="true">
+                Dəvətlər və Bonuslar
+              </button>
+              <button type="button" id="admin-tab-couriers" class="admin-tab-btn" role="tab" aria-selected="false">
+                Kuryer Hesabları
+              </button>
+            </div>
             <div class="admin-toolbar-actions">
               <button type="button" id="admin-add-inviter-btn" class="btn-gold" style="min-height: 38px; padding: 6px 14px; font-size: 13px; border-radius: 10px;">
                 + Dəvətçi Əlavə Et
@@ -6221,20 +6900,20 @@
               id="admin-search-input"
               type="search"
               class="reg-input"
-              placeholder="Kod, Wolt ID və ya Ad ilə axtar..."
-              aria-label="Kod, Wolt ID və ya Ad ilə axtar"
+              placeholder="Kod, Wolt ID, Telefon və ya Ad ilə axtar..."
+              aria-label="Kod, Wolt ID, Telefon və ya Ad ilə axtar"
             />
           </div>
 
           <div class="admin-table-wrap">
             <table class="admin-table">
-              <thead>
+              <thead id="admin-ref-thead">
                 <tr>
-                  <th>Referal Kod</th>
-                  <th>Wolt ID</th>
-                  <th>Ad</th>
-                  <th>Neçə nəfər gətirib</th>
+                  <th>Dəvət Edən Kod</th>
+                  <th>Dəvət Olunan</th>
+                  <th>Wolt ID / Nəqliyyat</th>
                   <th>Tarix</th>
+                  <th>Status / Bonus</th>
                   <th>Əməliyyat</th>
                 </tr>
               </thead>
@@ -6333,11 +7012,24 @@
     <!-- STICKY MOBILE BOTTOM MENU -->
     <nav class="mobile-sticky-bar" aria-label="Mobil sürətli menyu">
       <div class="mobile-sticky-grid">
-        <button type="button" class="btn-gold js-open-reg" style="padding: 10px 12px; font-size: 14px; border-radius: 12px;">
+        <button type="button" class="btn-gold js-open-reg">
           <span>Qeydiyyat</span>
         </button>
-        <button type="button" class="btn-wa-green js-open-wa-chooser" style="padding: 10px 12px; font-size: 14px; border-radius: 12px;">
+        <button type="button" class="btn-wa-green js-open-wa-chooser">
           <span>WhatsApp</span>
+        </button>
+        <button
+          type="button"
+          id="mobile-open-assistant-btn"
+          class="mobile-ai-btn js-open-assistant"
+          aria-label="FLASHLY AI Köməkçidən sual soruş"
+        >
+          <span class="mobile-ai-sheen" aria-hidden="true"></span>
+          <span class="mobile-ai-beacon" aria-hidden="true"></span>
+          <span class="mobile-ai-label-wrap">
+            <span class="mobile-ai-sub">Sualın var?</span>
+            <span class="mobile-ai-main">AI Köməkçi</span>
+          </span>
         </button>
       </div>
     </nav>
@@ -6347,13 +7039,29 @@
       <button
         type="button"
         id="open-assistant-btn"
-        aria-label="FLASHLY Köməkçi"
+        aria-label="FLASHLY Rəsmi AI Köməkçi"
         class="floating-ai-btn"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <span>Köməkçi</span>
+        <span class="floating-ai-sheen" aria-hidden="true"></span>
+        <span class="floating-ai-icon-box" aria-hidden="true">
+          <img
+            src="assets/aistudio/flashly_logo_icon.png"
+            alt=""
+            width="23"
+            height="23"
+            class="floating-ai-logo"
+          />
+          <span class="floating-ai-status"></span>
+        </span>
+        <span class="floating-ai-text">
+          <span class="floating-ai-kicker">FLASHLY · AI DƏSTƏK</span>
+          <span class="floating-ai-title">Rəsmi Köməkçi</span>
+        </span>
+        <span class="floating-ai-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </span>
       </button>
     </div>
 
@@ -6379,15 +7087,15 @@
         <div class="chat-header">
           <div style="display: flex; align-items: center; gap: 10px;">
             <div class="logo-coin" style="width: 36px; height: 36px;">
-              <img src="assets/aistudio/flashly_logo_icon.png" alt="FLASHLY Köməkçi" />
+              <img src="assets/aistudio/flashly_logo_icon.png" alt="FLASHLY AI Köməkçi" />
             </div>
             <div>
               <h2 id="assistant-modal-title" style="font-size: 16px; font-weight: 800; color: #56C2DA; line-height: 1.2;">
-                FLASHLY Köməkçi
+                FLASHLY AI Köməkçi
               </h2>
               <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 11.5px; color: #CBD5E1;">
                 <span class="chat-online-dot" aria-hidden="true"></span>
-                <span>Onlayndır</span>
+                <span>Süni İntellekt · Canlı Bələdçi</span>
               </div>
             </div>
           </div>
@@ -6398,15 +7106,15 @@
         </div>
 
         <div class="chat-chips" aria-label="Tez-tez verilən suallar">
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Necə qeydiyyatdan keçim?">Necə qeydiyyatdan keçim?</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="İcarə qiymətləri nədir?">İcarə qiymətləri nədir?</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Nə qədər qazanaram?">Nə qədər qazanaram?</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Ofis haradadır?">Ofis haradadır?</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Qeydiyyatdan keçmək üçün hansı sənədlər lazımdır və proses necədir?">Qeydiyyat və sənədlər</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Qazanc bölgüsü (80/20) və ödəniş günləri necə işləyir?">Qazanc və ödəniş</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Termo çanta, -40 AZN depozit və 10 AZN qeydiyyat haqqı necə tutulur?">Çanta və depozit</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Skuter və velosiped icarəsi qiymətləri nədir, dost dəvətinə +5 AZN bonus necə hesablanır?">İcarə və +5 AZN bonus</button>
         </div>
 
         <div id="assistant-messages" class="chat-messages" aria-live="polite">
           <div class="chat-bubble chat-bubble-bot">
-            Salam! Mən FLASHLY köməkçisiyəm. Qeydiyyat, icarə, qazanc, ofis haqqında soruşa bilərsiniz.
+            <div class="chat-bubble-text">Salam! Mən FLASHLY-nin süni intellekt köməkçisiyəm. Wolt kuryer qeydiyyatı, sənədlər, qazanc, çanta depoziti, nəqliyyat icarəsi, referal bonusu və ofis iş saatları barədə istədiyiniz sualı verə bilərsiniz — yalnız rəsmi və dəqiq məlumatlarla kömək edirəm.</div>
           </div>
         </div>
 
@@ -6415,11 +7123,12 @@
             type="text"
             id="assistant-input"
             class="chat-input"
-            placeholder="Sualınızı yazın..."
+            placeholder="İşlə bağlı istənilən sualı yazın..."
             autocomplete="off"
+            maxlength="800"
             aria-label="Sualınızı yazın"
           />
-          <button type="submit" class="chat-send-btn">Göndər</button>
+          <button type="submit" id="assistant-send-btn" class="chat-send-btn">Göndər</button>
         </form>
       </div>
     </div>
@@ -6524,6 +7233,7 @@
 
           <!-- IN-SITE 5-SECTION REGISTRATION FORM -->
           <form id="in-site-reg-form" novalidate>
+            <div id="reg-modal-ref-banner" class="ref-exists-banner" style="display: none; margin-bottom: 14px;"></div>
             <!-- BEFORE REGISTRATION: WHATSAPP INFO GROUP JOIN REQUEST -->
             <div id="reg-wa-group-join-box" class="wa-group-join-card" style="margin-bottom: 16px;">
               <h3 class="wa-group-join-title">Məlumat Qrupumuza Qoşulun</h3>
@@ -7057,14 +7767,14 @@
       </div>
     </div>
 
-    <!-- CENTERED REFERRAL MODAL (WOLT ID -> REFERRAL LINK + 3 SHARE BUTTONS) -->
+    <!-- CENTERED COURIER CABINET & REFERRAL MODAL -->
     <div id="referral-modal" class="modal-backdrop" style="z-index: 76;" role="dialog" aria-modal="true" aria-labelledby="referral-modal-title">
       <div class="modal-card modal-card-welcome" style="padding: 24px 22px;">
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
           <div>
-            <p class="kicker" style="margin-bottom: 4px;">Referal Sistemi</p>
-            <h2 id="referral-modal-title" style="font-size: 22px; font-weight: 800; color: #0A1F33; line-height: 1.15;">
-              🎁 Dostunu Dəvət Et
+            <p class="kicker" style="margin-bottom: 4px;">Kuryer Kabineti</p>
+            <h2 id="referral-modal-title" style="font-size: 21px; font-weight: 800; color: #0A1F33; line-height: 1.18;">
+              Şəxsi Hesab və Dəvətlər
             </h2>
           </div>
           <button type="button" id="referral-close-x" aria-label="Bağla" style="width: 36px; height: 36px; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 16px; font-weight: 700; flex-shrink: 0;">
@@ -7072,79 +7782,154 @@
           </button>
         </div>
 
-        <!-- Step 1: Enter Wolt Kuryer ID -->
-        <form id="ref-step-id-form" novalidate style="margin-top: 18px;">
-          <div>
-            <label for="ref-wolt-id-input" class="reg-label">Wolt Kuryer ID-nizi yazın</label>
-            <input
-              id="ref-wolt-id-input"
-              type="number"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              class="reg-input"
-              placeholder="Məs: 847392"
-              required
-            />
+        <!-- VIEW 1: GOOGLE SIGN-IN / ACCOUNT CREATION -->
+        <div id="ref-auth-view" style="margin-top: 16px;">
+          <p style="font-size: 14px; line-height: 1.55; color: #334155; font-weight: 600;">
+            Öz kuryer hesabınızı yaradın və ya daxil olun. İstənilən telefondan girib neçə nəfər dəvət etdiyinizi və +5 AZN bonus statusunu canlı izləyin.
+          </p>
+
+          <div class="info-checklist" style="margin-top: 12px;">
+            <div class="info-check-row">
+              <span class="info-check-icon" aria-hidden="true">✓</span>
+              <span>Unikal şəxsi dəvət linki və kod</span>
+            </div>
+            <div class="info-check-row">
+              <span class="info-check-icon" aria-hidden="true">✓</span>
+              <span>Dəvət etdiyiniz kuryerlərin siyahısı və canlı statusu</span>
+            </div>
+            <div class="info-check-row">
+              <span class="info-check-icon" aria-hidden="true">✓</span>
+              <span>-40 AZN bağlandıqda təsdiqlənən 5 AZN bonus balansı</span>
+            </div>
           </div>
 
-          <div id="ref-name-wrap" style="margin-top: 12px;">
-            <label for="ref-name-input" class="reg-label">Adınız (istəyə bağlı — siyahı üçün)</label>
-            <input
-              id="ref-name-input"
-              type="text"
-              class="reg-input"
-              placeholder="Məs: Əli"
-            />
-          </div>
+          <div id="ref-auth-error" class="reg-error-box" style="display: none; margin-top: 12px;"></div>
 
-          <div id="ref-id-error" class="reg-error-box" style="display: none; margin-top: 12px;"></div>
-
-          <button type="submit" id="ref-submit-id-btn" class="btn-gold" style="width: 100%; min-height: 50px; font-size: 15.5px; margin-top: 16px;">
-            Dəvət Linkimi Göstər
+          <button type="button" id="ref-google-login-btn" class="btn-google-signin" style="margin-top: 16px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span>Gmail (Google) ilə Daxil Ol / Hesab Yarat</span>
           </button>
-        </form>
+        </div>
 
-        <!-- Step 2: Show ONLY 3 things + 3 share buttons -->
-        <div id="ref-step-result" style="display: none; margin-top: 18px;">
-          <div id="ref-already-exists-note" class="ref-exists-banner" style="display: none;"></div>
-          <div id="ref-res-greeting" style="font-size: 22px; font-weight: 800; color: var(--brand-cyan-deep); text-align: center;">
-            Salam!
+        <!-- VIEW 2: COURIER PROFILE ONBOARDING (ONE-TIME) -->
+        <div id="ref-onboarding-view" style="display: none; margin-top: 14px;">
+          <div class="ref-account-bar">
+            <div style="min-width: 0;">
+              <div style="font-size: 11.5px; color: #475569; font-weight: 700;">Daxil olunmuş Gmail</div>
+              <div id="ref-ob-email-display" style="font-size: 13px; font-weight: 800; color: #0A1F33; overflow: hidden; text-overflow: ellipsis;"></div>
+            </div>
+            <button type="button" id="ref-switch-account-btn" class="ref-mini-btn">Hesabı dəyiş</button>
           </div>
 
-          <div style="margin-top: 12px;">
-            <div style="font-size: 13.5px; font-weight: 700; color: var(--text-main); text-align: center;">
-              Sənin dəvət linkin hazırdır:
+          <form id="ref-onboarding-form" novalidate style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px;">
+            <div>
+              <label for="ref-ob-fullname" class="reg-label">Ad Soyad <span class="reg-req">*</span></label>
+              <input id="ref-ob-fullname" type="text" class="reg-input" placeholder="Məs: Əli Məmmədov" maxlength="80" required />
+            </div>
+
+            <div>
+              <label for="ref-ob-phone" class="reg-label">Telefon / WhatsApp nömrəsi <span class="reg-req">*</span></label>
+              <input id="ref-ob-phone" type="tel" class="reg-input" placeholder="+994 50 123 45 67" maxlength="24" required />
+            </div>
+
+            <div>
+              <label for="ref-ob-wolt-id" class="reg-label">Wolt Kuryer ID (əgər varsa)</label>
+              <input id="ref-ob-wolt-id" type="text" inputmode="numeric" pattern="[0-9]*" class="reg-input" placeholder="Məs: 847392 (yoxdursa boş qoyun)" maxlength="12" />
+            </div>
+
+            <div id="ref-ob-error" class="reg-error-box" style="display: none;"></div>
+
+            <button type="submit" id="ref-ob-submit-btn" class="btn-gold" style="width: 100%; min-height: 50px; font-size: 15.5px; margin-top: 4px;">
+              Kuryer Hesabımı Yarat
+            </button>
+          </form>
+        </div>
+
+        <!-- VIEW 3: COURIER CABINET (LIVE STATS + LINK + INVITE LIST) -->
+        <div id="ref-step-result" style="display: none; margin-top: 12px;">
+          <div class="ref-account-bar">
+            <div style="min-width: 0;">
+              <div id="ref-res-greeting" style="font-size: 17px; font-weight: 800; color: #0A1F33; line-height: 1.2;">
+                Salam!
+              </div>
+              <div id="ref-res-meta" style="margin-top: 2px; font-size: 12px; font-weight: 600; color: #475569; word-break: break-word;"></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+              <button type="button" id="ref-edit-profile-toggle" class="ref-mini-btn">Yenilə</button>
+              <button type="button" id="ref-logout-btn" class="ref-mini-btn" style="color: #991B1B; border-color: rgba(220, 38, 38, 0.28);">Çıxış</button>
+            </div>
+          </div>
+
+          <form id="ref-edit-profile-form" style="display: none; margin-top: 10px; padding: 12px; border-radius: 12px; background: #F8FAFC; border: 1px solid rgba(0, 153, 187, 0.25);">
+            <div style="display: grid; gap: 8px;">
+              <input id="ref-edit-fullname" type="text" class="reg-input" placeholder="Ad Soyad" maxlength="80" required />
+              <input id="ref-edit-phone" type="tel" class="reg-input" placeholder="Telefon nömrəsi" maxlength="24" required />
+              <input id="ref-edit-wolt-id" type="text" inputmode="numeric" class="reg-input" placeholder="Wolt ID (istəyə bağlı)" maxlength="12" />
+              <div id="ref-edit-error" class="reg-error-box" style="display: none;"></div>
+              <button type="submit" id="ref-edit-save-btn" class="btn-gold" style="min-height: 40px; font-size: 13.5px;">Yadda Saxla</button>
+            </div>
+          </form>
+
+          <div class="ref-kpi-grid">
+            <div class="ref-kpi-card">
+              <div id="ref-kpi-total" class="ref-kpi-val">0</div>
+              <div class="ref-kpi-label">Dəvət Edilən</div>
+            </div>
+            <div class="ref-kpi-card">
+              <div id="ref-kpi-pending" class="ref-kpi-val" style="color: #007E9C;">0</div>
+              <div class="ref-kpi-label">Gözləyən</div>
+            </div>
+            <div class="ref-kpi-card">
+              <div id="ref-kpi-bonus" class="ref-kpi-val" style="color: #00A846;">0 AZN</div>
+              <div class="ref-kpi-label">Bonus Balans</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">
+              Sənin şəxsi dəvət linkin:
             </div>
             <div id="ref-res-link" class="ref-link-box"></div>
           </div>
 
-          <div id="ref-res-count" class="ref-count-box">
-            Sən indiyə qədər 0 nəfər dəvət etmisən.
-          </div>
-
           <!-- 3 Big Share Buttons -->
-          <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
-            <a id="ref-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="width: 100%; min-height: 50px; font-size: 15px;">
-              <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <a id="ref-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="width: 100%; min-height: 46px; font-size: 14.5px;">
+              <svg width="19" height="19" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
                 <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm7.5 18.2c-.3.9-1.8 1.6-2.5 1.7-.7.1-1.5.2-4.8-1.1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.1.9-.1.2-.3 1-1.1 1.3-1.5.3-.4.5-.3.9-.2.4.1 2.4 1.1 2.8 1.3.4.2.7.3.8.5.1.2.1 1.1-.2 2z" />
               </svg>
               <span>WhatsApp ilə Paylaş</span>
             </a>
 
-            <a id="ref-share-tg" href="#" target="_blank" rel="noopener noreferrer" class="btn-tg-blue" style="width: 100%; min-height: 50px; font-size: 15px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M21.9 3.6c.3-.9-.5-1.7-1.4-1.3L2.2 9.4c-1 .4-.9 1.8.1 2.1l4.6 1.4 1.8 5.7c.3.9 1.4 1.1 2 .4l2.6-2.6 4.7 3.5c.8.6 2 .2 2.2-.8l1.7-15.5zM8.8 13.1l9.1-5.8-7.4 7.1-.4 3-1.3-4.3z" />
-              </svg>
-              <span>Telegram ilə Paylaş</span>
-            </a>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <a id="ref-share-tg" href="#" target="_blank" rel="noopener noreferrer" class="btn-tg-blue" style="width: 100%; min-height: 44px; font-size: 13.5px; padding: 10px 12px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.9 3.6c.3-.9-.5-1.7-1.4-1.3L2.2 9.4c-1 .4-.9 1.8.1 2.1l4.6 1.4 1.8 5.7c.3.9 1.4 1.1 2 .4l2.6-2.6 4.7 3.5c.8.6 2 .2 2.2-.8l1.7-15.5zM8.8 13.1l9.1-5.8-7.4 7.1-.4 3-1.3-4.3z" />
+                </svg>
+                <span>Telegram</span>
+              </a>
 
-            <button type="button" id="ref-share-copy" class="btn-gold" style="width: 100%; min-height: 50px; font-size: 15px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span id="ref-copy-label">Kopyala (Instagram / TikTok / Facebook)</span>
-            </button>
+              <button type="button" id="ref-share-copy" class="btn-gold" style="width: 100%; min-height: 44px; font-size: 13.5px; padding: 10px 12px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="ref-copy-label">Linki Kopyala</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 13.5px; font-weight: 800; color: #0A1F33;">Dəvət Etdiyim Kuryerlər</span>
+              <span style="font-size: 11.5px; font-weight: 600; color: #475569;">Canlı yenilənir</span>
+            </div>
+            <div id="ref-invite-list" class="ref-invite-list"></div>
           </div>
         </div>
       </div>
@@ -7489,8 +8274,8 @@
           </button>
         </div>
 
-        <div class="rental-img-frame" style="height: 210px; cursor: default;">
-          <img id="rental-modal-img" src="assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50_d08e6a4c.jpeg" alt="Nəqliyyat şəkli" />
+        <div id="rental-modal-img-frame" class="rental-img-frame rental-img-frame--studio" style="height: 230px; cursor: default;">
+          <img id="rental-modal-img" src="assets/rental_skuter_1.jpg" alt="Nəqliyyat şəkli" />
         </div>
 
         <div id="rental-modal-thumbs" class="rental-thumbs-row" style="justify-content: center; margin-top: 10px;"></div>
@@ -9408,6 +10193,44 @@
         var urlInvitedByCode = '';
         var urlInviterWoltId = '';
         var urlInviterName = '';
+        var resolvedInviterUid = '';
+        var resolvedInviterFirstName = '';
+        var regModalRefBanner = document.getElementById('reg-modal-ref-banner');
+
+        function renderRegModalRefBanner() {
+          if (!regModalRefBanner) return;
+          if (!urlInvitedByCode) {
+            regModalRefBanner.style.display = 'none';
+            regModalRefBanner.textContent = '';
+            return;
+          }
+          var invLabel = resolvedInviterFirstName || urlInviterName || '';
+          regModalRefBanner.textContent = invLabel
+            ? 'Dəvət kodu aktivdir: ' + urlInvitedByCode + ' · Dəvətçi: ' + invLabel
+            : 'Dəvət kodu aktivdir: ' + urlInvitedByCode;
+          regModalRefBanner.style.display = 'block';
+        }
+
+        function resolveUrlRefWithFirebase() {
+          if (!urlInvitedByCode) {
+            resolvedInviterUid = '';
+            resolvedInviterFirstName = '';
+            renderRegModalRefBanner();
+            return;
+          }
+          renderRegModalRefBanner();
+          if (window.FLASHLY_FB && typeof window.FLASHLY_FB.resolveRefCode === 'function') {
+            window.FLASHLY_FB.resolveRefCode(urlInvitedByCode)
+              .then(function (info) {
+                if (info && info.ownerUid) {
+                  resolvedInviterUid = String(info.ownerUid);
+                  resolvedInviterFirstName = String(info.ownerFirstName || urlInviterName || '');
+                  renderRegModalRefBanner();
+                }
+              })
+              .catch(function () {});
+          }
+        }
 
         function syncRefCodeFromUrl() {
           try {
@@ -9415,7 +10238,7 @@
             var urlRef = params.get('ref');
             var urlRid = params.get('rid');
             var urlRn = params.get('rn');
-            urlInvitedByCode = urlRef && urlRef.trim() ? urlRef.trim().toUpperCase() : '';
+            urlInvitedByCode = urlRef && urlRef.trim() ? urlRef.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') : '';
             urlInviterWoltId = urlRid ? cleanWoltDigits(urlRid) : '';
             urlInviterName = urlRn && urlRn.trim() ? urlRn.trim() : '';
           } catch (e) {
@@ -9423,8 +10246,10 @@
             urlInviterWoltId = '';
             urlInviterName = '';
           }
+          resolveUrlRefWithFirebase();
         }
         syncRefCodeFromUrl();
+        window.addEventListener('flashly-fb-ready', resolveUrlRefWithFirebase);
 
         function attachNumericOnlyGuard(inputEl, onLetterError, onCleanInput) {
           if (!inputEl) return;
@@ -11010,7 +11835,7 @@
               setSubmitProgress(100, '✓ Video göndərildi', true);
               await waitMs(500);
 
-              // Persist courier name, mark Wolt ID registered (deduped), and increment ONLY inviter count if matched
+              // Persist courier name, mark Wolt ID registered (deduped), and increment inviter count locally + in Firestore
               setSavedCourierName(fullName);
               if (courierWoltId) {
                 markWoltIdRegistered(courierWoltId, fullName, invitedByCode);
@@ -11018,6 +11843,19 @@
               if (invitedByCode) {
                 if (!incrementReferralCountByCode(invitedByCode, courierWoltId, invitedByWoltId, invitedByName)) {
                   incrementUnmatchedRefRegs();
+                }
+                if (window.FLASHLY_FB && typeof window.FLASHLY_FB.recordReferralInvite === 'function') {
+                  try {
+                    await window.FLASHLY_FB.recordReferralInvite({
+                      inviterUid: resolvedInviterUid,
+                      inviterCode: invitedByCode,
+                      inviteeFullName: fullName,
+                      inviteeWoltId: courierWoltId,
+                      transport: transport,
+                    });
+                  } catch (fbRefErr) {
+                    console.warn('Firestore referral write skipped:', fbRefErr);
+                  }
                 }
               }
 
@@ -11170,11 +12008,11 @@
             price: 'Gündəlik 10 AZN',
             images: [
               {
-                src: 'assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50_d08e6a4c.jpeg',
+                src: 'assets/rental_skuter_1.jpg',
                 alt: 'Xiaomi X9 Pro Skuter ön görünüş',
               },
               {
-                src: 'assets/aistudio/WhatsApp_Image_2026-11-21_at_00.31.50__2__17430c1f.jpeg',
+                src: 'assets/rental_skuter_2.jpg',
                 alt: 'Xiaomi X9 Pro Skuter yan görünüş',
               },
             ],
@@ -11288,6 +12126,10 @@
               return img.src === currentSrc;
             });
             if (matched) initialImg = matched;
+          }
+          var rentalModalImgFrame = document.getElementById('rental-modal-img-frame');
+          if (rentalModalImgFrame) {
+            rentalModalImgFrame.classList.toggle('rental-img-frame--studio', key === 'skuter');
           }
           if (rentalModalImg && initialImg) {
             rentalModalImg.src = initialImg.src;
@@ -11445,13 +12287,17 @@
 
         updateForecastCalc();
 
-        // 15. FLOATING AI ASSISTANT MODAL & KNOWLEDGE MATCHER
+        // 15. FLOATING AI ASSISTANT MODAL (GROUNDED GEMINI AI VIA /api/assistant)
         var assistantModal = document.getElementById('assistant-modal');
         var openAssistantBtn = document.getElementById('open-assistant-btn');
         var assistantCloseX = document.getElementById('assistant-close-x');
         var assistantMessages = document.getElementById('assistant-messages');
         var assistantForm = document.getElementById('assistant-form');
         var assistantInput = document.getElementById('assistant-input');
+        var assistantSendBtn = document.getElementById('assistant-send-btn');
+        var assistantChipBtns = document.querySelectorAll('.js-chat-chip');
+        var assistantHistory = [];
+        var isAssistantPending = false;
 
         function openAssistantModal() {
           if (!assistantModal) return;
@@ -11470,106 +12316,191 @@
           syncBodyScrollLock();
         }
 
-        function normalizeAz(str) {
-          return String(str || '')
-            .toLowerCase()
-            .replace(/ə/g, 'e')
-            .replace(/ç/g, 'c')
-            .replace(/ş/g, 's')
-            .replace(/ğ/g, 'g')
-            .replace(/ö/g, 'o')
-            .replace(/ü/g, 'u')
-            .replace(/ı/g, 'i')
-            .replace(/İ/g, 'i');
+        function setAssistantBusy(busy) {
+          isAssistantPending = Boolean(busy);
+          if (assistantSendBtn) {
+            assistantSendBtn.disabled = isAssistantPending;
+            assistantSendBtn.textContent = isAssistantPending ? 'Yazır...' : 'Göndər';
+          }
+          assistantChipBtns.forEach(function (chip) {
+            chip.disabled = isAssistantPending;
+          });
         }
 
-        function getKnowledgeReply(questionText) {
-          var q = normalizeAz(questionText);
-
-          if (/icare|skuter|velosiped|velo|neqliyyat|qiymet/.test(q)) {
-            return {
-              text: 'Skuter depozitsiz gündəlik 10 AZN, Velosiped 20 AZN depozitlə gündəlik 4 AZN-dir. İcarəçi nömrəsi qeydiyyatdan sonra görünəcək. Əvvəlcə qeydiyyatdan keçin.',
-              fallback: false,
-            };
-          }
-
-          if (/qazanc|qazan|maas|gelir|hesab|saat/.test(q)) {
-            return {
-              text: 'Qazanc seçdiyiniz nəqliyyatdan və iş saatınızdan asılıdır. Saytdakı "Qazancını Hesabla" hesablayıcısından təxmini məbləğə baxa bilərsiniz.',
-              fallback: false,
-            };
-          }
-
-          if (/ofis|unvan|harad|harada|mekan|memmed araz|english yard|yerles/.test(q)) {
-            return {
-              text: 'Ofisimiz: Məmməd Araz 25A, English Yard, 2-ci mərtəbə ünvanında yerləşir.',
-              fallback: false,
-            };
-          }
-
-          if (/canta|termo|sumka/.test(q)) {
-            return {
-              text: 'Wolt termo çantası ofisdə (Məmməd Araz 25A, English Yard, 2-ci mərtəbə) təhvil verilir.',
-              fallback: false,
-            };
-          }
-
-          if (/qeydiyyat|qeyd|qosul|nece basla|form/.test(q)) {
-            return {
-              text: 'Formu doldurun, ofisə gəlin (Məmməd Araz 25A, English Yard, 2-ci mərtəbə), çantanızı alın və işə başlayın. Qeydiyyat əlaqə nömrələri: +994 99 800 75 65 və +994 60 446 64 04.',
-              fallback: false,
-            };
-          }
-
-          if (/elaqe|nomre|telefon|whatsapp|zeng/.test(q)) {
-            return {
-              text: 'Qeydiyyat üçün əlaqə: +994 99 800 75 65 və +994 60 446 64 04. İcarəçi nömrəsi qeydiyyatdan sonra görünəcək.',
-              fallback: false,
-            };
-          }
-
-          return {
-            text: 'Bunu dəqiq bilmək üçün WhatsApp-la yazın',
-            fallback: true,
-          };
-        }
-
-        function appendChatMessage(text, isUser, showWaBtn) {
-          if (!assistantMessages) return;
+        function appendTypingIndicator() {
+          if (!assistantMessages) return null;
           var bubble = document.createElement('div');
-          bubble.className = 'chat-bubble ' + (isUser ? 'chat-bubble-user' : 'chat-bubble-bot');
+          bubble.className = 'chat-bubble chat-bubble-bot';
+          bubble.setAttribute('aria-label', 'Cavab hazırlanır');
+          var dots = document.createElement('div');
+          dots.className = 'chat-typing-dots';
+          for (var i = 0; i < 3; i++) {
+            dots.appendChild(document.createElement('span'));
+          }
+          bubble.appendChild(dots);
+          assistantMessages.appendChild(bubble);
+          assistantMessages.scrollTop = assistantMessages.scrollHeight;
+          return bubble;
+        }
 
-          var textNode = document.createElement('div');
-          textNode.textContent = text;
-          bubble.appendChild(textNode);
+        function buildAssistantActionButton(actionName) {
+          if (!actionName || actionName === 'none') return null;
 
-          if (showWaBtn) {
+          if (actionName === 'whatsapp') {
             var waBtn = document.createElement('a');
             waBtn.href = 'https://wa.me/994998007565';
             waBtn.target = '_blank';
             waBtn.rel = 'noopener noreferrer';
             waBtn.className = 'btn-wa-green';
             waBtn.style.marginTop = '10px';
-            waBtn.style.minHeight = '38px';
-            waBtn.style.padding = '8px 14px';
-            waBtn.style.fontSize = '13px';
+            waBtn.style.minHeight = '36px';
+            waBtn.style.padding = '7px 14px';
+            waBtn.style.fontSize = '12.5px';
             waBtn.textContent = 'WhatsApp-la Yaz';
-            bubble.appendChild(waBtn);
+            return waBtn;
+          }
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chat-action-btn';
+
+          if (actionName === 'register') {
+            btn.textContent = 'Qeydiyyatdan Keç →';
+            btn.addEventListener('click', function () {
+              closeAssistantModal();
+              openRegChooserModal();
+            });
+            return btn;
+          }
+          if (actionName === 'cabinet') {
+            btn.textContent = 'Kuryer Kabinetini Aç →';
+            btn.addEventListener('click', function () {
+              closeAssistantModal();
+              openReferralModal();
+            });
+            return btn;
+          }
+          if (actionName === 'calculator') {
+            btn.textContent = 'Qazanc Hesablayıcısına Bax ↓';
+            btn.addEventListener('click', function () {
+              closeAssistantModal();
+              var calcSec = document.getElementById('qazanc-hesablayici');
+              if (calcSec) calcSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            return btn;
+          }
+          if (actionName === 'rental') {
+            btn.textContent = 'İcarə Şərtlərinə Bax ↓';
+            btn.addEventListener('click', function () {
+              closeAssistantModal();
+              var rentalSec = document.getElementById('icare');
+              if (rentalSec) rentalSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            return btn;
+          }
+          return null;
+        }
+
+        function appendChatMessage(text, isUser, options) {
+          if (!assistantMessages) return;
+          var opts = options || {};
+          var bubble = document.createElement('div');
+          bubble.className = 'chat-bubble ' + (isUser ? 'chat-bubble-user' : 'chat-bubble-bot');
+
+          var textNode = document.createElement('div');
+          textNode.className = 'chat-bubble-text';
+          textNode.textContent = text;
+          bubble.appendChild(textNode);
+
+          if (!isUser) {
+            var primaryAction = opts.suggestedAction && opts.suggestedAction !== 'none'
+              ? opts.suggestedAction
+              : (opts.needsSupport ? 'whatsapp' : 'none');
+
+            var primaryBtn = buildAssistantActionButton(primaryAction);
+            if (primaryBtn) {
+              bubble.appendChild(primaryBtn);
+            }
+            if (opts.needsSupport && primaryAction !== 'whatsapp') {
+              var extraWa = buildAssistantActionButton('whatsapp');
+              if (extraWa) {
+                extraWa.style.marginLeft = '6px';
+                bubble.appendChild(extraWa);
+              }
+            }
           }
 
           assistantMessages.appendChild(bubble);
           assistantMessages.scrollTop = assistantMessages.scrollHeight;
         }
 
-        function handleAssistantQuery(rawText) {
-          var clean = String(rawText || '').trim();
-          if (!clean) return;
-          appendChatMessage(clean, true, false);
-          var reply = getKnowledgeReply(clean);
-          appendChatMessage(reply.text, false, reply.fallback);
+        async function handleAssistantQuery(rawText) {
+          var clean = String(rawText || '').trim().slice(0, 800);
+          if (!clean || isAssistantPending) return;
+
+          var historyPayload = assistantHistory.slice(-10);
+          appendChatMessage(clean, true);
+          setAssistantBusy(true);
+          var typingBubble = appendTypingIndicator();
+
+          try {
+            var resp = await fetch('/api/assistant', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: clean,
+                history: historyPayload,
+              }),
+            });
+
+            var data = {};
+            try {
+              data = await resp.json();
+            } catch (parseErr) {}
+
+            if (typingBubble && typingBubble.parentNode) {
+              typingBubble.parentNode.removeChild(typingBubble);
+            }
+
+            if (!resp.ok || !data || typeof data.reply !== 'string') {
+              var errText = (data && typeof data.error === 'string' && data.error)
+                ? data.error
+                : 'Hazırda AI köməkçisi qoşula bilmir. Dəqiq cavab üçün WhatsApp-la yaza bilərsiniz.';
+              appendChatMessage(errText, false, { needsSupport: true, suggestedAction: 'whatsapp' });
+              return;
+            }
+
+            assistantHistory.push({ role: 'user', text: clean });
+            assistantHistory.push({ role: 'assistant', text: data.reply });
+            if (assistantHistory.length > 20) {
+              assistantHistory = assistantHistory.slice(-20);
+            }
+
+            appendChatMessage(data.reply, false, {
+              needsSupport: Boolean(data.needsSupport),
+              suggestedAction: data.suggestedAction || 'none',
+            });
+          } catch (networkErr) {
+            if (typingBubble && typingBubble.parentNode) {
+              typingBubble.parentNode.removeChild(typingBubble);
+            }
+            appendChatMessage(
+              'Bağlantı xətası baş verdi. Zəhmət olmasa interneti yoxlayın və ya WhatsApp-la yazın.',
+              false,
+              { needsSupport: true, suggestedAction: 'whatsapp' }
+            );
+          } finally {
+            setAssistantBusy(false);
+            if (assistantInput) {
+              assistantInput.focus();
+            }
+          }
         }
 
         if (openAssistantBtn) openAssistantBtn.addEventListener('click', openAssistantModal);
+        document.querySelectorAll('.js-open-assistant').forEach(function (btn) {
+          btn.addEventListener('click', openAssistantModal);
+        });
         if (assistantCloseX) assistantCloseX.addEventListener('click', closeAssistantModal);
         if (assistantModal) {
           assistantModal.addEventListener('click', function (e) {
@@ -11577,7 +12508,7 @@
           });
         }
 
-        document.querySelectorAll('.js-chat-chip').forEach(function (chip) {
+        assistantChipBtns.forEach(function (chip) {
           chip.addEventListener('click', function () {
             handleAssistantQuery(chip.getAttribute('data-q'));
           });
@@ -11586,90 +12517,203 @@
         if (assistantForm && assistantInput) {
           assistantForm.addEventListener('submit', function (e) {
             e.preventDefault();
+            if (isAssistantPending) return;
             var val = assistantInput.value;
             assistantInput.value = '';
             handleAssistantQuery(val);
           });
         }
 
-        // 16. CENTERED REFERRAL MODAL LOGIC
+        // 16. CENTERED COURIER CABINET & REFERRAL MODAL LOGIC (FIREBASE AUTH + LIVE FIRESTORE)
         var referralModal = document.getElementById('referral-modal');
         var openReferralModalBtn = document.getElementById('open-referral-modal-btn');
         var referralCloseX = document.getElementById('referral-close-x');
-        var refStepIdForm = document.getElementById('ref-step-id-form');
-        var refWoltIdInput = document.getElementById('ref-wolt-id-input');
-        var refNameWrap = document.getElementById('ref-name-wrap');
-        var refNameInput = document.getElementById('ref-name-input');
-        var refIdError = document.getElementById('ref-id-error');
+        var refAuthView = document.getElementById('ref-auth-view');
+        var refGoogleLoginBtn = document.getElementById('ref-google-login-btn');
+        var refAuthError = document.getElementById('ref-auth-error');
+        var refOnboardingView = document.getElementById('ref-onboarding-view');
+        var refObEmailDisplay = document.getElementById('ref-ob-email-display');
+        var refSwitchAccountBtn = document.getElementById('ref-switch-account-btn');
+        var refOnboardingForm = document.getElementById('ref-onboarding-form');
+        var refObFullname = document.getElementById('ref-ob-fullname');
+        var refObPhone = document.getElementById('ref-ob-phone');
+        var refObWoltId = document.getElementById('ref-ob-wolt-id');
+        var refObError = document.getElementById('ref-ob-error');
+        var refObSubmitBtn = document.getElementById('ref-ob-submit-btn');
         var refStepResult = document.getElementById('ref-step-result');
-        var refAlreadyExistsNote = document.getElementById('ref-already-exists-note');
         var refResGreeting = document.getElementById('ref-res-greeting');
+        var refResMeta = document.getElementById('ref-res-meta');
+        var refEditProfileToggle = document.getElementById('ref-edit-profile-toggle');
+        var refLogoutBtn = document.getElementById('ref-logout-btn');
+        var refEditProfileForm = document.getElementById('ref-edit-profile-form');
+        var refEditFullname = document.getElementById('ref-edit-fullname');
+        var refEditPhone = document.getElementById('ref-edit-phone');
+        var refEditWoltId = document.getElementById('ref-edit-wolt-id');
+        var refEditError = document.getElementById('ref-edit-error');
+        var refEditSaveBtn = document.getElementById('ref-edit-save-btn');
+        var refKpiTotal = document.getElementById('ref-kpi-total');
+        var refKpiPending = document.getElementById('ref-kpi-pending');
+        var refKpiBonus = document.getElementById('ref-kpi-bonus');
         var refResLink = document.getElementById('ref-res-link');
-        var refResCount = document.getElementById('ref-res-count');
         var refShareWa = document.getElementById('ref-share-wa');
         var refShareTg = document.getElementById('ref-share-tg');
         var refShareCopy = document.getElementById('ref-share-copy');
         var refCopyLabel = document.getElementById('ref-copy-label');
+        var refInviteList = document.getElementById('ref-invite-list');
         var currentRefLink = '';
+        var currentCourierProfile = null;
+        var unsubMyReferrals = null;
 
-        function showRefIdError(msg) {
-          if (!refIdError) return;
-          refIdError.textContent = msg;
-          refIdError.style.display = 'block';
+        function showCabinetError(boxEl, msg) {
+          if (!boxEl) return;
+          boxEl.textContent = msg;
+          boxEl.style.display = 'block';
         }
 
-        function hideRefIdError() {
-          if (refIdError) refIdError.style.display = 'none';
+        function hideCabinetError(boxEl) {
+          if (boxEl) boxEl.style.display = 'none';
         }
 
-        function openReferralModal() {
-          if (!referralModal) return;
-          hideRefIdError();
-          if (refAlreadyExistsNote) refAlreadyExistsNote.style.display = 'none';
-          if (refStepIdForm) refStepIdForm.style.display = 'block';
-          if (refStepResult) refStepResult.style.display = 'none';
-          if (refNameWrap) refNameWrap.style.display = 'block';
-          if (refWoltIdInput) refWoltIdInput.value = '';
-          if (refNameInput) refNameInput.value = getSavedCourierName() || '';
-          referralModal.classList.add('is-open');
-          syncBodyScrollLock();
-          if (refWoltIdInput) {
-            window.setTimeout(function () {
-              refWoltIdInput.focus();
-            }, 120);
+        function setCabinetView(viewName) {
+          if (refAuthView) refAuthView.style.display = viewName === 'auth' ? 'block' : 'none';
+          if (refOnboardingView) refOnboardingView.style.display = viewName === 'onboarding' ? 'block' : 'none';
+          if (refStepResult) refStepResult.style.display = viewName === 'cabinet' ? 'block' : 'none';
+        }
+
+        function stopMyReferralsWatcher() {
+          if (typeof unsubMyReferrals === 'function') {
+            try { unsubMyReferrals(); } catch (e) {}
+            unsubMyReferrals = null;
           }
         }
 
-        function closeReferralModal() {
-          if (!referralModal) return;
-          referralModal.classList.remove('is-open');
-          syncBodyScrollLock();
+        function formatInviteStatusUi(statusVal) {
+          if (statusVal === 'completed') {
+            return { text: '✓ -40 AZN bağlandı (+5 AZN)', cls: 'ref-invite-status is-completed' };
+          }
+          if (statusVal === 'bag_picked') {
+            return { text: 'Çanta alındı (-40 AZN gözlənilir)', cls: 'ref-invite-status is-bag' };
+          }
+          if (statusVal === 'rejected') {
+            return { text: '✕ Təsdiqlənmədi', cls: 'ref-invite-status is-rejected' };
+          }
+          return { text: 'Qeydiyyatdan keçdi', cls: 'ref-invite-status is-registered' };
         }
 
-        function renderReferralResult(record, isExisting) {
-          if (!record) return;
-          var firstName = String(record.name || 'Kuryer').trim().split(/\s+/)[0] || 'Kuryer';
-          var link = buildReferralUrl(record.refCode, record.woltId, record.name);
-          currentRefLink = link;
-          var invitedCount = Number(record.count) || 0;
+        function formatFsDateShort(tsVal) {
+          if (!tsVal) return '';
+          try {
+            var d = typeof tsVal.toDate === 'function' ? tsVal.toDate() : new Date(tsVal);
+            if (isNaN(d.getTime())) return '';
+            return (
+              String(d.getDate()).padStart(2, '0') +
+              '.' +
+              String(d.getMonth() + 1).padStart(2, '0') +
+              '.' +
+              d.getFullYear()
+            );
+          } catch (e) {
+            return '';
+          }
+        }
 
-          if (refAlreadyExistsNote) {
-            if (isExisting) {
-              refAlreadyExistsNote.textContent = 'Bu ID ilə artıq kod var: ' + record.refCode;
-              refAlreadyExistsNote.style.display = 'block';
-            } else {
-              refAlreadyExistsNote.style.display = 'none';
+        function renderCabinetInvites(invites) {
+          var list = Array.isArray(invites) ? invites : [];
+          var totalCount = list.length;
+          var pendingCount = 0;
+          var bonusAzn = 0;
+
+          list.forEach(function (inv) {
+            if (inv.status === 'completed') {
+              bonusAzn += Number(inv.bonusAzn) || 5;
+            } else if (inv.status === 'registered' || inv.status === 'bag_picked') {
+              pendingCount += 1;
             }
+          });
+
+          if (refKpiTotal) refKpiTotal.textContent = String(totalCount);
+          if (refKpiPending) refKpiPending.textContent = String(pendingCount);
+          if (refKpiBonus) refKpiBonus.textContent = String(bonusAzn) + ' AZN';
+
+          if (!refInviteList) return;
+          refInviteList.innerHTML = '';
+
+          if (list.length === 0) {
+            var emptyBox = document.createElement('div');
+            emptyBox.style.padding = '14px 12px';
+            emptyBox.style.borderRadius = '11px';
+            emptyBox.style.background = '#F8FAFC';
+            emptyBox.style.border = '1px dashed rgba(10, 31, 51, 0.16)';
+            emptyBox.style.fontSize = '13px';
+            emptyBox.style.fontWeight = '600';
+            emptyBox.style.color = '#475569';
+            emptyBox.style.textAlign = 'center';
+            emptyBox.textContent = 'Hələ dəvət etdiyiniz kuryer yoxdur. Linkinizi paylaşaraq dəvət edə bilərsiniz.';
+            refInviteList.appendChild(emptyBox);
+            return;
           }
+
+          list.forEach(function (inv) {
+            var row = document.createElement('div');
+            row.className = 'ref-invite-row';
+
+            var left = document.createElement('div');
+            left.style.minWidth = '0';
+
+            var nameEl = document.createElement('div');
+            nameEl.style.fontSize = '13.5px';
+            nameEl.style.fontWeight = '800';
+            nameEl.style.color = '#0A1F33';
+            nameEl.textContent = inv.inviteeName || 'Kuryer';
+
+            var subEl = document.createElement('div');
+            subEl.style.fontSize = '11.5px';
+            subEl.style.fontWeight = '600';
+            subEl.style.color = '#475569';
+            var parts = [];
+            if (inv.transport) parts.push(inv.transport);
+            if (inv.inviteeWoltId) parts.push('ID: ' + inv.inviteeWoltId);
+            var dStr = formatFsDateShort(inv.createdAt);
+            if (dStr) parts.push(dStr);
+            subEl.textContent = parts.join(' · ');
+
+            left.appendChild(nameEl);
+            left.appendChild(subEl);
+
+            var stUi = formatInviteStatusUi(inv.status);
+            var right = document.createElement('div');
+            right.className = stUi.cls;
+            right.textContent = stUi.text;
+
+            row.appendChild(left);
+            row.appendChild(right);
+            refInviteList.appendChild(row);
+          });
+        }
+
+        function renderCourierCabinet(profile) {
+          currentCourierProfile = profile;
+          if (!profile) return;
+          var firstName = String(profile.fullName || 'Kuryer').trim().split(/\s+/)[0] || 'Kuryer';
+          var link = buildReferralUrl(profile.refCode, profile.woltId, firstName);
+          currentRefLink = link;
 
           if (refResGreeting) {
             refResGreeting.textContent = 'Salam, ' + firstName + '!';
           }
+          if (refResMeta) {
+            var metaParts = [profile.refCode];
+            if (profile.woltId) metaParts.push('Wolt ID: ' + profile.woltId);
+            if (profile.phone) metaParts.push(profile.phone);
+            refResMeta.textContent = metaParts.join(' · ');
+          }
+          if (refEditFullname) refEditFullname.value = profile.fullName || '';
+          if (refEditPhone) refEditPhone.value = profile.phone || '';
+          if (refEditWoltId) refEditWoltId.value = profile.woltId || '';
+          if (refEditProfileForm) refEditProfileForm.style.display = 'none';
+
           if (refResLink) {
             refResLink.textContent = link;
-          }
-          if (refResCount) {
-            refResCount.textContent = 'Sən indiyə qədər ' + invitedCount + ' nəfər dəvət etmisən.';
           }
           var shareText = 'Salam! Wolt-da kuryer kimi işləmək üçün bu rəsmi linklə qeydiyyatdan keç: ' + link;
           if (refShareWa) {
@@ -11683,73 +12727,264 @@
               encodeURIComponent('Wolt kuryer qeydiyyatı üçün dəvət linkim:');
           }
           if (refCopyLabel) {
-            refCopyLabel.textContent = 'Kopyala (Instagram / TikTok / Facebook)';
+            refCopyLabel.textContent = 'Linki Kopyala';
           }
 
-          if (refStepIdForm) refStepIdForm.style.display = 'none';
-          if (refStepResult) refStepResult.style.display = 'block';
+          setCabinetView('cabinet');
         }
 
-        if (refWoltIdInput) {
-          attachNumericOnlyGuard(refWoltIdInput, function () {
-            showRefIdError('Kuryer ID ancaq rəqəmlərdən ibarətdir.');
+        async function syncReferralModalWithAuth() {
+          hideCabinetError(refAuthError);
+          hideCabinetError(refObError);
+          hideCabinetError(refEditError);
+          var fb = window.FLASHLY_FB;
+          if (!fb || !fb.isReady()) {
+            setCabinetView('auth');
+            return;
+          }
+          var user = fb.getUser();
+          if (!user) {
+            stopMyReferralsWatcher();
+            currentCourierProfile = null;
+            setCabinetView('auth');
+            return;
+          }
+          try {
+            var profile = await fb.getCourierProfile(user.uid);
+            if (!profile) {
+              stopMyReferralsWatcher();
+              currentCourierProfile = null;
+              if (refObEmailDisplay) refObEmailDisplay.textContent = user.email || '';
+              if (refObFullname && !refObFullname.value) {
+                refObFullname.value = user.displayName || getSavedCourierName() || '';
+              }
+              setCabinetView('onboarding');
+              return;
+            }
+            renderCourierCabinet(profile);
+            stopMyReferralsWatcher();
+            if (referralModal && referralModal.classList.contains('is-open')) {
+              unsubMyReferrals = fb.watchMyReferrals(
+                user.uid,
+                function (items) {
+                  renderCabinetInvites(items);
+                },
+                function () {
+                  renderCabinetInvites([]);
+                }
+              );
+            }
+          } catch (err) {
+            showCabinetError(refAuthError, 'Hesab məlumatları yüklənərkən xəta baş verdi. Yenidən cəhd edin.');
+            setCabinetView('auth');
+          }
+        }
+
+        function openReferralModal() {
+          if (!referralModal) return;
+          referralModal.classList.add('is-open');
+          syncBodyScrollLock();
+          syncReferralModalWithAuth();
+        }
+
+        function closeReferralModal() {
+          if (!referralModal) return;
+          stopMyReferralsWatcher();
+          referralModal.classList.remove('is-open');
+          syncBodyScrollLock();
+        }
+
+        if (refObWoltId) {
+          attachNumericOnlyGuard(refObWoltId, function () {
+            showCabinetError(refObError, 'Wolt ID yalnız rəqəmlərdən ibarət olmalıdır.');
+          });
+        }
+        if (refEditWoltId) {
+          attachNumericOnlyGuard(refEditWoltId, function () {
+            showCabinetError(refEditError, 'Wolt ID yalnız rəqəmlərdən ibarət olmalıdır.');
           });
         }
 
-        if (refStepIdForm) {
-          refStepIdForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            hideRefIdError();
-            var rawId = refWoltIdInput ? cleanWoltDigits(refWoltIdInput.value) : '';
-
-            if (!rawId) {
-              showRefIdError('Bu ID tapılmadı, Wolt ID-nizi yoxlayın və ya adminlə əlaqə saxlayın.');
-              if (refWoltIdInput) refWoltIdInput.focus();
+        if (refGoogleLoginBtn) {
+          refGoogleLoginBtn.addEventListener('click', async function () {
+            hideCabinetError(refAuthError);
+            var fb = window.FLASHLY_FB;
+            if (!fb || !fb.isReady()) {
+              showCabinetError(refAuthError, 'Sistem hələ yüklənir, bir saniyə sonra yenidən klikləyin.');
               return;
             }
-            if (!isDigitsOnly(rawId)) {
-              showRefIdError('Kuryer ID ancaq rəqəmlərdən ibarətdir.');
-              if (refWoltIdInput) refWoltIdInput.focus();
-              return;
-            }
-            if (!isValidWoltIdFormat(rawId)) {
-              showRefIdError('Bu ID tapılmadı, Wolt ID-nizi yoxlayın və ya adminlə əlaqə saxlayın.');
-              if (refWoltIdInput) refWoltIdInput.focus();
-              return;
-            }
-
-            var store = deduplicateReferralStore();
-            var rawName = refNameInput ? refNameInput.value.trim() : '';
-            if (store[rawId] && store[rawId].refCode) {
-              if (rawName && (!store[rawId].name || store[rawId].name.indexOf('Kuryer #') === 0 || store[rawId].name === 'Kuryer')) {
-                store[rawId].name = rawName;
-                saveReferralStore(store);
-              }
-              renderReferralResult(store[rawId], true);
-              return;
-            }
-
-            var knownName = rawName || getSavedCourierName() || ('Kuryer #' + rawId);
-            if (rawName) {
-              setSavedCourierName(rawName);
-            }
-            var rec = getOrCreateReferralRecord(rawId, knownName);
+            refGoogleLoginBtn.disabled = true;
             try {
-              var tgTokenStr = String(TELEGRAM_BOT_TOKEN || '').trim();
-              var tgChatStr = String(TELEGRAM_CHAT_ID || '').trim();
-              if (tgTokenStr && tgTokenStr.indexOf('PASTE_') !== 0 && tgChatStr && tgChatStr.indexOf('PASTE_') !== 0) {
-                tgPost('sendMessage', {
-                  chat_id: tgChatStr,
-                  text:
-                    '🎁 <b>YENİ REFERAL LİNKİ YARADILDI (FLASHLY)</b>\n\n' +
-                    'Wolt ID: <code>' + escapeTgHtml(rec.woltId) + '</code>\n' +
-                    'Ad: <code>' + escapeTgHtml(rec.name) + '</code>\n' +
-                    'Referal Kod: <code>' + escapeTgHtml(rec.refCode) + '</code>',
-                  parse_mode: 'HTML',
-                }, false).catch(function () {});
+              await fb.signInWithGoogle();
+              await syncReferralModalWithAuth();
+            } catch (err) {
+              var code = err && err.code ? err.code : '';
+              if (code === 'auth/popup-blocked') {
+                showCabinetError(refAuthError, 'Açılan pəncərə brauzer tərəfindən bloklandı. İcazə verin və ya Chrome/Safari-də açın.');
+              } else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+                showCabinetError(refAuthError, 'Giriş tamamlanmadı. Zəhmət olmasa yenidən cəhd edin.');
               }
-            } catch (tgRefErr) {}
-            renderReferralResult(rec, false);
+            } finally {
+              refGoogleLoginBtn.disabled = false;
+            }
+          });
+        }
+
+        if (refSwitchAccountBtn) {
+          refSwitchAccountBtn.addEventListener('click', async function () {
+            var fb = window.FLASHLY_FB;
+            if (fb && fb.isReady()) {
+              await fb.signOutUser();
+              await syncReferralModalWithAuth();
+            }
+          });
+        }
+
+        if (refLogoutBtn) {
+          refLogoutBtn.addEventListener('click', async function () {
+            stopMyReferralsWatcher();
+            var fb = window.FLASHLY_FB;
+            if (fb && fb.isReady()) {
+              await fb.signOutUser();
+            }
+            currentCourierProfile = null;
+            setCabinetView('auth');
+          });
+        }
+
+        if (refEditProfileToggle && refEditProfileForm) {
+          refEditProfileToggle.addEventListener('click', function () {
+            var isOpen = refEditProfileForm.style.display === 'block';
+            refEditProfileForm.style.display = isOpen ? 'none' : 'block';
+            hideCabinetError(refEditError);
+          });
+        }
+
+        if (refEditProfileForm) {
+          refEditProfileForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideCabinetError(refEditError);
+            var fb = window.FLASHLY_FB;
+            if (!fb || !fb.isReady() || !fb.getUser()) return;
+            var newName = refEditFullname ? refEditFullname.value.trim() : '';
+            var newPhone = refEditPhone ? refEditPhone.value.trim() : '';
+            var newWolt = refEditWoltId ? cleanWoltDigits(refEditWoltId.value) : '';
+
+            if (!newName || newName.length < 2) {
+              showCabinetError(refEditError, 'Ad Soyad ən azı 2 hərf olmalıdır.');
+              return;
+            }
+            if (!newPhone || newPhone.replace(/\D/g, '').length < 7) {
+              showCabinetError(refEditError, 'Düzgün telefon nömrəsi yazın.');
+              return;
+            }
+            if (newWolt && !isValidWoltIdFormat(newWolt)) {
+              showCabinetError(refEditError, 'Wolt ID 4-12 rəqəm olmalıdır.');
+              return;
+            }
+
+            if (refEditSaveBtn) {
+              refEditSaveBtn.disabled = true;
+              refEditSaveBtn.textContent = 'Saxlanılır...';
+            }
+            try {
+              var updated = await fb.updateCourierProfile({
+                fullName: newName,
+                phone: newPhone,
+                woltId: newWolt,
+              });
+              setSavedCourierName(newName);
+              renderCourierCabinet(updated);
+            } catch (err) {
+              showCabinetError(refEditError, 'Yeniləmə zamanı xəta baş verdi.');
+            } finally {
+              if (refEditSaveBtn) {
+                refEditSaveBtn.disabled = false;
+                refEditSaveBtn.textContent = 'Yadda Saxla';
+              }
+            }
+          });
+        }
+
+        if (refOnboardingForm) {
+          refOnboardingForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideCabinetError(refObError);
+            var fb = window.FLASHLY_FB;
+            if (!fb || !fb.isReady() || !fb.getUser()) {
+              showCabinetError(refObError, 'Əvvəlcə Google hesabınıza daxil olun.');
+              return;
+            }
+            var fullNameVal = refObFullname ? refObFullname.value.trim() : '';
+            var phoneVal = refObPhone ? refObPhone.value.trim() : '';
+            var woltIdVal = refObWoltId ? cleanWoltDigits(refObWoltId.value) : '';
+
+            if (!fullNameVal || fullNameVal.length < 2) {
+              showCabinetError(refObError, 'Zəhmət olmasa Ad Soyad daxil edin.');
+              if (refObFullname) refObFullname.focus();
+              return;
+            }
+            if (!phoneVal || phoneVal.replace(/\D/g, '').length < 7) {
+              showCabinetError(refObError, 'Zəhmət olmasa düzgün telefon nömrəsi daxil edin.');
+              if (refObPhone) refObPhone.focus();
+              return;
+            }
+            if (woltIdVal && !isValidWoltIdFormat(woltIdVal)) {
+              showCabinetError(refObError, 'Wolt Kuryer ID 4-12 rəqəm olmalıdır (yoxdursa boş buraxın).');
+              if (refObWoltId) refObWoltId.focus();
+              return;
+            }
+
+            if (refObSubmitBtn) {
+              refObSubmitBtn.disabled = true;
+              refObSubmitBtn.textContent = 'Hesab yaradılır...';
+            }
+
+            try {
+              var baseAscii = toAsciiCodeName(fullNameVal);
+              var suffixSeed = woltIdVal.length >= 2 ? woltIdVal.slice(-2) : String(Math.floor(10 + Math.random() * 90));
+              var candidateCode = 'FLASHLY-' + baseAscii + suffixSeed;
+              for (var attempt = 0; attempt < 10; attempt++) {
+                var existsCheck = await fb.resolveRefCode(candidateCode);
+                if (!existsCheck) break;
+                candidateCode = 'FLASHLY-' + baseAscii + String(Math.floor(100 + Math.random() * 900));
+              }
+
+              var created = await fb.createCourierProfile({
+                fullName: fullNameVal,
+                phone: phoneVal,
+                woltId: woltIdVal,
+                refCode: candidateCode,
+              });
+              setSavedCourierName(fullNameVal);
+
+              // Also notify Telegram about new courier cabinet creation (non-blocking)
+              try {
+                var tgTokenStr = String(TELEGRAM_BOT_TOKEN || '').trim();
+                var tgChatStr = String(TELEGRAM_CHAT_ID || '').trim();
+                if (tgTokenStr && tgTokenStr.indexOf('PASTE_') !== 0 && tgChatStr && tgChatStr.indexOf('PASTE_') !== 0) {
+                  tgPost('sendMessage', {
+                    chat_id: tgChatStr,
+                    text:
+                      '👤 <b>YENİ KURYER KABİNETİ YARADILDI (FLASHLY)</b>\n\n' +
+                      'Ad Soyad: <code>' + escapeTgHtml(created.fullName) + '</code>\n' +
+                      'Telefon: <code>' + escapeTgHtml(created.phone) + '</code>\n' +
+                      'Wolt ID: <code>' + escapeTgHtml(created.woltId || 'Yoxdur') + '</code>\n' +
+                      'Referal Kod: <code>' + escapeTgHtml(created.refCode) + '</code>',
+                    parse_mode: 'HTML',
+                  }, false).catch(function () {});
+                }
+              } catch (tgRefErr) {}
+
+              await syncReferralModalWithAuth();
+            } catch (err) {
+              showCabinetError(refObError, 'Hesab yaradılarkən xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
+            } finally {
+              if (refObSubmitBtn) {
+                refObSubmitBtn.disabled = false;
+                refObSubmitBtn.textContent = 'Kuryer Hesabımı Yarat';
+              }
+            }
           });
         }
 
@@ -11758,9 +12993,9 @@
             if (!currentRefLink) return;
             var onCopied = function () {
               if (refCopyLabel) {
-                refCopyLabel.textContent = 'Link kopyalandı! ✅';
+                refCopyLabel.textContent = 'Kopyalandı ✓';
                 window.setTimeout(function () {
-                  refCopyLabel.textContent = 'Kopyala (Instagram / TikTok / Facebook)';
+                  refCopyLabel.textContent = 'Linki Kopyala';
                 }, 2500);
               }
             };
@@ -11786,6 +13021,19 @@
           });
         }
 
+        window.addEventListener('flashly-fb-ready', function () {
+          if (window.FLASHLY_FB && typeof window.FLASHLY_FB.subscribeAuth === 'function') {
+            window.FLASHLY_FB.subscribeAuth(function () {
+              if (referralModal && referralModal.classList.contains('is-open')) {
+                syncReferralModalWithAuth();
+              }
+              if (typeof refreshAdminCloudBanner === 'function') {
+                refreshAdminCloudBanner();
+              }
+            });
+          }
+        });
+
         if (openReferralModalBtn) openReferralModalBtn.addEventListener('click', openReferralModal);
         document.querySelectorAll('.js-open-referral').forEach(function (btn) {
           btn.addEventListener('click', openReferralModal);
@@ -11797,7 +13045,7 @@
           });
         }
 
-        // 17. ADMIN ACCESS MODAL & /admin DASHBOARD VIEW
+        // 17. ADMIN ACCESS MODAL & /admin DASHBOARD VIEW (CLOUD + LOCAL)
         var footerAdminLink = document.getElementById('footer-admin-link');
         var adminPwModal = document.getElementById('admin-password-modal');
         var adminPwCloseX = document.getElementById('admin-pw-close-x');
@@ -11807,8 +13055,16 @@
         var mainPageEl = document.getElementById('top');
         var adminDashboardView = document.getElementById('admin-dashboard-view');
         var adminExitBtn = document.getElementById('admin-exit-btn');
+        var adminCloudBanner = document.getElementById('admin-cloud-banner');
+        var adminCloudStatusText = document.getElementById('admin-cloud-status-text');
+        var adminGoogleConnectBtn = document.getElementById('admin-google-connect-btn');
+        var adminCloudRefreshBtn = document.getElementById('admin-cloud-refresh-btn');
         var adminTotalLinksEl = document.getElementById('admin-total-links');
         var adminTotalRegsEl = document.getElementById('admin-total-regs');
+        var adminTotalBonusEl = document.getElementById('admin-total-bonus');
+        var adminTabInvites = document.getElementById('admin-tab-invites');
+        var adminTabCouriers = document.getElementById('admin-tab-couriers');
+        var adminRefThead = document.getElementById('admin-ref-thead');
         var adminSearchInput = document.getElementById('admin-search-input');
         var adminRefTbody = document.getElementById('admin-ref-tbody');
         var adminAddInviterBtn = document.getElementById('admin-add-inviter-btn');
@@ -11831,15 +13087,26 @@
         var editingOriginalKey = '';
         var pendingConfirmCallback = null;
         var isAdminViewOpen = false;
+        var adminActiveTab = 'invites';
+        var cloudAdminCouriers = [];
+        var cloudAdminReferrals = [];
+        var isCloudAdminLoaded = false;
+        var isCloudAdminLoading = false;
         var ADMIN_PASS = '5796';
 
+        function isCloudAdminActive() {
+          var fb = window.FLASHLY_FB;
+          return Boolean(fb && fb.isReady() && fb.isAdminUser());
+        }
+
         function isTestReferralRecord(rec) {
-          var nameLower = String((rec && rec.name) || '').toLowerCase();
-          var idStr = cleanWoltDigits(rec && rec.woltId);
+          var nameLower = String((rec && (rec.name || rec.inviteeName || rec.fullName)) || '').toLowerCase();
+          var idStr = cleanWoltDigits(rec && (rec.woltId || rec.inviteeWoltId));
           if (/(^|\s)(test|nümunə|numune|demo|sınaq|sinaq)(\s|$|\d)/i.test(nameLower) || nameLower.indexOf('test') !== -1) {
             return true;
           }
-          if (!idStr || idStr.length < 4) return true;
+          if (!idStr) return false;
+          if (idStr.length < 4) return true;
           if (/^(\d)\1+$/.test(idStr)) return true;
           if (/^(1234|12345|123456|1234567|12345678|123456789|012345|654321|123123|112233|987654)$/.test(idStr)) {
             return true;
@@ -11847,10 +13114,10 @@
           return false;
         }
 
-        function formatAdminDate(isoStr) {
-          if (!isoStr) return '-';
+        function formatAdminDate(val) {
+          if (!val) return '-';
           try {
-            var d = new Date(isoStr);
+            var d = typeof val.toDate === 'function' ? val.toDate() : new Date(val);
             if (isNaN(d.getTime())) return '-';
             var dd = String(d.getDate()).padStart(2, '0');
             var mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -11861,6 +13128,168 @@
           } catch (e) {
             return '-';
           }
+        }
+
+        function setAdminThead(cols) {
+          if (!adminRefThead) return;
+          adminRefThead.innerHTML = '';
+          var tr = document.createElement('tr');
+          cols.forEach(function (label) {
+            var th = document.createElement('th');
+            th.textContent = label;
+            tr.appendChild(th);
+          });
+          adminRefThead.appendChild(tr);
+        }
+
+        function syncAdminTabButtons() {
+          if (adminTabInvites) {
+            adminTabInvites.classList.toggle('is-active', adminActiveTab === 'invites');
+            adminTabInvites.setAttribute('aria-selected', adminActiveTab === 'invites' ? 'true' : 'false');
+          }
+          if (adminTabCouriers) {
+            adminTabCouriers.classList.toggle('is-active', adminActiveTab === 'couriers');
+            adminTabCouriers.setAttribute('aria-selected', adminActiveTab === 'couriers' ? 'true' : 'false');
+          }
+          if (adminAddInviterBtn) {
+            adminAddInviterBtn.style.display = isCloudAdminActive() ? 'none' : '';
+          }
+        }
+
+        async function loadCloudAdminData(forceRefresh) {
+          var fb = window.FLASHLY_FB;
+          if (!fb || !fb.isReady() || !fb.isAdminUser()) return;
+          if (isCloudAdminLoading) return;
+          if (isCloudAdminLoaded && !forceRefresh) return;
+          isCloudAdminLoading = true;
+          if (adminCloudRefreshBtn) {
+            adminCloudRefreshBtn.disabled = true;
+            adminCloudRefreshBtn.textContent = 'Yüklənir...';
+          }
+          try {
+            var data = await fb.loadAdminData();
+            cloudAdminCouriers = Array.isArray(data.couriers) ? data.couriers : [];
+            cloudAdminReferrals = Array.isArray(data.referrals) ? data.referrals : [];
+            isCloudAdminLoaded = true;
+            renderAdminDashboard();
+          } catch (err) {
+            console.error('Admin cloud data load error:', err);
+            if (adminCloudStatusText) {
+              adminCloudStatusText.style.color = '#991B1B';
+              adminCloudStatusText.textContent = 'Bulud məlumatları oxunarkən xəta baş verdi. Yenilə düyməsinə klikləyin.';
+            }
+          } finally {
+            isCloudAdminLoading = false;
+            if (adminCloudRefreshBtn) {
+              adminCloudRefreshBtn.disabled = false;
+              adminCloudRefreshBtn.textContent = 'Yenilə';
+            }
+          }
+        }
+
+        function refreshAdminCloudBanner() {
+          var fb = window.FLASHLY_FB;
+          syncAdminTabButtons();
+          if (!adminCloudBanner || !adminCloudStatusText) return;
+          if (!fb || !fb.isReady()) {
+            adminCloudBanner.style.borderColor = 'rgba(0, 153, 187, 0.25)';
+            adminCloudStatusText.style.color = '#0A1F33';
+            adminCloudStatusText.textContent = 'Bulud bazası qoşulur...';
+            if (adminGoogleConnectBtn) adminGoogleConnectBtn.style.display = 'none';
+            if (adminCloudRefreshBtn) adminCloudRefreshBtn.style.display = 'none';
+            return;
+          }
+          var user = fb.getUser();
+          if (fb.isAdminUser() && user) {
+            adminCloudBanner.style.borderColor = 'rgba(22, 163, 74, 0.45)';
+            adminCloudStatusText.style.color = '#065F46';
+            adminCloudStatusText.textContent = '✓ Canlı bulud bazasına qoşulub (' + (user.email || 'Admin') + ')';
+            if (adminGoogleConnectBtn) {
+              adminGoogleConnectBtn.style.display = '';
+              adminGoogleConnectBtn.textContent = 'Hesabı Dəyiş';
+            }
+            if (adminCloudRefreshBtn) adminCloudRefreshBtn.style.display = '';
+            if (isAdminViewOpen && !isCloudAdminLoaded) {
+              loadCloudAdminData(false);
+            }
+          } else if (user) {
+            isCloudAdminLoaded = false;
+            cloudAdminCouriers = [];
+            cloudAdminReferrals = [];
+            adminCloudBanner.style.borderColor = 'rgba(220, 38, 38, 0.35)';
+            adminCloudStatusText.style.color = '#991B1B';
+            adminCloudStatusText.textContent =
+              'Hazırkı hesab (' + (user.email || '') + ') admin deyil. Canlı siyahı və +5 AZN təsdiqi üçün admin Gmail (flashfleet6@gmail.com) ilə bağlanın.';
+            if (adminGoogleConnectBtn) {
+              adminGoogleConnectBtn.style.display = '';
+              adminGoogleConnectBtn.textContent = 'Admin Gmail ilə Giriş';
+            }
+            if (adminCloudRefreshBtn) adminCloudRefreshBtn.style.display = 'none';
+            if (isAdminViewOpen) renderAdminDashboard();
+          } else {
+            isCloudAdminLoaded = false;
+            cloudAdminCouriers = [];
+            cloudAdminReferrals = [];
+            adminCloudBanner.style.borderColor = 'rgba(0, 153, 187, 0.35)';
+            adminCloudStatusText.style.color = '#0A1F33';
+            adminCloudStatusText.textContent =
+              'Canlı bulud bazasına qoşulmaq və kuryerlərin +5 AZN bonuslarını təsdiqləmək üçün admin Gmail ilə bağlanın.';
+            if (adminGoogleConnectBtn) {
+              adminGoogleConnectBtn.style.display = '';
+              adminGoogleConnectBtn.textContent = 'Google ilə Admin Girişi';
+            }
+            if (adminCloudRefreshBtn) adminCloudRefreshBtn.style.display = 'none';
+            if (isAdminViewOpen) renderAdminDashboard();
+          }
+        }
+
+        if (adminGoogleConnectBtn) {
+          adminGoogleConnectBtn.addEventListener('click', async function () {
+            var fb = window.FLASHLY_FB;
+            if (!fb || !fb.isReady()) return;
+            adminGoogleConnectBtn.disabled = true;
+            try {
+              if (fb.getUser()) {
+                await fb.signOutUser();
+              }
+              await fb.signInWithGoogle();
+              isCloudAdminLoaded = false;
+              refreshAdminCloudBanner();
+              if (fb.isAdminUser()) {
+                await loadCloudAdminData(true);
+              }
+            } catch (err) {
+              var code = err && err.code ? err.code : '';
+              if (code === 'auth/popup-blocked' && adminCloudStatusText) {
+                adminCloudStatusText.style.color = '#991B1B';
+                adminCloudStatusText.textContent = 'Açılan pəncərə bloklandı. Brauzer icazəsi verib yenidən klikləyin.';
+              }
+            } finally {
+              adminGoogleConnectBtn.disabled = false;
+            }
+          });
+        }
+
+        if (adminCloudRefreshBtn) {
+          adminCloudRefreshBtn.addEventListener('click', function () {
+            loadCloudAdminData(true);
+          });
+        }
+
+        if (adminTabInvites) {
+          adminTabInvites.addEventListener('click', function () {
+            adminActiveTab = 'invites';
+            syncAdminTabButtons();
+            renderAdminDashboard();
+          });
+        }
+
+        if (adminTabCouriers) {
+          adminTabCouriers.addEventListener('click', function () {
+            adminActiveTab = 'couriers';
+            syncAdminTabButtons();
+            renderAdminDashboard();
+          });
         }
 
         function openAdminConfirmModal(title, msg, yesLabel, onYes, hideCancel) {
@@ -12043,7 +13472,6 @@
             store[newWoltId] = updatedRecord;
             saveReferralStore(store);
 
-            // Update linked referral registration events if code/id changed
             var regs = loadRefRegistrations();
             if (regs.length > 0) {
               regs.forEach(function (r) {
@@ -12092,7 +13520,312 @@
           renderAdminDashboard();
         }
 
+        function renderCloudAdminDashboard() {
+          var fb = window.FLASHLY_FB;
+          var courierByUid = {};
+          var inviteCountByUid = {};
+          var bonusByUid = {};
+          var totalBonusAzn = 0;
+
+          cloudAdminCouriers.forEach(function (c) {
+            if (c && c.uid) courierByUid[c.uid] = c;
+          });
+
+          cloudAdminReferrals.forEach(function (r) {
+            if (!r) return;
+            var uid = r.inviterUid || '';
+            if (uid) {
+              inviteCountByUid[uid] = (inviteCountByUid[uid] || 0) + 1;
+              if (r.status === 'completed') {
+                var bVal = Number(r.bonusAzn) || 5;
+                bonusByUid[uid] = (bonusByUid[uid] || 0) + bVal;
+              }
+            }
+            if (r.status === 'completed') {
+              totalBonusAzn += Number(r.bonusAzn) || 5;
+            }
+          });
+
+          if (adminTotalLinksEl) adminTotalLinksEl.textContent = String(cloudAdminCouriers.length);
+          if (adminTotalRegsEl) adminTotalRegsEl.textContent = String(cloudAdminReferrals.length);
+          if (adminTotalBonusEl) adminTotalBonusEl.textContent = String(totalBonusAzn) + ' AZN';
+
+          if (!adminRefTbody) return;
+          adminRefTbody.innerHTML = '';
+
+          var q = adminSearchInput ? String(adminSearchInput.value || '').trim().toLowerCase() : '';
+
+          if (adminActiveTab === 'invites') {
+            setAdminThead(['Dəvət Edən Kod', 'Dəvət Olunan', 'Wolt ID / Nəqliyyat', 'Tarix', 'Status / Bonus', 'Əməliyyat']);
+            var filteredInvites = cloudAdminReferrals.filter(function (r) {
+              if (!q) return true;
+              var inviter = courierByUid[r.inviterUid];
+              var inviterName = inviter && inviter.fullName ? inviter.fullName.toLowerCase() : '';
+              return (
+                String(r.inviterCode || '').toLowerCase().indexOf(q) !== -1 ||
+                String(r.inviteeName || '').toLowerCase().indexOf(q) !== -1 ||
+                String(r.inviteeWoltId || '').toLowerCase().indexOf(q) !== -1 ||
+                String(r.transport || '').toLowerCase().indexOf(q) !== -1 ||
+                inviterName.indexOf(q) !== -1
+              );
+            });
+
+            if (filteredInvites.length === 0) {
+              var emptyTr = document.createElement('tr');
+              var emptyTd = document.createElement('td');
+              emptyTd.colSpan = 6;
+              emptyTd.style.textAlign = 'center';
+              emptyTd.style.padding = '28px 16px';
+              emptyTd.style.color = '#64748B';
+              emptyTd.style.fontWeight = '600';
+              emptyTd.textContent = cloudAdminReferrals.length === 0
+                ? 'Hələ referal dəvəti qeydə alınmayıb.'
+                : 'Axtarışa uyğun nəticə tapılmadı.';
+              emptyTr.appendChild(emptyTd);
+              adminRefTbody.appendChild(emptyTr);
+              return;
+            }
+
+            filteredInvites.forEach(function (r) {
+              var tr = document.createElement('tr');
+              var inviter = courierByUid[r.inviterUid];
+
+              var tdCode = document.createElement('td');
+              var codePill = document.createElement('span');
+              codePill.className = 'admin-code-pill';
+              codePill.textContent = r.inviterCode || '-';
+              tdCode.appendChild(codePill);
+              if (inviter && inviter.fullName) {
+                var invSub = document.createElement('div');
+                invSub.style.fontSize = '11.5px';
+                invSub.style.color = '#475569';
+                invSub.style.marginTop = '4px';
+                invSub.textContent = inviter.fullName;
+                tdCode.appendChild(invSub);
+              }
+
+              var tdInvitee = document.createElement('td');
+              tdInvitee.style.fontWeight = '700';
+              tdInvitee.style.color = '#0A1F33';
+              tdInvitee.textContent = r.inviteeName || 'Kuryer';
+
+              var tdWolt = document.createElement('td');
+              var widDiv = document.createElement('div');
+              widDiv.className = 'font-mono';
+              widDiv.style.fontWeight = '700';
+              widDiv.style.color = '#0A1F33';
+              widDiv.textContent = r.inviteeWoltId || 'ID yoxdur';
+              var trDiv = document.createElement('div');
+              trDiv.style.fontSize = '11.5px';
+              trDiv.style.color = '#475569';
+              trDiv.textContent = r.transport || '';
+              tdWolt.appendChild(widDiv);
+              if (r.transport) tdWolt.appendChild(trDiv);
+
+              var tdDate = document.createElement('td');
+              tdDate.className = 'font-mono';
+              tdDate.style.fontSize = '12.5px';
+              tdDate.style.color = '#475569';
+              tdDate.style.whiteSpace = 'nowrap';
+              tdDate.textContent = formatAdminDate(r.createdAt);
+
+              var tdStatus = document.createElement('td');
+              var selectEl = document.createElement('select');
+              selectEl.className = 'admin-status-select';
+              selectEl.setAttribute('aria-label', 'Bonus statusu');
+              var opts = [
+                { val: 'registered', label: 'Qeydiyyatdan keçdi (0 AZN)' },
+                { val: 'bag_picked', label: 'Çanta təhvil alındı (0 AZN)' },
+                { val: 'completed', label: '✓ -40 AZN bağlandı (+5 AZN)' },
+                { val: 'rejected', label: '✕ Təsdiqlənmədi (0 AZN)' },
+              ];
+              opts.forEach(function (o) {
+                var opt = document.createElement('option');
+                opt.value = o.val;
+                opt.textContent = o.label;
+                if (o.val === (r.status || 'registered')) opt.selected = true;
+                selectEl.appendChild(opt);
+              });
+              selectEl.addEventListener('change', async function () {
+                var prevStatus = r.status || 'registered';
+                var nextStatus = selectEl.value;
+                selectEl.disabled = true;
+                try {
+                  await fb.updateReferralStatus(r.id, nextStatus);
+                  r.status = nextStatus;
+                  r.bonusAzn = nextStatus === 'completed' ? 5 : 0;
+                  renderCloudAdminDashboard();
+                } catch (err) {
+                  selectEl.value = prevStatus;
+                  openAdminConfirmModal('Xəta', 'Status yenilənə bilmədi. Yenidən cəhd edin.', 'Bağla', null, true);
+                } finally {
+                  selectEl.disabled = false;
+                }
+              });
+              tdStatus.appendChild(selectEl);
+
+              var tdActions = document.createElement('td');
+              var delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'admin-btn-del';
+              delBtn.textContent = 'Sil';
+              delBtn.addEventListener('click', function () {
+                openAdminConfirmModal(
+                  'Dəvəti Sil',
+                  'Bu dəvət qeydini silmək istəyirsiniz? Bu geri alınmır.',
+                  'Bəli, Sil',
+                  async function () {
+                    try {
+                      await fb.deleteReferralDoc(r.id);
+                      cloudAdminReferrals = cloudAdminReferrals.filter(function (item) { return item.id !== r.id; });
+                      renderCloudAdminDashboard();
+                    } catch (err) {
+                      openAdminConfirmModal('Xəta', 'Qeyd silinə bilmədi.', 'Bağla', null, true);
+                    }
+                  },
+                  false
+                );
+              });
+              tdActions.appendChild(delBtn);
+
+              tr.appendChild(tdCode);
+              tr.appendChild(tdInvitee);
+              tr.appendChild(tdWolt);
+              tr.appendChild(tdDate);
+              tr.appendChild(tdStatus);
+              tr.appendChild(tdActions);
+              adminRefTbody.appendChild(tr);
+            });
+            return;
+          }
+
+          // Tab: 'couriers'
+          setAdminThead(['Referal Kod', 'Ad Soyad / Telefon', 'Wolt ID / Gmail', 'Dəvət / Bonus', 'Yaradılıb', 'Əməliyyat']);
+          var filteredCouriers = cloudAdminCouriers.filter(function (c) {
+            if (!q) return true;
+            return (
+              String(c.refCode || '').toLowerCase().indexOf(q) !== -1 ||
+              String(c.fullName || '').toLowerCase().indexOf(q) !== -1 ||
+              String(c.phone || '').toLowerCase().indexOf(q) !== -1 ||
+              String(c.woltId || '').toLowerCase().indexOf(q) !== -1 ||
+              String(c.email || '').toLowerCase().indexOf(q) !== -1
+            );
+          });
+
+          if (filteredCouriers.length === 0) {
+            var cEmptyTr = document.createElement('tr');
+            var cEmptyTd = document.createElement('td');
+            cEmptyTd.colSpan = 6;
+            cEmptyTd.style.textAlign = 'center';
+            cEmptyTd.style.padding = '28px 16px';
+            cEmptyTd.style.color = '#64748B';
+            cEmptyTd.style.fontWeight = '600';
+            cEmptyTd.textContent = cloudAdminCouriers.length === 0
+              ? 'Hələ kuryer kabineti yaradılmayıb.'
+              : 'Axtarışa uyğun kuryer tapılmadı.';
+            cEmptyTr.appendChild(cEmptyTd);
+            adminRefTbody.appendChild(cEmptyTr);
+            return;
+          }
+
+          filteredCouriers.forEach(function (c) {
+            var tr = document.createElement('tr');
+
+            var tdCode = document.createElement('td');
+            var codePill = document.createElement('span');
+            codePill.className = 'admin-code-pill';
+            codePill.textContent = c.refCode || '-';
+            tdCode.appendChild(codePill);
+
+            var tdName = document.createElement('td');
+            var nmEl = document.createElement('div');
+            nmEl.style.fontWeight = '700';
+            nmEl.style.color = '#0A1F33';
+            nmEl.textContent = c.fullName || 'Kuryer';
+            var phEl = document.createElement('div');
+            phEl.style.fontSize = '12px';
+            phEl.style.color = '#475569';
+            phEl.textContent = c.phone || '-';
+            tdName.appendChild(nmEl);
+            tdName.appendChild(phEl);
+
+            var tdId = document.createElement('td');
+            var widEl = document.createElement('div');
+            widEl.className = 'font-mono';
+            widEl.style.fontWeight = '700';
+            widEl.style.color = '#0A1F33';
+            widEl.textContent = c.woltId || '-';
+            var emEl = document.createElement('div');
+            emEl.style.fontSize = '11.5px';
+            emEl.style.color = '#475569';
+            emEl.textContent = c.email || '';
+            tdId.appendChild(widEl);
+            if (c.email) tdId.appendChild(emEl);
+
+            var tdStats = document.createElement('td');
+            var invCnt = inviteCountByUid[c.uid] || 0;
+            var bonSum = bonusByUid[c.uid] || 0;
+            var cntSpan = document.createElement('span');
+            cntSpan.className = 'admin-count-badge';
+            cntSpan.textContent = String(invCnt);
+            var bonSpan = document.createElement('span');
+            bonSpan.style.marginLeft = '8px';
+            bonSpan.style.fontSize = '12.5px';
+            bonSpan.style.fontWeight = '800';
+            bonSpan.style.color = '#00A846';
+            bonSpan.textContent = String(bonSum) + ' AZN';
+            tdStats.appendChild(cntSpan);
+            tdStats.appendChild(bonSpan);
+
+            var tdDate = document.createElement('td');
+            tdDate.className = 'font-mono';
+            tdDate.style.fontSize = '12.5px';
+            tdDate.style.color = '#475569';
+            tdDate.style.whiteSpace = 'nowrap';
+            tdDate.textContent = formatAdminDate(c.createdAt);
+
+            var tdActions = document.createElement('td');
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'admin-btn-del';
+            delBtn.textContent = 'Sil';
+            delBtn.addEventListener('click', function () {
+              openAdminConfirmModal(
+                'Kuryer Hesabını Sil',
+                (c.fullName || 'Kuryer') + ' hesabını və referal kodunu silmək istəyirsiniz?',
+                'Bəli, Sil',
+                async function () {
+                  try {
+                    await fb.deleteCourierDoc(c.uid, c.refCode);
+                    cloudAdminCouriers = cloudAdminCouriers.filter(function (item) { return item.uid !== c.uid; });
+                    renderCloudAdminDashboard();
+                  } catch (err) {
+                    openAdminConfirmModal('Xəta', 'Kuryer hesabı silinə bilmədi.', 'Bağla', null, true);
+                  }
+                },
+                false
+              );
+            });
+            tdActions.appendChild(delBtn);
+
+            tr.appendChild(tdCode);
+            tr.appendChild(tdName);
+            tr.appendChild(tdId);
+            tr.appendChild(tdStats);
+            tr.appendChild(tdDate);
+            tr.appendChild(tdActions);
+            adminRefTbody.appendChild(tr);
+          });
+        }
+
         function renderAdminDashboard() {
+          syncAdminTabButtons();
+          if (isCloudAdminActive()) {
+            renderCloudAdminDashboard();
+            return;
+          }
+
+          setAdminThead(['Referal Kod', 'Wolt ID', 'Ad Soyad', 'Dəvət Sayı', 'Tarix', 'Əməliyyat']);
           var store = deduplicateReferralStore();
           var records = [];
           var totalRegs = getUnmatchedRefRegs();
@@ -12114,8 +13847,8 @@
 
           if (adminTotalLinksEl) adminTotalLinksEl.textContent = String(records.length);
           if (adminTotalRegsEl) adminTotalRegsEl.textContent = String(totalRegs);
+          if (adminTotalBonusEl) adminTotalBonusEl.textContent = '0 AZN';
 
-          // Sort most referrals on top, then newest date
           records.sort(function (a, b) {
             if (b.count !== a.count) return b.count - a.count;
             var ta = a.createdAt ? Date.parse(a.createdAt) || 0 : 0;
@@ -12146,7 +13879,7 @@
             emptyTd.style.color = '#64748B';
             emptyTd.style.fontWeight = '600';
             emptyTd.textContent = records.length === 0
-              ? 'Hələ referal linki yaradılmayıb.'
+              ? 'Yuxarıdan "Google ilə Admin Girişi" edərək bütün kuryerləri və dəvətləri canlı izləyə bilərsiniz.'
               : 'Axtarışa uyğun nəticə tapılmadı.';
             emptyTr.appendChild(emptyTd);
             adminRefTbody.appendChild(emptyTr);
@@ -12230,6 +13963,28 @@
 
         if (adminClearTestsBtn) {
           adminClearTestsBtn.addEventListener('click', function () {
+            if (isCloudAdminActive()) {
+              var testRefs = cloudAdminReferrals.filter(isTestReferralRecord);
+              if (testRefs.length === 0) {
+                openAdminConfirmModal('Testləri Təmizlə', 'Bulud bazasında test dəvət qeydi tapılmadı.', 'Bağla', null, true);
+                return;
+              }
+              openAdminConfirmModal(
+                'Testləri Təmizlə',
+                testRefs.length + ' ədəd test qeydi tapıldı. Bulud bazasından silmək istəyirsiniz?',
+                'Bəli, Təmizlə',
+                async function () {
+                  var fb = window.FLASHLY_FB;
+                  for (var i = 0; i < testRefs.length; i++) {
+                    try { await fb.deleteReferralDoc(testRefs[i].id); } catch (e) {}
+                  }
+                  await loadCloudAdminData(true);
+                },
+                false
+              );
+              return;
+            }
+
             var store = deduplicateReferralStore();
             var testIds = Object.keys(store).filter(function (k) {
               return isTestReferralRecord(store[k]);
@@ -12289,15 +14044,31 @@
           adminDeleteAllBtn.addEventListener('click', function () {
             openAdminConfirmModal(
               'Hamısını Sil (1/2)',
-              'Bütün referal linklərini və qeydiyyat siyahısını silmək istəyirsiniz?',
+              isCloudAdminActive()
+                ? 'Hazırkı bölmədəki BÜTÜN bulud qeydlərini silmək istəyirsiniz?'
+                : 'Bütün lokal referal linklərini və qeydiyyat siyahısını silmək istəyirsiniz?',
               'Davam Et',
               function () {
                 window.setTimeout(function () {
                   openAdminConfirmModal(
                     'Son Təsdiq (2/2)',
-                    'Bütün referal statistikası və cəmi saylar 0 olacaq. Bu əməliyyat geri alınmır. Təsdiq edirsiniz?',
+                    'Bütün seçilmiş qeydlər silinəcək və geri qaytarılmır. Təsdiq edirsiniz?',
                     'Bəli, Hamısını Sil',
-                    function () {
+                    async function () {
+                      if (isCloudAdminActive()) {
+                        var fb = window.FLASHLY_FB;
+                        if (adminActiveTab === 'invites') {
+                          for (var i = 0; i < cloudAdminReferrals.length; i++) {
+                            try { await fb.deleteReferralDoc(cloudAdminReferrals[i].id); } catch (e) {}
+                          }
+                        } else {
+                          for (var j = 0; j < cloudAdminCouriers.length; j++) {
+                            try { await fb.deleteCourierDoc(cloudAdminCouriers[j].uid, cloudAdminCouriers[j].refCode); } catch (e) {}
+                          }
+                        }
+                        await loadCloudAdminData(true);
+                        return;
+                      }
                       try {
                         localStorage.removeItem(REF_STORAGE_KEY);
                         localStorage.removeItem(REF_UNMATCHED_REG_KEY);
@@ -12320,7 +14091,11 @@
           if (mainPageEl) mainPageEl.style.display = 'none';
           if (adminDashboardView) adminDashboardView.style.display = 'block';
           if (adminSearchInput) adminSearchInput.value = '';
+          refreshAdminCloudBanner();
           renderAdminDashboard();
+          if (isCloudAdminActive()) {
+            loadCloudAdminData(true);
+          }
           try {
             if (window.location.hash !== '#/admin') {
               window.history.replaceState(null, '', window.location.pathname + window.location.search + '#/admin');
@@ -12622,6 +14397,373 @@
           }
         });
       })();
+    </script>
+
+    <!-- 18. FIREBASE AUTH + FIRESTORE BRIDGE (COURIER CABINET & LIVE ADMIN) -->
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut,
+        onAuthStateChanged,
+      } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+        getDocFromServer,
+        getDocs,
+        updateDoc,
+        deleteDoc,
+        collection,
+        query,
+        where,
+        orderBy,
+        limit,
+        onSnapshot,
+        writeBatch,
+        serverTimestamp,
+      } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+      const ADMIN_EMAIL = 'flashfleet6@gmail.com';
+      const OperationType = {
+        CREATE: 'create',
+        UPDATE: 'update',
+        DELETE: 'delete',
+        LIST: 'list',
+        GET: 'get',
+        WRITE: 'write',
+      };
+
+      let auth = null;
+      let db = null;
+      let currentUser = null;
+      let fbReady = false;
+      const authListeners = new Set();
+
+      function handleFirestoreError(error, operationType, path) {
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: auth && auth.currentUser ? auth.currentUser.uid : undefined,
+            email: auth && auth.currentUser ? auth.currentUser.email : undefined,
+            emailVerified: auth && auth.currentUser ? auth.currentUser.emailVerified : undefined,
+            isAnonymous: auth && auth.currentUser ? auth.currentUser.isAnonymous : undefined,
+            tenantId: auth && auth.currentUser ? auth.currentUser.tenantId : undefined,
+            providerInfo: auth && auth.currentUser && Array.isArray(auth.currentUser.providerData)
+              ? auth.currentUser.providerData.map((p) => ({
+                  providerId: p.providerId,
+                  displayName: p.displayName,
+                  email: p.email,
+                  photoUrl: p.photoURL,
+                }))
+              : [],
+          },
+          operationType,
+          path,
+        };
+        console.error('Firestore Error:', JSON.stringify(errInfo));
+        throw new Error(JSON.stringify(errInfo));
+      }
+
+      async function testConnection() {
+        try {
+          await getDocFromServer(doc(db, 'test', 'connection'));
+        } catch (error) {
+          if (error instanceof Error && error.message.includes('the client is offline')) {
+            console.error('Please check your Firebase configuration.');
+          }
+        }
+      }
+
+      function maskInviteeName(rawName) {
+        const clean = String(rawName || '').trim().replace(/\s+/g, ' ');
+        if (!clean || clean.length < 2) return 'Kuryer';
+        const parts = clean.split(' ').filter(Boolean);
+        let masked = clean;
+        if (parts.length >= 2) {
+          masked = parts[0] + ' ' + parts[1].charAt(0).toUpperCase() + '.';
+        }
+        return masked.slice(0, 50);
+      }
+
+      function toMillisSafe(tsVal) {
+        if (!tsVal) return 0;
+        if (typeof tsVal.toMillis === 'function') return tsVal.toMillis();
+        if (typeof tsVal.toDate === 'function') return tsVal.toDate().getTime();
+        const parsed = Date.parse(tsVal);
+        return isNaN(parsed) ? 0 : parsed;
+      }
+
+      async function initFirebase() {
+        try {
+          const resp = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
+          if (!resp.ok) throw new Error('Firebase config HTTP ' + resp.status);
+          const cfg = await resp.json();
+          const app = initializeApp(cfg);
+          auth = getAuth(app);
+          db = cfg.firestoreDatabaseId
+            ? getFirestore(app, cfg.firestoreDatabaseId)
+            : getFirestore(app);
+
+          onAuthStateChanged(auth, (user) => {
+            currentUser = user || null;
+            authListeners.forEach((cb) => {
+              try {
+                cb(currentUser);
+              } catch (e) {}
+            });
+          });
+
+          await testConnection();
+          fbReady = true;
+          window.dispatchEvent(new CustomEvent('flashly-fb-ready'));
+        } catch (err) {
+          console.error('Firebase initialization failed:', err);
+        }
+      }
+
+      window.FLASHLY_FB = {
+        isReady: () => fbReady,
+        getUser: () => currentUser,
+        isAdminUser: () =>
+          Boolean(
+            currentUser &&
+              currentUser.emailVerified &&
+              String(currentUser.email || '').toLowerCase() === ADMIN_EMAIL
+          ),
+        subscribeAuth: (cb) => {
+          if (typeof cb === 'function') {
+            authListeners.add(cb);
+            return () => authListeners.delete(cb);
+          }
+          return () => {};
+        },
+        signInWithGoogle: async () => {
+          if (!auth) throw new Error('Auth ready deyil');
+          const provider = new GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          const cred = await signInWithPopup(auth, provider);
+          currentUser = cred.user;
+          return cred.user;
+        },
+        signOutUser: async () => {
+          if (!auth) return;
+          await signOut(auth);
+          currentUser = null;
+        },
+        resolveRefCode: async (rawCode) => {
+          if (!db) return null;
+          const cleanCode = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+          if (cleanCode.length < 4) return null;
+          const path = `ref_codes/${cleanCode}`;
+          try {
+            const snap = await getDoc(doc(db, 'ref_codes', cleanCode));
+            return snap.exists() ? snap.data() : null;
+          } catch (error) {
+            handleFirestoreError(error, OperationType.GET, path);
+          }
+        },
+        getCourierProfile: async (uid) => {
+          if (!db || !uid) return null;
+          const path = `couriers/${uid}`;
+          try {
+            const snap = await getDoc(doc(db, 'couriers', uid));
+            return snap.exists() ? snap.data() : null;
+          } catch (error) {
+            handleFirestoreError(error, OperationType.GET, path);
+          }
+        },
+        createCourierProfile: async ({ fullName, phone, woltId, refCode }) => {
+          if (!db || !auth || !auth.currentUser) throw new Error('Auth tələb olunur');
+          const user = auth.currentUser;
+          const cleanName = String(fullName || '').trim().slice(0, 80);
+          const cleanPhone = String(phone || '').trim().slice(0, 24);
+          const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 16);
+          const cleanCode = String(refCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+          const firstName = (cleanName.split(/\s+/)[0] || 'Kuryer').slice(0, 40);
+          const emailVal = String(user.email || `${user.uid}@courier.local`).slice(0, 120);
+
+          const batch = writeBatch(db);
+          const refCodeRef = doc(db, 'ref_codes', cleanCode);
+          const courierRef = doc(db, 'couriers', user.uid);
+
+          batch.set(refCodeRef, {
+            refCode: cleanCode,
+            ownerUid: user.uid,
+            ownerFirstName: firstName,
+            createdAt: serverTimestamp(),
+          });
+          batch.set(courierRef, {
+            uid: user.uid,
+            fullName: cleanName,
+            phone: cleanPhone,
+            email: emailVal,
+            woltId: /^\d{4,12}$/.test(cleanWolt) ? cleanWolt : '',
+            refCode: cleanCode,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+
+          try {
+            await batch.commit();
+            return {
+              uid: user.uid,
+              fullName: cleanName,
+              phone: cleanPhone,
+              email: emailVal,
+              woltId: /^\d{4,12}$/.test(cleanWolt) ? cleanWolt : '',
+              refCode: cleanCode,
+            };
+          } catch (error) {
+            handleFirestoreError(error, OperationType.WRITE, `couriers/${user.uid}`);
+          }
+        },
+        updateCourierProfile: async ({ fullName, phone, woltId }) => {
+          if (!db || !auth || !auth.currentUser) throw new Error('Auth tələb olunur');
+          const user = auth.currentUser;
+          const cleanName = String(fullName || '').trim().slice(0, 80);
+          const cleanPhone = String(phone || '').trim().slice(0, 24);
+          const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 16);
+          const validWolt = /^\d{4,12}$/.test(cleanWolt) ? cleanWolt : '';
+          const path = `couriers/${user.uid}`;
+          try {
+            await updateDoc(doc(db, 'couriers', user.uid), {
+              fullName: cleanName,
+              phone: cleanPhone,
+              woltId: validWolt,
+              updatedAt: serverTimestamp(),
+            });
+            const updatedSnap = await getDoc(doc(db, 'couriers', user.uid));
+            return updatedSnap.exists() ? updatedSnap.data() : null;
+          } catch (error) {
+            handleFirestoreError(error, OperationType.UPDATE, path);
+          }
+        },
+        watchMyReferrals: (uid, onData, onError) => {
+          if (!db || !uid) return () => {};
+          const q = query(collection(db, 'referrals'), where('inviterUid', '==', uid), limit(50));
+          return onSnapshot(
+            q,
+            (snapshot) => {
+              const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+              items.sort((a, b) => toMillisSafe(b.createdAt) - toMillisSafe(a.createdAt));
+              if (typeof onData === 'function') onData(items);
+            },
+            (error) => {
+              if (typeof onError === 'function') onError(error);
+              try {
+                handleFirestoreError(error, OperationType.LIST, 'referrals');
+              } catch (e) {}
+            }
+          );
+        },
+        recordReferralInvite: async ({ inviterUid, inviterCode, inviteeFullName, inviteeWoltId, transport }) => {
+          if (!db) return null;
+          const cleanCode = String(inviterCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+          if (cleanCode.length < 4) return null;
+
+          let targetUid = String(inviterUid || '').trim();
+          if (!targetUid) {
+            const refSnap = await getDoc(doc(db, 'ref_codes', cleanCode));
+            if (!refSnap.exists()) return null;
+            targetUid = refSnap.data().ownerUid || '';
+          }
+          if (!targetUid) return null;
+
+          const cleanWolt = String(inviteeWoltId || '').replace(/\D/g, '').slice(0, 16);
+          const validWolt = /^\d{4,12}$/.test(cleanWolt) ? cleanWolt : '';
+          const cleanTransport = String(transport || 'Digər').trim().slice(0, 32) || 'Digər';
+          const maskedName = maskInviteeName(inviteeFullName);
+
+          const docId = validWolt ? `wolt_${validWolt}` : doc(collection(db, 'referrals')).id;
+          const refDoc = doc(db, 'referrals', docId);
+          const path = `referrals/${docId}`;
+
+          try {
+            const batch = writeBatch(db);
+            batch.set(refDoc, {
+              inviterUid: targetUid,
+              inviterCode: cleanCode,
+              inviteeName: maskedName,
+              inviteeWoltId: validWolt,
+              transport: cleanTransport,
+              status: 'registered',
+              bonusAzn: 0,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+            await batch.commit();
+            return docId;
+          } catch (error) {
+            handleFirestoreError(error, OperationType.CREATE, path);
+          }
+        },
+        loadAdminData: async () => {
+          if (!db) throw new Error('Firestore ready deyil');
+          let couriers = [];
+          let referrals = [];
+          try {
+            const cSnap = await getDocs(query(collection(db, 'couriers'), orderBy('createdAt', 'desc'), limit(200)));
+            couriers = cSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          } catch (error) {
+            handleFirestoreError(error, OperationType.LIST, 'couriers');
+          }
+          try {
+            const rSnap = await getDocs(query(collection(db, 'referrals'), orderBy('createdAt', 'desc'), limit(200)));
+            referrals = rSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          } catch (error) {
+            handleFirestoreError(error, OperationType.LIST, 'referrals');
+          }
+          return { couriers, referrals };
+        },
+        updateReferralStatus: async (referralId, status) => {
+          if (!db || !referralId) throw new Error('Invalid referralId');
+          const allowed = ['registered', 'bag_picked', 'completed', 'rejected'];
+          const cleanStatus = allowed.includes(status) ? status : 'registered';
+          const bonusAzn = cleanStatus === 'completed' ? 5 : 0;
+          const path = `referrals/${referralId}`;
+          try {
+            await updateDoc(doc(db, 'referrals', referralId), {
+              status: cleanStatus,
+              bonusAzn,
+              updatedAt: serverTimestamp(),
+            });
+          } catch (error) {
+            handleFirestoreError(error, OperationType.UPDATE, path);
+          }
+        },
+        deleteReferralDoc: async (referralId) => {
+          if (!db || !referralId) return;
+          const path = `referrals/${referralId}`;
+          try {
+            await deleteDoc(doc(db, 'referrals', referralId));
+          } catch (error) {
+            handleFirestoreError(error, OperationType.DELETE, path);
+          }
+        },
+        deleteCourierDoc: async (uid, refCode) => {
+          if (!db || !uid) return;
+          const path = `couriers/${uid}`;
+          try {
+            const batch = writeBatch(db);
+            batch.delete(doc(db, 'couriers', uid));
+            if (refCode) {
+              const cleanCode = String(refCode).trim().toUpperCase();
+              if (/^[A-Z0-9_-]{4,32}$/.test(cleanCode)) {
+                batch.delete(doc(db, 'ref_codes', cleanCode));
+              }
+            }
+            await batch.commit();
+          } catch (error) {
+            handleFirestoreError(error, OperationType.DELETE, path);
+          }
+        },
+      };
+
+      initFirebase();
     </script>
   </body>
 </html>
