@@ -2,6 +2,11 @@
   publish = "."
   command = ""
 
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--legacy-peer-deps"
+  SECRETS_SCAN_OMIT_PATHS = "firebase-applet-config.json,public/firebase-applet-config.json,.env.example"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
