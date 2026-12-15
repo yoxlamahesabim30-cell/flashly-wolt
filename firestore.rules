@@ -15,6 +15,10 @@ service cloud.firestore {
       return code is string && code.size() >= 4 && code.size() <= 32 && code.matches('^[A-Z0-9_\\-]+$');
     }
 
+    function isValidWoltId(woltId) {
+      return woltId is string && woltId.size() >= 4 && woltId.size() <= 12 && woltId.matches('^\\d{4,12}$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -39,7 +43,11 @@ service cloud.firestore {
     }
 
     function isOwner(uid) {
-      return isVerifiedUser() && request.auth.uid == uid;
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function courierWoltId(uid) {
+      return get(/databases/$(database)/documents/couriers/$(uid)).data.woltId;
     }
 
     // 3. Entity Validation Blueprints
@@ -54,6 +62,17 @@ service cloud.firestore {
         && data.ownerFirstName is string
         && data.ownerFirstName.size() >= 1
         && data.ownerFirstName.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWoltIdClaimDoc(data, woltIdPath) {
+      return data.keys().hasAll(['woltId', 'ownerUid', 'createdAt'])
+        && data.keys().hasOnly(['woltId', 'ownerUid', 'createdAt'])
+        && data.woltId is string
+        && data.woltId == woltIdPath
+        && isValidWoltId(data.woltId)
+        && data.ownerUid is string
+        && isValidId(data.ownerUid)
         && data.createdAt is timestamp;
     }
 
@@ -125,6 +144,53 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidEarningDoc(data) {
+      return data.keys().hasAll([
+          'woltId',
+          'courierName',
+          'workDate',
+          'ordersCount',
+          'grossAzn',
+          'netAzn',
+          'bonusAzn',
+          'note',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'woltId',
+          'courierName',
+          'workDate',
+          'ordersCount',
+          'grossAzn',
+          'netAzn',
+          'bonusAzn',
+          'note',
+          'updatedAt'
+        ])
+        && isValidWoltId(data.woltId)
+        && data.courierName is string
+        && data.courierName.size() >= 1
+        && data.courierName.size() <= 80
+        && data.workDate is string
+        && data.workDate.size() == 10
+        && data.workDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && (data.ordersCount is int || data.ordersCount is float)
+        && data.ordersCount >= 0
+        && data.ordersCount <= 2000
+        && (data.grossAzn is int || data.grossAzn is float)
+        && data.grossAzn >= 0
+        && data.grossAzn <= 20000
+        && (data.netAzn is int || data.netAzn is float)
+        && data.netAzn >= -500
+        && data.netAzn <= 20000
+        && (data.bonusAzn is int || data.bonusAzn is float)
+        && data.bonusAzn >= 0
+        && data.bonusAzn <= 5000
+        && data.note is string
+        && data.note.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
     // 4. Collection Rules
     match /admins/{uid} {
       allow get: if isValidId(uid) && isAdmin();
@@ -135,7 +201,7 @@ service cloud.firestore {
     match /ref_codes/{refCode} {
       allow get: if isValidRefCodeId(refCode);
       allow list: if isAdmin();
-      allow create: if isVerifiedUser()
+      allow create: if isSignedIn()
         && isValidRefCodeId(refCode)
         && isValidRefCodeDoc(incoming(), refCode)
         && incoming().ownerUid == request.auth.uid
@@ -148,6 +214,22 @@ service cloud.firestore {
       allow delete: if isValidRefCodeId(refCode) && isAdmin();
     }
 
+    match /wolt_id_registry/{woltId} {
+      allow get: if isValidWoltId(woltId);
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && isValidWoltId(woltId)
+        && isValidWoltIdClaimDoc(incoming(), woltId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/wolt_id_registry/$(woltId));
+      allow update: if isAdmin()
+        && isValidWoltId(woltId)
+        && isValidWoltIdClaimDoc(incoming(), woltId)
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidWoltId(woltId) && isAdmin();
+    }
+
     match /couriers/{uid} {
       allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
       allow list: if isAdmin();
@@ -158,7 +240,13 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && existsAfter(/databases/$(database)/documents/ref_codes/$(incoming().refCode))
-        && getAfter(/databases/$(database)/documents/ref_codes/$(incoming().refCode)).data.ownerUid == uid;
+        && getAfter(/databases/$(database)/documents/ref_codes/$(incoming().refCode)).data.ownerUid == uid
+        && (
+          incoming().woltId == '' || (
+            existsAfter(/databases/$(database)/documents/wolt_id_registry/$(incoming().woltId)) &&
+            getAfter(/databases/$(database)/documents/wolt_id_registry/$(incoming().woltId)).data.ownerUid == uid
+          )
+        );
       allow update: if isValidId(uid)
         && isValidCourierDoc(incoming(), uid)
         && incoming().uid == existing().uid
@@ -166,14 +254,25 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && (
           (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'refCode', 'updatedAt'])) ||
-          (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'updatedAt']))
+          (
+            isOwner(uid)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'updatedAt'])
+            && (
+              incoming().woltId == existing().woltId || (
+                existing().woltId == '' &&
+                incoming().woltId != '' &&
+                existsAfter(/databases/$(database)/documents/wolt_id_registry/$(incoming().woltId)) &&
+                getAfter(/databases/$(database)/documents/wolt_id_registry/$(incoming().woltId)).data.ownerUid == uid
+              )
+            )
+          )
         );
       allow delete: if isValidId(uid) && isAdmin();
     }
 
     match /referrals/{referralId} {
-      allow get: if isValidId(referralId) && isVerifiedUser() && (existing().inviterUid == request.auth.uid || isAdmin());
-      allow list: if isVerifiedUser() && (resource.data.inviterUid == request.auth.uid || isAdmin());
+      allow get: if isValidId(referralId) && isSignedIn() && (existing().inviterUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.inviterUid == request.auth.uid || isAdmin());
       allow create: if isValidId(referralId)
         && isValidReferralDoc(incoming())
         && incoming().status == 'registered'
@@ -185,13 +284,40 @@ service cloud.firestore {
       allow update: if isValidId(referralId)
         && isValidReferralDoc(incoming())
         && isAdmin()
-        && ((existing().status != 'completed' && existing().status != 'rejected') || isAdmin())
         && incoming().inviterUid == existing().inviterUid
         && incoming().inviterCode == existing().inviterCode
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'bonusAzn', 'updatedAt', 'inviteeName', 'inviteeWoltId']);
       allow delete: if isValidId(referralId) && isAdmin();
+    }
+
+    match /earnings/{entryId} {
+      allow get: if isValidId(entryId) && (
+        isAdmin() || (
+          isSignedIn()
+          && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
+          && courierWoltId(request.auth.uid) != ''
+          && existing().woltId == courierWoltId(request.auth.uid)
+        )
+      );
+      allow list: if isAdmin() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
+        && courierWoltId(request.auth.uid) != ''
+        && resource.data.woltId == courierWoltId(request.auth.uid)
+      );
+      allow create: if isValidId(entryId)
+        && isAdmin()
+        && isValidEarningDoc(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(entryId)
+        && isAdmin()
+        && isValidEarningDoc(incoming())
+        && incoming().woltId == existing().woltId
+        && incoming().workDate == existing().workDate
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(entryId) && isAdmin();
     }
   }
 }

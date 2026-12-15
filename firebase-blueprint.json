@@ -56,6 +56,30 @@
       },
       "required": ["refCode", "ownerUid", "ownerFirstName", "createdAt"]
     },
+    "WoltIdClaim": {
+      "title": "WoltIdClaim",
+      "description": "Uniqueness registry binding each Wolt Courier ID to a single owning Firebase UID.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["woltId", "ownerUid", "createdAt"]
+    },
     "CourierAccount": {
       "title": "CourierAccount",
       "description": "Private courier profile document holding personal contact info, Wolt ID, and personal referral code.",
@@ -166,6 +190,51 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "CourierEarning": {
+      "title": "CourierEarning",
+      "description": "Daily courier earnings entry imported by Fleet Admin from Wolt Excel reports and readable only by the matching Wolt ID courier.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "courierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "workDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "ordersCount": {
+          "type": "number"
+        },
+        "grossAzn": {
+          "type": "number"
+        },
+        "netAzn": {
+          "type": "number"
+        },
+        "bonusAzn": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["woltId", "courierName", "workDate", "ordersCount", "grossAzn", "netAzn", "bonusAzn", "note", "updatedAt"]
     }
   },
   "firestore": {
@@ -177,6 +246,10 @@
       "schema": { "$ref": "#/entities/ReferralCodeDirectory" },
       "description": "Public referral code lookup mapping to inviter UID and display first name without PII."
     },
+    "/wolt_id_registry/{woltId}": {
+      "schema": { "$ref": "#/entities/WoltIdClaim" },
+      "description": "Uniqueness registry preventing duplicate or spoofed Wolt ID claims."
+    },
     "/couriers/{uid}": {
       "schema": { "$ref": "#/entities/CourierAccount" },
       "description": "Courier cabinet accounts partitioned by Firebase Auth UID."
@@ -184,6 +257,10 @@
     "/referrals/{referralId}": {
       "schema": { "$ref": "#/entities/ReferralInvite" },
       "description": "Tracked referral invitations and admin-verified -40 AZN deposit bonus status."
+    },
+    "/earnings/{entryId}": {
+      "schema": { "$ref": "#/entities/CourierEarning" },
+      "description": "Daily courier earnings entries keyed by {woltId}_{workDate}."
     }
   }
 }
