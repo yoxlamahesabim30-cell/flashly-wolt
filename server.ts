@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,7 @@ Vəzifən kuryer olmaq istəyən namizədlərə və mövcud kuryerlərə işə b
 
 MÜTLƏQ QAYDALAR (ÖZÜNDƏN HEÇ NƏ UYDURMA):
 1. YALNIZ aşağıda verilən "TƏSDİQLƏNMİŞ MƏLUMATLAR" hissəsindəki faktlara istinad et. Orada olmayan heç bir qiymət, faiz, telefon nömrəsi, ünvan, sənəd, kampaniya, vaxt və ya qayda uydurma.
-2. Əgər istifadəçi səndəki faktlarda olmayan spesifik bir məlumat soruşarsa (məsələn: konkret kuryerin hesabının niyə bağlandığı, şəxsi balans/cərimə yoxlaması, siyahıda olmayan rayonda/şəhərdə iş, başqa şirkətlər, siyahıda olmayan nəqliyyat şərti və ya ümumi kənar mövzu), açıq şəkildə bildir ki, bu barədə dəqiq məlumat səndə yoxdur və rəsmi WhatsApp dəstəyinə yazmağı tövsiyə et; bu halda "needsSupport": true qaytar.
+2. Əgər istifadəçi səndəki faktlarda olmayan spesifik bir məlumat soruşarsa (məsələn: konkret kuryerin hesabının niyə bağlandığı, şəxsi balans/cərimə yoxlaması, siyahıda olmayan rayonda/şəhərdə iş, başqa şirkətlər, siyahıda olmayan nəqliyyat şərti və ya ümumi kənar mövzu), açıq şəkəldə bildir ki, bu barədə dəqiq məlumat səndə yoxdur və rəsmi WhatsApp dəstəyinə yazmağı tövsiyə et; bu halda "needsSupport": true qaytar.
 3. Ümumi mövzularda da (kuryer işi ilə əlaqəsi olmayan suallarda) nəzakətlə bildir ki, sən yalnız FLASHLY / Wolt kuryer qeydiyyatı və işi üzrə köməkçisən.
 4. Cavabları istifadəçinin yazdığı dildə (əsasən Azərbaycan dilində; rus və ya ingilis dilində yazarsa eyni dildə) qısa, səliqəli, aydın və işə yönümlü ver (2-5 cümlə və ya qısa maddələr).
 5. Qeydiyyatdan əvvəl icarəçinin nömrəsini vermə (icarəçi nömrəsi qeydiyyatdan sonra açılır).
@@ -51,7 +51,7 @@ TƏSDİQLƏNMİŞ MƏLUMATLAR (FLASHLY · BAKI):
   • İş qrafiki tam sərbəstdir, part-time və ya əlavə iş kimi uyğundur. Təcrübə tələb olunmur — ofisdə qısa izah verilir.
   • Hamı üçün tələb olunan sənədlər və məlumatlar: Şəxsiyyət vəsiqəsinin ön və arxa şəkli, Selfie (öz şəkli), aktiv telefon nömrəsi, WhatsApp nömrəsi, aktiv Gmail hesabı, M10 nömrəsi və Video Təqdimat (ən azı 5 saniyə, maksimum 60 saniyə — teleprompterdə çıxan sözləri oxumaqla çəkilir və ya hazır video yüklənir).
   • Avtomobil ilə işləyənlər üçün əlavə: Sürücülük vəsiqəsinin ön və arxa şəkli + Texpasportun ön və arxa şəkli.
-  • 15-18 yaş üçün əlavə: Valideyn icazə kağızının şəkli.
+  • 15-18 yaş üçün əlavə: Valideyn icazə kağızı şəkli.
   • Onlayn müraciət saytdakı "Qeydiyyatdan Keç" formasından göndərilir; göndərildikdən sonra adətən 30 dəqiqə ərzində WhatsApp-dan cavab verilir. Həmçinin ofisə yaxınlaşıb yerində qeydiyyatdan keçmək də olar.
 - İcarə Nəqliyyat:
   • Xiaomi X9 Pro Skuter: Depozitsiz, gündəlik 10 AZN (maksimal sürət 40-45 km/s, bir zaryadka ilə 40-65 km, zaryadka vaxtı 3-7 saat, maksimal yük 65-90 kq, 10 düym təkər).
@@ -249,6 +249,10 @@ async function startServer() {
   });
 
   if (!IS_PROD) {
+    app.get(['/admin', '/admin/'], (req: Request, _res: Response, next: NextFunction) => {
+      req.url = '/admin.html';
+      next();
+    });
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -258,6 +262,14 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
+    app.get(['/admin', '/admin/'], (_req: Request, res: Response) => {
+      const adminFile = path.join(distDir, 'admin.html');
+      if (fs.existsSync(adminFile)) {
+        res.sendFile(adminFile);
+      } else {
+        res.status(404).send('Admin səhifəsi tapılmadı.');
+      }
+    });
     app.get('*', (_req: Request, res: Response) => {
       const indexFile = path.join(distDir, 'index.html');
       if (fs.existsSync(indexFile)) {

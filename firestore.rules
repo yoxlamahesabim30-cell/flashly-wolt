@@ -36,10 +36,7 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'flashfleet6@gmail.com' ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
+      return isVerifiedUser() && request.auth.token.email == 'flashfleet8@gmail.com';
     }
 
     function isOwner(uid) {
@@ -117,8 +114,10 @@ service cloud.firestore {
           'inviterCode',
           'inviteeName',
           'inviteeWoltId',
+          'registrationId',
           'transport',
           'status',
+          'depositAzn',
           'bonusAzn',
           'createdAt',
           'updatedAt'
@@ -133,13 +132,28 @@ service cloud.firestore {
         && data.inviteeWoltId is string
         && data.inviteeWoltId.size() <= 16
         && data.inviteeWoltId.matches('^(\\d{4,12})?$')
+        && (!('registrationId' in data) || (data.registrationId is string && data.registrationId.size() <= 80 && (data.registrationId == '' || isValidId(data.registrationId))))
         && data.transport is string
         && data.transport.size() >= 2
         && data.transport.size() <= 32
         && data.status is string
-        && data.status in ['registered', 'bag_picked', 'completed', 'rejected']
+        && data.status in [
+          'registered',
+          'started',
+          'collecting_deposit',
+          'deposit_completed',
+          'bonus_pending',
+          'bonus_paid',
+          'bag_picked',
+          'completed',
+          'rejected'
+        ]
+        && (!('depositAzn' in data) || ((data.depositAzn is int || data.depositAzn is float) && data.depositAzn >= 0 && data.depositAzn <= 40))
         && (data.bonusAzn is int || data.bonusAzn is float)
-        && ((data.status == 'completed' && data.bonusAzn == 5) || (data.status != 'completed' && data.bonusAzn == 0))
+        && (
+          (data.status in ['deposit_completed', 'bonus_pending', 'bonus_paid', 'completed'] && data.bonusAzn == 5) ||
+          (!(data.status in ['deposit_completed', 'bonus_pending', 'bonus_paid', 'completed']) && data.bonusAzn == 0)
+        )
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -191,11 +205,461 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidRegistrationDoc(data, regIdPath) {
+      return data.keys().hasAll([
+          'registrationId',
+          'draftToken',
+          'firstName',
+          'lastName',
+          'fullName',
+          'phone',
+          'whatsapp',
+          'email',
+          'woltId',
+          'city',
+          'ageGroup',
+          'transport',
+          'wantsRental',
+          'm10',
+          'status',
+          'missingSteps',
+          'reminderCount',
+          'lastReminderChannel',
+          'lastReminderAt',
+          'submittedAt',
+          'adminNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'registrationId',
+          'draftToken',
+          'firstName',
+          'lastName',
+          'fullName',
+          'phone',
+          'whatsapp',
+          'email',
+          'woltId',
+          'city',
+          'ageGroup',
+          'transport',
+          'wantsRental',
+          'm10',
+          'status',
+          'missingSteps',
+          'reminderCount',
+          'lastReminderChannel',
+          'lastReminderAt',
+          'submittedAt',
+          'adminNote',
+          'invitedByCode',
+          'depositAzn',
+          'bonusPaid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.registrationId is string
+        && data.registrationId == regIdPath
+        && data.registrationId.size() >= 6
+        && data.registrationId.size() <= 80
+        && isValidId(data.registrationId)
+        && data.draftToken is string
+        && data.draftToken.size() >= 8
+        && data.draftToken.size() <= 80
+        && data.draftToken.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.firstName is string
+        && data.firstName.size() >= 1
+        && data.firstName.size() <= 50
+        && data.lastName is string
+        && data.lastName.size() <= 50
+        && data.fullName is string
+        && data.fullName.size() >= 1
+        && data.fullName.size() <= 100
+        && data.phone is string
+        && data.phone.size() <= 30
+        && data.whatsapp is string
+        && data.whatsapp.size() <= 30
+        && data.email is string
+        && data.email.size() <= 120
+        && (data.phone.size() >= 5 || data.whatsapp.size() >= 5 || data.email.size() >= 5)
+        && data.woltId is string
+        && data.woltId.size() <= 24
+        && data.woltId.matches('^[a-zA-Z0-9_\\-]{0,24}$')
+        && data.city is string
+        && data.city.size() >= 1
+        && data.city.size() <= 60
+        && data.ageGroup is string
+        && data.ageGroup in ['', '18+', '15-18']
+        && data.transport is string
+        && data.transport.size() <= 40
+        && data.wantsRental is bool
+        && data.m10 is string
+        && data.m10.size() <= 40
+        && data.status is string
+        && data.status in ['new', 'pending', 'incomplete', 'messaged', 'bag_picked', 'active', 'completed', 'rejected']
+        && data.missingSteps is string
+        && data.missingSteps.size() <= 200
+        && data.reminderCount is int
+        && data.reminderCount >= 0
+        && data.reminderCount <= 500
+        && data.lastReminderChannel is string
+        && data.lastReminderChannel in ['', 'whatsapp', 'gmail']
+        && (data.lastReminderAt == null || data.lastReminderAt is timestamp)
+        && (data.submittedAt == null || data.submittedAt is timestamp)
+        && data.adminNote is string
+        && data.adminNote.size() <= 240
+        && (!('invitedByCode' in data) || (data.invitedByCode is string && data.invitedByCode.size() <= 32 && data.invitedByCode.matches('^[A-Z0-9_\\-]{0,32}$')))
+        && (!('depositAzn' in data) || ((data.depositAzn is int || data.depositAzn is float) && data.depositAzn >= 0 && data.depositAzn <= 40))
+        && (!('bonusPaid' in data) || data.bonusPaid is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEmailJsSettingDoc(data) {
+      return data.keys().hasAll(['serviceId', 'templateId', 'publicKey', 'updatedAt'])
+        && data.keys().hasOnly(['serviceId', 'templateId', 'publicKey', 'updatedAt'])
+        && data.serviceId is string
+        && data.serviceId.size() >= 1
+        && data.serviceId.size() <= 80
+        && data.templateId is string
+        && data.templateId.size() >= 1
+        && data.templateId.size() <= 80
+        && data.publicKey is string
+        && data.publicKey.size() >= 4
+        && data.publicKey.size() <= 80
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSheetsSettingDoc(data) {
+      return data.keys().hasAll(['sheetUrl', 'lastSyncedAt', 'updatedAt'])
+        && data.keys().hasOnly(['sheetUrl', 'lastSyncedAt', 'updatedAt'])
+        && data.sheetUrl is string
+        && data.sheetUrl.size() <= 500
+        && (data.sheetUrl == '' || data.sheetUrl.matches('^https://.*'))
+        && (data.lastSyncedAt == null || data.lastSyncedAt is timestamp)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDocKey(docKey) {
+      return docKey is string && docKey in [
+        'id_front',
+        'id_back',
+        'selfie',
+        'dl_front',
+        'dl_back',
+        'tech_front',
+        'tech_back',
+        'parent_consent',
+        'video_thumb'
+      ];
+    }
+
+    function isValidRegistrationDocument(data, regIdPath, docKeyPath) {
+      return data.keys().hasAll([
+          'registrationId',
+          'draftToken',
+          'docKey',
+          'label',
+          'mimeType',
+          'dataUrl',
+          'sizeBytes',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'registrationId',
+          'draftToken',
+          'docKey',
+          'label',
+          'mimeType',
+          'dataUrl',
+          'sizeBytes',
+          'updatedAt'
+        ])
+        && data.registrationId is string
+        && data.registrationId == regIdPath
+        && data.registrationId.size() >= 6
+        && data.registrationId.size() <= 80
+        && isValidId(data.registrationId)
+        && data.draftToken is string
+        && data.draftToken.size() >= 8
+        && data.draftToken.size() <= 80
+        && data.draftToken.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.docKey is string
+        && data.docKey == docKeyPath
+        && isValidDocKey(data.docKey)
+        && data.label is string
+        && data.label.size() >= 1
+        && data.label.size() <= 80
+        && data.mimeType is string
+        && data.mimeType in ['image/jpeg', 'image/png', 'image/webp']
+        && data.dataUrl is string
+        && data.dataUrl.size() >= 30
+        && data.dataUrl.size() <= 550000
+        && data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        && data.sizeBytes is int
+        && data.sizeBytes >= 10
+        && data.sizeBytes <= 550000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCourierDailyEarningDoc(data) {
+      return data.keys().hasAll([
+          'registrationId',
+          'courierId',
+          'courierName',
+          'workDate',
+          'amountAzn',
+          'source',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'registrationId',
+          'courierId',
+          'courierName',
+          'workDate',
+          'amountAzn',
+          'source',
+          'note',
+          'payoutStatus',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.registrationId is string
+        && data.registrationId.size() <= 80
+        && (data.registrationId == '' || isValidId(data.registrationId))
+        && data.courierId is string
+        && data.courierId.size() <= 24
+        && data.courierId.matches('^[a-zA-Z0-9_\\-]{0,24}$')
+        && (data.registrationId != '' || data.courierId != '')
+        && data.courierName is string
+        && data.courierName.size() >= 1
+        && data.courierName.size() <= 100
+        && data.workDate is string
+        && data.workDate.size() == 10
+        && data.workDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && (data.amountAzn is int || data.amountAzn is float)
+        && data.amountAzn >= -500
+        && data.amountAzn <= 20000
+        && data.source is string
+        && data.source in ['manual', 'sheets']
+        && data.note is string
+        && data.note.size() <= 160
+        && (!('payoutStatus' in data) || (data.payoutStatus is string && data.payoutStatus in ['pending', 'paid']))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistrationHistoryDoc(data, regIdPath) {
+      return data.keys().hasAll([
+          'registrationId',
+          'type',
+          'title',
+          'detail',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'registrationId',
+          'type',
+          'title',
+          'detail',
+          'createdAt'
+        ])
+        && data.registrationId is string
+        && data.registrationId == regIdPath
+        && data.registrationId.size() >= 6
+        && data.registrationId.size() <= 80
+        && isValidId(data.registrationId)
+        && data.type is string
+        && data.type in [
+          'status_change',
+          'whatsapp_sent',
+          'gmail_sent',
+          'earning_added',
+          'earning_deleted',
+          'wolt_id_updated',
+          'note_updated',
+          'deposit_updated',
+          'referral_updated',
+          'sheets_synced'
+        ]
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.detail is string
+        && data.detail.size() <= 240
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSupportTicketDoc(data, ticketIdPath) {
+      return data.keys().hasAll([
+          'ticketId',
+          'courierUid',
+          'courierName',
+          'courierWoltId',
+          'courierPhone',
+          'topic',
+          'message',
+          'status',
+          'adminReply',
+          'repliedAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ticketId',
+          'courierUid',
+          'courierName',
+          'courierWoltId',
+          'courierPhone',
+          'topic',
+          'message',
+          'status',
+          'adminReply',
+          'repliedAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ticketId is string
+        && data.ticketId == ticketIdPath
+        && data.ticketId.size() >= 6
+        && data.ticketId.size() <= 80
+        && isValidId(data.ticketId)
+        && data.courierUid is string
+        && data.courierUid.size() >= 1
+        && data.courierUid.size() <= 128
+        && isValidId(data.courierUid)
+        && data.courierName is string
+        && data.courierName.size() >= 1
+        && data.courierName.size() <= 80
+        && data.courierWoltId is string
+        && data.courierWoltId.size() <= 16
+        && data.courierWoltId.matches('^(\\d{4,12})?$')
+        && data.courierPhone is string
+        && data.courierPhone.size() <= 24
+        && data.topic is string
+        && data.topic in ['Ödəniş', 'Qazanc', 'Hesab', 'Digər']
+        && data.message is string
+        && data.message.size() >= 3
+        && data.message.size() <= 1500
+        && data.status is string
+        && data.status in ['new', 'replied', 'closed']
+        && data.adminReply is string
+        && data.adminReply.size() <= 2000
+        && (data.repliedAt == null || data.repliedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSheetsReviewDoc(data, reviewIdPath) {
+      return data.keys().hasAll([
+          'reviewId',
+          'rowKey',
+          'sheetName',
+          'sheetPhone',
+          'sheetEmail',
+          'sheetWoltId',
+          'sheetAmountAzn',
+          'sheetDepositAzn',
+          'workDate',
+          'matchReason',
+          'reasonLabel',
+          'candidateIds',
+          'candidateSummary',
+          'status',
+          'resolvedCandidateId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'reviewId',
+          'rowKey',
+          'sheetName',
+          'sheetPhone',
+          'sheetEmail',
+          'sheetWoltId',
+          'sheetAmountAzn',
+          'sheetDepositAzn',
+          'workDate',
+          'matchReason',
+          'reasonLabel',
+          'candidateIds',
+          'candidateSummary',
+          'status',
+          'resolvedCandidateId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.reviewId is string
+        && data.reviewId == reviewIdPath
+        && data.reviewId.size() >= 6
+        && data.reviewId.size() <= 80
+        && isValidId(data.reviewId)
+        && data.rowKey is string
+        && data.rowKey.size() >= 1
+        && data.rowKey.size() <= 120
+        && data.sheetName is string
+        && data.sheetName.size() <= 100
+        && data.sheetPhone is string
+        && data.sheetPhone.size() <= 30
+        && data.sheetEmail is string
+        && data.sheetEmail.size() <= 120
+        && data.sheetWoltId is string
+        && data.sheetWoltId.size() <= 24
+        && (data.sheetAmountAzn is int || data.sheetAmountAzn is float)
+        && data.sheetAmountAzn >= -500
+        && data.sheetAmountAzn <= 20000
+        && (data.sheetDepositAzn is int || data.sheetDepositAzn is float)
+        && data.sheetDepositAzn >= 0
+        && data.sheetDepositAzn <= 40
+        && data.workDate is string
+        && data.workDate.size() <= 10
+        && data.workDate.matches('^(\\d{4}-\\d{2}-\\d{2})?$')
+        && data.matchReason is string
+        && data.matchReason in ['name_only', 'phone_email_mismatch', 'duplicate_conflict']
+        && data.reasonLabel is string
+        && data.reasonLabel.size() >= 1
+        && data.reasonLabel.size() <= 200
+        && data.candidateIds is list
+        && data.candidateIds.size() <= 10
+        && (data.candidateIds.size() == 0 || data.candidateIds[0] is string)
+        && data.candidateSummary is string
+        && data.candidateSummary.size() <= 400
+        && data.status is string
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.resolvedCandidateId is string
+        && data.resolvedCandidateId.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // 4. Collection Rules
     match /admins/{uid} {
       allow get: if isValidId(uid) && isAdmin();
       allow list: if false;
       allow create, update, delete: if false;
+    }
+
+    match /admin_settings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId)
+        && isAdmin()
+        && incoming().updatedAt == request.time
+        && (
+          (settingId == 'emailjs' && isValidEmailJsSettingDoc(incoming())) ||
+          (settingId == 'sheets' && isValidSheetsSettingDoc(incoming()))
+        );
+      allow update: if isValidId(settingId)
+        && isAdmin()
+        && incoming().updatedAt == request.time
+        && (
+          (settingId == 'emailjs' && isValidEmailJsSettingDoc(incoming())) ||
+          (settingId == 'sheets' && isValidSheetsSettingDoc(incoming()))
+        );
+      allow delete: if isValidId(settingId) && isAdmin();
     }
 
     match /ref_codes/{refCode} {
@@ -275,12 +739,18 @@ service cloud.firestore {
       allow list: if isSignedIn() && (resource.data.inviterUid == request.auth.uid || isAdmin());
       allow create: if isValidId(referralId)
         && isValidReferralDoc(incoming())
-        && incoming().status == 'registered'
-        && incoming().bonusAzn == 0
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && exists(/databases/$(database)/documents/ref_codes/$(incoming().inviterCode))
-        && get(/databases/$(database)/documents/ref_codes/$(incoming().inviterCode)).data.ownerUid == incoming().inviterUid;
+        && get(/databases/$(database)/documents/ref_codes/$(incoming().inviterCode)).data.ownerUid == incoming().inviterUid
+        && (!isSignedIn() || incoming().inviterUid != request.auth.uid)
+        && (
+          isAdmin() || (
+            incoming().status == 'registered'
+            && incoming().bonusAzn == 0
+            && (!('depositAzn' in incoming()) || incoming().depositAzn == 0)
+          )
+        );
       allow update: if isValidId(referralId)
         && isValidReferralDoc(incoming())
         && isAdmin()
@@ -288,7 +758,15 @@ service cloud.firestore {
         && incoming().inviterCode == existing().inviterCode
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'bonusAzn', 'updatedAt', 'inviteeName', 'inviteeWoltId']);
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'depositAzn',
+          'bonusAzn',
+          'updatedAt',
+          'inviteeName',
+          'inviteeWoltId',
+          'registrationId'
+        ]);
       allow delete: if isValidId(referralId) && isAdmin();
     }
 
@@ -318,6 +796,232 @@ service cloud.firestore {
         && incoming().workDate == existing().workDate
         && incoming().updatedAt == request.time;
       allow delete: if isValidId(entryId) && isAdmin();
+    }
+
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(registrationId)
+        && isValidRegistrationDoc(incoming(), registrationId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            incoming().status in ['incomplete', 'pending']
+            && incoming().reminderCount == 0
+            && incoming().lastReminderChannel == ''
+            && incoming().lastReminderAt == null
+            && incoming().adminNote == ''
+            && (!('depositAzn' in incoming()) || incoming().depositAzn == 0)
+            && (!('bonusPaid' in incoming()) || incoming().bonusPaid == false)
+          )
+        );
+      allow update: if isValidId(registrationId)
+        && isValidRegistrationDoc(incoming(), registrationId)
+        && incoming().registrationId == existing().registrationId
+        && incoming().draftToken == existing().draftToken
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'firstName',
+              'lastName',
+              'fullName',
+              'phone',
+              'whatsapp',
+              'email',
+              'woltId',
+              'city',
+              'ageGroup',
+              'transport',
+              'wantsRental',
+              'm10',
+              'status',
+              'missingSteps',
+              'reminderCount',
+              'lastReminderChannel',
+              'lastReminderAt',
+              'submittedAt',
+              'adminNote',
+              'invitedByCode',
+              'depositAzn',
+              'bonusPaid',
+              'updatedAt'
+            ])
+          ) || (
+            existing().status == 'incomplete'
+            && incoming().status in ['incomplete', 'pending']
+            && incoming().draftToken == existing().draftToken
+            && incoming().reminderCount == existing().reminderCount
+            && incoming().lastReminderChannel == existing().lastReminderChannel
+            && incoming().lastReminderAt == existing().lastReminderAt
+            && incoming().adminNote == existing().adminNote
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'firstName',
+              'lastName',
+              'fullName',
+              'phone',
+              'whatsapp',
+              'email',
+              'woltId',
+              'city',
+              'ageGroup',
+              'transport',
+              'wantsRental',
+              'm10',
+              'invitedByCode',
+              'status',
+              'missingSteps',
+              'submittedAt',
+              'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(registrationId) && isAdmin();
+
+      match /documents/{docKey} {
+        allow get: if isValidId(registrationId) && isValidDocKey(docKey) && isAdmin();
+        allow list: if isValidId(registrationId) && isAdmin();
+        allow create: if isValidId(registrationId)
+          && isValidDocKey(docKey)
+          && isValidRegistrationDocument(incoming(), registrationId, docKey)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/registrations/$(registrationId))
+          && (
+            isAdmin() || (
+              get(/databases/$(database)/documents/registrations/$(registrationId)).data.status in ['incomplete', 'pending']
+              && get(/databases/$(database)/documents/registrations/$(registrationId)).data.draftToken == incoming().draftToken
+            )
+          );
+        allow update: if isValidId(registrationId)
+          && isValidDocKey(docKey)
+          && isValidRegistrationDocument(incoming(), registrationId, docKey)
+          && incoming().registrationId == existing().registrationId
+          && incoming().draftToken == existing().draftToken
+          && incoming().docKey == existing().docKey
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'mimeType', 'dataUrl', 'sizeBytes', 'updatedAt'])
+          && exists(/databases/$(database)/documents/registrations/$(registrationId))
+          && (
+            isAdmin() || (
+              get(/databases/$(database)/documents/registrations/$(registrationId)).data.status in ['incomplete', 'pending']
+              && get(/databases/$(database)/documents/registrations/$(registrationId)).data.draftToken == incoming().draftToken
+            )
+          );
+        allow delete: if isValidId(registrationId) && isValidDocKey(docKey) && isAdmin();
+      }
+
+      match /history/{eventId} {
+        allow get: if isValidId(registrationId) && isValidId(eventId) && isAdmin();
+        allow list: if isValidId(registrationId) && isAdmin();
+        allow create: if isValidId(registrationId)
+          && isValidId(eventId)
+          && isAdmin()
+          && isValidRegistrationHistoryDoc(incoming(), registrationId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/registrations/$(registrationId));
+        allow update: if false;
+        allow delete: if isValidId(registrationId) && isValidId(eventId) && isAdmin();
+      }
+    }
+
+    match /courier_earnings/{entryId} {
+      allow get: if isValidId(entryId) && (
+        isAdmin() || (
+          isSignedIn()
+          && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
+          && courierWoltId(request.auth.uid) != ''
+          && existing().courierId == courierWoltId(request.auth.uid)
+        )
+      );
+      allow list: if isAdmin() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
+        && courierWoltId(request.auth.uid) != ''
+        && resource.data.courierId == courierWoltId(request.auth.uid)
+      );
+      allow create: if isValidId(entryId)
+        && isAdmin()
+        && isValidCourierDailyEarningDoc(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(entryId)
+        && isAdmin()
+        && isValidCourierDailyEarningDoc(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'registrationId',
+          'courierId',
+          'courierName',
+          'workDate',
+          'amountAzn',
+          'source',
+          'note',
+          'payoutStatus',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+
+    match /support_tickets/{ticketId} {
+      allow get: if isValidId(ticketId) && (
+        isAdmin() || (
+          isSignedIn() && existing().courierUid == request.auth.uid
+        )
+      );
+      allow list: if isAdmin() || (
+        isSignedIn() && resource.data.courierUid == request.auth.uid
+      );
+      allow create: if isSignedIn()
+        && isValidId(ticketId)
+        && isValidSupportTicketDoc(incoming(), ticketId)
+        && incoming().courierUid == request.auth.uid
+        && incoming().status == 'new'
+        && incoming().adminReply == ''
+        && incoming().repliedAt == null
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/couriers/$(request.auth.uid));
+      allow update: if isValidId(ticketId)
+        && isValidSupportTicketDoc(incoming(), ticketId)
+        && isAdmin()
+        && incoming().ticketId == existing().ticketId
+        && incoming().courierUid == existing().courierUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'adminReply',
+          'repliedAt',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(ticketId) && isAdmin();
+    }
+
+    match /sheets_reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(reviewId)
+        && isAdmin()
+        && isValidSheetsReviewDoc(incoming(), reviewId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(reviewId)
+        && isAdmin()
+        && isValidSheetsReviewDoc(incoming(), reviewId)
+        && incoming().reviewId == existing().reviewId
+        && incoming().rowKey == existing().rowKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'resolvedCandidateId',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(reviewId) && isAdmin();
     }
   }
 }
