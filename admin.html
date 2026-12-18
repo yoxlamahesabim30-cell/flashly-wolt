@@ -1671,7 +1671,7 @@
         <img src="/assets/aistudio/image_d66d0dde.png" alt="FLASHLY" class="auth-logo" />
         <h1 class="auth-title">FLASHLY Admin</h1>
         <p class="auth-desc" id="auth-gate-desc">
-          Yalnız <strong>flashfleet8@gmail.com</strong> Gmail hesabı ilə Google girişi mümkündür. Sistem yoxlanılır...
+          Yalnız <strong>flashfleet6@gmail.com</strong> Gmail hesabı ilə Google girişi mümkündür. Sistem yoxlanılır...
         </p>
 
         <button type="button" id="google-signin-btn" class="btn-google" disabled>
@@ -2442,7 +2442,7 @@
         serverTimestamp,
       } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
-      const ADMIN_EMAIL = 'flashfleet8@gmail.com';
+      const ADMIN_EMAIL = 'flashfleet6@gmail.com';
       const BAG_PICKUP_EMAIL_SUBJECT = 'Çantanı götürmək üçün vaxt təyin edin - hesabınız aktivləşəcək';
       const SAFE_IMAGE_DATA_URL_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
       const DOC_DISPLAY_ORDER = [
@@ -5846,7 +5846,7 @@
             const cred = await signInWithPopup(auth, provider);
             const ok = await checkIsAdminUser(cred.user);
             if (!ok) {
-              await denyAndExit('Yalnız flashfleet8@gmail.com Gmail hesabı ilə giriş mümkündür. Ana səhifəyə yönləndirilirsiniz...');
+              await denyAndExit('Yalnız flashfleet6@gmail.com Gmail hesabı ilə giriş mümkündür. Ana səhifəyə yönləndirilirsiniz...');
               return;
             }
             openAuthorizedPanel(cred.user);
@@ -5883,7 +5883,7 @@
               if (adminAppEl) adminAppEl.style.display = 'none';
               if (authGateEl) authGateEl.style.display = 'flex';
               if (authGateDescEl) {
-                authGateDescEl.textContent = 'Bu səhifəyə yalnız flashfleet8@gmail.com Gmail hesabı ilə daxil olmaq mümkündür.';
+                authGateDescEl.textContent = 'Bu səhifəyə yalnız flashfleet6@gmail.com Gmail hesabı ilə daxil olmaq mümkündür.';
               }
               if (googleSignInBtn) googleSignInBtn.disabled = false;
               return;
@@ -5891,7 +5891,7 @@
 
             const ok = await checkIsAdminUser(user);
             if (!ok) {
-              await denyAndExit('Yalnız flashfleet8@gmail.com Gmail hesabı ilə giriş mümkündür. Ana səhifəyə yönləndirilirsiniz...');
+              await denyAndExit('Yalnız flashfleet6@gmail.com Gmail hesabı ilə giriş mümkündür. Ana səhifəyə yönləndirilirsiniz...');
               return;
             }
             openAuthorizedPanel(user);

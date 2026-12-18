@@ -1,7 +1,7 @@
 # Flashly Courier Accounts, Earnings, Referrals & Google Sheets Sync Security Spec
 
 ## 1. Data Invariants
-1. Every `/couriers/{uid}` document belongs strictly to Firebase Auth UID `{uid}` (`uid == request.auth.uid`), supporting both Google Sign-In and Courier ID + Password Sign-In. Only the owning courier or a verified Fleet Admin (`email_verified == true` and `flashfleet8@gmail.com`) may read it.
+1. Every `/couriers/{uid}` document belongs strictly to Firebase Auth UID `{uid}` (`uid == request.auth.uid`), supporting both Google Sign-In and Courier ID + Password Sign-In. Only the owning courier or a verified Fleet Admin (`email_verified == true` and `flashfleet6@gmail.com`) may read it.
 2. Every `/couriers/{uid}` creation must atomically create `/ref_codes/{refCode}` (`existsAfter` + `getAfter` verifies `ownerUid == uid`), and if `woltId` is set it must atomically create `/wolt_id_registry/{woltId}` (`existsAfter` + `getAfter` verifies `ownerUid == uid`), preventing duplicate Wolt ID registrations or impersonation.
 3. Once a courier's `woltId` is set in `/couriers/{uid}`, the courier cannot arbitrarily reassign it to another courier's Wolt ID; only a verified Fleet Admin may reassign it.
 4. `/ref_codes/{refCode}` exposes only non-PII lookup fields on single-document `get`; `/wolt_id_registry/{woltId}` exposes only ownership binding on single-document `get` (no unauthenticated `list`).
