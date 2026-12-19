@@ -73,6 +73,12 @@
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         },
+        "pairHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -93,12 +99,12 @@
         },
         "fullName": {
           "type": "string",
-          "minLength": 2,
+          "minLength": 1,
           "maxLength": 80
         },
         "phone": {
           "type": "string",
-          "minLength": 7,
+          "minLength": 0,
           "maxLength": 24
         },
         "email": {
@@ -444,6 +450,27 @@
           "minLength": 0,
           "maxLength": 500
         },
+        "generalTabUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "paymentsTabUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "newRegsTabUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "sheetMonth": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 7,
+          "pattern": "^(\\d{4}-\\d{2})?$"
+        },
         "lastSyncedAt": {
           "type": "string",
           "format": "date-time"
@@ -771,6 +798,199 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "RegContactLock": {
+      "title": "RegContactLock",
+      "description": "PII-free SHA-256 hash lock preventing duplicate courier registrations by normalized +994 phone or lowercase Gmail.",
+      "type": "object",
+      "properties": {
+        "lockKey": {
+          "type": "string",
+          "minLength": 18,
+          "maxLength": 64,
+          "pattern": "^[pe]_[a-f0-9]{16,48}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["phone", "email"]
+        },
+        "registrationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["lockKey", "kind", "registrationId", "createdAt"]
+    },
+    "DuplicateAttempt": {
+      "title": "DuplicateAttempt",
+      "description": "Audit record of a blocked duplicate registration attempt visible exclusively to verified Admin without creating a new courier.",
+      "type": "object",
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "matchKind": {
+          "type": "string",
+          "enum": ["phone", "email", "both"]
+        },
+        "existingRegistrationId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "phoneLockKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "emailLockKey": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "attemptId",
+        "fullName",
+        "phone",
+        "email",
+        "matchKind",
+        "existingRegistrationId",
+        "phoneLockKey",
+        "emailLockKey",
+        "createdAt"
+      ]
+    },
+    "PortalIdGate": {
+      "title": "PortalIdGate",
+      "description": "PII-free allowlist entry storing woltId and SHA-256 pairHash of (woltId + normalized Ad Soyad) synced from Ümumi məlumat to verify exact row match without leaking names or fleet details.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "pairHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "authVersion": {
+          "type": "number"
+        },
+        "resetAllowed": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["woltId", "pairHash", "active", "authVersion", "resetAllowed", "updatedAt"]
+    },
+    "PortalProfile": {
+      "title": "PortalProfile",
+      "description": "Isolated courier display profile matched from Yeni qeydiyyatlar, Ümumi məlumat, and Dekabr ödəniş sheets, readable strictly by Admin or the owning UID.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "transport": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "inactive", "new", "rejected"]
+        },
+        "monthLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "paymentTotalAzn": {
+          "type": "number"
+        },
+        "paidAzn": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "paid", "partial"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "woltId",
+        "firstName",
+        "lastName",
+        "fullName",
+        "phone",
+        "transport",
+        "status",
+        "monthLabel",
+        "paymentTotalAzn",
+        "paidAzn",
+        "paymentStatus",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -825,6 +1045,22 @@
     "/registrations/{registrationId}/history/{eventId}": {
       "schema": { "$ref": "#/entities/RegistrationHistory" },
       "description": "Immutable admin audit log of status changes, messages sent, ID updates, deposits, and earnings entries for each courier."
+    },
+    "/reg_contact_locks/{lockKey}": {
+      "schema": { "$ref": "#/entities/RegContactLock" },
+      "description": "PII-free SHA-256 hash lock registry enforcing unique normalized phone and lowercase Gmail registrations."
+    },
+    "/duplicate_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/DuplicateAttempt" },
+      "description": "Admin-only log of blocked duplicate registration attempts linked to the original registration."
+    },
+    "/portal_id_gate/{woltId}": {
+      "schema": { "$ref": "#/entities/PortalIdGate" },
+      "description": "PII-free ID allowlist and authVersion gate synced from Ümumi məlumat and Dekabr ödəniş sheets."
+    },
+    "/portal_profiles/{woltId}": {
+      "schema": { "$ref": "#/entities/PortalProfile" },
+      "description": "Private courier portal profile synced from Yeni qeydiyyatlar, Ümumi məlumat, and Dekabr ödəniş sheets, readable strictly by Admin or the owning UID."
     }
   }
 }

@@ -19,6 +19,10 @@ service cloud.firestore {
       return woltId is string && woltId.size() >= 4 && woltId.size() <= 12 && woltId.matches('^\\d{4,12}$');
     }
 
+    function isValidRegLockId(lockKey) {
+      return lockKey is string && lockKey.size() >= 18 && lockKey.size() <= 64 && lockKey.matches('^[pe]_[a-f0-9]{16,48}$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -36,7 +40,9 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isVerifiedUser() && request.auth.token.email == 'flashfleet6@gmail.com';
+      return isVerifiedUser()
+        && request.auth.token.email == 'flashfleet6@gmail.com'
+        && request.auth.token.firebase.sign_in_provider == 'password';
     }
 
     function isOwner(uid) {
@@ -45,6 +51,14 @@ service cloud.firestore {
 
     function courierWoltId(uid) {
       return get(/databases/$(database)/documents/couriers/$(uid)).data.woltId;
+    }
+
+    function isActivePortalCourier(uid) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/couriers/$(uid))
+        && courierWoltId(uid) != ''
+        && exists(/databases/$(database)/documents/wolt_id_registry/$(courierWoltId(uid)))
+        && get(/databases/$(database)/documents/wolt_id_registry/$(courierWoltId(uid))).data.ownerUid == uid;
     }
 
     // 3. Entity Validation Blueprints
@@ -62,14 +76,19 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidPairHash(h) {
+      return h is string && h.size() == 64 && h.matches('^[a-f0-9]{64}$');
+    }
+
     function isValidWoltIdClaimDoc(data, woltIdPath) {
       return data.keys().hasAll(['woltId', 'ownerUid', 'createdAt'])
-        && data.keys().hasOnly(['woltId', 'ownerUid', 'createdAt'])
+        && data.keys().hasOnly(['woltId', 'ownerUid', 'pairHash', 'createdAt'])
         && data.woltId is string
         && data.woltId == woltIdPath
         && isValidWoltId(data.woltId)
         && data.ownerUid is string
         && isValidId(data.ownerUid)
+        && (!('pairHash' in data) || isValidPairHash(data.pairHash))
         && data.createdAt is timestamp;
     }
 
@@ -80,10 +99,9 @@ service cloud.firestore {
         && data.uid == uidPath
         && isValidId(data.uid)
         && data.fullName is string
-        && data.fullName.size() >= 2
+        && data.fullName.size() >= 1
         && data.fullName.size() <= 80
         && data.phone is string
-        && data.phone.size() >= 7
         && data.phone.size() <= 24
         && data.email is string
         && data.email.size() >= 5
@@ -333,11 +351,88 @@ service cloud.firestore {
 
     function isValidSheetsSettingDoc(data) {
       return data.keys().hasAll(['sheetUrl', 'lastSyncedAt', 'updatedAt'])
-        && data.keys().hasOnly(['sheetUrl', 'lastSyncedAt', 'updatedAt'])
+        && data.keys().hasOnly(['sheetUrl', 'generalTabUrl', 'paymentsTabUrl', 'newRegsTabUrl', 'sheetMonth', 'lastSyncedAt', 'updatedAt'])
         && data.sheetUrl is string
         && data.sheetUrl.size() <= 500
         && (data.sheetUrl == '' || data.sheetUrl.matches('^https://.*'))
+        && (!('generalTabUrl' in data) || (data.generalTabUrl is string && data.generalTabUrl.size() <= 500 && (data.generalTabUrl == '' || data.generalTabUrl.matches('^https://.*'))))
+        && (!('paymentsTabUrl' in data) || (data.paymentsTabUrl is string && data.paymentsTabUrl.size() <= 500 && (data.paymentsTabUrl == '' || data.paymentsTabUrl.matches('^https://.*'))))
+        && (!('newRegsTabUrl' in data) || (data.newRegsTabUrl is string && data.newRegsTabUrl.size() <= 500 && (data.newRegsTabUrl == '' || data.newRegsTabUrl.matches('^https://.*'))))
+        && (!('sheetMonth' in data) || (data.sheetMonth is string && data.sheetMonth.matches('^(\\d{4}-\\d{2})?$')))
         && (data.lastSyncedAt == null || data.lastSyncedAt is timestamp)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPortalIdGateDoc(data, woltIdPath) {
+      return data.keys().hasAll(['woltId', 'pairHash', 'active', 'authVersion', 'resetAllowed', 'updatedAt'])
+        && data.keys().hasOnly(['woltId', 'pairHash', 'active', 'authVersion', 'resetAllowed', 'updatedAt'])
+        && data.woltId is string
+        && data.woltId == woltIdPath
+        && isValidWoltId(data.woltId)
+        && isValidPairHash(data.pairHash)
+        && data.active is bool
+        && data.authVersion is int
+        && data.authVersion >= 1
+        && data.authVersion <= 999
+        && data.resetAllowed is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPortalProfileDoc(data, woltIdPath) {
+      return data.keys().hasAll([
+          'woltId',
+          'firstName',
+          'lastName',
+          'fullName',
+          'phone',
+          'transport',
+          'status',
+          'monthLabel',
+          'paymentTotalAzn',
+          'paidAzn',
+          'paymentStatus',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'woltId',
+          'firstName',
+          'lastName',
+          'fullName',
+          'phone',
+          'transport',
+          'status',
+          'monthLabel',
+          'paymentTotalAzn',
+          'paidAzn',
+          'paymentStatus',
+          'updatedAt'
+        ])
+        && data.woltId is string
+        && data.woltId == woltIdPath
+        && isValidWoltId(data.woltId)
+        && data.firstName is string
+        && data.firstName.size() <= 50
+        && data.lastName is string
+        && data.lastName.size() <= 50
+        && data.fullName is string
+        && data.fullName.size() >= 1
+        && data.fullName.size() <= 100
+        && data.phone is string
+        && data.phone.size() <= 30
+        && data.transport is string
+        && data.transport.size() <= 40
+        && data.status is string
+        && data.status in ['active', 'pending', 'inactive', 'new', 'rejected']
+        && data.monthLabel is string
+        && data.monthLabel.size() <= 40
+        && (data.paymentTotalAzn is int || data.paymentTotalAzn is float)
+        && data.paymentTotalAzn >= 0
+        && data.paymentTotalAzn <= 100000
+        && (data.paidAzn is int || data.paidAzn is float)
+        && data.paidAzn >= 0
+        && data.paidAzn <= 100000
+        && data.paymentStatus is string
+        && data.paymentStatus in ['pending', 'paid', 'partial']
         && data.updatedAt is timestamp;
     }
 
@@ -635,6 +730,63 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidRegLockDoc(data, lockKeyPath) {
+      return data.keys().hasAll(['lockKey', 'kind', 'registrationId', 'createdAt'])
+        && data.keys().hasOnly(['lockKey', 'kind', 'registrationId', 'createdAt'])
+        && data.lockKey is string
+        && data.lockKey == lockKeyPath
+        && isValidRegLockId(data.lockKey)
+        && data.kind is string
+        && data.kind in ['phone', 'email']
+        && data.registrationId is string
+        && isValidId(data.registrationId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDuplicateAttemptDoc(data, attemptIdPath) {
+      return data.keys().hasAll([
+          'attemptId',
+          'fullName',
+          'phone',
+          'email',
+          'matchKind',
+          'existingRegistrationId',
+          'phoneLockKey',
+          'emailLockKey',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'attemptId',
+          'fullName',
+          'phone',
+          'email',
+          'matchKind',
+          'existingRegistrationId',
+          'phoneLockKey',
+          'emailLockKey',
+          'createdAt'
+        ])
+        && data.attemptId is string
+        && data.attemptId == attemptIdPath
+        && isValidId(data.attemptId)
+        && data.fullName is string
+        && data.fullName.size() >= 1
+        && data.fullName.size() <= 100
+        && data.phone is string
+        && data.phone.size() <= 30
+        && data.email is string
+        && data.email.size() <= 120
+        && data.matchKind is string
+        && data.matchKind in ['phone', 'email', 'both']
+        && data.existingRegistrationId is string
+        && data.existingRegistrationId.size() <= 80
+        && data.phoneLockKey is string
+        && (data.phoneLockKey == '' || isValidRegLockId(data.phoneLockKey))
+        && data.emailLockKey is string
+        && (data.emailLockKey == '' || isValidRegLockId(data.emailLockKey))
+        && data.createdAt is timestamp;
+    }
+
     // 4. Collection Rules
     match /admins/{uid} {
       allow get: if isValidId(uid) && isAdmin();
@@ -686,7 +838,16 @@ service cloud.firestore {
         && isValidWoltIdClaimDoc(incoming(), woltId)
         && incoming().ownerUid == request.auth.uid
         && incoming().createdAt == request.time
-        && !exists(/databases/$(database)/documents/wolt_id_registry/$(woltId));
+        && !exists(/databases/$(database)/documents/wolt_id_registry/$(woltId))
+        && (
+          isAdmin() || (
+            exists(/databases/$(database)/documents/portal_id_gate/$(woltId))
+            && get(/databases/$(database)/documents/portal_id_gate/$(woltId)).data.active == true
+            && ('pairHash' in incoming())
+            && ('pairHash' in get(/databases/$(database)/documents/portal_id_gate/$(woltId)).data)
+            && incoming().pairHash == get(/databases/$(database)/documents/portal_id_gate/$(woltId)).data.pairHash
+          )
+        );
       allow update: if isAdmin()
         && isValidWoltId(woltId)
         && isValidWoltIdClaimDoc(incoming(), woltId)
@@ -773,16 +934,12 @@ service cloud.firestore {
     match /earnings/{entryId} {
       allow get: if isValidId(entryId) && (
         isAdmin() || (
-          isSignedIn()
-          && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
-          && courierWoltId(request.auth.uid) != ''
+          isActivePortalCourier(request.auth.uid)
           && existing().woltId == courierWoltId(request.auth.uid)
         )
       );
       allow list: if isAdmin() || (
-        isSignedIn()
-        && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
-        && courierWoltId(request.auth.uid) != ''
+        isActivePortalCourier(request.auth.uid)
         && resource.data.woltId == courierWoltId(request.auth.uid)
       );
       allow create: if isValidId(entryId)
@@ -930,16 +1087,12 @@ service cloud.firestore {
     match /courier_earnings/{entryId} {
       allow get: if isValidId(entryId) && (
         isAdmin() || (
-          isSignedIn()
-          && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
-          && courierWoltId(request.auth.uid) != ''
+          isActivePortalCourier(request.auth.uid)
           && existing().courierId == courierWoltId(request.auth.uid)
         )
       );
       allow list: if isAdmin() || (
-        isSignedIn()
-        && exists(/databases/$(database)/documents/couriers/$(request.auth.uid))
-        && courierWoltId(request.auth.uid) != ''
+        isActivePortalCourier(request.auth.uid)
         && resource.data.courierId == courierWoltId(request.auth.uid)
       );
       allow create: if isValidId(entryId)
@@ -1022,6 +1175,68 @@ service cloud.firestore {
           'updatedAt'
         ]);
       allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    match /reg_contact_locks/{lockKey} {
+      allow get: if isValidRegLockId(lockKey);
+      allow list: if isAdmin();
+      allow create: if isValidRegLockId(lockKey)
+        && isValidRegLockDoc(incoming(), lockKey)
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/reg_contact_locks/$(lockKey))
+        && (isAdmin() || exists(/databases/$(database)/documents/registrations/$(incoming().registrationId)));
+      allow update: if isValidRegLockId(lockKey) && isAdmin();
+      allow delete: if isValidRegLockId(lockKey) && isAdmin();
+    }
+
+    match /duplicate_attempts/{attemptId} {
+      allow get: if isValidId(attemptId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(attemptId)
+        && isValidDuplicateAttemptDoc(incoming(), attemptId)
+        && incoming().createdAt == request.time
+        && (
+          (incoming().phoneLockKey != '' && exists(/databases/$(database)/documents/reg_contact_locks/$(incoming().phoneLockKey))) ||
+          (incoming().emailLockKey != '' && exists(/databases/$(database)/documents/reg_contact_locks/$(incoming().emailLockKey)))
+        );
+      allow update: if false;
+      allow delete: if isValidId(attemptId) && isAdmin();
+    }
+
+    match /portal_id_gate/{woltId} {
+      allow get: if isValidWoltId(woltId);
+      allow list: if isAdmin();
+      allow create: if isValidWoltId(woltId)
+        && isAdmin()
+        && isValidPortalIdGateDoc(incoming(), woltId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidWoltId(woltId)
+        && isAdmin()
+        && isValidPortalIdGateDoc(incoming(), woltId)
+        && incoming().woltId == existing().woltId
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidWoltId(woltId) && isAdmin();
+    }
+
+    match /portal_profiles/{woltId} {
+      allow get: if isValidWoltId(woltId) && (
+        isAdmin() || (
+          isSignedIn()
+          && exists(/databases/$(database)/documents/wolt_id_registry/$(woltId))
+          && get(/databases/$(database)/documents/wolt_id_registry/$(woltId)).data.ownerUid == request.auth.uid
+        )
+      );
+      allow list: if isAdmin();
+      allow create: if isValidWoltId(woltId)
+        && isAdmin()
+        && isValidPortalProfileDoc(incoming(), woltId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidWoltId(woltId)
+        && isAdmin()
+        && isValidPortalProfileDoc(incoming(), woltId)
+        && incoming().woltId == existing().woltId
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidWoltId(woltId) && isAdmin();
     }
   }
 }

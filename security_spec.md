@@ -1,7 +1,7 @@
 # Flashly Courier Accounts, Earnings, Referrals & Google Sheets Sync Security Spec
 
 ## 1. Data Invariants
-1. Every `/couriers/{uid}` document belongs strictly to Firebase Auth UID `{uid}` (`uid == request.auth.uid`), supporting both Google Sign-In and Courier ID + Password Sign-In. Only the owning courier or a verified Fleet Admin (`email_verified == true` and `flashfleet6@gmail.com`) may read it.
+1. Every `/couriers/{uid}` document belongs strictly to Firebase Auth UID `{uid}` (`uid == request.auth.uid`), supporting both Google Sign-In and Courier ID + Password Sign-In. Only the owning courier or a verified Fleet Admin (`email_verified == true`, `email == 'flashfleet6@gmail.com'`, and `sign_in_provider == 'password'`) may read it.
 2. Every `/couriers/{uid}` creation must atomically create `/ref_codes/{refCode}` (`existsAfter` + `getAfter` verifies `ownerUid == uid`), and if `woltId` is set it must atomically create `/wolt_id_registry/{woltId}` (`existsAfter` + `getAfter` verifies `ownerUid == uid`), preventing duplicate Wolt ID registrations or impersonation.
 3. Once a courier's `woltId` is set in `/couriers/{uid}`, the courier cannot arbitrarily reassign it to another courier's Wolt ID; only a verified Fleet Admin may reassign it.
 4. `/ref_codes/{refCode}` exposes only non-PII lookup fields on single-document `get`; `/wolt_id_registry/{woltId}` exposes only ownership binding on single-document `get` (no unauthenticated `list`).
@@ -14,6 +14,8 @@
 11. Every `/registrations/{registrationId}/history/{eventId}` audit event requires an existing parent registration, is strictly readable/creatable/deletable only by verified Fleet Admin (`isAdmin()`), and cannot be updated (`update: if false`) so the activity log stays tamper-proof.
 12. Every `/support_tickets/{ticketId}` document may ONLY be created by a signed-in courier who already owns `/couriers/{request.auth.uid}`, forcing `courierUid == request.auth.uid`, `status == 'new'`, `adminReply == ''`, and `repliedAt == null`. Couriers may `get` / `list` ONLY their own support tickets (`courierUid == request.auth.uid`) and cannot edit or delete tickets. Only a verified Fleet Admin (`isAdmin()`) may list all tickets, reply (`adminReply`, `repliedAt`), update `status` (`new`, `replied`, `closed`), or delete.
 13. Every `/sheets_reviews/{reviewId}` conflict review queue item (`name_only`, `phone_email_mismatch`, `duplicate_conflict`) is strictly readable and writable ONLY by verified Fleet Admin (`isAdmin()`). Conflicted rows are never auto-credited without explicit Admin confirmation.
+14. Every `/reg_contact_locks/{lockKey}` document stores only a SHA-256 prefix hash (`p_<hex>` or `e_<hex>`) bound to a single `registrationId` (zero applicant PII). Single-document `get` is permitted for valid hash IDs to block duplicate phone/Gmail registrations; `list`, `update`, and `delete` are strictly admin-only. `create` requires a non-existing lock and either an existing `/registrations/{registrationId}` or `isAdmin()`.
+15. Every `/duplicate_attempts/{attemptId}` document logs a blocked duplicate registration attempt (`matchKind` in `['phone', 'email', 'both']`) referencing an existing `/reg_contact_locks` key, without creating a new courier. `get`, `list`, and `delete` are strictly admin-only, and `update` is forbidden (`if false`).
 
 ## 2. Attack Payloads (Expected: PERMISSION_DENIED)
 1. **Unauthenticated Courier or Earnings Read**: `get /couriers/uid123` or `list /earnings` with `auth: null`.

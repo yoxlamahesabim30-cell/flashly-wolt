@@ -104,7 +104,8 @@
         border-radius: 12px;
         object-fit: cover;
         border: 1px solid var(--border);
-        margin-bottom: 14px;
+        display: block;
+        margin: 0 auto 14px;
       }
 
       .auth-title {
@@ -122,33 +123,50 @@
         line-height: 1.55;
       }
 
-      .btn-google {
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+      }
+
+      .auth-field label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+
+      .auth-submit-btn {
         width: 100%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
         min-height: 44px;
-        padding: 11px 18px;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-strong);
-        background: var(--bg-surface);
-        color: var(--navy);
-        font-family: inherit;
+        margin-top: 4px;
         font-size: 14px;
         font-weight: 700;
-        cursor: pointer;
-        transition: background 0.15s ease, border-color 0.15s ease;
       }
 
-      .btn-google:hover:not(:disabled) {
-        background: var(--bg-subtle);
-        border-color: var(--navy);
+      .auth-verify-wrap {
+        display: none;
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: var(--radius-sm);
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        text-align: left;
       }
 
-      .btn-google:disabled {
-        opacity: 0.65;
-        cursor: wait;
+      .auth-verify-text {
+        margin: 0 0 10px;
+        font-size: 13px;
+        color: var(--navy);
+        line-height: 1.45;
+      }
+
+      .auth-verify-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
       .auth-alert {
@@ -234,6 +252,8 @@
         border-radius: 8px;
         object-fit: cover;
         border: 1px solid var(--border);
+        display: block;
+        flex-shrink: 0;
       }
 
       .brand-name {
@@ -510,6 +530,31 @@
         display: flex;
       }
 
+      .dash-sheets-cleanup {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border-radius: var(--radius);
+        background: var(--amber-bg);
+        border: 1px solid var(--amber-border);
+        color: var(--navy);
+      }
+
+      .dash-sheets-cleanup.is-visible {
+        display: flex;
+      }
+
+      .dash-sheets-cleanup-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
       .support-status-badge {
         display: inline-flex;
         align-items: center;
@@ -732,6 +777,17 @@
         border-bottom: 1px solid var(--border);
         vertical-align: middle;
         font-size: 13.5px;
+      }
+
+      tbody td.cell-nowrap {
+        white-space: nowrap;
+      }
+
+      tbody td.cell-name {
+        font-weight: 700;
+        color: var(--navy);
+        min-width: 150px;
+        white-space: nowrap;
       }
 
       tbody tr:last-child td {
@@ -1633,6 +1689,21 @@
       @media (max-width: 640px) {
         .topbar {
           padding: 0 12px;
+          gap: 8px;
+        }
+
+        .brand-lockup {
+          gap: 8px;
+          flex-shrink: 0;
+        }
+
+        .brand-logo {
+          width: 30px;
+          height: 30px;
+        }
+
+        .brand-name {
+          font-size: 14.5px;
         }
 
         .admin-email-text,
@@ -1665,36 +1736,52 @@
     </style>
   </head>
   <body>
-    <!-- ADMIN GOOGLE AUTH GATE -->
+    <!-- ADMIN PASSWORD AUTH GATE -->
     <section id="admin-auth-gate" class="auth-gate" aria-label="Admin girişi">
       <div class="auth-card">
-        <img src="/assets/aistudio/image_d66d0dde.png" alt="FLASHLY" class="auth-logo" />
+        <img src="/assets/aistudio/flashly_logo_icon.png" alt="FLASHLY" class="auth-logo" />
         <h1 class="auth-title">FLASHLY Admin</h1>
         <p class="auth-desc" id="auth-gate-desc">
-          Yalnız <strong>flashfleet6@gmail.com</strong> Gmail hesabı ilə Google girişi mümkündür. Sistem yoxlanılır...
+          Yalnız təsdiqlənmiş <strong>flashfleet6@gmail.com</strong> hesabı və şifrə ilə giriş mümkündür.
         </p>
 
-        <button type="button" id="google-signin-btn" class="btn-google" disabled>
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="#4285F4"
-              d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46c-.28 1.49-1.12 2.75-2.39 3.6v2.99h3.87c2.26-2.08 3.58-5.15 3.58-8.8z"
+        <form id="admin-login-form" class="auth-form" autocomplete="on">
+          <div class="auth-field">
+            <label for="admin-login-email">Admin e-poçt</label>
+            <input
+              type="email"
+              id="admin-login-email"
+              class="input"
+              value="flashfleet6@gmail.com"
+              autocomplete="username"
+              required
             />
-            <path
-              fill="#34A853"
-              d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-2.99c-1.07.72-2.45 1.14-4.07 1.14-3.13 0-5.78-2.11-6.73-4.96H1.27v3.11C3.25 21.32 7.31 24 12 24z"
+          </div>
+          <div class="auth-field">
+            <label for="admin-login-password">Şifrə</label>
+            <input
+              type="password"
+              id="admin-login-password"
+              class="input"
+              placeholder="Admin şifrəsini daxil edin"
+              autocomplete="current-password"
+              required
             />
-            <path
-              fill="#FBBC05"
-              d="M5.27 14.28A7.24 7.24 0 0 1 4.89 12c0-.79.14-1.56.38-2.28V6.61H1.27A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.27 5.39l4-3.11z"
-            />
-            <path
-              fill="#EA4335"
-              d="M12 4.76c1.76 0 3.34.61 4.59 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.68 1.27 6.61l4 3.11C6.22 6.87 8.87 4.76 12 4.76z"
-            />
-          </svg>
-          <span id="google-signin-label">Google ilə Daxil Ol</span>
-        </button>
+          </div>
+          <button type="submit" id="admin-login-submit-btn" class="btn btn-navy auth-submit-btn" disabled>
+            Daxil ol
+          </button>
+        </form>
+
+        <div id="admin-verify-wrap" class="auth-verify-wrap" role="status" aria-live="polite">
+          <p class="auth-verify-text">
+            <strong>flashfleet6@gmail.com</strong> e-poçt ünvanı hələ təsdiqlənməyib. Təsdiq linkini göndərib mailinizi təsdiqləyin.
+          </p>
+          <div class="auth-verify-actions">
+            <button type="button" id="admin-send-verify-btn" class="btn btn-navy btn-sm">Təsdiq linkini göndər</button>
+            <button type="button" id="admin-recheck-verify-btn" class="btn btn-sm">Yenidən yoxla</button>
+          </div>
+        </div>
 
         <div id="auth-gate-alert" class="auth-alert" role="status" aria-live="polite"></div>
 
@@ -1707,7 +1794,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <a href="/admin" class="brand-lockup">
-            <img src="/assets/aistudio/image_d66d0dde.png" alt="FLASHLY" class="brand-logo" />
+            <img src="/assets/aistudio/flashly_logo_icon.png" alt="FLASHLY" class="brand-logo" />
             <span class="brand-name">FLASHLY Admin</span>
           </a>
           <span class="topbar-sep" aria-hidden="true">/</span>
@@ -1760,6 +1847,16 @@
               </div>
               <button type="button" id="dash-to-support-btn" class="btn btn-navy">Sorğulara Bax →</button>
             </div>
+            <div id="dash-sheets-cleanup-bar" class="dash-sheets-cleanup" role="status" aria-live="polite">
+              <div>
+                <strong>Google Sheets məlumatları aşkarlandı:</strong>
+                <span id="dash-sheets-cleanup-text">0 idxal edilmiş qeydiyyat və 0 qazanc sətri. Saytın əsl qeydiyyat sorğularına toxunulmur.</span>
+              </div>
+              <div class="dash-sheets-cleanup-actions">
+                <button type="button" id="dash-sheets-cleanup-cancel-btn" class="btn" style="display: none">Ləğv et</button>
+                <button type="button" id="dash-sheets-cleanup-btn" class="btn btn-danger-outline">Sheets Məlumatlarını Sil</button>
+              </div>
+            </div>
             <div class="kpi-grid">
               <div class="kpi-card">
                 <div class="kpi-label">Cəmi Kuryer</div>
@@ -1775,21 +1872,57 @@
               </div>
               <div class="kpi-card is-navy">
                 <div class="kpi-label">Bu Günün Cəmi Qazancı</div>
-                <div id="kpi-today-earnings" class="kpi-value font-mono">0.00 AZN</div>
+                <div id="kpi-today-earnings" class="kpi-value font-mono">0 AZN</div>
               </div>
               <div class="kpi-card is-navy">
                 <div class="kpi-label">Bu Ayın Cəmi Qazancı</div>
-                <div id="kpi-month-earnings" class="kpi-value font-mono">0.00 AZN</div>
+                <div id="kpi-month-earnings" class="kpi-value font-mono">0 AZN</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Bütün Qeydiyyatdan Keçən Kuryerlər</h2>
-                  <p class="card-sub">Sənədləri və ətraflı məlumatı açmaq üçün sətrin üzərinə klikləyin</p>
+                  <h2 class="card-title">Bütün Kuryerlər</h2>
+                  <p class="card-sub">Ad, Soyad, Nömrə, ID, Tarix, Aktiv/Deaktiv, Nəqliyyat, qazanc və ödəniş — ətraflı baxış üçün sətrə klikləyin</p>
                 </div>
-                <button type="button" id="dash-to-couriers-btn" class="btn">Ətraflı Görünüş</button>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button type="button" id="dash-export-new-csv-btn" class="btn">Yeni qeydiyyatlar CSV</button>
+                  <button type="button" id="dash-to-couriers-btn" class="btn btn-navy">Ətraflı Görünüş</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ad Soyad</th>
+                      <th>Nömrə</th>
+                      <th>ID</th>
+                      <th>Tarix</th>
+                      <th>Status</th>
+                      <th>Nəqliyyat</th>
+                      <th>Qazanc</th>
+                      <th>Ödəniş</th>
+                      <th>Əməliyyat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-recent-tbody">
+                    <tr>
+                      <td colspan="9" class="empty-row">Məlumatlar yüklənir...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Təkrar Cəhdlər</h2>
+                  <p class="card-sub">Eyni telefon və ya Gmail ilə göndərilən, yeni kuryer kimi əlavə olunmayan təkrar sorğular</p>
+                </div>
+                <span id="dup-attempts-count" class="nav-count font-mono">0</span>
               </div>
 
               <div class="table-wrap">
@@ -1798,15 +1931,14 @@
                     <tr>
                       <th>Ad Soyad</th>
                       <th>Telefon</th>
-                      <th>Wolt Kuryer ID</th>
-                      <th>Qeydiyyat Tarixi</th>
-                      <th>Status</th>
-                      <th>Əməliyyat</th>
+                      <th>Gmail</th>
+                      <th>Təkrar Səbəbi</th>
+                      <th>Tarix</th>
                     </tr>
                   </thead>
-                  <tbody id="dash-recent-tbody">
+                  <tbody id="dup-attempts-tbody">
                     <tr>
-                      <td colspan="6" class="empty-row">Məlumatlar yüklənir...</td>
+                      <td colspan="5" class="empty-row">Təkrar cəhd qeydə alınmayıb.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1892,13 +2024,27 @@
                           <button type="button" id="detail-save-wolt-id-btn" class="btn btn-navy">Yadda Saxla</button>
                         </div>
                         <div class="field-hint">
-                          Gələcəkdə Google Sheets qoşulduqda gündəlik qazanc bu ID-yə görə avtomatik gələcək.
+                          Kuryer Portalına giriş və gündəlik qazanc bu ID-yə görə avtomatik bağlanır.
                         </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px">
+                          <button type="button" id="detail-portal-reset-btn" class="btn btn-sm">Portal Şifrəsini Sıfırla</button>
+                          <a id="detail-portal-reset-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="display: none; color: #15803d; border-color: #bbf7d0">WhatsApp-la xəbər ver</a>
+                        </div>
+                      </div>
+
+                      <div class="info-item">
+                        <div class="info-label">Nəqliyyat</div>
+                        <div id="detail-transport-val" class="info-value">-</div>
                       </div>
 
                       <div class="info-item">
                         <div class="info-label">Telefon nömrəsi</div>
                         <div id="detail-phone-val" class="info-value font-mono">-</div>
+                      </div>
+
+                      <div class="info-item">
+                        <div class="info-label">M10 nömrəsi</div>
+                        <div id="detail-m10-val" class="info-value font-mono">-</div>
                       </div>
 
                       <div class="info-item">
@@ -1976,7 +2122,7 @@
                     </div>
 
                     <div id="detail-video-box" class="video-status-box">
-                      Video Telegram-a göndərilib. Hələlik video bura yüklənmir.
+                      Bütün qeydiyyat məlumatları və sənədlər birbaşa bu admin panelində saxlanılır. Video çəkilişi müvəqqəti söndürülüb.
                     </div>
 
                     <div id="detail-docs-container">
@@ -1996,15 +2142,15 @@
                     <div class="earnings-summary-grid">
                       <div class="earning-stat">
                         <div class="earning-stat-label">Bu Günün Qazancı</div>
-                        <div id="earning-today-val" class="earning-stat-val font-mono">0.00 AZN</div>
+                        <div id="earning-today-val" class="earning-stat-val font-mono">0 AZN</div>
                       </div>
                       <div class="earning-stat">
                         <div class="earning-stat-label">Bu Ayın Qazancı</div>
-                        <div id="earning-month-val" class="earning-stat-val font-mono">0.00 AZN</div>
+                        <div id="earning-month-val" class="earning-stat-val font-mono">0 AZN</div>
                       </div>
                       <div class="earning-stat">
                         <div class="earning-stat-label">Cəmi Qazanc</div>
-                        <div id="earning-total-val" class="earning-stat-val font-mono">0.00 AZN</div>
+                        <div id="earning-total-val" class="earning-stat-val font-mono">0 AZN</div>
                       </div>
                     </div>
 
@@ -2343,9 +2489,9 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Google Sheets Bağlantısı</h2>
+                  <h2 class="card-title">Google Sheets Bağlantısı (3 Vərəq)</h2>
                   <p class="card-sub">
-                    Google Sheets linkini bura əlavə edib saxlayın. Gündəlik qazanc və depozit yalnız +994 telefon və ya kiçik hərf Gmail ilə dəqiq uyğunlaşanda yazılır.
+                    Cədvəlin linkini bura yapışdırın — sistem avtomatik <strong>«Ümumi məlumat»</strong>, <strong>«Dekabr ödəniş»</strong> (1–31 gün qazanc) və <strong>«Yeni qeydiyyatlar»</strong> vərəqlərini oxuyub ad və ID-yə görə uyğunlaşdırır.
                   </p>
                 </div>
                 <span id="sheets-conn-badge" class="sheets-status-pill is-disconnected">Sheets qoşulmayıb</span>
@@ -2353,7 +2499,7 @@
 
               <form id="sheets-settings-form" autocomplete="off">
                 <label for="sheets-url-input" class="info-label" style="display: block; margin-bottom: 6px">
-                  Google Sheets Linki (Public CSV / Viewer link)
+                  Əsas Google Sheets Linki (Cədvəlin linkini bura yapışdırın)
                 </label>
                 <div class="sheets-url-row">
                   <input
@@ -2362,19 +2508,70 @@
                     class="input font-mono"
                     style="flex: 1 1 320px"
                     placeholder="https://docs.google.com/spreadsheets/d/..."
-                    maxlength="600"
+                    maxlength="500"
+                  />
+                  <input
+                    type="month"
+                    id="sheets-month-input"
+                    class="input font-mono"
+                    style="flex: 0 0 165px"
+                    value="2026-12"
+                    aria-label="Ödəniş ayı"
+                    title="Dekabr ödəniş vərəqinin ayı"
                   />
                   <button type="submit" id="sheets-save-btn" class="btn btn-navy">Linki Yadda Saxla</button>
-                  <button type="button" id="sheets-clear-btn" class="btn btn-danger-outline">Bağlantını Sil</button>
+                  <button type="button" id="sheets-clear-btn" class="btn btn-danger-outline">Sil</button>
                 </div>
+
+                <details style="margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #f8fafc">
+                  <summary style="cursor: pointer; font-weight: 700; font-size: 13px; color: var(--navy)">
+                    Ayrı vərəq CSV linkləri və ya CSV fayl yükləmə (istəyə bağlı)
+                  </summary>
+                  <div style="display: grid; gap: 10px; margin-top: 10px">
+                    <div>
+                      <label for="sheets-general-url-input" class="info-label" style="display: block; margin-bottom: 4px">
+                        «Ümumi məlumat» CSV linki
+                      </label>
+                      <div class="inline-save-row">
+                        <input type="url" id="sheets-general-url-input" class="input font-mono" placeholder="İstəyə bağlı — boş qalsa əsas linkdən oxunur" maxlength="500" />
+                        <button type="button" id="sheets-import-general-btn" class="btn">CSV Yüklə</button>
+                        <input type="file" id="sheets-general-file-input" accept=".csv,text/csv" style="display: none" />
+                      </div>
+                    </div>
+                    <div>
+                      <label for="sheets-payments-url-input" class="info-label" style="display: block; margin-bottom: 4px">
+                        «Dekabr ödəniş» CSV linki (1–31 gün)
+                      </label>
+                      <div class="inline-save-row">
+                        <input type="url" id="sheets-payments-url-input" class="input font-mono" placeholder="İstəyə bağlı — boş qalsa əsas linkdən oxunur" maxlength="500" />
+                        <button type="button" id="sheets-import-payments-btn" class="btn">CSV Yüklə</button>
+                        <input type="file" id="sheets-payments-file-input" accept=".csv,text/csv" style="display: none" />
+                      </div>
+                    </div>
+                    <div>
+                      <label for="sheets-newregs-url-input" class="info-label" style="display: block; margin-bottom: 4px">
+                        «Yeni qeydiyyatlar» CSV linki
+                      </label>
+                      <div class="inline-save-row">
+                        <input type="url" id="sheets-newregs-url-input" class="input font-mono" placeholder="İstəyə bağlı — boş qalsa əsas linkdən oxunur" maxlength="500" />
+                        <button type="button" id="sheets-import-newregs-btn" class="btn">CSV Yüklə</button>
+                        <input type="file" id="sheets-newregs-file-input" accept=".csv,text/csv" style="display: none" />
+                      </div>
+                    </div>
+                  </div>
+                </details>
               </form>
 
-              <div class="sheets-action-row">
-                <button type="button" id="sheets-sync-btn" class="btn btn-navy">Sheets-dən Sinxronlaşdır</button>
-                <button type="button" id="sheets-test-btn" class="btn">Test Məlumatı ilə Yoxla</button>
+              <div class="sheets-action-row" style="flex-wrap: wrap">
+                <button type="button" id="sheets-sync-btn" class="btn btn-navy">3 Vərəqi Sinxronlaşdır</button>
+                <button type="button" id="sheets-import-csv-btn" class="btn">CSV Faylından İdxal Et</button>
+                <input type="file" id="sheets-csv-file-input" accept=".csv,text/csv" style="display: none" />
+                <button type="button" id="sheets-export-new-btn" class="btn">Yeni qeydiyyatlar CSV</button>
+                <button type="button" id="sheets-export-csv-btn" class="btn">Bütün Kuryerlər CSV</button>
+                <button type="button" id="sheets-test-btn" class="btn">Test Yoxla</button>
               </div>
               <div class="field-hint">
-                Qeyd: Şübhəli sətirlər (yalnız adla uyğunluq, telefon və Gmail fərqli kuryerlərə düşməsi, təkrar qeydiyyat toqquşması) avtomatik yazılmır — aşağıdakı <strong>«Yoxla»</strong> bölməsinə göndərilir.
+                Qayda: Kuryer Portalına yalnız <strong>«Ümumi məlumat»</strong> və <strong>«Dekabr ödəniş»</strong> vərəqlərində olan ID-lər buraxılır. Kart nömrələri idxal zamanı avtomatik maskalanır (<code>****1234</code>).
               </div>
               <div id="sheets-sync-banner" class="status-banner" role="status" aria-live="polite"></div>
             </div>
@@ -2419,8 +2616,8 @@
       import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
       import {
         getAuth,
-        GoogleAuthProvider,
-        signInWithPopup,
+        signInWithEmailAndPassword,
+        sendEmailVerification,
         signOut,
         onAuthStateChanged,
       } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
@@ -2485,8 +2682,13 @@
       const authGateEl = document.getElementById('admin-auth-gate');
       const authGateDescEl = document.getElementById('auth-gate-desc');
       const authGateAlertEl = document.getElementById('auth-gate-alert');
-      const googleSignInBtn = document.getElementById('google-signin-btn');
-      const googleSignInLabel = document.getElementById('google-signin-label');
+      const adminLoginForm = document.getElementById('admin-login-form');
+      const adminLoginEmailInput = document.getElementById('admin-login-email');
+      const adminLoginPasswordInput = document.getElementById('admin-login-password');
+      const adminLoginSubmitBtn = document.getElementById('admin-login-submit-btn');
+      const adminVerifyWrap = document.getElementById('admin-verify-wrap');
+      const adminSendVerifyBtn = document.getElementById('admin-send-verify-btn');
+      const adminRecheckVerifyBtn = document.getElementById('admin-recheck-verify-btn');
 
       const adminAppEl = document.getElementById('admin-app');
       const topbarSectionLabel = document.getElementById('topbar-section-label');
@@ -2500,12 +2702,18 @@
       const dashSupportAlertEl = document.getElementById('dash-support-alert');
       const dashSupportAlertTextEl = document.getElementById('dash-support-alert-text');
       const dashToSupportBtn = document.getElementById('dash-to-support-btn');
+      const dashSheetsCleanupBarEl = document.getElementById('dash-sheets-cleanup-bar');
+      const dashSheetsCleanupTextEl = document.getElementById('dash-sheets-cleanup-text');
+      const dashSheetsCleanupBtn = document.getElementById('dash-sheets-cleanup-btn');
+      const dashSheetsCleanupCancelBtn = document.getElementById('dash-sheets-cleanup-cancel-btn');
       const kpiTotalEl = document.getElementById('kpi-total-couriers');
       const kpiNewEl = document.getElementById('kpi-new-couriers');
       const kpiActiveEl = document.getElementById('kpi-active-couriers');
       const kpiTodayEarningsEl = document.getElementById('kpi-today-earnings');
       const kpiMonthEarningsEl = document.getElementById('kpi-month-earnings');
       const dashRecentTbody = document.getElementById('dash-recent-tbody');
+      const dupAttemptsCountEl = document.getElementById('dup-attempts-count');
+      const dupAttemptsTbody = document.getElementById('dup-attempts-tbody');
       const dashToCouriersBtn = document.getElementById('dash-to-couriers-btn');
 
       const couriersSplitEl = document.getElementById('couriers-split');
@@ -2527,6 +2735,7 @@
       const detailWoltIdInput = document.getElementById('detail-wolt-id-input');
       const detailSaveWoltIdBtn = document.getElementById('detail-save-wolt-id-btn');
       const detailPhoneVal = document.getElementById('detail-phone-val');
+      const detailM10Val = document.getElementById('detail-m10-val');
       const detailEmailVal = document.getElementById('detail-email-val');
       const detailCreatedVal = document.getElementById('detail-created-val');
       const detailStatusSelect = document.getElementById('detail-status-select');
@@ -2600,6 +2809,24 @@
       const sheetsSaveBtn = document.getElementById('sheets-save-btn');
       const sheetsClearBtn = document.getElementById('sheets-clear-btn');
       const sheetsSyncBtn = document.getElementById('sheets-sync-btn');
+      const sheetsMonthInput = document.getElementById('sheets-month-input');
+      const sheetsGeneralUrlInput = document.getElementById('sheets-general-url-input');
+      const sheetsPaymentsUrlInput = document.getElementById('sheets-payments-url-input');
+      const sheetsNewregsUrlInput = document.getElementById('sheets-newregs-url-input');
+      const sheetsImportGeneralBtn = document.getElementById('sheets-import-general-btn');
+      const sheetsGeneralFileInput = document.getElementById('sheets-general-file-input');
+      const sheetsImportPaymentsBtn = document.getElementById('sheets-import-payments-btn');
+      const sheetsPaymentsFileInput = document.getElementById('sheets-payments-file-input');
+      const sheetsImportNewregsBtn = document.getElementById('sheets-import-newregs-btn');
+      const sheetsNewregsFileInput = document.getElementById('sheets-newregs-file-input');
+      const sheetsImportCsvBtn = document.getElementById('sheets-import-csv-btn');
+      const sheetsCsvFileInput = document.getElementById('sheets-csv-file-input');
+      const sheetsExportNewBtn = document.getElementById('sheets-export-new-btn');
+      const sheetsExportCsvBtn = document.getElementById('sheets-export-csv-btn');
+      const dashExportNewCsvBtn = document.getElementById('dash-export-new-csv-btn');
+      const detailTransportVal = document.getElementById('detail-transport-val');
+      const detailPortalResetBtn = document.getElementById('detail-portal-reset-btn');
+      const detailPortalResetWa = document.getElementById('detail-portal-reset-wa');
       const sheetsTestBtn = document.getElementById('sheets-test-btn');
       const sheetsSyncBanner = document.getElementById('sheets-sync-banner');
       const sheetsYoxlaList = document.getElementById('sheets-yoxla-list');
@@ -2621,12 +2848,15 @@
       let unsubscribeSupport = null;
       let unsubscribeReferrals = null;
       let unsubscribeSheetsReviews = null;
+      let unsubscribeDuplicateAttempts = null;
       let activeView = 'dashboard';
       let candidates = [];
       let allEarnings = [];
       let supportTickets = [];
       let allReferrals = [];
       let sheetsReviews = [];
+      let duplicateAttempts = [];
+      let contactLocksBackfilled = false;
       let statusFilter = 'all';
       let supportFilter = 'all';
       let referralsFilter = 'all';
@@ -2665,8 +2895,10 @@
       }
 
       function formatAzn(num) {
-        const val = Number(num) || 0;
-        return val.toFixed(2) + ' AZN';
+        const val = Math.round(Number(num) || 0);
+        const sign = val < 0 ? '-' : '';
+        const grouped = String(Math.abs(val)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return sign + grouped + ' AZN';
       }
 
       function formatDateAz(val) {
@@ -2760,9 +2992,18 @@
         }
       }
 
+      function hasPasswordProvider(user) {
+        return Boolean(
+          user &&
+            Array.isArray(user.providerData) &&
+            user.providerData.some((p) => p && p.providerId === 'password')
+        );
+      }
+
       async function checkIsAdminUser(user) {
         if (!user || !user.emailVerified || !db) return false;
-        return String(user.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+        const emailOk = String(user.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+        return emailOk && hasPasswordProvider(user);
       }
 
       function stopWatchers() {
@@ -2802,6 +3043,12 @@
           } catch (e) {}
           unsubscribeSheetsReviews = null;
         }
+        if (typeof unsubscribeDuplicateAttempts === 'function') {
+          try {
+            unsubscribeDuplicateAttempts();
+          } catch (e) {}
+          unsubscribeDuplicateAttempts = null;
+        }
       }
 
       async function denyAndExit(reason) {
@@ -2811,20 +3058,20 @@
         supportTickets = [];
         allReferrals = [];
         sheetsReviews = [];
+        duplicateAttempts = [];
         selectedCourierId = null;
         selectedSupportId = null;
         document.title = 'FLASHLY Admin';
         if (adminAppEl) adminAppEl.style.display = 'none';
         if (authGateEl) authGateEl.style.display = 'flex';
+        if (adminVerifyWrap) adminVerifyWrap.style.display = 'none';
         setAuthAlert(reason || 'Bu bölməyə yalnız admin daxil ola bilər.', 'error');
         if (auth && auth.currentUser) {
           try {
             await signOut(auth);
           } catch (e) {}
         }
-        window.setTimeout(() => {
-          window.location.replace('/');
-        }, 900);
+        window.location.replace('/');
       }
 
       // Status & Candidate Helpers
@@ -2855,13 +3102,77 @@
       }
 
       function formatWaDigits(rawPhone) {
-        const d = String(rawPhone || '').replace(/\D/g, '');
+        let d = String(rawPhone || '').replace(/\D/g, '');
         if (!d) return '';
-        if (d.startsWith('994') && d.length >= 12) return d;
+        if (d.startsWith('00994')) d = d.slice(2);
+        if (d.startsWith('9940') && d.length === 13) d = '994' + d.slice(4);
+        if (d.startsWith('994') && d.length >= 12) return d.slice(0, 12);
         if (d.startsWith('0') && d.length === 10) return '994' + d.slice(1);
         if (d.length === 9) return '994' + d;
-        return d;
+        return d.length >= 10 && d.length <= 15 ? d : '';
       }
+
+      async function computeContactLockKey(kind, value) {
+        const clean = String(value || '').trim();
+        if (!clean) return '';
+        const prefix = kind === 'email' ? 'e_' : 'p_';
+        const normalized =
+          kind === 'email'
+            ? clean.toLowerCase()
+            : (() => {
+                const wa = formatWaDigits(clean);
+                return wa ? '+' + wa : '';
+              })();
+        if (!normalized) return '';
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized));
+        const hex = Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+        return prefix + hex.slice(0, 32);
+      }
+
+      async function backfillExistingRegistrationLocks(list) {
+        if (!db || contactLocksBackfilled || !Array.isArray(list) || list.length === 0) return;
+        contactLocksBackfilled = true;
+        const validStatuses = new Set(['pending', 'new', 'messaged', 'bag_picked', 'active', 'completed']);
+        for (const cand of list) {
+          if (!cand || !cand.id) continue;
+          const rawSt = String(cand.status || 'new').trim();
+          if (!validStatuses.has(rawSt)) continue;
+          const cleanRegId = String(cand.id).trim();
+          if (cleanRegId.length < 6) continue;
+          const phoneKey = await computeContactLockKey('phone', cand.phone || cand.whatsapp || '');
+          const emailKey = await computeContactLockKey('email', cand.email || '');
+          if (phoneKey) {
+            try {
+              const snap = await getDoc(doc(db, 'reg_contact_locks', phoneKey));
+              if (!snap.exists()) {
+                await setDoc(doc(db, 'reg_contact_locks', phoneKey), {
+                  lockKey: phoneKey,
+                  kind: 'phone',
+                  registrationId: cleanRegId,
+                  createdAt: serverTimestamp(),
+                });
+              }
+            } catch (e) {}
+          }
+          if (emailKey) {
+            try {
+              const snap = await getDoc(doc(db, 'reg_contact_locks', emailKey));
+              if (!snap.exists()) {
+                await setDoc(doc(db, 'reg_contact_locks', emailKey), {
+                  lockKey: emailKey,
+                  kind: 'email',
+                  registrationId: cleanRegId,
+                  createdAt: serverTimestamp(),
+                });
+              }
+            } catch (e) {}
+          }
+        }
+      }
+
+      const WHATSAPP_INFO_GROUP_URL = 'https://chat.whatsapp.com/GuM6qrikkJtFbOL3qkPW9m?s=cl&p=a&iam=2';
 
       function buildBagPickupMessage(cand, stripStars) {
         const firstName = getCandidateFirstName(cand);
@@ -2881,6 +3192,9 @@
           'Çantanı aldıqdan sonra hesabınız aktivləşdiriləcək',
           '',
           'Yaxınlaşmağı unutmayın 👍',
+          '',
+          '📌 *Məlumat qrupumuza qoşulun* (iş xəbərləri, qazanc və yeni qaydalar):',
+          WHATSAPP_INFO_GROUP_URL,
         ].join('\n');
         return stripStars ? msg.replace(/\*/g, '') : msg;
       }
@@ -3147,6 +3461,191 @@
         settings: 'EmailJS Ayarları',
       };
 
+      function isSheetsImportedCandidate(cand) {
+        if (!cand) return false;
+        const id = String(cand.id || '');
+        const tok = String(cand.draftToken || '');
+        return (
+          id.startsWith('imp_') ||
+          id.startsWith('shreg_') ||
+          tok.startsWith('sheet_imp_') ||
+          tok.startsWith('sheet_sync_')
+        );
+      }
+
+      function isSheetsImportedEarning(entry) {
+        if (!entry) return false;
+        const id = String(entry.id || '');
+        return entry.source === 'sheets' || id.startsWith('sh_');
+      }
+
+      let sheetsCleanupArmed = false;
+      let sheetsCleanupTimer = null;
+      let sheetsCleanupBusy = false;
+
+      function resetSheetsCleanupConfirm() {
+        sheetsCleanupArmed = false;
+        if (sheetsCleanupTimer) {
+          window.clearTimeout(sheetsCleanupTimer);
+          sheetsCleanupTimer = null;
+        }
+        if (dashSheetsCleanupBtn && !sheetsCleanupBusy) {
+          dashSheetsCleanupBtn.textContent = 'Sheets Məlumatlarını Sil';
+          dashSheetsCleanupBtn.className = 'btn btn-danger-outline';
+          dashSheetsCleanupBtn.disabled = false;
+        }
+        if (dashSheetsCleanupCancelBtn && !sheetsCleanupBusy) {
+          dashSheetsCleanupCancelBtn.style.display = 'none';
+        }
+      }
+
+      function renderSheetsCleanupBar() {
+        if (!dashSheetsCleanupBarEl || !dashSheetsCleanupTextEl) return;
+        const impRegs = candidates.filter(isSheetsImportedCandidate).length;
+        const impEarnings = allEarnings.filter(isSheetsImportedEarning).length;
+        const shouldShow = impRegs > 0 || impEarnings > 0 || sheetsCleanupBusy;
+        dashSheetsCleanupBarEl.classList.toggle('is-visible', shouldShow);
+        if (!sheetsCleanupBusy && shouldShow) {
+          dashSheetsCleanupTextEl.textContent =
+            ` ${impRegs} idxal edilmiş qeydiyyat və ${impEarnings} qazanc sətri. Saytın əsl qeydiyyat sorğularına toxunulmur.`;
+        }
+      }
+
+      async function deleteDocsInBatches(docRefs, progressLabel) {
+        const CHUNK_SIZE = 80;
+        for (let i = 0; i < docRefs.length; i += CHUNK_SIZE) {
+          const chunk = docRefs.slice(i, i + CHUNK_SIZE);
+          if (dashSheetsCleanupTextEl) {
+            dashSheetsCleanupTextEl.textContent =
+              ` ${progressLabel} (${Math.min(i + chunk.length, docRefs.length)}/${docRefs.length})...`;
+          }
+          const batch = writeBatch(db);
+          chunk.forEach((ref) => batch.delete(ref));
+          await batch.commit();
+        }
+      }
+
+      if (dashSheetsCleanupCancelBtn) {
+        dashSheetsCleanupCancelBtn.addEventListener('click', () => {
+          resetSheetsCleanupConfirm();
+        });
+      }
+
+      if (dashSheetsCleanupBtn) {
+        dashSheetsCleanupBtn.addEventListener('click', async () => {
+          if (!db || sheetsCleanupBusy) return;
+          if (!sheetsCleanupArmed) {
+            sheetsCleanupArmed = true;
+            dashSheetsCleanupBtn.textContent = 'Bəli, Hamısını Sil';
+            dashSheetsCleanupBtn.className = 'btn btn-danger-solid';
+            if (dashSheetsCleanupCancelBtn) dashSheetsCleanupCancelBtn.style.display = 'inline-flex';
+            if (sheetsCleanupTimer) window.clearTimeout(sheetsCleanupTimer);
+            sheetsCleanupTimer = window.setTimeout(() => resetSheetsCleanupConfirm(), 9000);
+            return;
+          }
+
+          sheetsCleanupBusy = true;
+          sheetsCleanupArmed = false;
+          if (sheetsCleanupTimer) {
+            window.clearTimeout(sheetsCleanupTimer);
+            sheetsCleanupTimer = null;
+          }
+          dashSheetsCleanupBtn.disabled = true;
+          dashSheetsCleanupBtn.textContent = 'Silinir...';
+          if (dashSheetsCleanupCancelBtn) dashSheetsCleanupCancelBtn.style.display = 'none';
+
+          try {
+            if (dashSheetsCleanupTextEl) {
+              dashSheetsCleanupTextEl.textContent = ' Sheets-dən əlavə edilmiş məlumatlar toplanır...';
+            }
+
+            const [regSnap, earnSnap, lockSnap, revSnap, gateSnap, profSnap] = await Promise.all([
+              getDocs(collection(db, 'registrations')),
+              getDocs(collection(db, 'courier_earnings')),
+              getDocs(collection(db, 'reg_contact_locks')),
+              getDocs(collection(db, 'sheets_reviews')),
+              getDocs(collection(db, 'portal_id_gate')),
+              getDocs(collection(db, 'portal_profiles')),
+            ]);
+
+            const impRegRefs = [];
+            const impRegIds = new Set();
+            regSnap.docs.forEach((d) => {
+              const data = { id: d.id, ...(d.data() || {}) };
+              if (isSheetsImportedCandidate(data)) {
+                impRegIds.add(d.id);
+                impRegRefs.push(d.ref);
+              }
+            });
+
+            // Remove subcollections (documents/history) for imported registrations if any exist
+            const subRefs = [];
+            for (const rid of impRegIds) {
+              try {
+                const [ds, hs] = await Promise.all([
+                  getDocs(collection(db, 'registrations', rid, 'documents')),
+                  getDocs(collection(db, 'registrations', rid, 'history')),
+                ]);
+                ds.docs.forEach((x) => subRefs.push(x.ref));
+                hs.docs.forEach((x) => subRefs.push(x.ref));
+              } catch (subErr) {}
+            }
+
+            const earnRefs = earnSnap.docs
+              .filter((d) => isSheetsImportedEarning({ id: d.id, ...(d.data() || {}) }))
+              .map((d) => d.ref);
+
+            const lockRefs = lockSnap.docs
+              .filter((d) => {
+                const rid = String((d.data() || {}).registrationId || '');
+                return impRegIds.has(rid) || rid.startsWith('imp_') || rid.startsWith('shreg_');
+              })
+              .map((d) => d.ref);
+
+            const revRefs = revSnap.docs.map((d) => d.ref);
+            const gateRefs = gateSnap.docs.map((d) => d.ref);
+            const profRefs = profSnap.docs.map((d) => d.ref);
+
+            if (subRefs.length > 0) await deleteDocsInBatches(subRefs, 'Alt qeydlər silinir');
+            if (earnRefs.length > 0) await deleteDocsInBatches(earnRefs, 'Sheets qazancları silinir');
+            if (lockRefs.length > 0) await deleteDocsInBatches(lockRefs, 'Köhnə kilidlər silinir');
+            if (revRefs.length > 0) await deleteDocsInBatches(revRefs, 'Yoxla siyahısı təmizlənir');
+            if (gateRefs.length > 0) await deleteDocsInBatches(gateRefs, 'Portal ID cədvəli təmizlənir');
+            if (profRefs.length > 0) await deleteDocsInBatches(profRefs, 'Portal profilləri təmizlənir');
+            if (impRegRefs.length > 0) await deleteDocsInBatches(impRegRefs, 'Sheets qeydiyyatları silinir');
+
+            try {
+              await deleteDoc(doc(db, 'admin_settings', 'sheets'));
+            } catch (settingsErr) {}
+
+            cachedSheetsUrl = '';
+            cachedSheetsGeneralUrl = '';
+            cachedSheetsPaymentsUrl = '';
+            cachedSheetsNewregsUrl = '';
+            cachedSheetsLastSyncedAt = null;
+            if (sheetsUrlInput) sheetsUrlInput.value = '';
+            if (sheetsGeneralUrlInput) sheetsGeneralUrlInput.value = '';
+            if (sheetsPaymentsUrlInput) sheetsPaymentsUrlInput.value = '';
+            if (sheetsNewregsUrlInput) sheetsNewregsUrlInput.value = '';
+            renderSheetsConnBadge();
+
+            selectedCourierId = null;
+            renderCourierDetail(null, false);
+            showToast(
+              `✓ ${impRegRefs.length} Sheets qeydiyyatı və ${earnRefs.length} qazanc sətri silindi. Yalnız sayt sorğuları qaldı.`,
+              'success'
+            );
+          } catch (error) {
+            showToast('Sheets məlumatlarını silmək mümkün olmadı.', 'error');
+            handleFirestoreError(error, OperationType.DELETE, 'registrations');
+          } finally {
+            sheetsCleanupBusy = false;
+            resetSheetsCleanupConfirm();
+            renderSheetsCleanupBar();
+          }
+        });
+      }
+
       function switchView(viewName) {
         activeView = VIEW_TITLES[viewName] ? viewName : 'dashboard';
         document.querySelectorAll('.nav-item').forEach((btn) => {
@@ -3314,6 +3813,7 @@
         if (kpiActiveEl) kpiActiveEl.textContent = String(activeCount);
         if (kpiTodayEarningsEl) kpiTodayEarningsEl.textContent = formatAzn(globalTotals.todaySum);
         if (kpiMonthEarningsEl) kpiMonthEarningsEl.textContent = formatAzn(globalTotals.monthSum);
+        renderSheetsCleanupBar();
 
         if (!dashRecentTbody) return;
         dashRecentTbody.innerHTML = '';
@@ -3322,7 +3822,7 @@
         if (recent.length === 0) {
           const tr = document.createElement('tr');
           const td = document.createElement('td');
-          td.colSpan = 6;
+          td.colSpan = 9;
           td.className = 'empty-row';
           td.textContent = 'Firestore bazasında hələ qeydiyyat yoxdur.';
           tr.appendChild(td);
@@ -3339,33 +3839,64 @@
           });
 
           const tdName = document.createElement('td');
-          tdName.style.fontWeight = '700';
-          tdName.style.color = 'var(--navy)';
+          tdName.className = 'cell-name';
           tdName.textContent = getCandidateDisplayName(cand);
 
           const tdPhone = document.createElement('td');
-          tdPhone.className = 'font-mono';
+          tdPhone.className = 'font-mono cell-nowrap';
           tdPhone.textContent = cand.phone || cand.whatsapp || '-';
 
           const tdId = document.createElement('td');
-          tdId.className = 'font-mono';
+          tdId.className = 'font-mono cell-nowrap';
           tdId.textContent = cand.woltId ? cand.woltId : 'Boşdur';
           if (!cand.woltId) tdId.style.color = 'var(--text-muted)';
 
           const tdDate = document.createElement('td');
-          tdDate.className = 'font-mono';
+          tdDate.className = 'font-mono cell-nowrap';
           tdDate.style.fontSize = '12.5px';
           tdDate.textContent = formatDateAz(cand.createdAt);
 
           const normSt = normalizeCourierStatus(cand.status);
           const tdStatus = document.createElement('td');
+          tdStatus.className = 'cell-nowrap';
           const stSpan = document.createElement('span');
           stSpan.className = 'status-text';
           stSpan.setAttribute('data-status', normSt);
-          stSpan.textContent = getStatusLabel(normSt);
+          stSpan.textContent = normSt === 'active' ? 'Aktiv' : normSt === 'rejected' ? 'Deaktiv' : getStatusLabel(normSt);
           tdStatus.appendChild(stSpan);
 
+          const tdTransport = document.createElement('td');
+          tdTransport.className = 'cell-nowrap';
+          tdTransport.textContent = cand.transport || '-';
+          if (!cand.transport) tdTransport.style.color = 'var(--text-muted)';
+
+          const earnInfo = getCourierSummaryEarningsAndPayment(cand);
+          const tdEarn = document.createElement('td');
+          tdEarn.className = 'font-mono cell-nowrap';
+          tdEarn.style.fontWeight = '700';
+          tdEarn.style.color = earnInfo.totalAzn > 0 ? '#15803d' : 'var(--text-muted)';
+          tdEarn.textContent = formatAzn(earnInfo.totalAzn);
+
+          const tdPay = document.createElement('td');
+          tdPay.className = 'cell-nowrap';
+          tdPay.style.fontSize = '12.5px';
+          tdPay.style.fontWeight = '700';
+          if (earnInfo.payStatus === 'paid') {
+            tdPay.style.color = '#15803d';
+            tdPay.textContent = 'Ödənildi';
+          } else if (earnInfo.paidAzn > 0) {
+            tdPay.style.color = '#007eb8';
+            tdPay.textContent = formatAzn(earnInfo.paidAzn);
+          } else if (earnInfo.totalAzn > 0) {
+            tdPay.style.color = '#b45309';
+            tdPay.textContent = 'Gözləyir';
+          } else {
+            tdPay.style.color = 'var(--text-muted)';
+            tdPay.textContent = '-';
+          }
+
           const tdActions = document.createElement('td');
+          tdActions.className = 'cell-nowrap';
           const actionsWrap = document.createElement('div');
           actionsWrap.className = 'row-actions';
 
@@ -3398,8 +3929,95 @@
           tr.appendChild(tdId);
           tr.appendChild(tdDate);
           tr.appendChild(tdStatus);
+          tr.appendChild(tdTransport);
+          tr.appendChild(tdEarn);
+          tr.appendChild(tdPay);
           tr.appendChild(tdActions);
           dashRecentTbody.appendChild(tr);
+        });
+      }
+
+      function getCourierSummaryEarningsAndPayment(cand) {
+        if (!cand) return { totalAzn: 0, paidAzn: 0, payStatus: 'pending' };
+        const wid = String(cand.woltId || '').trim();
+        let totalAzn = 0;
+        let paidAzn = 0;
+        let hasAny = false;
+        allEarnings.forEach((e) => {
+          if ((e.registrationId && e.registrationId === cand.id) || (wid && e.courierId === wid)) {
+            const amt = Number(e.amountAzn) || 0;
+            totalAzn += amt;
+            if (e.payoutStatus === 'paid') paidAzn += amt;
+            hasAny = true;
+          }
+        });
+        const payStatus = !hasAny ? 'pending' : paidAzn >= totalAzn && totalAzn > 0 ? 'paid' : paidAzn > 0 ? 'partial' : 'pending';
+        return { totalAzn, paidAzn, payStatus };
+      }
+
+      function renderDuplicateAttempts() {
+        if (dupAttemptsCountEl) dupAttemptsCountEl.textContent = String(duplicateAttempts.length);
+        if (!dupAttemptsTbody) return;
+        dupAttemptsTbody.innerHTML = '';
+
+        if (duplicateAttempts.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 5;
+          td.className = 'empty-row';
+          td.textContent = 'Təkrar cəhd qeydə alınmayıb.';
+          tr.appendChild(td);
+          dupAttemptsTbody.appendChild(tr);
+          return;
+        }
+
+        const reasonLabels = {
+          both: 'Telefon və Gmail',
+          phone: 'Telefon',
+          email: 'Gmail',
+        };
+
+        duplicateAttempts.forEach((att) => {
+          const tr = document.createElement('tr');
+          if (att.existingRegistrationId && candidates.some((c) => c.id === att.existingRegistrationId)) {
+            tr.className = 'is-clickable';
+            tr.title = 'İlkin qeydiyyata bax';
+            tr.addEventListener('click', () => {
+              switchView('couriers');
+              selectCourier(att.existingRegistrationId, true);
+            });
+          }
+
+          const tdName = document.createElement('td');
+          tdName.style.fontWeight = '700';
+          tdName.style.color = 'var(--navy)';
+          tdName.textContent = att.fullName || 'Namizəd';
+
+          const tdPhone = document.createElement('td');
+          tdPhone.className = 'font-mono';
+          tdPhone.textContent = att.phone || '-';
+
+          const tdEmail = document.createElement('td');
+          tdEmail.textContent = att.email || '-';
+
+          const tdReason = document.createElement('td');
+          const reasonSpan = document.createElement('span');
+          reasonSpan.className = 'status-text';
+          reasonSpan.setAttribute('data-status', 'rejected');
+          reasonSpan.textContent = reasonLabels[att.matchKind] || 'Təkrar';
+          tdReason.appendChild(reasonSpan);
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'font-mono';
+          tdDate.style.fontSize = '12.5px';
+          tdDate.textContent = formatDateAz(att.createdAt);
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdPhone);
+          tr.appendChild(tdEmail);
+          tr.appendChild(tdReason);
+          tr.appendChild(tdDate);
+          dupAttemptsTbody.appendChild(tr);
         });
       }
 
@@ -3451,6 +4069,7 @@
             fullName.indexOf(q) !== -1 ||
             String(c.phone || '').toLowerCase().indexOf(q) !== -1 ||
             String(c.whatsapp || '').toLowerCase().indexOf(q) !== -1 ||
+            String(c.m10 || '').toLowerCase().indexOf(q) !== -1 ||
             String(c.woltId || '').toLowerCase().indexOf(q) !== -1 ||
             String(c.email || '').toLowerCase().indexOf(q) !== -1
           );
@@ -3509,7 +4128,7 @@
           dateRow.className = 'font-mono';
           dateRow.style.fontSize = '11px';
           dateRow.style.color = 'var(--text-muted)';
-          dateRow.textContent = formatDateAz(cand.createdAt);
+          dateRow.textContent = (cand.m10 ? 'M10: ' + cand.m10 + ' · ' : '') + formatDateAz(cand.createdAt);
 
           btn.appendChild(top);
           btn.appendChild(meta);
@@ -3536,9 +4155,8 @@
           Boolean(cand.submittedAt);
 
         detailVideoBox.className = 'video-status-box' + (hasSubmittedVideo ? ' is-sent' : '');
-        detailVideoBox.textContent = hasSubmittedVideo
-          ? 'Video Telegram-a göndərilib. Hələlik video bura yüklənmir.'
-          : 'Video hələ göndərilməyib (tamamlandıqda Telegram-a gedəcək). Hələlik video bura yüklənmir.';
+        detailVideoBox.textContent =
+          'Bütün qeydiyyat məlumatları və sənədlər birbaşa bu admin panelində saxlanılır. Video çəkilişi müvəqqəti söndürülüb.';
 
         const frontDoc = selectedCourierDocs.find((d) => d.docKey === 'id_front');
         const backDoc = selectedCourierDocs.find((d) => d.docKey === 'id_back');
@@ -3933,7 +4551,7 @@
           const waMsg = buildBagPickupMessage(cand, false);
           detailWaBtn.href = waDigits
             ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waMsg)}`
-            : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+            : '#';
           detailWaBtn.textContent = cand.reminderCount > 0 && cand.lastReminderChannel === 'whatsapp' ? 'WhatsApp ✓' : 'WhatsApp';
         }
 
@@ -3948,6 +4566,13 @@
           detailDeleteBtn.className = 'btn btn-danger-outline';
           detailDeleteBtn.textContent = 'Sil';
         }
+        if (detailTransportVal) {
+          detailTransportVal.textContent = cand.transport ? String(cand.transport) : '-';
+        }
+        if (detailPortalResetWa) {
+          detailPortalResetWa.style.display = 'none';
+          detailPortalResetWa.href = '#';
+        }
 
         if (detailFullnameVal) detailFullnameVal.textContent = candName;
         if (detailWoltIdInput && document.activeElement !== detailWoltIdInput) {
@@ -3959,6 +4584,9 @@
             cand.whatsapp && cand.phone && cand.whatsapp !== cand.phone
               ? `${cand.phone} (WA: ${cand.whatsapp})`
               : phoneTxt;
+        }
+        if (detailM10Val) {
+          detailM10Val.textContent = cand.m10 ? String(cand.m10) : '-';
         }
         if (detailEmailVal) detailEmailVal.textContent = cand.email || '-';
         if (detailCreatedVal) detailCreatedVal.textContent = formatDateAz(cand.createdAt);
@@ -4061,9 +4689,20 @@
       }
 
       if (detailWaBtn) {
-        detailWaBtn.addEventListener('click', () => {
+        detailWaBtn.addEventListener('click', (e) => {
           const cand = getSelectedCourier();
-          if (!cand) return;
+          if (!cand) {
+            e.preventDefault();
+            return;
+          }
+          const waDigits = formatWaDigits(cand.whatsapp || cand.phone);
+          if (!waDigits) {
+            e.preventDefault();
+            showToast('Bu kuryerin WhatsApp nömrəsi tapılmadı.', 'error');
+            return;
+          }
+          const waMsg = buildBagPickupMessage(cand, false);
+          detailWaBtn.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(waMsg)}`;
           markMessageSentAndAdvanceStatus(cand, 'whatsapp').catch(() => {});
           showToast('WhatsApp açıldı və tarixçəyə yazıldı.', 'success');
         });
@@ -4154,11 +4793,14 @@
               }
             });
             await batch.commit();
+            if (/^\d{4,12}$/.test(nextId)) {
+              await upsertPortalGateAndProfileForCandidate({ ...cand, woltId: nextId });
+            }
             await recordCourierHistory(
               cand.id,
               'wolt_id_updated',
               nextId ? `Kuryer ID təyin edildi: ${nextId}` : 'Kuryer ID silindi',
-              prevId ? `Əvvəlki ID: ${prevId}` : 'Google Sheets bağlantısı üçün hazırdır'
+              prevId ? `Əvvəlki ID: ${prevId}` : 'Google Sheets bağlantısı və Kuryer Portalı üçün hazırdır'
             );
             showToast('✓ Kuryer ID yadda saxlandı.', 'success');
           } catch (error) {
@@ -4167,6 +4809,67 @@
           } finally {
             detailSaveWoltIdBtn.disabled = false;
             detailSaveWoltIdBtn.textContent = 'Yadda Saxla';
+          }
+        });
+      }
+
+      if (detailPortalResetBtn) {
+        detailPortalResetBtn.addEventListener('click', async () => {
+          const cand = getSelectedCourier();
+          if (!cand) return;
+          const cleanWolt = String(cand.woltId || '').replace(/\D/g, '');
+          if (!/^\d{4,12}$/.test(cleanWolt)) {
+            showToast('Əvvəlcə bu kuryerə düzgün (4–12 rəqəm) Wolt Kuryer ID təyin edin.', 'error');
+            return;
+          }
+          detailPortalResetBtn.disabled = true;
+          detailPortalResetBtn.textContent = 'Sıfırlanır...';
+          try {
+            const gateRef = doc(db, 'portal_id_gate', cleanWolt);
+            const gateSnap = await getDoc(gateRef);
+            const prevVer = gateSnap.exists() ? Number(gateSnap.data().authVersion) || 1 : 1;
+            const nextVer = Math.min(999, prevVer + 1);
+            const candFullName = getCandidateDisplayName(cand).slice(0, 100);
+            const pairHash = await computeCourierPairHash(cleanWolt, candFullName);
+            if (!pairHash) {
+              showToast('Əvvəlcə bu kuryerə düzgün Ad Soyad və Wolt ID təyin edin.', 'error');
+              return;
+            }
+            await setDoc(gateRef, {
+              woltId: cleanWolt,
+              pairHash,
+              active: true,
+              authVersion: nextVer,
+              resetAllowed: true,
+              updatedAt: serverTimestamp(),
+            });
+            try {
+              await deleteDoc(doc(db, 'wolt_id_registry', cleanWolt));
+            } catch (delErr) {}
+            await upsertPortalGateAndProfileForCandidate(cand, true);
+            await recordCourierHistory(
+              cand.id,
+              'wolt_id_updated',
+              `Portal şifrəsi sıfırlandı (ID: ${cleanWolt})`,
+              `Kuryer "İlk dəfə qeydiyyat"dan yeni şifrə təyin edə bilər (v${nextVer})`
+            );
+            if (detailPortalResetWa) {
+              const waNum = normalizeAzPhoneE164(cand.whatsapp || cand.phone || '').replace(/\D/g, '');
+              const msgText = `Salam ${getCandidateFirstName(cand)}! Kuryer Portalı üçün ID ${cleanWolt} şifrəniz sıfırlandı. Portalda «İlk Dəfə Qeydiyyat» bölməsindən ID nömrənizi yazıb yeni şifrə təyin edə bilərsiniz.`;
+              if (waNum) {
+                detailPortalResetWa.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msgText)}`;
+                detailPortalResetWa.style.display = 'inline-flex';
+              } else {
+                detailPortalResetWa.style.display = 'none';
+              }
+            }
+            showToast(`✓ ID ${cleanWolt} üçün şifrə sıfırlandı. Kuryer yeni şifrə təyin edə bilər.`, 'success');
+          } catch (err) {
+            showToast('Şifrə sıfırlana bilmədi.', 'error');
+            handleFirestoreError(err, OperationType.WRITE, `portal_id_gate/${cleanWolt}`);
+          } finally {
+            detailPortalResetBtn.disabled = false;
+            detailPortalResetBtn.textContent = 'Portal Şifrəsini Sıfırla';
           }
         });
       }
@@ -5116,6 +5819,17 @@
         }
       }
 
+      let cachedSheetsLastSyncedAt = null;
+      let cachedSheetsGeneralUrl = '';
+      let cachedSheetsPaymentsUrl = '';
+      let cachedSheetsNewregsUrl = '';
+      let cachedSheetsMonth = '2026-12';
+
+      function getCurrentSheetsMonth() {
+        const val = sheetsMonthInput ? String(sheetsMonthInput.value || '').trim() : cachedSheetsMonth;
+        return /^\d{4}-\d{2}$/.test(val) ? val : '2026-12';
+      }
+
       async function loadSheetsSettings() {
         if (!db) return '';
         try {
@@ -5123,26 +5837,61 @@
           if (snap.exists()) {
             const data = snap.data() || {};
             cachedSheetsUrl = String(data.sheetUrl || '').trim();
+            cachedSheetsGeneralUrl = String(data.generalTabUrl || '').trim();
+            cachedSheetsPaymentsUrl = String(data.paymentsTabUrl || '').trim();
+            cachedSheetsNewregsUrl = String(data.newRegsTabUrl || '').trim();
+            cachedSheetsMonth = /^\d{4}-\d{2}$/.test(String(data.sheetMonth || '')) ? String(data.sheetMonth) : '2026-12';
+            cachedSheetsLastSyncedAt = data.lastSyncedAt || null;
           } else {
             cachedSheetsUrl = '';
+            cachedSheetsGeneralUrl = '';
+            cachedSheetsPaymentsUrl = '';
+            cachedSheetsNewregsUrl = '';
+            cachedSheetsMonth = '2026-12';
+            cachedSheetsLastSyncedAt = null;
           }
         } catch (err) {
           cachedSheetsUrl = '';
+          cachedSheetsGeneralUrl = '';
+          cachedSheetsPaymentsUrl = '';
+          cachedSheetsNewregsUrl = '';
+          cachedSheetsMonth = '2026-12';
+          cachedSheetsLastSyncedAt = null;
         }
         if (sheetsUrlInput) sheetsUrlInput.value = cachedSheetsUrl;
+        if (sheetsGeneralUrlInput) sheetsGeneralUrlInput.value = cachedSheetsGeneralUrl;
+        if (sheetsPaymentsUrlInput) sheetsPaymentsUrlInput.value = cachedSheetsPaymentsUrl;
+        if (sheetsNewregsUrlInput) sheetsNewregsUrlInput.value = cachedSheetsNewregsUrl;
+        if (sheetsMonthInput) sheetsMonthInput.value = cachedSheetsMonth;
         renderSheetsConnBadge();
         const curr = getSelectedCourier();
         if (curr) renderCourierEarnings(curr);
         return cachedSheetsUrl;
       }
 
+      async function persistSheetsSettings(overrideLastSyncedAt) {
+        await setDoc(doc(db, 'admin_settings', 'sheets'), {
+          sheetUrl: String(cachedSheetsUrl || '').slice(0, 500),
+          generalTabUrl: String(cachedSheetsGeneralUrl || '').slice(0, 500),
+          paymentsTabUrl: String(cachedSheetsPaymentsUrl || '').slice(0, 500),
+          newRegsTabUrl: String(cachedSheetsNewregsUrl || '').slice(0, 500),
+          sheetMonth: getCurrentSheetsMonth(),
+          lastSyncedAt: overrideLastSyncedAt !== undefined ? overrideLastSyncedAt : (cachedSheetsLastSyncedAt || null),
+          updatedAt: serverTimestamp(),
+        });
+      }
+
       if (sheetsSettingsForm) {
         sheetsSettingsForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           setSheetsSyncBanner('', false);
-          const nextUrl = sheetsUrlInput ? sheetsUrlInput.value.trim().slice(0, 600) : '';
-          if (nextUrl && !/^https:\/\//i.test(nextUrl)) {
-            setSheetsSyncBanner('Zəhmət olmasa etibarlı https:// Google Sheets linki daxil edin.', true);
+          const nextUrl = sheetsUrlInput ? sheetsUrlInput.value.trim().slice(0, 500) : '';
+          const nextGen = sheetsGeneralUrlInput ? sheetsGeneralUrlInput.value.trim().slice(0, 500) : '';
+          const nextPay = sheetsPaymentsUrlInput ? sheetsPaymentsUrlInput.value.trim().slice(0, 500) : '';
+          const nextNew = sheetsNewregsUrlInput ? sheetsNewregsUrlInput.value.trim().slice(0, 500) : '';
+          const urlsToCheck = [nextUrl, nextGen, nextPay, nextNew];
+          if (urlsToCheck.some((u) => u && !/^https:\/\//i.test(u))) {
+            setSheetsSyncBanner('Zəhmət olmasa yalnız etibarlı https:// Google Sheets linkləri daxil edin.', true);
             return;
           }
           if (sheetsSaveBtn) {
@@ -5150,14 +5899,20 @@
             sheetsSaveBtn.textContent = 'Saxlanır...';
           }
           try {
-            await setDoc(doc(db, 'admin_settings', 'sheets'), {
-              sheetUrl: nextUrl,
-              updatedAt: serverTimestamp(),
-            });
             cachedSheetsUrl = nextUrl;
+            cachedSheetsGeneralUrl = nextGen;
+            cachedSheetsPaymentsUrl = nextPay;
+            cachedSheetsNewregsUrl = nextNew;
+            cachedSheetsMonth = getCurrentSheetsMonth();
+            await persistSheetsSettings(cachedSheetsLastSyncedAt || null);
             renderSheetsConnBadge();
-            setSheetsSyncBanner(nextUrl ? '✓ Google Sheets linki yadda saxlandı.' : 'Google Sheets bağlantısı təmizləndi.', false);
-            showToast(nextUrl ? '✓ Sheets linki saxlandı.' : 'Sheets bağlantısı silindi.', 'success');
+            setSheetsSyncBanner(
+              nextUrl || nextGen || nextPay || nextNew
+                ? '✓ Google Sheets linkləri yadda saxlandı.'
+                : 'Google Sheets bağlantısı təmizləndi.',
+              false
+            );
+            showToast('✓ Sheets ayarları saxlandı.', 'success');
           } catch (error) {
             setSheetsSyncBanner('Link yadda saxlana bilmədi.', true);
             handleFirestoreError(error, OperationType.WRITE, 'admin_settings/sheets');
@@ -5173,12 +5928,16 @@
       if (sheetsClearBtn) {
         sheetsClearBtn.addEventListener('click', async () => {
           if (sheetsUrlInput) sheetsUrlInput.value = '';
+          if (sheetsGeneralUrlInput) sheetsGeneralUrlInput.value = '';
+          if (sheetsPaymentsUrlInput) sheetsPaymentsUrlInput.value = '';
+          if (sheetsNewregsUrlInput) sheetsNewregsUrlInput.value = '';
           try {
-            await setDoc(doc(db, 'admin_settings', 'sheets'), {
-              sheetUrl: '',
-              updatedAt: serverTimestamp(),
-            });
             cachedSheetsUrl = '';
+            cachedSheetsGeneralUrl = '';
+            cachedSheetsPaymentsUrl = '';
+            cachedSheetsNewregsUrl = '';
+            cachedSheetsLastSyncedAt = null;
+            await persistSheetsSettings(null);
             renderSheetsConnBadge();
             setSheetsSyncBanner('Sheets bağlantısı silindi.', false);
             showToast('Sheets bağlantısı silindi.', 'success');
@@ -5197,6 +5956,100 @@
         const gidMatch = trimmed.match(/[?&#]gid=(\d+)/);
         const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
         return `https://docs.google.com/spreadsheets/d/${idMatch[1]}/gviz/tq?tqx=out:csv${gidParam}`;
+      }
+
+      function toGoogleSheetsTabCsvUrl(rawUrl, tabName) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return '';
+        const idMatch = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+        if (!idMatch) return trimmed;
+        return `https://docs.google.com/spreadsheets/d/${idMatch[1]}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+      }
+
+      function normalizePersonNameKey(raw) {
+        const tokens = normalizeHeaderKey(raw)
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .filter((t) => t.length >= 2);
+        if (tokens.length === 0) return '';
+        return [...tokens].sort().join(' ');
+      }
+
+      function formatMonthLabelAz(ym) {
+        const m = /^(\d{4})-(\d{2})$/.exec(String(ym || ''));
+        if (!m) return 'Dekabr 2026';
+        const names = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+        const idx = Number(m[2]) - 1;
+        return `${names[idx] || 'Dekabr'} ${m[1]}`;
+      }
+
+      async function computeCourierPairHash(woltId, fullName) {
+        const cleanId = String(woltId || '').replace(/\D/g, '');
+        const nameKey = normalizePersonNameKey(fullName);
+        if (!/^\d{4,12}$/.test(cleanId) || !nameKey) return '';
+        const input = `flashly-v1:${cleanId}|${nameKey}`;
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      async function upsertPortalGateAndProfileForCandidate(cand, forceActive) {
+        if (!db || !cand) return;
+        const cleanWolt = String(cand.woltId || '').replace(/\D/g, '');
+        if (!/^\d{4,12}$/.test(cleanWolt)) return;
+        const fullName = getCandidateDisplayName(cand).slice(0, 100);
+        const pairHash = await computeCourierPairHash(cleanWolt, fullName);
+        if (!pairHash) return;
+        const gateRef = doc(db, 'portal_id_gate', cleanWolt);
+        let authVersion = 1;
+        let resetAllowed = false;
+        try {
+          const gSnap = await getDoc(gateRef);
+          if (gSnap.exists()) {
+            const gd = gSnap.data() || {};
+            authVersion = Math.min(999, Math.max(1, Number(gd.authVersion) || 1));
+            resetAllowed = Boolean(gd.resetAllowed);
+          }
+        } catch (e) {}
+
+        const normSt = normalizeCourierStatus(cand.status);
+        const isActive = forceActive ? true : normSt !== 'rejected';
+        await setDoc(gateRef, {
+          woltId: cleanWolt,
+          pairHash,
+          active: isActive,
+          authVersion,
+          resetAllowed,
+          updatedAt: serverTimestamp(),
+        });
+
+        const firstName = String(cand.firstName || fullName.split(/\s+/)[0] || '').slice(0, 50);
+        const lastName = String(cand.lastName || fullName.split(/\s+/).slice(1).join(' ') || '').slice(0, 50);
+        const earnInfo = getCourierSummaryEarningsAndPayment(cand);
+        const profileStatus =
+          normSt === 'active'
+            ? 'active'
+            : normSt === 'rejected'
+              ? 'inactive'
+              : normSt === 'new'
+                ? 'new'
+                : 'pending';
+
+        await setDoc(doc(db, 'portal_profiles', cleanWolt), {
+          woltId: cleanWolt,
+          firstName,
+          lastName,
+          fullName,
+          phone: String(cand.phone || cand.whatsapp || '').slice(0, 30),
+          transport: String(cand.transport || '').slice(0, 40),
+          status: profileStatus,
+          monthLabel: formatMonthLabelAz(getCurrentSheetsMonth()),
+          paymentTotalAzn: Math.min(100000, Math.max(0, Math.round(earnInfo.totalAzn * 100) / 100)),
+          paidAzn: Math.min(100000, Math.max(0, Math.round(earnInfo.paidAzn * 100) / 100)),
+          paymentStatus: earnInfo.payStatus || 'pending',
+          updatedAt: serverTimestamp(),
+        });
       }
 
       function parseCsvText(csvText) {
@@ -5442,41 +6295,1122 @@
         }));
       }
 
+      // Detect & import the FLASHLY courier registry CSV layout:
+      // Say, Ad, Soyad, Nomre, Gmail hesabı, Kuryer sahibi, Tarix, Odenis tesdiqi, M10/Kart.nö, Kart - nömrəsi, Aktiv/Deaktiv, Nəqliyyat [, Qeyd]
+      const AZ_MONTHS_RE = /(yanvar|fevral|mart|aprel|may|iyun|iyul|avqust|sentyabr|oktyabr|noyabr|dekabr)/i;
+
+      function normalizeHeaderKey(raw) {
+        return String(raw || '')
+          .trim()
+          .toLowerCase()
+          .replace(/ə/g, 'e')
+          .replace(/ı/g, 'i')
+          .replace(/i\u0307/g, 'i')
+          .replace(/ö/g, 'o')
+          .replace(/ü/g, 'u')
+          .replace(/ğ/g, 'g')
+          .replace(/ç/g, 'c')
+          .replace(/ş/g, 's');
+      }
+
+      function findCourierRegistryHeaderIndex(matrix) {
+        if (!Array.isArray(matrix) || matrix.length === 0) return -1;
+        const maxScan = Math.min(matrix.length, 8);
+        for (let i = 0; i < maxScan; i++) {
+          const joined = matrix[i].map(normalizeHeaderKey).join(' | ');
+          const hasSoyad = joined.includes('soyad');
+          const hasStatus = joined.includes('aktiv/deaktiv') || joined.includes('aktiv');
+          const hasOwner = joined.includes('kuryer sahibi') || joined.includes('sahibi');
+          const hasPay = joined.includes('odenis');
+          if ((hasSoyad && (hasStatus || hasOwner || hasPay)) || (hasStatus && hasOwner && joined.includes('nomre'))) {
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      function isCourierRegistryCsvMatrix(matrix) {
+        return findCourierRegistryHeaderIndex(matrix) >= 0;
+      }
+
+      function maskCardDigits(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.length >= 13) return '****' + digits.slice(-4);
+        if (digits.length >= 4 && /\*/.test(String(raw || ''))) return '****' + digits.slice(-4);
+        if (digits.length >= 8) return '****' + digits.slice(-4);
+        return '';
+      }
+
+      function sanitizeM10Field(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        const digits = s.replace(/\D/g, '');
+        if (digits.length >= 13) {
+          return ('****' + digits.slice(-4)).slice(0, 40);
+        }
+        return s.slice(0, 40);
+      }
+
+      function normalizeRegistryTransport(raw) {
+        const clean = String(raw || '').trim();
+        const k = normalizeHeaderKey(clean);
+        if (!clean) return '';
+        if (k === 'masin' || k === 'avtomobil' || k === 'auto') return 'Avtomobil';
+        if (k === 'moto' || k === 'motosiklet' || k === 'motosikl') return 'Motosiklet';
+        if (k === 'velosipet' || k === 'velosiped') return 'Velosiped';
+        if (k === 'skuter' || k === 'scooter') return 'Skuter';
+        if (k === 'piyada') return 'Piyada';
+        return clean.slice(0, 40);
+      }
+
+      function mapRegistryStatus(raw) {
+        const k = normalizeHeaderKey(raw);
+        if (!k) return 'new';
+        if (k.includes('aktiv edildi') || k === 'aktiv' || k.includes('qebul')) return 'active';
+        if (k.includes('deaktiv') || k.includes('redd')) return 'rejected';
+        if (k.includes('gozlemede') || k.includes('gozleme')) return 'pending';
+        if (k.includes('canta')) return 'bag_picked';
+        if (k.includes('mesaj')) return 'messaged';
+        return 'new';
+      }
+
+      function formatRegistryDateDisplay(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        const m = /^(\d{1,2})[.,/\-\s]+(\d{1,2})[.,/\-\s]+(\d{2,4})$/.exec(s);
+        if (m) {
+          const yr = m[3].length === 2 ? '20' + m[3] : m[3];
+          return `${m[1].padStart(2, '0')}.${m[2].padStart(2, '0')}.${yr}`;
+        }
+        return s.slice(0, 24);
+      }
+
+      function neutralizeCsvCell(val) {
+        const s = String(val == null ? '' : val);
+        const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+        return `"${safe.replace(/"/g, '""')}"`;
+      }
+
+      function buildRegistryExportCsv(list) {
+        const headers = [
+          'Say',
+          'Ad',
+          'Soyad',
+          'Nomre',
+          'Gmail hesabı',
+          'Wolt ID',
+          'M10/Kart.nö',
+          'Aktiv/Deaktiv',
+          'Nəqliyyat',
+          'Qeyd',
+        ];
+        const statusExportLabel = {
+          new: 'Yeni',
+          pending: 'Gözləmədə',
+          incomplete: 'Natamam',
+          messaged: 'Mesaj göndərilib',
+          bag_picked: 'Çantanı alıb',
+          active: 'Aktiv edildi',
+          completed: 'Gözləmədə',
+          rejected: 'Deaktiv / Rədd edildi',
+        };
+        const rows = [headers.map(neutralizeCsvCell).join(',')];
+        (list || []).forEach((c, idx) => {
+          const fn = String(c.firstName || '').trim() || getCandidateDisplayName(c).split(/\s+/)[0] || '';
+          const ln = String(c.lastName || '').trim() || getCandidateDisplayName(c).split(/\s+/).slice(1).join(' ');
+          const rawSt = String(c.status || 'new').trim();
+          rows.push(
+            [
+              idx + 1,
+              fn,
+              ln,
+              c.phone || c.whatsapp || '',
+              c.email || '',
+              c.woltId || '',
+              c.m10 || '',
+              statusExportLabel[rawSt] || rawSt,
+              c.transport || '',
+              c.adminNote || '',
+            ]
+              .map(neutralizeCsvCell)
+              .join(',')
+          );
+        });
+        return '\uFEFF' + rows.join('\r\n');
+      }
+
+      async function importCourierRegistryMatrix(matrix, sourceLabel, extraExistingList) {
+        const headerIdx = findCourierRegistryHeaderIndex(matrix);
+        if (headerIdx < 0) {
+          setSheetsSyncBanner('Cədvəl başlığı tanınmadı.', true);
+          return;
+        }
+        const headers = matrix[headerIdx].map(normalizeHeaderKey);
+        const findCol = (keywords) => headers.findIndex((h) => keywords.some((kw) => h.includes(kw)));
+
+        const idxFirst = headers.findIndex((h) => h === 'ad');
+        const idxLast = findCol(['soyad']);
+        const idxPhone = findCol(['nomre', 'telefon', 'phone', 'tel']);
+        const idxEmail = findCol(['gmail', 'email', 'mail']);
+        const idxOwner = findCol(['kuryer sahibi', 'sahibi']);
+        const idxDate = findCol(['tarix', 'date']);
+        const idxPay = findCol(['odenis']);
+        const idxM10 = findCol(['m10']);
+        const idxCard = headers.findIndex((h) => h.includes('kart') && (h.includes('nomre') || h.includes('-')));
+        const idxStatus = findCol(['aktiv/deaktiv', 'aktiv', 'status']);
+        const idxTransport = findCol(['neqliyyat', 'transport']);
+        const idxExtraNote = findCol(['qeyd', 'note']);
+
+        // Build lookup indexes of existing Firestore couriers to prevent duplicates
+        const existingByPhone = new Map();
+        const existingByEmail = new Map();
+        const allKnown = Array.isArray(extraExistingList) && extraExistingList.length
+          ? [...candidates, ...extraExistingList]
+          : candidates;
+        allKnown.forEach((c) => {
+          const p = normalizeAzPhoneE164(c.phone || c.whatsapp || '');
+          const em = normalizeEmailStrict(c.email || '');
+          if (p) existingByPhone.set(p, c);
+          if (em) existingByEmail.set(em, c);
+        });
+
+        let currentMonthLabel = '';
+        let createdCount = 0;
+        let updatedCount = 0;
+        let skippedCount = 0;
+        let maskedCardsCount = 0;
+        const lockCandidates = [];
+        const ops = [];
+        const seenKeysInFile = new Set();
+
+        for (let r = headerIdx + 1; r < matrix.length; r++) {
+          const cols = matrix[r] || [];
+          const firstRaw = idxFirst >= 0 ? String(cols[idxFirst] || '').trim() : '';
+          const lastRaw = idxLast >= 0 ? String(cols[idxLast] || '').trim() : '';
+          const phoneRaw = idxPhone >= 0 ? String(cols[idxPhone] || '').trim() : '';
+          const emailRaw = idxEmail >= 0 ? String(cols[idxEmail] || '').trim() : '';
+
+          // Skip repeated header lines
+          const rowJoinedNorm = cols.map(normalizeHeaderKey).join(' | ');
+          if (rowJoinedNorm.includes('soyad') && (rowJoinedNorm.includes('aktiv') || rowJoinedNorm.includes('odenis'))) {
+            continue;
+          }
+
+          // Track month section banners (e.g. "Noyabr 2026", "Dekabr 2026")
+          if (!firstRaw && !lastRaw && !phoneRaw && !emailRaw) {
+            const bannerCell = cols.find((cell) => AZ_MONTHS_RE.test(String(cell || '').trim()));
+            if (bannerCell) {
+              currentMonthLabel = String(bannerCell).trim().slice(0, 40);
+            }
+            continue;
+          }
+
+          const normPhone = normalizeAzPhoneE164(phoneRaw);
+          const normEmail = normalizeEmailStrict(emailRaw);
+          const safePhone = normPhone || (phoneRaw.replace(/\D/g, '').length >= 5 ? phoneRaw.slice(0, 30) : '');
+          const safeEmail = normEmail || (emailRaw.includes('@') ? emailRaw.toLowerCase().slice(0, 120) : '');
+
+          if (!safePhone && !safeEmail) {
+            skippedCount += 1;
+            continue;
+          }
+
+          const fullName = `${firstRaw} ${lastRaw}`.trim().slice(0, 100) || (firstRaw || lastRaw || 'Kuryer').slice(0, 100);
+          const firstName = (firstRaw || fullName.split(/\s+/)[0] || 'Kuryer').slice(0, 50);
+          const lastName = (lastRaw || fullName.split(/\s+/).slice(1).join(' ') || '').slice(0, 50);
+
+          const dedupKey = normPhone || normEmail || (fullName.toLowerCase() + '|' + (idxDate >= 0 ? cols[idxDate] : ''));
+          if (seenKeysInFile.has(dedupKey)) {
+            skippedCount += 1;
+            continue;
+          }
+          seenKeysInFile.add(dedupKey);
+
+          const ownerVal = idxOwner >= 0 ? String(cols[idxOwner] || '').trim().slice(0, 40) : '';
+          const dateVal = idxDate >= 0 ? formatRegistryDateDisplay(cols[idxDate]) : '';
+          const payVal = idxPay >= 0 ? String(cols[idxPay] || '').trim().slice(0, 40) : '';
+          const m10Val = idxM10 >= 0 ? sanitizeM10Field(cols[idxM10]) : '';
+          const cardRaw = idxCard >= 0 ? String(cols[idxCard] || '').trim() : '';
+          const maskedCard = maskCardDigits(cardRaw);
+          if (maskedCard) maskedCardsCount += 1;
+
+          const statusVal = mapRegistryStatus(idxStatus >= 0 ? cols[idxStatus] : '');
+          const transportVal = normalizeRegistryTransport(idxTransport >= 0 ? cols[idxTransport] : '');
+
+          const extraParts = [];
+          if (idxExtraNote >= 0 && cols[idxExtraNote]) extraParts.push(String(cols[idxExtraNote]).trim());
+          // Also capture any trailing non-empty column beyond the standard 12 columns (e.g. "Draftfa", "Waiting for activation")
+          const maxKnownCol = Math.max(
+            idxFirst, idxLast, idxPhone, idxEmail, idxOwner, idxDate, idxPay, idxM10, idxCard, idxStatus, idxTransport, idxExtraNote
+          );
+          for (let ec = maxKnownCol + 1; ec < cols.length; ec++) {
+            const ev = String(cols[ec] || '').trim();
+            if (ev) extraParts.push(ev);
+          }
+
+          const noteParts = [];
+          if (currentMonthLabel) noteParts.push('Ay: ' + currentMonthLabel);
+          if (dateVal) noteParts.push('Tarix: ' + dateVal);
+          if (ownerVal) noteParts.push('Sahibi: ' + ownerVal);
+          if (payVal) noteParts.push('Ödəniş: ' + payVal);
+          if (maskedCard) noteParts.push('Kart: ' + maskedCard);
+          if (extraParts.length > 0) noteParts.push('Qeyd: ' + extraParts.join(', '));
+          const adminNote = noteParts.join(' | ').slice(0, 240);
+
+          const existing = (normPhone && existingByPhone.get(normPhone)) || (normEmail && existingByEmail.get(normEmail)) || null;
+          if (existing && existing.id) {
+            ops.push({
+              mode: 'update',
+              id: existing.id,
+              data: {
+                firstName,
+                lastName,
+                fullName,
+                phone: safePhone || existing.phone || '',
+                whatsapp: safePhone || existing.whatsapp || '',
+                email: safeEmail || existing.email || '',
+                transport: transportVal || existing.transport || '',
+                m10: m10Val || existing.m10 || '',
+                status: statusVal,
+                adminNote: adminNote || existing.adminNote || '',
+                updatedAt: serverTimestamp(),
+              },
+            });
+            updatedCount += 1;
+            if (statusVal !== 'rejected') {
+              lockCandidates.push({ id: existing.id, phone: safePhone, email: safeEmail });
+            }
+          } else {
+            const regId = 'imp_' + hashShortString(dedupKey) + '_' + hashShortString('b:' + dedupKey);
+            const draftToken = ('sheet_imp_' + hashShortString(regId) + hashShortString('t:' + regId)).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+            ops.push({
+              mode: 'create',
+              id: regId,
+              data: {
+                registrationId: regId,
+                draftToken,
+                firstName,
+                lastName,
+                fullName,
+                phone: safePhone,
+                whatsapp: safePhone,
+                email: safeEmail,
+                woltId: '',
+                city: 'Bakı',
+                ageGroup: '',
+                transport: transportVal,
+                wantsRental: false,
+                m10: m10Val,
+                status: statusVal,
+                missingSteps: '',
+                reminderCount: 0,
+                lastReminderChannel: '',
+                lastReminderAt: null,
+                submittedAt: serverTimestamp(),
+                adminNote,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp(),
+              },
+            });
+            createdCount += 1;
+            if (statusVal !== 'rejected') {
+              lockCandidates.push({ id: regId, phone: safePhone, email: safeEmail });
+            }
+          }
+        }
+
+        if (ops.length === 0) {
+          setSheetsSyncBanner('Cədvəldə idxal ediləcək etibarlı kuryer sətri tapılmadı.', true);
+          return;
+        }
+
+        // Write in safe Firestore batches (max 80 writes per batch)
+        const CHUNK_SIZE = 80;
+        for (let i = 0; i < ops.length; i += CHUNK_SIZE) {
+          const chunk = ops.slice(i, i + CHUNK_SIZE);
+          setSheetsSyncBanner(
+            `Cədvəl idxal olunur (${Math.min(i + chunk.length, ops.length)}/${ops.length})...`,
+            false
+          );
+          const batch = writeBatch(db);
+          chunk.forEach((op) => {
+            const ref = doc(db, 'registrations', op.id);
+            if (op.mode === 'update') {
+              batch.update(ref, op.data);
+            } else {
+              batch.set(ref, op.data);
+            }
+          });
+          await batch.commit();
+        }
+
+        // Ensure duplicate contact locks exist for all imported active/pending couriers
+        for (const lc of lockCandidates) {
+          if (lc.phone) {
+            const pk = await computeContactLockKey('phone', lc.phone);
+            if (pk) {
+              try {
+                const snap = await getDoc(doc(db, 'reg_contact_locks', pk));
+                if (!snap.exists()) {
+                  await setDoc(doc(db, 'reg_contact_locks', pk), {
+                    lockKey: pk,
+                    kind: 'phone',
+                    registrationId: lc.id,
+                    createdAt: serverTimestamp(),
+                  });
+                }
+              } catch (e) {}
+            }
+          }
+          if (lc.email) {
+            const ek = await computeContactLockKey('email', lc.email);
+            if (ek) {
+              try {
+                const snap = await getDoc(doc(db, 'reg_contact_locks', ek));
+                if (!snap.exists()) {
+                  await setDoc(doc(db, 'reg_contact_locks', ek), {
+                    lockKey: ek,
+                    kind: 'email',
+                    registrationId: lc.id,
+                    createdAt: serverTimestamp(),
+                  });
+                }
+              } catch (e) {}
+            }
+          }
+        }
+
+        if (sourceLabel === 'sheets' && cachedSheetsUrl) {
+          try {
+            await setDoc(doc(db, 'admin_settings', 'sheets'), {
+              sheetUrl: cachedSheetsUrl.slice(0, 500),
+              lastSyncedAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+          } catch (e) {}
+        }
+
+        const msg =
+          `✓ İdxal tamamlandı (${sourceLabel === 'csv' ? 'CSV' : 'Google Sheets'}): ` +
+          `${createdCount} yeni kuryer əlavə edildi, ${updatedCount} mövcud kuryer yeniləndi` +
+          (skippedCount ? `, ${skippedCount} boş/təkrar sətir ötürüldü` : '') +
+          (maskedCardsCount ? `. ${maskedCardsCount} kart nömrəsi təhlükəsizlik üçün maskalandı (****1234).` : '.');
+        setSheetsSyncBanner(msg, false);
+        showToast(`✓ ${createdCount} yeni, ${updatedCount} yeniləndi.`, 'success');
+      }
+
+      if (sheetsImportCsvBtn && sheetsCsvFileInput) {
+        sheetsImportCsvBtn.addEventListener('click', () => {
+          sheetsCsvFileInput.value = '';
+          sheetsCsvFileInput.click();
+        });
+        sheetsCsvFileInput.addEventListener('change', async () => {
+          const file = sheetsCsvFileInput.files && sheetsCsvFileInput.files[0];
+          if (!file) return;
+          if (file.size > 5 * 1024 * 1024) {
+            setSheetsSyncBanner('CSV faylı çox böyükdür (maksimum 5 MB).', true);
+            return;
+          }
+          setSheetsSyncBanner('', false);
+          sheetsImportCsvBtn.disabled = true;
+          sheetsImportCsvBtn.textContent = 'İdxal edilir...';
+          try {
+            const text = await file.text();
+            const matrix = parseCsvText(text);
+            if (isCourierRegistryCsvMatrix(matrix)) {
+              await importCourierRegistryMatrix(matrix, 'csv');
+            } else {
+              const objs = mapCsvMatrixToRowObjects(matrix);
+              await processImportedSheetRows(objs, false);
+            }
+          } catch (err) {
+            console.error('CSV import error:', err);
+            setSheetsSyncBanner('CSV faylı idxal edilərkən xəta baş verdi.', true);
+            showToast('CSV idxalı uğursuz oldu.', 'error');
+          } finally {
+            sheetsImportCsvBtn.disabled = false;
+            sheetsImportCsvBtn.textContent = 'CSV Faylından İdxal Et';
+            sheetsCsvFileInput.value = '';
+          }
+        });
+      }
+
+      if (sheetsExportCsvBtn) {
+        sheetsExportCsvBtn.addEventListener('click', () => {
+          if (!Array.isArray(candidates) || candidates.length === 0) {
+            showToast('Yüklənəcək kuryer yoxdur.', 'error');
+            return;
+          }
+          try {
+            const csvData = buildRegistryExportCsv(candidates);
+            const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `FLASHLY_kuryerler_${getTodayIsoDate()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`✓ ${candidates.length} kuryer CSV kimi yükləndi.`, 'success');
+          } catch (err) {
+            showToast('CSV ixracı zamanı xəta baş verdi.', 'error');
+          }
+        });
+      }
+
+      function extractDayColumnsFromHeader(headerRow) {
+        const dayCols = [];
+        (headerRow || []).forEach((rawCell, idx) => {
+          const s = String(rawCell || '').trim();
+          if (!s) return;
+          const norm = normalizeHeaderKey(s);
+          // Match pure day numbers: "1", "01", "31"
+          let m = /^0?([1-9]|[12]\d|3[01])$/.exec(s);
+          if (m) {
+            dayCols.push({ day: Number(m[1]), colIdx: idx });
+            return;
+          }
+          // Match "gun 1", "1 dek", "1 dekabr", "01.12", "01.12.2026", "01/12"
+          m = /^gun\s*0?([1-9]|[12]\d|3[01])$/.exec(norm);
+          if (m) {
+            dayCols.push({ day: Number(m[1]), colIdx: idx });
+            return;
+          }
+          m = /^0?([1-9]|[12]\d|3[01])\s*(dek|dekabr|noy|noyabr|yan|yanvar|fev|fevral|mar|mart|apr|aprel|may|iyn|iyun|iyl|iyul|avq|avqust|sen|sentyabr|okt|oktyabr)/.exec(norm);
+          if (m) {
+            dayCols.push({ day: Number(m[1]), colIdx: idx });
+            return;
+          }
+          m = /^0?([1-9]|[12]\d|3[01])[./-]0?([1-9]|1[0-2])(?:[./-]\d{2,4})?$/.exec(s);
+          if (m) {
+            dayCols.push({ day: Number(m[1]), colIdx: idx });
+          }
+        });
+        return dayCols;
+      }
+
+      function findPaymentsHeaderInfo(matrix) {
+        if (!Array.isArray(matrix)) return { headerIdx: -1, dayCols: [] };
+        const maxScan = Math.min(matrix.length, 8);
+        for (let i = 0; i < maxScan; i++) {
+          const dayCols = extractDayColumnsFromHeader(matrix[i]);
+          if (dayCols.length >= 5) {
+            return { headerIdx: i, dayCols };
+          }
+        }
+        return { headerIdx: -1, dayCols: [] };
+      }
+
+      function isPaymentsMatrix(matrix) {
+        return findPaymentsHeaderInfo(matrix).headerIdx >= 0;
+      }
+
+      function parseCourierRowsGeneric(matrix) {
+        if (!Array.isArray(matrix) || matrix.length < 2) return [];
+        let headerIdx = findCourierRegistryHeaderIndex(matrix);
+        if (headerIdx < 0) {
+          const maxScan = Math.min(matrix.length, 6);
+          for (let i = 0; i < maxScan; i++) {
+            const j = matrix[i].map(normalizeHeaderKey).join(' | ');
+            if (j.includes('id') || j.includes('ad') || j.includes('soyad') || j.includes('nomre') || j.includes('telefon')) {
+              headerIdx = i;
+              break;
+            }
+          }
+        }
+        if (headerIdx < 0) headerIdx = 0;
+        const headers = (matrix[headerIdx] || []).map(normalizeHeaderKey);
+        const findCol = (keywords) => headers.findIndex((h) => keywords.some((kw) => h.includes(kw)));
+
+        const idxFirst = headers.findIndex((h) => h === 'ad' || h === 'adi');
+        const idxLast = findCol(['soyad']);
+        const idxFull = findCol(['ad soyad', 'ad, soyad', 'kuryer', 'name', 'adi soyadi']);
+        const idxId = headers.findIndex((h) => /\bid\b/.test(h) || h.includes('wolt id') || h.includes('kuryer id') || h === 'wolt');
+        const idxPhone = findCol(['nomre', 'telefon', 'phone', 'tel', 'whatsapp']);
+        const idxEmail = findCol(['gmail', 'email', 'mail']);
+        const idxDate = findCol(['tarix', 'date']);
+        const idxPay = findCol(['odenis']);
+        const idxM10 = findCol(['m10']);
+        const idxCard = headers.findIndex((h) => h.includes('kart') && (h.includes('nomre') || h.includes('-')));
+        const idxStatus = findCol(['aktiv/deaktiv', 'aktiv', 'status']);
+        const idxTransport = findCol(['neqliyyat', 'transport']);
+        const idxTotal = findCol(['cemi', 'yekun', 'umumi', 'qazanc', 'total']);
+
+        const items = [];
+        for (let r = headerIdx + 1; r < matrix.length; r++) {
+          const cols = matrix[r] || [];
+          const rawFirst = idxFirst >= 0 ? String(cols[idxFirst] || '').trim() : '';
+          const rawLast = idxLast >= 0 ? String(cols[idxLast] || '').trim() : '';
+          const rawFull = idxFull >= 0 ? String(cols[idxFull] || '').trim() : '';
+          const fullName = (`${rawFirst} ${rawLast}`).trim() || rawFull;
+          const rawId = idxId >= 0 ? String(cols[idxId] || '').replace(/\D/g, '') : '';
+          const woltId = /^\d{4,12}$/.test(rawId) ? rawId : '';
+          const phone = idxPhone >= 0 ? String(cols[idxPhone] || '').trim() : '';
+          const email = idxEmail >= 0 ? String(cols[idxEmail] || '').trim().toLowerCase() : '';
+
+          if (!fullName && !woltId && !phone && !email) continue;
+          const normRowJoin = cols.map(normalizeHeaderKey).join(' | ');
+          if (normRowJoin.includes('soyad') && (normRowJoin.includes('aktiv') || normRowJoin.includes('odenis'))) continue;
+
+          const firstName = rawFirst || (fullName.split(/\s+/)[0] || '');
+          const lastName = rawLast || fullName.split(/\s+/).slice(1).join(' ');
+          items.push({
+            woltId,
+            firstName: firstName.slice(0, 50),
+            lastName: lastName.slice(0, 50),
+            fullName: fullName.slice(0, 100),
+            nameKey: normalizePersonNameKey(fullName),
+            phone: normalizeAzPhoneE164(phone) || phone.slice(0, 30),
+            email: email.slice(0, 120),
+            date: idxDate >= 0 ? formatRegistryDateDisplay(cols[idxDate]) : '',
+            payRaw: idxPay >= 0 ? String(cols[idxPay] || '').trim() : '',
+            m10: idxM10 >= 0 ? sanitizeM10Field(cols[idxM10]) : '',
+            maskedCard: idxCard >= 0 ? maskCardDigits(cols[idxCard]) : '',
+            status: mapRegistryStatus(idxStatus >= 0 ? cols[idxStatus] : ''),
+            transport: normalizeRegistryTransport(idxTransport >= 0 ? cols[idxTransport] : ''),
+            totalAzn: idxTotal >= 0 ? Math.max(0, normalizeAmountInput(cols[idxTotal])) : 0,
+          });
+        }
+        return items;
+      }
+
+      function parsePaymentsMatrix(matrix, yearMonth) {
+        const { headerIdx, dayCols } = findPaymentsHeaderInfo(matrix);
+        if (headerIdx < 0) return [];
+        const headers = (matrix[headerIdx] || []).map(normalizeHeaderKey);
+        const findCol = (keywords) => headers.findIndex((h) => keywords.some((kw) => h.includes(kw)));
+
+        const idxFirst = headers.findIndex((h) => h === 'ad' || h === 'adi');
+        const idxLast = findCol(['soyad']);
+        const idxFull = findCol(['ad soyad', 'ad, soyad', 'kuryer', 'name', 'adi soyadi']);
+        const idxId = headers.findIndex((h) => /\bid\b/.test(h) || h.includes('wolt id') || h.includes('kuryer id') || h === 'wolt');
+        const idxPayStatus = findCol(['odenis', 'odendi', 'status']);
+        const idxPaidAmount = findCol(['odenilen', 'odenilib', 'paid']);
+        const idxTotal = findCol(['cemi', 'yekun', 'umumi', 'qazanc', 'total']);
+
+        const rows = [];
+        for (let r = headerIdx + 1; r < matrix.length; r++) {
+          const cols = matrix[r] || [];
+          const rawFirst = idxFirst >= 0 ? String(cols[idxFirst] || '').trim() : '';
+          const rawLast = idxLast >= 0 ? String(cols[idxLast] || '').trim() : '';
+          const rawFull = idxFull >= 0 ? String(cols[idxFull] || '').trim() : '';
+          const fullName = (`${rawFirst} ${rawLast}`).trim() || rawFull;
+          const rawId = idxId >= 0 ? String(cols[idxId] || '').replace(/\D/g, '') : '';
+          const woltId = /^\d{4,12}$/.test(rawId) ? rawId : '';
+          if (!woltId && !fullName) continue;
+          const normFull = normalizeHeaderKey(fullName);
+          if (normFull === 'cemi' || normFull === 'yekun' || normFull === 'umumi' || normFull === 'total') continue;
+
+          const daily = {};
+          let daySum = 0;
+          dayCols.forEach(({ day, colIdx }) => {
+            const val = normalizeAmountInput(cols[colIdx]);
+            if (isFinite(val) && val > 0) {
+              daily[day] = Math.round(val * 100) / 100;
+              daySum += daily[day];
+            }
+          });
+          const explicitTotal = idxTotal >= 0 ? Math.max(0, normalizeAmountInput(cols[idxTotal])) : 0;
+          const totalAzn = Math.round((daySum > 0 ? daySum : explicitTotal) * 100) / 100;
+          const payStrNorm = idxPayStatus >= 0 ? normalizeHeaderKey(cols[idxPayStatus]) : '';
+          const paidVal = idxPaidAmount >= 0 ? Math.max(0, normalizeAmountInput(cols[idxPaidAmount])) : 0;
+          let paymentStatus = 'pending';
+          if (payStrNorm.includes('odenildi') || payStrNorm.includes('odenilib') || payStrNorm === 'paid' || payStrNorm === 'ok' || payStrNorm === 'beli') {
+            paymentStatus = 'paid';
+          } else if (paidVal > 0 && paidVal < totalAzn) {
+            paymentStatus = 'partial';
+          } else if (paidVal > 0 && totalAzn > 0 && paidVal >= totalAzn) {
+            paymentStatus = 'paid';
+          }
+
+          rows.push({
+            woltId,
+            fullName: fullName.slice(0, 100),
+            nameKey: normalizePersonNameKey(fullName),
+            yearMonth,
+            daily,
+            totalAzn,
+            paidAzn: paymentStatus === 'paid' ? totalAzn : paidVal,
+            paymentStatus,
+          });
+        }
+        return rows;
+      }
+
+      async function syncThreeSheetTabs({ generalMatrix, paymentsMatrix, newRegsMatrix, yearMonth, sourceLabel }) {
+        const ym = /^\d{4}-\d{2}$/.test(yearMonth) ? yearMonth : getCurrentSheetsMonth();
+        const monthLabel = formatMonthLabelAz(ym);
+
+        const newRegRows = newRegsMatrix ? parseCourierRowsGeneric(newRegsMatrix) : [];
+        const generalRows = generalMatrix ? parseCourierRowsGeneric(generalMatrix) : [];
+        const paymentRows = paymentsMatrix ? parsePaymentsMatrix(paymentsMatrix, ym) : [];
+
+        if (newRegRows.length === 0 && generalRows.length === 0 && paymentRows.length === 0) {
+          setSheetsSyncBanner('Heç bir vərəqdə uyğun məlumat tapılmadı.', true);
+          return;
+        }
+
+        // Index existing Firestore registrations by ID, phone, and normalized name
+        const existingById = new Map();
+        const existingByPhone = new Map();
+        const existingByNameKey = new Map(); // nameKey -> array of cands (detect ambiguous duplicate names!)
+        candidates.forEach((c) => {
+          const w = String(c.woltId || '').trim();
+          const p = normalizeAzPhoneE164(c.phone || c.whatsapp || '');
+          const nk = normalizePersonNameKey(getCandidateDisplayName(c));
+          if (w) existingById.set(w, c);
+          if (p) existingByPhone.set(p, c);
+          if (nk) {
+            if (!existingByNameKey.has(nk)) existingByNameKey.set(nk, []);
+            existingByNameKey.get(nk).push(c);
+          }
+        });
+
+        // Also index "Yeni qeydiyyatlar" by normalized name (for Ad, Soyad, Nömrə, Nəqliyyat)
+        const newRegByNameKey = new Map();
+        newRegRows.forEach((nr) => {
+          if (!nr.nameKey) return;
+          if (!newRegByNameKey.has(nr.nameKey)) newRegByNameKey.set(nr.nameKey, []);
+          newRegByNameKey.get(nr.nameKey).push(nr);
+        });
+
+        // Fetch existing portal_id_gate docs so authVersion is strictly preserved on re-sync!
+        const existingGates = new Map();
+        try {
+          const gateSnap = await getDocs(collection(db, 'portal_id_gate'));
+          gateSnap.docs.forEach((d) => existingGates.set(d.id, d.data() || {}));
+        } catch (e) {}
+
+        // Strictly require BOTH ID and Ad Soyad on the exact same row in "Ümumi məlumat"
+        const portalMap = new Map();
+        let reviewQueued = 0;
+        let payMismatchSkipped = 0;
+
+        generalRows.forEach((gr) => {
+          if (!gr.woltId || !gr.nameKey || !gr.fullName) return;
+          if (!portalMap.has(gr.woltId)) {
+            portalMap.set(gr.woltId, {
+              woltId: gr.woltId,
+              firstName: gr.firstName || '',
+              lastName: gr.lastName || '',
+              fullName: gr.fullName,
+              nameKey: gr.nameKey,
+              phone: gr.phone || '',
+              transport: gr.transport || '',
+              status: gr.status === 'rejected' ? 'inactive' : gr.status === 'pending' ? 'pending' : 'active',
+              monthLabel,
+              paymentTotalAzn: gr.totalAzn > 0 ? gr.totalAzn : 0,
+              paidAzn: 0,
+              paymentStatus: 'pending',
+              daily: {},
+              matchedRegId: '',
+            });
+          }
+        });
+
+        // Only attach "Dekabr ödəniş" 1-31 daily earnings when BOTH ID and Ad Soyad match the exact same row from "Ümumi məlumat"
+        for (const pr of paymentRows) {
+          if (!pr.woltId || !pr.nameKey) continue;
+          const rec = portalMap.get(pr.woltId);
+          if (!rec || rec.nameKey !== pr.nameKey) {
+            payMismatchSkipped += 1;
+            reviewQueued += 1;
+            await createYoxlaReviewItem(
+              {
+                rawName: pr.fullName || pr.woltId,
+                rawPhone: '',
+                normPhone: '',
+                rawEmail: '',
+                normEmail: '',
+                workDate: getTodayIsoDate(),
+                amountAzn: pr.totalAzn || 0,
+                depositAzn: 0,
+              },
+              'phone_email_mismatch',
+              !rec
+                ? `Dekabr ödəniş sətri (${pr.fullName}, ID: ${pr.woltId}) «Ümumi məlumat» vərəqində eyni ID + Ad Soyad ilə tapılmadı.`
+                : `Ad Soyad uyğun gəlmir: Dekabr ödəniş="${pr.fullName}" vs Ümumi məlumat="${rec.fullName}" (ID: ${pr.woltId}). Qazanc əlavə edilmədi.`
+            );
+            continue;
+          }
+          rec.paymentTotalAzn = Math.max(rec.paymentTotalAzn, pr.totalAzn || 0);
+          rec.paidAzn = Math.max(rec.paidAzn, pr.paidAzn || 0);
+          rec.paymentStatus = pr.paymentStatus || 'pending';
+          Object.keys(pr.daily || {}).forEach((d) => {
+            rec.daily[d] = pr.daily[d];
+          });
+        }
+
+        // Enrich phone & transport from "Yeni qeydiyyatlar" (never override fullName/nameKey from "Ümumi məlumat")
+        const regUpdates = [];
+        for (const rec of portalMap.values()) {
+          let matchNr = null;
+          if (rec.nameKey && newRegByNameKey.has(rec.nameKey)) {
+            const list = newRegByNameKey.get(rec.nameKey);
+            if (list.length === 1) {
+              matchNr = list[0];
+            } else {
+              reviewQueued += 1;
+              await createYoxlaReviewItem(
+                {
+                  rawName: rec.fullName || rec.woltId,
+                  rawPhone: rec.phone || '',
+                  normPhone: normalizeAzPhoneE164(rec.phone),
+                  rawEmail: '',
+                  normEmail: '',
+                  workDate: getTodayIsoDate(),
+                  amountAzn: rec.paymentTotalAzn,
+                  depositAzn: 0,
+                },
+                'duplicate_conflict',
+                `Yeni qeydiyyatlar vərəqində "${rec.fullName}" adlı birdən çox kuryer tapıldı (ID: ${rec.woltId}).`
+              );
+            }
+          }
+          if (matchNr) {
+            if (matchNr.phone) rec.phone = matchNr.phone;
+            if (matchNr.transport) rec.transport = matchNr.transport;
+          }
+
+          let matchExisting = existingById.get(rec.woltId) || null;
+          if (!matchExisting && rec.phone) {
+            matchExisting = existingByPhone.get(normalizeAzPhoneE164(rec.phone)) || null;
+          }
+          if (!matchExisting && rec.nameKey && existingByNameKey.has(rec.nameKey)) {
+            const list = existingByNameKey.get(rec.nameKey);
+            if (list.length === 1) {
+              matchExisting = list[0];
+            }
+          }
+          if (matchExisting) {
+            rec.matchedRegId = matchExisting.id;
+            if (!rec.firstName && matchExisting.firstName) rec.firstName = matchExisting.firstName;
+            if (!rec.lastName && matchExisting.lastName) rec.lastName = matchExisting.lastName;
+            if (!rec.fullName) rec.fullName = getCandidateDisplayName(matchExisting);
+            if (!rec.phone && (matchExisting.phone || matchExisting.whatsapp)) rec.phone = matchExisting.phone || matchExisting.whatsapp;
+            if (!rec.transport && matchExisting.transport) rec.transport = matchExisting.transport;
+
+            regUpdates.push({
+              id: matchExisting.id,
+              woltId: rec.woltId,
+              transport: rec.transport || matchExisting.transport || '',
+              status: rec.status === 'inactive' ? 'rejected' : rec.status === 'active' ? 'active' : normalizeCourierStatus(matchExisting.status),
+            });
+          } else if (rec.phone || rec.fullName) {
+            const safePhone = rec.phone || '';
+            const safeFull = (rec.fullName || `Kuryer ${rec.woltId}`).slice(0, 100);
+            const regId = 'shreg_' + rec.woltId;
+            if (!existingById.has(rec.woltId)) {
+              regUpdates.push({
+                create: true,
+                id: regId,
+                data: {
+                  registrationId: regId,
+                  draftToken: ('sheet_sync_' + rec.woltId).slice(0, 48),
+                  firstName: (rec.firstName || safeFull.split(/\s+/)[0] || 'Kuryer').slice(0, 50),
+                  lastName: (rec.lastName || safeFull.split(/\s+/).slice(1).join(' ') || '').slice(0, 50),
+                  fullName: safeFull,
+                  phone: (safePhone || rec.woltId).slice(0, 30),
+                  whatsapp: safePhone.slice(0, 30),
+                  email: '',
+                  woltId: rec.woltId,
+                  city: 'Bakı',
+                  ageGroup: '',
+                  transport: rec.transport.slice(0, 40),
+                  wantsRental: false,
+                  m10: '',
+                  status: rec.status === 'inactive' ? 'rejected' : rec.status === 'active' ? 'active' : 'pending',
+                  missingSteps: '',
+                  reminderCount: 0,
+                  lastReminderChannel: '',
+                  lastReminderAt: null,
+                  submittedAt: serverTimestamp(),
+                  adminNote: `Sheets (${monthLabel}) | ID: ${rec.woltId}`.slice(0, 240),
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                },
+              });
+              rec.matchedRegId = regId;
+            }
+          }
+        }
+
+        // Collect all Firestore write ops in safe batches of 80
+        const writeOps = [];
+        for (const ru of regUpdates) {
+          if (ru.create) {
+            writeOps.push({ type: 'set', ref: doc(db, 'registrations', ru.id), data: ru.data });
+          } else {
+            writeOps.push({
+              type: 'update',
+              ref: doc(db, 'registrations', ru.id),
+              data: {
+                woltId: ru.woltId,
+                transport: ru.transport,
+                status: ru.status,
+                updatedAt: serverTimestamp(),
+              },
+            });
+          }
+        }
+
+        let earningsCount = 0;
+        for (const rec of portalMap.values()) {
+          const prevGate = existingGates.get(rec.woltId);
+          const preservedVer = prevGate ? Math.min(999, Math.max(1, Number(prevGate.authVersion) || 1)) : 1;
+          const preservedReset = prevGate ? Boolean(prevGate.resetAllowed) : false;
+          const fullName = rec.fullName.slice(0, 100);
+          const pairHash = await computeCourierPairHash(rec.woltId, fullName);
+          if (!pairHash) continue;
+
+          writeOps.push({
+            type: 'set',
+            ref: doc(db, 'portal_id_gate', rec.woltId),
+            data: {
+              woltId: rec.woltId,
+              pairHash,
+              active: rec.status !== 'inactive',
+              authVersion: preservedVer,
+              resetAllowed: preservedReset,
+              updatedAt: serverTimestamp(),
+            },
+          });
+
+          writeOps.push({
+            type: 'set',
+            ref: doc(db, 'portal_profiles', rec.woltId),
+            data: {
+              woltId: rec.woltId,
+              firstName: (rec.firstName || fullName.split(/\s+/)[0] || '').slice(0, 50),
+              lastName: (rec.lastName || fullName.split(/\s+/).slice(1).join(' ') || '').slice(0, 50),
+              fullName,
+              phone: String(rec.phone || '').slice(0, 30),
+              transport: String(rec.transport || '').slice(0, 40),
+              status: ['active', 'pending', 'inactive', 'new', 'rejected'].includes(rec.status) ? rec.status : 'active',
+              monthLabel,
+              paymentTotalAzn: Math.min(100000, Math.max(0, Math.round((rec.paymentTotalAzn || 0) * 100) / 100)),
+              paidAzn: Math.min(100000, Math.max(0, Math.round((rec.paidAzn || 0) * 100) / 100)),
+              paymentStatus: ['pending', 'paid', 'partial'].includes(rec.paymentStatus) ? rec.paymentStatus : 'pending',
+              updatedAt: serverTimestamp(),
+            },
+          });
+
+          // Write 1..31 daily earnings entries from "Dekabr ödəniş"
+          Object.keys(rec.daily || {}).forEach((dayStr) => {
+            const amt = Number(rec.daily[dayStr]) || 0;
+            if (amt <= 0) return;
+            const dd = String(dayStr).padStart(2, '0');
+            const workDate = `${ym}-${dd}`;
+            const earnId = `sh_${workDate}_${rec.woltId}`;
+            writeOps.push({
+              type: 'set',
+              ref: doc(db, 'courier_earnings', earnId),
+              data: {
+                registrationId: rec.matchedRegId || '',
+                courierId: rec.woltId,
+                courierName: fullName,
+                workDate,
+                amountAzn: Math.round(amt * 100) / 100,
+                payoutStatus: rec.paymentStatus === 'paid' ? 'paid' : 'pending',
+                source: 'sheets',
+                note: `${monthLabel} (${dd})`,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp(),
+              },
+            });
+            earningsCount += 1;
+          });
+        }
+
+        const CHUNK_SIZE = 80;
+        for (let i = 0; i < writeOps.length; i += CHUNK_SIZE) {
+          const chunk = writeOps.slice(i, i + CHUNK_SIZE);
+          setSheetsSyncBanner(
+            `3 vərəq sinxronlaşdırılır (${Math.min(i + chunk.length, writeOps.length)}/${writeOps.length})...`,
+            false
+          );
+          const batch = writeBatch(db);
+          chunk.forEach((op) => {
+            if (op.type === 'update') batch.update(op.ref, op.data);
+            else batch.set(op.ref, op.data);
+          });
+          await batch.commit();
+        }
+
+        // Also import standalone "Yeni qeydiyyatlar" rows that had no ID yet
+        if (newRegsMatrix && isCourierRegistryCsvMatrix(newRegsMatrix)) {
+          const newlyCreatedRegs = regUpdates
+            .filter((ru) => ru.create && ru.data)
+            .map((ru) => ({ id: ru.id, ...ru.data }));
+          await importCourierRegistryMatrix(newRegsMatrix, sourceLabel, newlyCreatedRegs);
+        }
+
+        if (sourceLabel === 'sheets') {
+          try {
+            await persistSheetsSettings(serverTimestamp());
+          } catch (e) {}
+        }
+
+        const summary =
+          `✓ 3 vərəq sinxronlaşdırıldı (${monthLabel}): ${portalMap.size} aktiv ID+Ad Soyad portal üçün açıldı, ` +
+          `${earningsCount} gündəlik qazanc (1–31) yazıldı` +
+          (payMismatchSkipped ? `, ${payMismatchSkipped} uyğunsuz ödəniş sətri bloklandı («Yoxla»ya göndərildi)` : '') +
+          (reviewQueued && !payMismatchSkipped ? `, ${reviewQueued} ad toqquşması «Yoxla»ya göndərildi.` : '.');
+        setSheetsSyncBanner(summary, false);
+        showToast(`✓ ${portalMap.size} ID+Ad Soyad və ${earningsCount} gün qazanc yeniləndi.`, 'success');
+      }
+
+      async function fetchCsvMatrixOrNull(url) {
+        if (!url) return null;
+        const resp = await fetch(url, { cache: 'no-store' });
+        if (!resp.ok) return null;
+        const txt = await resp.text();
+        if (/<!doctype html|<html/i.test(txt.slice(0, 300))) return null;
+        const matrix = parseCsvText(txt);
+        return matrix.length >= 2 ? matrix : null;
+      }
+
+      function bindSingleTabCsvUpload(btn, inputEl, tabKind) {
+        if (!btn || !inputEl) return;
+        btn.addEventListener('click', () => {
+          inputEl.value = '';
+          inputEl.click();
+        });
+        inputEl.addEventListener('change', async () => {
+          const file = inputEl.files && inputEl.files[0];
+          if (!file) return;
+          if (file.size > 5 * 1024 * 1024) {
+            setSheetsSyncBanner('CSV faylı çox böyükdür (maksimum 5 MB).', true);
+            return;
+          }
+          btn.disabled = true;
+          const orig = btn.textContent;
+          btn.textContent = 'Yüklənir...';
+          try {
+            const matrix = parseCsvText(await file.text());
+            if (tabKind === 'general') {
+              await syncThreeSheetTabs({ generalMatrix: matrix, paymentsMatrix: null, newRegsMatrix: null, yearMonth: getCurrentSheetsMonth(), sourceLabel: 'csv' });
+            } else if (tabKind === 'payments') {
+              await syncThreeSheetTabs({ generalMatrix: null, paymentsMatrix: matrix, newRegsMatrix: null, yearMonth: getCurrentSheetsMonth(), sourceLabel: 'csv' });
+            } else {
+              await syncThreeSheetTabs({ generalMatrix: null, paymentsMatrix: null, newRegsMatrix: matrix, yearMonth: getCurrentSheetsMonth(), sourceLabel: 'csv' });
+            }
+          } catch (err) {
+            console.error('Tab CSV error:', err);
+            setSheetsSyncBanner('Vərəq CSV faylı oxuna bilmədi.', true);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+            inputEl.value = '';
+          }
+        });
+      }
+
+      bindSingleTabCsvUpload(sheetsImportGeneralBtn, sheetsGeneralFileInput, 'general');
+      bindSingleTabCsvUpload(sheetsImportPaymentsBtn, sheetsPaymentsFileInput, 'payments');
+      bindSingleTabCsvUpload(sheetsImportNewregsBtn, sheetsNewregsFileInput, 'newregs');
+
+      function exportNewRegistrationsCsv() {
+        const newList = candidates.filter((c) => {
+          const st = normalizeCourierStatus(c.status);
+          return st === 'new' || st === 'messaged' || st === 'bag_picked' || !c.woltId;
+        });
+        const listToExport = newList.length > 0 ? newList : candidates;
+        if (listToExport.length === 0) {
+          showToast('Yüklənəcək qeydiyyat yoxdur.', 'error');
+          return;
+        }
+        const headers = ['Ad', 'Soyad', 'Nomre', 'Nəqliyyat', 'Tarix', 'M10', 'ID', 'Status'];
+        const rows = [headers.map(neutralizeCsvCell).join(',')];
+        listToExport.forEach((c) => {
+          const disp = getCandidateDisplayName(c);
+          const fn = String(c.firstName || disp.split(/\s+/)[0] || '').trim();
+          const ln = String(c.lastName || disp.split(/\s+/).slice(1).join(' ') || '').trim();
+          rows.push(
+            [fn, ln, c.phone || c.whatsapp || '', c.transport || '', formatDateAz(c.createdAt), c.m10 || '', c.woltId || '', getStatusLabel(c.status)]
+              .map(neutralizeCsvCell)
+              .join(',')
+          );
+        });
+        const csvData = '\uFEFF' + rows.join('\r\n');
+        const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `FLASHLY_yeni_qeydiyyatlar_${getTodayIsoDate()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`✓ ${listToExport.length} sətir «Yeni qeydiyyatlar» CSV kimi yükləndi.`, 'success');
+      }
+
+      if (sheetsExportNewBtn) sheetsExportNewBtn.addEventListener('click', exportNewRegistrationsCsv);
+      if (dashExportNewCsvBtn) dashExportNewCsvBtn.addEventListener('click', exportNewRegistrationsCsv);
+
       if (sheetsSyncBtn) {
         sheetsSyncBtn.addEventListener('click', async () => {
           setSheetsSyncBanner('', false);
-          if (!cachedSheetsUrl) {
-            setSheetsSyncBanner('Sheets qoşulmayıb. Əvvəlcə Google Sheets linkini daxil edib yadda saxlayın.', true);
+          const baseUrl = cachedSheetsUrl || (sheetsUrlInput ? sheetsUrlInput.value.trim() : '');
+          const genUrl = cachedSheetsGeneralUrl ? toGoogleSheetsCsvUrl(cachedSheetsGeneralUrl) : toGoogleSheetsTabCsvUrl(baseUrl, 'Ümumi məlumat');
+          const payUrl = cachedSheetsPaymentsUrl ? toGoogleSheetsCsvUrl(cachedSheetsPaymentsUrl) : toGoogleSheetsTabCsvUrl(baseUrl, 'Dekabr ödəniş');
+          const newUrl = cachedSheetsNewregsUrl ? toGoogleSheetsCsvUrl(cachedSheetsNewregsUrl) : toGoogleSheetsTabCsvUrl(baseUrl, 'Yeni qeydiyyatlar');
+
+          if (!baseUrl && !genUrl && !payUrl && !newUrl) {
+            setSheetsSyncBanner('Əvvəlcə Google Sheets linkini yapışdırıb yadda saxlayın (və ya CSV faylından idxal edin).', true);
             showToast('Əvvəlcə Google Sheets linki əlavə edin.', 'error');
             return;
           }
-          const csvUrl = toGoogleSheetsCsvUrl(cachedSheetsUrl);
+
           sheetsSyncBtn.disabled = true;
-          sheetsSyncBtn.textContent = 'Oxunur...';
+          sheetsSyncBtn.textContent = '3 vərəq oxunur...';
           try {
-            const resp = await fetch(csvUrl, { cache: 'no-store' });
-            if (!resp.ok) throw new Error('HTTP ' + resp.status);
-            const txt = await resp.text();
-            if (/<!doctype html|<html/i.test(txt.slice(0, 300))) {
-              setSheetsSyncBanner(
-                'Google Sheets ictimai açıq deyil (HTML giriş səhifəsi qayıtdı). Cədvəli "Anyone with the link → Viewer" və ya "Publish to web → CSV" edin.',
-                true
-              );
+            const [generalMatrix, paymentsMatrix, newRegsMatrix] = await Promise.all([
+              fetchCsvMatrixOrNull(genUrl),
+              fetchCsvMatrixOrNull(payUrl),
+              fetchCsvMatrixOrNull(newUrl),
+            ]);
+
+            if (!generalMatrix && !paymentsMatrix && !newRegsMatrix) {
+              // Fallback: read the single default tab URL directly
+              const fallbackMatrix = await fetchCsvMatrixOrNull(toGoogleSheetsCsvUrl(baseUrl));
+              if (!fallbackMatrix) {
+                setSheetsSyncBanner(
+                  'Google Sheets vərəqlərini oxumaq mümkün olmadı. Cədvəli "Anyone with the link → Viewer" və ya "Publish to web → CSV" edin; və ya aşağıdakı ayrı CSV faylı yükləmə düymələrini istifadə edin.',
+                  true
+                );
+                return;
+              }
+              if (isPaymentsMatrix(fallbackMatrix)) {
+                await syncThreeSheetTabs({ generalMatrix: null, paymentsMatrix: fallbackMatrix, newRegsMatrix: null, yearMonth: getCurrentSheetsMonth(), sourceLabel: 'sheets' });
+              } else if (isCourierRegistryCsvMatrix(fallbackMatrix)) {
+                await importCourierRegistryMatrix(fallbackMatrix, 'sheets');
+              } else {
+                const objs = mapCsvMatrixToRowObjects(fallbackMatrix);
+                await processImportedSheetRows(objs, false);
+              }
               return;
             }
-            const matrix = parseCsvText(txt);
-            const objs = mapCsvMatrixToRowObjects(matrix);
-            await processImportedSheetRows(objs, false);
+
+            await syncThreeSheetTabs({
+              generalMatrix,
+              paymentsMatrix,
+              newRegsMatrix,
+              yearMonth: getCurrentSheetsMonth(),
+              sourceLabel: 'sheets',
+            });
           } catch (err) {
-            console.error('Sheets fetch error:', err);
+            console.error('3-tab Sheets sync error:', err);
             setSheetsSyncBanner(
-              'Cədvəli oxumaq mümkün olmadı (CORS və ya paylaşım icazəsi). Cədvəli "Publish to web → CSV" edib həmin linki yapışdırın.',
+              'Cədvəl oxunarkən xəta baş verdi (CORS və ya paylaşım icazəsi). Ayrı CSV linklərini və ya CSV faylı yükləməni istifadə edin.',
               true
             );
-            showToast('Sheets oxunarkən xəta baş verdi.', 'error');
+            showToast('Sheets sinxronizasiyası uğursuz oldu.', 'error');
           } finally {
             sheetsSyncBtn.disabled = false;
-            sheetsSyncBtn.textContent = 'Sheets-dən Sinxronlaşdır';
+            sheetsSyncBtn.textContent = '3 Vərəqi Sinxronlaşdır';
           }
         });
       }
@@ -5721,7 +7655,7 @@
         stopWatchers();
         if (!db) return;
 
-        const regQ = query(collection(db, 'registrations'), orderBy('createdAt', 'desc'), limit(300));
+        const regQ = query(collection(db, 'registrations'), orderBy('createdAt', 'desc'), limit(1000));
         unsubscribeRegistrations = onSnapshot(
           regQ,
           (snapshot) => {
@@ -5729,6 +7663,8 @@
             renderDashboard();
             renderCourierList();
             renderReferralsView();
+            renderDuplicateAttempts();
+            backfillExistingRegistrationLocks(candidates).catch(() => {});
             const current = getSelectedCourier();
             if (current) {
               renderCourierDetail(current, false);
@@ -5743,7 +7679,7 @@
           }
         );
 
-        const earnQ = query(collection(db, 'courier_earnings'), orderBy('workDate', 'desc'), limit(500));
+        const earnQ = query(collection(db, 'courier_earnings'), orderBy('workDate', 'desc'), limit(1500));
         unsubscribeEarnings = onSnapshot(
           earnQ,
           (snapshot) => {
@@ -5806,10 +7742,24 @@
             handleFirestoreError(error, OperationType.LIST, 'sheets_reviews');
           }
         );
+
+        const dupQ = query(collection(db, 'duplicate_attempts'), orderBy('createdAt', 'desc'), limit(200));
+        unsubscribeDuplicateAttempts = onSnapshot(
+          dupQ,
+          (snapshot) => {
+            duplicateAttempts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderDuplicateAttempts();
+          },
+          (error) => {
+            console.warn('Duplicate attempts listener failed:', error);
+            handleFirestoreError(error, OperationType.LIST, 'duplicate_attempts');
+          }
+        );
       }
 
       function openAuthorizedPanel(user) {
         if (authGateEl) authGateEl.style.display = 'none';
+        if (adminVerifyWrap) adminVerifyWrap.style.display = 'none';
         if (adminAppEl) adminAppEl.style.display = 'flex';
         if (adminAccountLabel) {
           adminAccountLabel.textContent = user && user.email ? user.email : 'Admin';
@@ -5820,6 +7770,17 @@
         loadEmailJsSettings();
         loadSheetsSettings();
         startRealtimeWatchers();
+      }
+
+      function showVerifyGate() {
+        stopWatchers();
+        if (adminAppEl) adminAppEl.style.display = 'none';
+        if (authGateEl) authGateEl.style.display = 'flex';
+        if (adminLoginForm) adminLoginForm.style.display = 'none';
+        if (adminVerifyWrap) adminVerifyWrap.style.display = 'block';
+        if (authGateDescEl) {
+          authGateDescEl.textContent = 'Admin panelə daxil olmaq üçün flashfleet6@gmail.com e-poçt ünvanını təsdiqləyin.';
+        }
       }
 
       if (signoutBtn) {
@@ -5834,32 +7795,88 @@
         });
       }
 
-      if (googleSignInBtn) {
-        googleSignInBtn.addEventListener('click', async () => {
+      if (adminLoginForm) {
+        adminLoginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
           if (!auth) return;
           setAuthAlert('', '');
-          googleSignInBtn.disabled = true;
-          if (googleSignInLabel) googleSignInLabel.textContent = 'Google açılır...';
+          const emailVal = String((adminLoginEmailInput && adminLoginEmailInput.value) || '').trim().toLowerCase();
+          const passVal = String((adminLoginPasswordInput && adminLoginPasswordInput.value) || '');
+          if (emailVal !== ADMIN_EMAIL) {
+            setAuthAlert('Yalnız flashfleet6@gmail.com hesabı ilə giriş mümkündür.', 'error');
+            return;
+          }
+          if (!passVal) {
+            setAuthAlert('Şifrəni daxil edin.', 'error');
+            return;
+          }
+          if (adminLoginSubmitBtn) {
+            adminLoginSubmitBtn.disabled = true;
+            adminLoginSubmitBtn.textContent = 'Yoxlanılır...';
+          }
           try {
-            const provider = new GoogleAuthProvider();
-            provider.setCustomParameters({ prompt: 'select_account' });
-            const cred = await signInWithPopup(auth, provider);
+            const cred = await signInWithEmailAndPassword(auth, emailVal, passVal);
+            if (!cred.user.emailVerified) {
+              showVerifyGate();
+              return;
+            }
             const ok = await checkIsAdminUser(cred.user);
             if (!ok) {
-              await denyAndExit('Yalnız flashfleet6@gmail.com Gmail hesabı ilə giriş mümkündür. Ana səhifəyə yönləndirilirsiniz...');
+              await denyAndExit('Bu bölməyə yalnız admin daxil ola bilər.');
               return;
             }
             openAuthorizedPanel(cred.user);
           } catch (err) {
             const code = err && err.code ? String(err.code) : '';
-            if (code === 'auth/popup-blocked') {
-              setAuthAlert('Açılan pəncərə bloklandı. Brauzer icazəsi verib yenidən klikləyin.', 'error');
-            } else if (code !== 'auth/popup-closed-by-user') {
-              setAuthAlert('Google ilə giriş zamanı xəta baş verdi.', 'error');
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+              setAuthAlert('E-poçt və ya şifrə yanlışdır. Firebase-də flashfleet6@gmail.com üçün şifrə hesabının yaradıldığından əmin olun.', 'error');
+            } else if (code === 'auth/too-many-requests') {
+              setAuthAlert('Çox sayda uğursuz cəhd oldu. Bir az sonra yenidən sınayın.', 'error');
+            } else if (code === 'auth/operation-not-allowed') {
+              setAuthAlert('Firebase Authentication bölməsində Email/Password giriş metodu aktiv edilməyib.', 'error');
+            } else {
+              setAuthAlert('Giriş zamanı xəta baş verdi.', 'error');
             }
           } finally {
-            googleSignInBtn.disabled = false;
-            if (googleSignInLabel) googleSignInLabel.textContent = 'Google ilə Daxil Ol';
+            if (adminLoginSubmitBtn) {
+              adminLoginSubmitBtn.disabled = false;
+              adminLoginSubmitBtn.textContent = 'Daxil ol';
+            }
+          }
+        });
+      }
+
+      if (adminSendVerifyBtn) {
+        adminSendVerifyBtn.addEventListener('click', async () => {
+          if (!auth || !auth.currentUser) return;
+          adminSendVerifyBtn.disabled = true;
+          try {
+            await sendEmailVerification(auth.currentUser);
+            setAuthAlert('Təsdiq linki flashfleet6@gmail.com ünvanına göndərildi. Mail qutusunu yoxlayın.', 'info');
+          } catch (err) {
+            setAuthAlert('Təsdiq linki göndərilmədi. Bir az sonra yenidən sınayın.', 'error');
+          } finally {
+            adminSendVerifyBtn.disabled = false;
+          }
+        });
+      }
+
+      if (adminRecheckVerifyBtn) {
+        adminRecheckVerifyBtn.addEventListener('click', async () => {
+          if (!auth || !auth.currentUser) return;
+          adminRecheckVerifyBtn.disabled = true;
+          try {
+            await auth.currentUser.reload();
+            const ok = await checkIsAdminUser(auth.currentUser);
+            if (ok) {
+              openAuthorizedPanel(auth.currentUser);
+            } else {
+              setAuthAlert('E-poçt hələ təsdiqlənməyib. Maildəki linkə klikləyib yenidən yoxlayın.', 'error');
+            }
+          } catch (err) {
+            setAuthAlert('Yoxlama zamanı xəta baş verdi.', 'error');
+          } finally {
+            adminRecheckVerifyBtn.disabled = false;
           }
         });
       }
@@ -5882,16 +7899,32 @@
               stopWatchers();
               if (adminAppEl) adminAppEl.style.display = 'none';
               if (authGateEl) authGateEl.style.display = 'flex';
+              if (adminLoginForm) adminLoginForm.style.display = 'flex';
+              if (adminVerifyWrap) adminVerifyWrap.style.display = 'none';
               if (authGateDescEl) {
-                authGateDescEl.textContent = 'Bu səhifəyə yalnız flashfleet6@gmail.com Gmail hesabı ilə daxil olmaq mümkündür.';
+                authGateDescEl.textContent = 'Yalnız təsdiqlənmiş flashfleet6@gmail.com hesabı və şifrə ilə giriş mümkündür.';
               }
-              if (googleSignInBtn) googleSignInBtn.disabled = false;
+              if (adminLoginSubmitBtn) adminLoginSubmitBtn.disabled = false;
+              return;
+            }
+
+            const emailNorm = String(user.email || '').trim().toLowerCase();
+            if (emailNorm === ADMIN_EMAIL && hasPasswordProvider(user) && !user.emailVerified) {
+              showVerifyGate();
               return;
             }
 
             const ok = await checkIsAdminUser(user);
             if (!ok) {
-              await denyAndExit('Yalnız flashfleet6@gmail.com Gmail hesabı ilə giriş mümkündür. Ana səhifəyə yönləndirilirsiniz...');
+              stopWatchers();
+              candidates = [];
+              allEarnings = [];
+              supportTickets = [];
+              allReferrals = [];
+              sheetsReviews = [];
+              duplicateAttempts = [];
+              if (adminAppEl) adminAppEl.style.display = 'none';
+              window.location.replace('/');
               return;
             }
             openAuthorizedPanel(user);

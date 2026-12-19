@@ -4504,6 +4504,95 @@
         color: var(--cp-green);
       }
 
+      .ref-auto-login-card {
+        margin-bottom: 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #f0f9ff;
+        border: 1.5px solid #7dd3fc;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .ref-remember-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #1e293b;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .ref-remember-row input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        accent-color: #007eb8;
+        cursor: pointer;
+      }
+
+      .ref-helper-note {
+        padding: 10px 12px;
+        border-radius: 9px;
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        color: #0c4a6e;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+
+      .ref-month-days-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      @media (min-width: 560px) {
+        .ref-month-days-grid {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+      }
+
+      .ref-month-day-cell {
+        padding: 6px 2px;
+        border-radius: 7px;
+        background: var(--cp-subtle);
+        border: 1px solid var(--cp-border);
+        text-align: center;
+        min-width: 0;
+      }
+
+      .ref-month-day-cell.has-data {
+        background: var(--cp-green-bg);
+        border-color: var(--cp-green-border);
+      }
+
+      .ref-month-day-cell.is-today {
+        border-color: var(--cp-cyan);
+        box-shadow: 0 0 0 1px rgba(0, 191, 255, 0.35);
+      }
+
+      .ref-month-day-num {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--cp-secondary);
+        line-height: 1.1;
+      }
+
+      .ref-month-day-val {
+        margin-top: 2px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: var(--cp-navy);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
       /* Earnings Period Filter + Date Picker */
       .ref-filter-bar {
         display: flex;
@@ -5812,6 +5901,101 @@
       .reg-btn-file:hover {
         border-color: #0099BB;
         background: #F2F4F5;
+      }
+
+      .reg-pdf-shortcut {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 12px;
+        border-radius: 12px;
+        background: #F0FAFC;
+        border: 1.5px dashed rgba(0, 153, 187, 0.48);
+        margin-bottom: 12px;
+      }
+
+      .reg-pdf-shortcut-text {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .reg-pdf-shortcut-text strong {
+        font-size: 13px;
+        font-weight: 800;
+        color: #0A1F33;
+        line-height: 1.3;
+      }
+
+      .reg-pdf-shortcut-text span {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--brand-cyan-deep);
+        line-height: 1.35;
+      }
+
+      .reg-btn-pdf {
+        flex-shrink: 0;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #0A1F33;
+        background: #0A1F33;
+        color: #FFFFFF;
+        font-size: 12.5px;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .reg-btn-pdf:hover:not(:disabled) {
+        background: #0099BB;
+        border-color: #0099BB;
+      }
+
+      .reg-btn-pdf:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .reg-pdf-status {
+        margin: -4px 0 12px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .reg-pdf-status.is-loading {
+        background: #F0FAFC;
+        border: 1px solid rgba(0, 153, 187, 0.35);
+        color: #0A1F33;
+      }
+
+      .reg-pdf-status.is-success {
+        background: rgba(0, 200, 83, 0.08);
+        border: 1px solid rgba(0, 200, 83, 0.45);
+        color: #15803D;
+      }
+
+      .reg-pdf-status.is-error {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.38);
+        color: #B91C1C;
+      }
+
+      @media (max-width: 480px) {
+        .reg-pdf-shortcut {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .reg-btn-pdf {
+          width: 100%;
+        }
       }
 
       .reg-preview-row {
@@ -8370,28 +8554,6 @@
           <!-- IN-SITE 5-SECTION REGISTRATION FORM -->
           <form id="in-site-reg-form" novalidate>
             <div id="reg-modal-ref-banner" class="ref-exists-banner" style="display: none; margin-bottom: 14px;"></div>
-            <!-- BEFORE REGISTRATION: WHATSAPP INFO GROUP JOIN REQUEST -->
-            <div id="reg-wa-group-join-box" class="wa-group-join-card" style="margin-bottom: 16px;">
-              <h3 class="wa-group-join-title">Məlumat Qrupumuza Qoşulun</h3>
-              <p class="wa-group-join-text">
-                Qeydiyyatdan əvvəl Məlumat Qrupumuza qoşulmaq üçün sorğu göndərin. Qrupda ancaq inzibatçılar yaza bilir, siz ancaq oxuyursunuz. Sualınız olsa, qrupa yox, adminə şəxsən WhatsApp-da yazın. Qrupda iş xəbərləri, qazanc məlumatları, icarə məlumatları, yeni qaydalar, dəstək paylaşılır.
-              </p>
-              <div style="margin-top: 12px;">
-                <a
-                  id="reg-wa-group-join-btn"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-wa-green"
-                  style="width: 100%; min-height: 46px; font-size: 14px;"
-                >
-                  Qrupa Qoşulmaq Üçün Sorğu Göndər
-                </a>
-              </div>
-              <p class="wa-group-join-note">
-                Sorğunu göndərin, qeydiyyatınız tamamlandıqdan sonra inzibatçı sizi qrupa əlavə edəcək. Qeydiyyatdan keçməyən sorğular təsdiqlənmir.
-              </p>
-            </div>
 
             <!-- SECTION 1: ŞƏXSİ MƏLUMAT -->
             <div class="reg-sec-card">
@@ -8561,21 +8723,31 @@
             <!-- SECTION 2: SƏNƏDLƏR (FOR ALL) -->
             <div class="reg-sec-card">
               <div class="reg-sec-heading">2. SƏNƏDLƏR</div>
+
+              <div class="reg-pdf-shortcut">
+                <div class="reg-pdf-shortcut-text">
+                  <strong>Vəsiqəniz PDF formatındadır?</strong>
+                  <span>Ön və arxa səhifəni bir PDF-dən yükləyin — səhifələr avtomatik ayrılır.</span>
+                </div>
+                <button type="button" id="reg-id-pdf-btn" class="reg-btn-pdf">PDF Yüklə</button>
+              </div>
+              <div id="reg-id-pdf-status" class="reg-pdf-status" style="display: none;" role="status" aria-live="polite"></div>
+
               <div class="reg-field-grid">
-                <div class="reg-upload-card" data-doc-key="id_front" data-doc-label="Şəxsiyyət vəsiqəsi ön şəkli" data-facing="environment">
-                  <div class="reg-label" style="margin-bottom: 0;">Şəxsiyyət vəsiqəsi ön şəkli <span class="reg-req">*</span></div>
+                <div class="reg-upload-card" data-doc-key="id_front" data-doc-label="Şəxsiyyət vəsiqəsi ön şəkli" data-facing="environment" data-accept="image/*,application/pdf,.pdf">
+                  <div class="reg-label" style="margin-bottom: 0;">Şəxsiyyət vəsiqəsi ön (şəkil və ya PDF) <span class="reg-req">*</span></div>
                   <div class="reg-upload-actions">
                     <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
-                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Şəkil / PDF Yüklə</button>
                   </div>
                   <div class="reg-doc-preview"></div>
                 </div>
 
-                <div class="reg-upload-card" data-doc-key="id_back" data-doc-label="Şəxsiyyət vəsiqəsi arxa şəkli" data-facing="environment">
-                  <div class="reg-label" style="margin-bottom: 0;">Şəxsiyyət vəsiqəsi arxa şəkli <span class="reg-req">*</span></div>
+                <div class="reg-upload-card" data-doc-key="id_back" data-doc-label="Şəxsiyyət vəsiqəsi arxa şəkli" data-facing="environment" data-accept="image/*,application/pdf,.pdf">
+                  <div class="reg-label" style="margin-bottom: 0;">Şəxsiyyət vəsiqəsi arxa (şəkil və ya PDF) <span class="reg-req">*</span></div>
                   <div class="reg-upload-actions">
                     <button type="button" class="reg-btn-cam js-doc-cam">Kameradan Çək</button>
-                    <button type="button" class="reg-btn-file js-doc-file">Cihazdan Yüklə</button>
+                    <button type="button" class="reg-btn-file js-doc-file">Şəkil / PDF Yüklə</button>
                   </div>
                   <div class="reg-doc-preview"></div>
                 </div>
@@ -8590,7 +8762,7 @@
                 </div>
               </div>
               <p style="margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--brand-cyan-deep);">
-                Şəkli yaxşı işıqda, düz çəkin, məlumatlar oxunaqlı olsun.
+                Şəkil yaxşı işıqda və oxunaqlı olsun. Vəsiqəni PDF faylı kimi də yükləyə bilərsiniz (2 səhifəlik PDF-də ön və arxa avtomatik doldurulur).
               </p>
             </div>
 
@@ -8660,8 +8832,8 @@
               </p>
             </div>
 
-            <!-- SECTION 5: VİDEO TƏQDİMAT - TELEPROMPTER -->
-            <div class="reg-sec-card">
+            <!-- SECTION 5: VİDEO TƏQDİMAT - TELEPROMPTER (Müvəqqəti gizlidir; REGISTRATION_VIDEO_ENABLED = true etdikdə aktivləşir) -->
+            <div id="reg-sec-video" class="reg-sec-card" hidden style="display: none;">
               <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
                 <div class="reg-sec-heading" style="margin-bottom: 0;">5. Video Təqdimat <span class="reg-req">*</span></div>
                 <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--border-cyan-strong); color: var(--brand-cyan-deep); font-size: 11.5px; font-weight: 800;">
@@ -8731,6 +8903,14 @@
 
             <div id="reg-form-error" class="reg-error-box" style="display: none; margin-bottom: 14px;">
               <div id="reg-form-error-msg"></div>
+              <div id="reg-duplicate-support" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px;">
+                <a href="https://wa.me/994998007565" target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="min-height: 40px; font-size: 13.5px; width: fit-content;">
+                  +994 99 800 75 65
+                </a>
+                <a href="https://wa.me/994604466404" target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="min-height: 40px; font-size: 13.5px; width: fit-content;">
+                  +994 60 446 64 04
+                </a>
+              </div>
               <div id="reg-form-error-actions" style="display: none; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
                 <a id="reg-error-wa-link" href="https://wa.me/994998007565" target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="min-height: 42px; font-size: 13.5px;">
                   WhatsApp-la Göndər
@@ -8766,6 +8946,7 @@
 
     <!-- HIDDEN SHARED FILE INPUTS FOR DOCUMENT UPLOAD -->
     <input id="reg-shared-file-input" type="file" accept="image/*" style="display: none;" />
+    <input id="reg-id-pdf-input" type="file" accept="application/pdf,.pdf" style="display: none;" />
     <input id="reg-shared-cam-fallback" type="file" accept="image/*" capture="environment" style="display: none;" />
 
     <!-- CENTERED CAMERA CAPTURE MODAL FOR PHOTOS -->
@@ -8808,11 +8989,11 @@
             </svg>
           </div>
 
-          <h2 id="reg-success-title" style="font-size: 21px; font-weight: 800; color: #0A1F33; line-height: 1.15;">
-            Qeydiyyatınız Qəbul Olundu! 🎉
+          <h2 id="reg-success-title" style="font-size: 21px; font-weight: 800; color: #0A1F33; line-height: 1.2;">
+            Sorğunuz qəbul olundu.
           </h2>
-          <p style="margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--brand-cyan-deep);">
-            Təbriklər, aramıza xoş gəldiniz!
+          <p style="margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--brand-cyan-deep); line-height: 1.4;">
+            FLASHLY komandamız sizə geri dönüş edəcək.
           </p>
 
           <!-- Steps box -->
@@ -8906,26 +9087,6 @@
             </p>
           </div>
 
-          <!-- AFTER REGISTRATION SUCCESS: WHATSAPP GROUP REMINDER -->
-          <div id="reg-success-group-reminder" class="wa-group-join-card" style="margin-top: 12px;">
-            <h3 class="wa-group-join-title">Qrupa Sorğunuzu Göndərdinizmi?</h3>
-            <p class="wa-group-join-text">
-              Əgər hələ göndərməmisinizsə, indi göndərin. Qeydiyyatınız təsdiqləndikdən sonra inzibatçı sizi qrupa əlavə edəcək.
-            </p>
-            <div style="margin-top: 10px;">
-              <a
-                id="reg-success-group-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-wa-green"
-                style="width: 100%; min-height: 44px; font-size: 14px;"
-              >
-                Sorğu Göndər
-              </a>
-            </div>
-          </div>
-
           <!-- Secondary close button -->
           <div style="margin-top: 12px;">
             <button
@@ -8963,33 +9124,54 @@
         </div>
 
         <div class="ref-cabinet-body">
-          <!-- VIEW 1: WOLT ID + PASSWORD OR GOOGLE SIGN-IN -->
+          <!-- VIEW 1: ID + PASSWORD ONLY (NO GMAIL) -->
           <div id="ref-auth-view">
             <div class="cp-card">
               <p style="font-size: 13.5px; line-height: 1.5; color: #475569; font-weight: 600; margin-bottom: 12px;">
-                Wolt Kuryer ID nömrəniz və Gmail ünvanınızla şəxsi kabinetinizə daxil olun və ya yeni hesab yaradın.
+                Kuryer ID nömrəniz və şifrənizlə şəxsi portalınıza daxil olun. Gmail tələb olunmur.
               </p>
+
+              <!-- RETURNING REMEMBERED SESSION CARD -->
+              <div id="ref-auto-login-card" class="ref-auto-login-card" style="display: none;">
+                <div>
+                  <div style="font-size: 11.5px; font-weight: 700; color: #0369a1;">Yadda saxlanılmış hesab</div>
+                  <div style="margin-top: 2px; font-size: 15px; font-weight: 800; color: #0a1f33;">
+                    Kuryer ID: <span id="ref-auto-login-id" class="font-mono" style="color: #007eb8;">-</span>
+                  </div>
+                </div>
+                <button type="button" id="ref-auto-login-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 46px; font-size: 14.5px;">
+                  Avtomatik giriş et
+                </button>
+                <button type="button" id="ref-auto-login-switch-btn" class="cp-btn" style="width: 100%; min-height: 40px; font-size: 13px;">
+                  Başqa ID ilə daxil ol
+                </button>
+              </div>
 
               <div class="ref-auth-tabs" role="tablist" aria-label="Giriş və Qeydiyyat">
                 <button type="button" id="ref-auth-tab-login" class="ref-auth-tab is-active" role="tab" aria-selected="true">
                   ID ilə Daxil Ol
                 </button>
                 <button type="button" id="ref-auth-tab-reg" class="ref-auth-tab" role="tab" aria-selected="false">
-                  Yeni Qeydiyyat
+                  İlk Dəfə Qeydiyyat
                 </button>
               </div>
 
               <div id="ref-auth-error" class="reg-error-box" style="display: none; margin-top: 12px;"></div>
 
-              <!-- TAB 1: LOGIN WITH WOLT ID + PASSWORD -->
+              <!-- TAB 1: LOGIN WITH COURIER ID + FULL NAME + PASSWORD -->
               <form id="ref-login-form" novalidate style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px;">
                 <div>
-                  <label for="ref-login-wolt-id" class="cp-field-label">Wolt Kuryer ID <span class="reg-req">*</span></label>
+                  <label for="ref-login-wolt-id" class="cp-field-label">Kuryer ID nömrəsi <span class="reg-req">*</span></label>
                   <input id="ref-login-wolt-id" type="text" inputmode="numeric" pattern="[0-9]*" class="cp-input font-mono" placeholder="Məs: 847392" maxlength="12" required autocomplete="username" />
                 </div>
 
                 <div>
-                  <label for="ref-login-password" class="cp-field-label">Kabinet Şifrəsi <span class="reg-req">*</span></label>
+                  <label for="ref-login-fullname" class="cp-field-label">Ad Soyad <span class="reg-req">*</span></label>
+                  <input id="ref-login-fullname" type="text" class="cp-input" placeholder="Məs: Əli Məmmədov" maxlength="80" required autocomplete="name" />
+                </div>
+
+                <div>
+                  <label for="ref-login-password" class="cp-field-label">Şifrə <span class="reg-req">*</span></label>
                   <div class="ref-pw-wrap">
                     <input id="ref-login-password" type="password" class="cp-input" placeholder="Şifrənizi daxil edin" minlength="6" maxlength="64" required autocomplete="current-password" />
                     <button type="button" id="ref-login-pw-toggle" class="ref-pw-toggle" aria-label="Şifrəni göstər/gizlət">
@@ -9001,46 +9183,41 @@
                   </div>
                 </div>
 
+                <label class="ref-remember-row" for="ref-login-remember">
+                  <input id="ref-login-remember" type="checkbox" checked />
+                  <span>Məni xatırla (Avtomatik giriş)</span>
+                </label>
+
                 <button type="submit" id="ref-login-submit-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 48px; font-size: 15px;">
-                  Kabinetə Daxil Ol
+                  Daxil Ol
                 </button>
 
                 <div style="text-align: center; margin-top: 2px;">
                   <a
-                    href="https://wa.me/994604466404?text=Salam%2C%20Kuryer%20Portal%C4%B1%20%C5%9Fifr%C9%99mi%20b%C9%99rpa%20etm%C9%99k%20ist%C9%99yir%C9%99m."
+                    href="https://wa.me/994604466404?text=Salam%2C%20Kuryer%20Portal%C4%B1%20%C5%9Fifr%C9%99mi%20unutmu%C5%9Fam%2C%20s%C4%B1f%C4%B1rlama%C4%9Fa%20k%C3%B6m%C9%99k%20ed%C9%99%20bil%C9%99rsiniz%3F"
                     target="_blank"
                     rel="noopener noreferrer"
                     style="font-size: 13px; font-weight: 700; color: #007eb8; text-decoration: underline;"
                   >
-                    Şifrəni unutmusunuz? WhatsApp Dəstək
+                    Şifrəni unutmusunuz? Adminə yazın
                   </a>
                 </div>
               </form>
 
-              <!-- TAB 2: REGISTER WITH NAME + WOLT ID + GMAIL + PHONE + PASSWORD -->
-              <form id="ref-register-form" novalidate style="display: none; margin-top: 14px; flex-direction: column; gap: 11px;">
+              <!-- TAB 2: FIRST-TIME REGISTRATION (ID + FULL NAME + PASSWORD) -->
+              <form id="ref-register-form" novalidate style="display: none; margin-top: 14px; flex-direction: column; gap: 12px;">
+                <div>
+                  <label for="ref-reg-wolt-id" class="cp-field-label">Kuryer ID nömrəsi <span class="reg-req">*</span></label>
+                  <input id="ref-reg-wolt-id" type="text" inputmode="numeric" pattern="[0-9]*" class="cp-input font-mono" placeholder="Məs: 847392" maxlength="12" required />
+                </div>
+
                 <div>
                   <label for="ref-reg-fullname" class="cp-field-label">Ad Soyad <span class="reg-req">*</span></label>
                   <input id="ref-reg-fullname" type="text" class="cp-input" placeholder="Məs: Əli Məmmədov" maxlength="80" required autocomplete="name" />
                 </div>
 
                 <div>
-                  <label for="ref-reg-wolt-id" class="cp-field-label">Wolt Kuryer ID <span class="reg-req">*</span></label>
-                  <input id="ref-reg-wolt-id" type="text" inputmode="numeric" pattern="[0-9]*" class="cp-input font-mono" placeholder="Məs: 847392" maxlength="12" required />
-                </div>
-
-                <div>
-                  <label for="ref-reg-phone" class="cp-field-label">Telefon / WhatsApp <span class="reg-req">*</span></label>
-                  <input id="ref-reg-phone" type="tel" class="cp-input font-mono" placeholder="+994 50 123 45 67" maxlength="24" required autocomplete="tel" />
-                </div>
-
-                <div>
-                  <label for="ref-reg-gmail" class="cp-field-label">Gmail Ünvanı <span class="reg-req">*</span></label>
-                  <input id="ref-reg-gmail" type="email" class="cp-input" placeholder="adiniz@gmail.com" maxlength="120" required autocomplete="email" />
-                </div>
-
-                <div>
-                  <label for="ref-reg-password" class="cp-field-label">Kabinet Şifrəsi <span class="reg-req">*</span></label>
+                  <label for="ref-reg-password" class="cp-field-label">Şifrə təyin edin <span class="reg-req">*</span></label>
                   <div class="ref-pw-wrap">
                     <input id="ref-reg-password" type="password" class="cp-input" placeholder="Ən azı 6 simvol şifrə təyin edin" minlength="6" maxlength="64" required autocomplete="new-password" />
                     <button type="button" id="ref-reg-pw-toggle" class="ref-pw-toggle" aria-label="Şifrəni göstər/gizlət">
@@ -9052,56 +9229,30 @@
                   </div>
                 </div>
 
+                <div>
+                  <label for="ref-reg-password-confirm" class="cp-field-label">Şifrəni təkrarla <span class="reg-req">*</span></label>
+                  <div class="ref-pw-wrap">
+                    <input id="ref-reg-password-confirm" type="password" class="cp-input" placeholder="Eyni şifrəni yenidən yazın" minlength="6" maxlength="64" required autocomplete="new-password" />
+                    <button type="button" id="ref-reg-pw-confirm-toggle" class="ref-pw-toggle" aria-label="Təkrar şifrəni göstər/gizlət">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <label class="ref-remember-row" for="ref-reg-remember">
+                  <input id="ref-reg-remember" type="checkbox" checked />
+                  <span>Məni xatırla (Avtomatik giriş)</span>
+                </label>
+
+                <div class="ref-helper-note">
+                  İlk dəfə daxil olursunuzsa, Kuryer ID nömrənizi və Ad Soyadınızı daxil edib özünüzə şifrə təyin edin.
+                </div>
+
                 <button type="submit" id="ref-reg-submit-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 48px; font-size: 15px; margin-top: 2px;">
-                  Qeydiyyatdan Keç və Hesab Yarat
-                </button>
-              </form>
-
-              <div class="ref-or-divider"><span>və ya</span></div>
-
-              <button type="button" id="ref-google-login-btn" class="btn-google-signin">
-                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-                </svg>
-                <span>Gmail (Google) ilə Daxil Ol</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- VIEW 2: COURIER PROFILE ONBOARDING (GOOGLE SIGN-IN ONE-TIME) -->
-          <div id="ref-onboarding-view" style="display: none;">
-            <div class="ref-account-bar">
-              <div style="min-width: 0;">
-                <div style="font-size: 11.5px; color: #64748b; font-weight: 700;">Daxil olunmuş Gmail</div>
-                <div id="ref-ob-email-display" style="font-size: 13.5px; font-weight: 800; color: #0a1f33; overflow: hidden; text-overflow: ellipsis;"></div>
-              </div>
-              <button type="button" id="ref-switch-account-btn" class="ref-mini-btn">Hesabı dəyiş</button>
-            </div>
-
-            <div class="cp-card">
-              <form id="ref-onboarding-form" novalidate style="display: flex; flex-direction: column; gap: 12px;">
-                <div>
-                  <label for="ref-ob-fullname" class="cp-field-label">Ad Soyad <span class="reg-req">*</span></label>
-                  <input id="ref-ob-fullname" type="text" class="cp-input" placeholder="Məs: Əli Məmmədov" maxlength="80" required />
-                </div>
-
-                <div>
-                  <label for="ref-ob-phone" class="cp-field-label">Telefon / WhatsApp nömrəsi <span class="reg-req">*</span></label>
-                  <input id="ref-ob-phone" type="tel" class="cp-input font-mono" placeholder="+994 50 123 45 67" maxlength="24" required />
-                </div>
-
-                <div>
-                  <label for="ref-ob-wolt-id" class="cp-field-label">Wolt Kuryer ID (əgər varsa)</label>
-                  <input id="ref-ob-wolt-id" type="text" inputmode="numeric" pattern="[0-9]*" class="cp-input font-mono" placeholder="Məs: 847392" maxlength="12" />
-                </div>
-
-                <div id="ref-ob-error" class="reg-error-box" style="display: none;"></div>
-
-                <button type="submit" id="ref-ob-submit-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 48px; font-size: 15px;">
-                  Kuryer Hesabımı Yarat
+                  Qeydiyyatı Tamamla
                 </button>
               </form>
             </div>
@@ -9122,7 +9273,7 @@
             <!-- TAB 1: ANA SƏHİFƏ -->
             <div id="ref-home-panel">
               <div id="ref-home-no-id-note" style="display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; font-weight: 600;">
-                Qazancınızın görünməsi üçün <strong>Profil</strong> bölməsindən Wolt Kuryer ID nömrənizi əlavə edin.
+                Bu hesab üzrə Kuryer ID tapılmadı. Dəstək bölməsindən və ya WhatsApp ilə adminə müraciət edin.
               </div>
 
               <div class="cp-card">
@@ -9249,10 +9400,10 @@
               </div>
             </div>
 
-            <!-- TAB 2: QAZANCIM (NET PAYOUT ONLY + DATE PICKER) -->
+            <!-- TAB 2: QAZANCIM (NET PAYOUT ONLY + 1-31 MONTHLY GRID + DATE PICKER) -->
             <div id="ref-earnings-panel" style="display: none;">
               <div id="ref-earn-no-id-note" style="display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; font-weight: 600;">
-                Gündəlik qazancınızı görmək üçün <strong>Profil</strong> bölməsindən Wolt Kuryer ID nömrənizi əlavə edin.
+                Bu hesab üzrə Kuryer ID tapılmadı. Dəstək bölməsindən və ya WhatsApp ilə adminə müraciət edin.
               </div>
 
               <div class="cp-earn-summary-grid">
@@ -9290,6 +9441,16 @@
                   <span style="color: #007eb8;">Hər 1-ci gün yenilənir</span>
                 </div>
                 <div id="ref-week-days-grid" class="ref-week-days-grid"></div>
+              </div>
+
+              <div class="cp-card" style="margin-top: 12px;">
+                <div class="cp-card-head">
+                  <div>
+                    <h3 id="ref-month-days-title" class="cp-card-title">Aylıq Gündəlik Cədvəl (1–31)</h3>
+                    <p class="cp-card-sub">Yalnız sizə çatacaq gündəlik qazanc məbləği (AZN)</p>
+                  </div>
+                </div>
+                <div id="ref-month-days-grid" class="ref-month-days-grid" aria-label="1-dən 31-ə qədər gündəlik qazanc"></div>
               </div>
 
               <div class="cp-card" style="margin-top: 12px;">
@@ -9387,13 +9548,13 @@
               </div>
             </div>
 
-            <!-- TAB 4: PROFİL -->
+            <!-- TAB 4: PROFİL (READ-ONLY FROM SHEETS / ADMIN) -->
             <div id="ref-profile-panel" style="display: none;">
               <div class="cp-card">
                 <div class="cp-card-head">
                   <div>
                     <h3 class="cp-card-title">Mənim Kuryer Məlumatlarım</h3>
-                    <p class="cp-card-sub">Şəxsi hesab və əlaqə məlumatlarınız</p>
+                    <p class="cp-card-sub">Şəxsi kuryer hesabı məlumatlarınız</p>
                   </div>
                 </div>
 
@@ -9403,16 +9564,24 @@
                     <strong id="ref-sup-name" style="color: #0a1f33;">-</strong>
                   </div>
                   <div class="ref-portal-kv-row">
-                    <span>Wolt Kuryer ID</span>
+                    <span>Kuryer ID</span>
                     <strong id="ref-sup-wolt" class="font-mono" style="color: #007eb8;">-</strong>
-                  </div>
-                  <div class="ref-portal-kv-row">
-                    <span>Gmail</span>
-                    <strong id="ref-sup-email" style="color: #0a1f33; word-break: break-all; text-align: right;">-</strong>
                   </div>
                   <div class="ref-portal-kv-row">
                     <span>Telefon</span>
                     <strong id="ref-sup-phone" class="font-mono" style="color: #0a1f33;">-</strong>
+                  </div>
+                  <div class="ref-portal-kv-row">
+                    <span>Nəqliyyat</span>
+                    <strong id="ref-sup-transport" style="color: #0a1f33;">-</strong>
+                  </div>
+                  <div class="ref-portal-kv-row">
+                    <span>Status</span>
+                    <strong id="ref-sup-status" style="color: #15803d;">Aktiv</strong>
+                  </div>
+                  <div class="ref-portal-kv-row">
+                    <span>Ödəniş Statusu</span>
+                    <strong id="ref-sup-payment-status" style="color: #0a1f33;">-</strong>
                   </div>
                   <div class="ref-portal-kv-row">
                     <span>Referal Kod</span>
@@ -9420,28 +9589,9 @@
                   </div>
                 </div>
 
-                <button type="button" id="ref-sup-edit-btn" class="cp-btn" style="width: 100%; margin-top: 12px;">
-                  Məlumatları Yenilə / Wolt ID Əlavə Et
-                </button>
-
-                <form id="ref-edit-profile-form" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                  <div style="display: grid; gap: 10px;">
-                    <div>
-                      <label for="ref-edit-fullname" class="cp-field-label">Ad Soyad</label>
-                      <input id="ref-edit-fullname" type="text" class="cp-input" placeholder="Ad Soyad" maxlength="80" required />
-                    </div>
-                    <div>
-                      <label for="ref-edit-phone" class="cp-field-label">Telefon nömrəsi</label>
-                      <input id="ref-edit-phone" type="tel" class="cp-input font-mono" placeholder="Telefon nömrəsi" maxlength="24" required />
-                    </div>
-                    <div>
-                      <label for="ref-edit-wolt-id" class="cp-field-label">Wolt Kuryer ID</label>
-                      <input id="ref-edit-wolt-id" type="text" inputmode="numeric" class="cp-input font-mono" placeholder="Wolt ID (4-12 rəqəm)" maxlength="12" />
-                    </div>
-                    <div id="ref-edit-error" class="reg-error-box" style="display: none;"></div>
-                    <button type="submit" id="ref-edit-save-btn" class="cp-btn cp-btn-navy">Yadda Saxla</button>
-                  </div>
-                </form>
+                <div class="ref-helper-note" style="margin-top: 12px;">
+                  Məlumatlarınızda düzəliş və ya şifrə sıfırlamaq üçün <strong>Dəstək</strong> bölməsindən və ya WhatsApp ilə adminə müraciət edin.
+                </div>
               </div>
 
               <div class="cp-card">
@@ -11167,15 +11317,19 @@
         });
 
         // 11. REGISTRATION MODAL
-        // 11. IN-SITE REGISTRATION MODAL, DOCUMENT UPLOADS, TELEPROMPTER & TELEGRAM SUBMIT
-        const TELEGRAM_BOT_TOKEN = "9198565526:AAFAGPHIQGt6wtNcmN8QL3rNDsmZVdPojjg";
-        const WHATSAPP_INFO_GROUP_URL = "https://chat.whatsapp.com/GuM6qrikkJtFbOL3qkPW9m?s=cl&p=a&iam=2";
-        var regWaGroupJoinBtn = document.getElementById('reg-wa-group-join-btn');
-        var regSuccessGroupBtn = document.getElementById('reg-success-group-btn');
-        if (regWaGroupJoinBtn) regWaGroupJoinBtn.href = WHATSAPP_INFO_GROUP_URL;
-        if (regSuccessGroupBtn) regSuccessGroupBtn.href = WHATSAPP_INFO_GROUP_URL;
-        const TELEGRAM_CHAT_ID = "-1005852024525";
+        // 11. IN-SITE REGISTRATION MODAL, DOCUMENT UPLOADS & ADMIN PANEL SUBMIT
+        // Telegram göndərişi ləğv edilib — bütün məlumatlar birbaşa Admin Panelə (Firestore) yazılır
+        const TELEGRAM_ENABLED = false;
+        const TELEGRAM_BOT_TOKEN = "";
+        const TELEGRAM_CHAT_ID = "";
         const RENTAL_WHATSAPP_NUMBER = "994505194419";
+        // Video müvəqqəti söndürülüb — yenidən aktiv etmək üçün true edin
+        const REGISTRATION_VIDEO_ENABLED = false;
+        var regSecVideo = document.getElementById('reg-sec-video');
+        if (regSecVideo) {
+          regSecVideo.hidden = !REGISTRATION_VIDEO_ENABLED;
+          regSecVideo.style.display = REGISTRATION_VIDEO_ENABLED ? '' : 'none';
+        }
 
         var regChooserModal = document.getElementById('reg-chooser-modal');
         var regChooserCloseX = document.getElementById('reg-chooser-close-x');
@@ -12185,11 +12339,15 @@
           if (docUrls[key]) URL.revokeObjectURL(docUrls[key]);
           docUrls[key] = URL.createObjectURL(file);
 
+          var statusText = /_pdf\.jpg$/i.test(String(file.name || ''))
+            ? 'PDF-dən əlavə edildi'
+            : 'Şəkil əlavə edildi';
+
           previewEl.innerHTML =
             '<div class="reg-preview-row">' +
             '<img class="reg-preview-thumb" src="' + docUrls[key] + '" alt="Önizləmə" />' +
             '<div style="flex:1;min-width:0;">' +
-            '<div style="font-size:12.5px;font-weight:700;color:#22C55E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Şəkil əlavə edildi</div>' +
+            '<div style="font-size:12.5px;font-weight:700;color:#22C55E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + statusText + '</div>' +
             '<div style="display:flex;gap:6px;margin-top:6px;">' +
             '<button type="button" class="reg-mini-btn js-doc-reupload">Yenidən yüklə</button>' +
             '<button type="button" class="reg-mini-btn is-danger js-doc-delete">Sil</button>' +
@@ -12203,6 +12361,7 @@
             reuploadBtn.addEventListener('click', function () {
               activeDocTarget = card;
               if (sharedFileInput) {
+                sharedFileInput.setAttribute('accept', card.getAttribute('data-accept') || 'image/*');
                 sharedFileInput.value = '';
                 sharedFileInput.click();
               }
@@ -12232,9 +12391,217 @@
         };
         var syncedCloudDocSigs = {};
 
+        var regIdPdfBtn = document.getElementById('reg-id-pdf-btn');
+        var regIdPdfInput = document.getElementById('reg-id-pdf-input');
+        var regIdPdfStatus = document.getElementById('reg-id-pdf-status');
+        var pdfJsLibPromise = null;
+
+        function setIdPdfStatus(msg, variant) {
+          if (!regIdPdfStatus) return;
+          if (!msg) {
+            regIdPdfStatus.style.display = 'none';
+            regIdPdfStatus.textContent = '';
+            regIdPdfStatus.className = 'reg-pdf-status';
+            return;
+          }
+          regIdPdfStatus.textContent = String(msg);
+          regIdPdfStatus.className = 'reg-pdf-status ' + (variant === 'success' ? 'is-success' : variant === 'error' ? 'is-error' : 'is-loading');
+          regIdPdfStatus.style.display = 'block';
+        }
+
+        function isPdfFile(file) {
+          if (!file) return false;
+          var t = String(file.type || '').toLowerCase();
+          var n = String(file.name || '').toLowerCase();
+          return t === 'application/pdf' || /\.pdf$/.test(n);
+        }
+
+        function loadPdfJsLib() {
+          if (pdfJsLibPromise) return pdfJsLibPromise;
+          var sources = [
+            { lib: '/vendor/pdfjs/pdf.min.mjs', worker: '/vendor/pdfjs/pdf.worker.min.mjs', crossOrigin: false },
+            { lib: '/public/vendor/pdfjs/pdf.min.mjs', worker: '/public/vendor/pdfjs/pdf.worker.min.mjs', crossOrigin: false },
+            { lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs', worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs', crossOrigin: true }
+          ];
+          pdfJsLibPromise = (async function () {
+            var lastErr = null;
+            for (var i = 0; i < sources.length; i++) {
+              var src = sources[i];
+              try {
+                var mod = await import(/* @vite-ignore */ src.lib);
+                if (mod && mod.GlobalWorkerOptions) {
+                  if (src.crossOrigin) {
+                    try {
+                      var wResp = await fetch(src.worker);
+                      var wText = await wResp.text();
+                      mod.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([wText], { type: 'text/javascript' }));
+                    } catch (wErr) {
+                      mod.GlobalWorkerOptions.workerSrc = src.worker;
+                    }
+                  } else {
+                    mod.GlobalWorkerOptions.workerSrc = src.worker;
+                  }
+                }
+                return mod;
+              } catch (err) {
+                lastErr = err;
+              }
+            }
+            pdfJsLibPromise = null;
+            throw lastErr || new Error('PDF oxuyucu yüklənmədi.');
+          })();
+          return pdfJsLibPromise;
+        }
+
+        async function convertPdfPagesToJpegs(pdfFile, maxPages) {
+          var pdfjsLib = await loadPdfJsLib();
+          var buf = await pdfFile.arrayBuffer();
+          var loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buf) });
+          var pdf = await loadingTask.promise;
+          try {
+            var totalPages = pdf.numPages || 0;
+            if (totalPages < 1) throw new Error('PDF boşdur.');
+            var count = Math.min(totalPages, maxPages || 2);
+            var files = [];
+            for (var p = 1; p <= count; p++) {
+              var page = await pdf.getPage(p);
+              var baseVp = page.getViewport({ scale: 1 });
+              var longest = Math.max(baseVp.width || 1, baseVp.height || 1);
+              var targetPx = 1800;
+              var scale = Math.min(3, Math.max(1.25, targetPx / longest));
+              var vp = page.getViewport({ scale: scale });
+              var canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(vp.width));
+              canvas.height = Math.max(1, Math.round(vp.height));
+              var ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              await page.render({ canvasContext: ctx, viewport: vp, intent: 'display' }).promise;
+              var blob = await new Promise(function (resolve) {
+                canvas.toBlob(resolve, 'image/jpeg', 0.92);
+              });
+              if (typeof page.cleanup === 'function') page.cleanup();
+              if (!blob) throw new Error('PDF səhifəsi şəkilə çevrilə bilmədi.');
+              var outName = (p === 1 ? 'id_front_pdf.jpg' : 'id_back_pdf.jpg');
+              files.push(new File([blob], outName, { type: 'image/jpeg' }));
+            }
+            return { files: files, totalPages: totalPages };
+          } finally {
+            if (pdf && typeof pdf.destroy === 'function') {
+              try { await pdf.destroy(); } catch (e) {}
+            }
+          }
+        }
+
+        async function handlePdfForIdCard(pdfFile, targetKey) {
+          if (!pdfFile) return;
+          if (pdfFile.size > 15 * 1024 * 1024) {
+            setIdPdfStatus('PDF faylı çox böyükdür (maksimum 15 MB).', 'error');
+            return;
+          }
+          if (regIdPdfBtn) {
+            regIdPdfBtn.disabled = true;
+            regIdPdfBtn.textContent = 'PDF oxunur...';
+          }
+          setIdPdfStatus('PDF oxunur və vəsiqə səhifələri hazırlanır...', 'loading');
+          try {
+            var res = await convertPdfPagesToJpegs(pdfFile, 2);
+            var pages = res.files;
+            if (targetKey === 'auto') {
+              if (pages.length >= 2) {
+                docFiles.id_front = pages[0];
+                docFiles.id_back = pages[1];
+                delete syncedCloudDocSigs.id_front;
+                delete syncedCloudDocSigs.id_back;
+                renderDocPreview('id_front');
+                renderDocPreview('id_back');
+                setIdPdfStatus('✓ PDF-dən vəsiqənin ön və arxa səhifəsi avtomatik əlavə edildi.', 'success');
+              } else if (!docFiles.id_front) {
+                docFiles.id_front = pages[0];
+                delete syncedCloudDocSigs.id_front;
+                renderDocPreview('id_front');
+                setIdPdfStatus('✓ Vəsiqənin ön üzü PDF-dən əlavə edildi. İndi arxa üzünü də şəkil və ya PDF olaraq yükləyin.', 'success');
+              } else if (!docFiles.id_back) {
+                docFiles.id_back = new File([pages[0]], 'id_back_pdf.jpg', { type: 'image/jpeg' });
+                delete syncedCloudDocSigs.id_back;
+                renderDocPreview('id_back');
+                setIdPdfStatus('✓ Vəsiqənin arxa üzü PDF-dən əlavə edildi.', 'success');
+              } else {
+                docFiles.id_front = pages[0];
+                delete syncedCloudDocSigs.id_front;
+                renderDocPreview('id_front');
+                setIdPdfStatus('✓ Vəsiqənin ön üzü yeni PDF-dən yeniləndi.', 'success');
+              }
+            } else if (targetKey === 'id_front') {
+              docFiles.id_front = pages[0];
+              delete syncedCloudDocSigs.id_front;
+              renderDocPreview('id_front');
+              if (pages.length >= 2 && !docFiles.id_back) {
+                docFiles.id_back = pages[1];
+                delete syncedCloudDocSigs.id_back;
+                renderDocPreview('id_back');
+                setIdPdfStatus('✓ 2 səhifəlik PDF-dən ön və arxa səhifə avtomatik əlavə edildi.', 'success');
+              } else {
+                setIdPdfStatus('✓ Vəsiqənin ön üzü PDF-dən əlavə edildi.', 'success');
+              }
+            } else if (targetKey === 'id_back') {
+              if (pages.length >= 2 && !docFiles.id_front) {
+                docFiles.id_front = pages[0];
+                docFiles.id_back = pages[1];
+                delete syncedCloudDocSigs.id_front;
+                delete syncedCloudDocSigs.id_back;
+                renderDocPreview('id_front');
+                renderDocPreview('id_back');
+                setIdPdfStatus('✓ 2 səhifəlik PDF-dən ön və arxa səhifə avtomatik əlavə edildi.', 'success');
+              } else {
+                docFiles.id_back = new File([pages[0]], 'id_back_pdf.jpg', { type: 'image/jpeg' });
+                delete syncedCloudDocSigs.id_back;
+                renderDocPreview('id_back');
+                setIdPdfStatus('✓ Vəsiqənin arxa üzü PDF-dən əlavə edildi.', 'success');
+              }
+            }
+            if (typeof scheduleDraftSync === 'function') {
+              scheduleDraftSync(700);
+            }
+          } catch (err) {
+            var errName = err && err.name ? String(err.name) : '';
+            if (errName === 'PasswordException') {
+              setIdPdfStatus('Bu PDF şifrə ilə qorunub. Şifrəsiz PDF və ya ekran şəkli yükləyin.', 'error');
+            } else {
+              console.error('PDF conversion error:', err);
+              setIdPdfStatus('PDF faylı oxuna bilmədi. Zəhmət olmasa başqa PDF və ya şəkil yükləyin.', 'error');
+            }
+          } finally {
+            if (regIdPdfBtn) {
+              regIdPdfBtn.disabled = false;
+              regIdPdfBtn.textContent = 'PDF Yüklə';
+            }
+          }
+        }
+
+        if (regIdPdfBtn && regIdPdfInput) {
+          regIdPdfBtn.addEventListener('click', function () {
+            regIdPdfInput.value = '';
+            regIdPdfInput.click();
+          });
+          regIdPdfInput.addEventListener('change', function () {
+            if (regIdPdfInput.files && regIdPdfInput.files[0]) {
+              handlePdfForIdCard(regIdPdfInput.files[0], 'auto');
+            }
+          });
+        }
+
         function handleSelectedDocFile(file) {
           if (!file || !activeDocTarget) return;
           var key = activeDocTarget.getAttribute('data-doc-key');
+          if (isPdfFile(file)) {
+            if (key === 'id_front' || key === 'id_back') {
+              handlePdfForIdCard(file, key);
+            } else {
+              setIdPdfStatus('PDF yalnız şəxsiyyət vəsiqəsi bölməsində qəbul edilir. Bu sahəyə şəkil yükləyin.', 'error');
+            }
+            return;
+          }
           docFiles[key] = file;
           delete syncedCloudDocSigs[key];
           renderDocPreview(key);
@@ -12326,6 +12693,7 @@
             fileBtn.addEventListener('click', function () {
               activeDocTarget = card;
               if (sharedFileInput) {
+                sharedFileInput.setAttribute('accept', card.getAttribute('data-accept') || 'image/*');
                 sharedFileInput.value = '';
                 sharedFileInput.click();
               }
@@ -12968,9 +13336,12 @@
         }
         syncSubmitButtonState();
 
+        var regDuplicateSupport = document.getElementById('reg-duplicate-support');
+
         function showFormError(msg, showActions, waSummaryText) {
           if (!regFormError || !regFormErrorMsg) return;
           regFormErrorMsg.textContent = msg;
+          if (regDuplicateSupport) regDuplicateSupport.style.display = 'none';
           if (regFormErrorActions) {
             regFormErrorActions.style.display = showActions ? 'flex' : 'none';
           }
@@ -12983,8 +13354,50 @@
           regFormError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
+        function showDuplicateRegistrationError() {
+          if (!regFormError || !regFormErrorMsg) return;
+          regFormErrorMsg.textContent =
+            'Sorğunuz artıq göndərilib, bizim tərəfdən təsdiq gözləyin. Əgər nəsə səhv yazmısınızsa, Flashly komandasına yazıb kömək istəyin.';
+          if (regFormErrorActions) regFormErrorActions.style.display = 'none';
+          if (regDuplicateSupport) regDuplicateSupport.style.display = 'flex';
+          regFormError.style.display = 'block';
+          regFormError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
         function hideFormError() {
           if (regFormError) regFormError.style.display = 'none';
+          if (regDuplicateSupport) regDuplicateSupport.style.display = 'none';
+        }
+
+        var REG_SUBMITTED_CONTACTS_KEY = 'flashly_submitted_contacts_v1';
+
+        function normalizeAzPhoneStrict(raw) {
+          var d = String(raw || '').replace(/\D/g, '');
+          if (!d) return '';
+          if (d.indexOf('00994') === 0) d = d.slice(2);
+          if (d.indexOf('9940') === 0 && d.length === 13) d = '994' + d.slice(4);
+          if (d.indexOf('994') === 0 && d.length >= 12) return '+' + d.slice(0, 12);
+          if (d.charAt(0) === '0' && d.length === 10) return '+994' + d.slice(1);
+          if (d.length === 9) return '+994' + d;
+          return '+' + d;
+        }
+
+        function loadLocalSubmittedContacts() {
+          try {
+            var raw = localStorage.getItem(REG_SUBMITTED_CONTACTS_KEY);
+            var parsed = raw ? JSON.parse(raw) : null;
+            if (parsed && Array.isArray(parsed.phones) && Array.isArray(parsed.emails)) return parsed;
+          } catch (e) {}
+          return { phones: [], emails: [] };
+        }
+
+        function saveLocalSubmittedContact(normPhone, normEmail) {
+          try {
+            var data = loadLocalSubmittedContacts();
+            if (normPhone && data.phones.indexOf(normPhone) === -1) data.phones.push(normPhone);
+            if (normEmail && data.emails.indexOf(normEmail) === -1) data.emails.push(normEmail);
+            localStorage.setItem(REG_SUBMITTED_CONTACTS_KEY, JSON.stringify(data));
+          } catch (e) {}
         }
 
         function setSubmitProgress(pct, label, isSuccess) {
@@ -13226,6 +13639,9 @@
         }
 
         async function tgPost(method, body, isFormData) {
+          if (!TELEGRAM_ENABLED) {
+            return { ok: false, disabled: true, description: 'Telegram disabled' };
+          }
           var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/' + method;
           var res = await fetch(url, {
             method: 'POST',
@@ -13246,6 +13662,9 @@
         }
 
         function tgUploadWithProgress(method, formData, onProgress) {
+          if (!TELEGRAM_ENABLED) {
+            return Promise.reject(new Error('Telegram disabled'));
+          }
           return new Promise(function (resolve, reject) {
             var url = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/' + method;
             var xhr = new XMLHttpRequest();
@@ -13367,7 +13786,7 @@
             missing.push('Avto sənədlər');
           }
           if (age === '15-18' && !docFiles.parent_consent) missing.push('Valideyn icazəsi');
-          if (!videoFile) missing.push('Video');
+          if (REGISTRATION_VIDEO_ENABLED && !videoFile) missing.push('Video');
           return missing.join(', ').slice(0, 180);
         }
 
@@ -13552,18 +13971,20 @@
             var tokenStr = String(TELEGRAM_BOT_TOKEN || '').trim();
             var chatIdStr = String(TELEGRAM_CHAT_ID || '').trim();
 
-            if (!tokenStr) {
-              console.error('Telegram configuration error: BOT_TOKEN əlavə olunmayıb.');
-              showFormError('Bot token əlavə olunmayıb.', false);
-              return;
-            }
-            if (tokenStr.indexOf('PASTE_') === 0 || !chatIdStr || chatIdStr.indexOf('PASTE_') === 0) {
-              console.error('Telegram configuration error: placeholder və ya boş ayarlar.', {
-                tokenIsPlaceholder: tokenStr.indexOf('PASTE_') === 0,
-                chatId: chatIdStr,
-              });
-              showFormError('Bot ayarları tamamlanmayıb, zəhmət olmasa adminlə əlaqə saxlayın.', false);
-              return;
+            if (TELEGRAM_ENABLED) {
+              if (!tokenStr) {
+                console.error('Telegram configuration error: BOT_TOKEN əlavə olunmayıb.');
+                showFormError('Bot token əlavə olunmayıb.', false);
+                return;
+              }
+              if (tokenStr.indexOf('PASTE_') === 0 || !chatIdStr || chatIdStr.indexOf('PASTE_') === 0) {
+                console.error('Telegram configuration error: placeholder və ya boş ayarlar.', {
+                  tokenIsPlaceholder: tokenStr.indexOf('PASTE_') === 0,
+                  chatId: chatIdStr,
+                });
+                showFormError('Bot ayarları tamamlanmayıb, zəhmət olmasa adminlə əlaqə saxlayın.', false);
+                return;
+              }
             }
 
             var firstName = regFirstname ? regFirstname.value.trim() : '';
@@ -13662,25 +14083,27 @@
               }
             }
 
-            if (!videoFile) {
-              syncIncompleteRegistrationDraft(true);
-              showFormError('Zəhmət olmasa ən azı 5 saniyəlik Video Təqdimat çəkin və ya yükləyin.', false);
-              return;
-            }
-            if (videoFile.size > 50 * 1024 * 1024) {
-              showFormError(
-                'Video çox böyükdür (' + formatVideoSizeMb(videoFile.size) + '), zəhmət olmasa 50 MB-dan kiçik video seçin.',
-                false
-              );
-              return;
-            }
-            if (videoDurationSec && videoDurationSec < 5) {
-              showFormError('Video ən azı 5 saniyə olmalıdır.', false);
-              return;
-            }
-            if (videoDurationSec && videoDurationSec > 60) {
-              showFormError('Video 60 saniyədən uzun olmamalıdır.', false);
-              return;
+            if (REGISTRATION_VIDEO_ENABLED) {
+              if (!videoFile) {
+                syncIncompleteRegistrationDraft(true);
+                showFormError('Zəhmət olmasa ən azı 5 saniyəlik Video Təqdimat çəkin və ya yükləyin.', false);
+                return;
+              }
+              if (videoFile.size > 50 * 1024 * 1024) {
+                showFormError(
+                  'Video çox böyükdür (' + formatVideoSizeMb(videoFile.size) + '), zəhmət olmasa 50 MB-dan kiçik video seçin.',
+                  false
+                );
+                return;
+              }
+              if (videoDurationSec && videoDurationSec < 5) {
+                showFormError('Video ən azı 5 saniyə olmalıdır.', false);
+                return;
+              }
+              if (videoDurationSec && videoDurationSec > 60) {
+                showFormError('Video 60 saniyədən uzun olmamalıdır.', false);
+                return;
+              }
             }
 
             isRegSubmitting = true;
@@ -13738,17 +14161,61 @@
               '\nReferal Kod: ' + (invitedByCode ? '<code>' + escapeTgHtml(invitedByCode) + '</code>' : 'Yoxdur') +
               '\nTarix: <code>' + escapeTgHtml(todayFormatted) + '</code>';
 
-            var totalSteps = 3 + requiredDocs.length;
+            var totalSteps = (REGISTRATION_VIDEO_ENABLED ? 3 : 2) + requiredDocs.length;
             var currentStep = 0;
             var messageSent = false;
             var sentDocsCount = 0;
             var videoSent = false;
             var failedItems = [];
 
+            // Check duplicate phone (+994 normalized) or lowercase Gmail BEFORE creating any courier or sending to Telegram
+            var normPhoneStrict = normalizeAzPhoneStrict(phoneRaw);
+            var normEmailStrict = String(email || '').trim().toLowerCase();
+            var localContacts = loadLocalSubmittedContacts();
+            var localPhoneDup = Boolean(normPhoneStrict && localContacts.phones.indexOf(normPhoneStrict) !== -1);
+            var localEmailDup = Boolean(normEmailStrict && localContacts.emails.indexOf(normEmailStrict) !== -1);
+            var remoteDup = { isDuplicate: false, matchKind: '', existingRegistrationId: '', phoneLockKey: '', emailLockKey: '' };
+            if (window.FLASHLY_FB && window.FLASHLY_FB.isReady() && typeof window.FLASHLY_FB.checkDuplicateRegistration === 'function') {
+              try {
+                remoteDup = await window.FLASHLY_FB.checkDuplicateRegistration({
+                  phone: normPhoneStrict,
+                  email: normEmailStrict,
+                });
+              } catch (dupCheckErr) {
+                console.warn('Duplicate check skipped:', dupCheckErr);
+              }
+            }
+            if (remoteDup.isDuplicate || localPhoneDup || localEmailDup) {
+              var resolvedMatchKind = remoteDup.matchKind || (localPhoneDup && localEmailDup ? 'both' : localPhoneDup ? 'phone' : 'email');
+              if (window.FLASHLY_FB && window.FLASHLY_FB.isReady() && typeof window.FLASHLY_FB.recordDuplicateAttempt === 'function') {
+                try {
+                  await window.FLASHLY_FB.recordDuplicateAttempt({
+                    fullName: fullName,
+                    phone: normPhoneStrict,
+                    email: normEmailStrict,
+                    matchKind: resolvedMatchKind,
+                    existingRegistrationId: remoteDup.existingRegistrationId || '',
+                    phoneLockKey: remoteDup.phoneLockKey || '',
+                    emailLockKey: remoteDup.emailLockKey || '',
+                  });
+                } catch (dupLogErr) {
+                  console.warn('Duplicate attempt log skipped:', dupLogErr);
+                }
+              }
+              isRegSubmitting = false;
+              if (regSubmitBtn) {
+                regSubmitBtn.disabled = false;
+                regSubmitBtn.textContent = 'Müraciəti Göndər';
+              }
+              showDuplicateRegistrationError();
+              return;
+            }
+
             // Save final registration & documents to Firestore immediately so no application is ever lost if Telegram fails
             var savedFinalRegId = '';
             var savedFinalToCloud = false;
             setSavedCourierName(fullName);
+            saveLocalSubmittedContact(normPhoneStrict, normEmailStrict);
             if (window.FLASHLY_FB && window.FLASHLY_FB.isReady() && typeof window.FLASHLY_FB.upsertRegistrationDraft === 'function') {
               try {
                 var preDraft = ensureRegDraftState();
@@ -13765,6 +14232,13 @@
                   preDraft.cloudCreated = true;
                   preDraft.registrationId = savedFinalRegId || preDraft.registrationId;
                   saveLocalRegDraft(preDraft);
+                  if (typeof window.FLASHLY_FB.recordRegContactLocks === 'function') {
+                    await window.FLASHLY_FB.recordRegContactLocks({
+                      registrationId: savedFinalRegId,
+                      phone: normPhoneStrict,
+                      email: normEmailStrict,
+                    });
+                  }
                   if (typeof window.FLASHLY_FB.saveRegistrationDocuments === 'function') {
                     var preDocsToSave = [];
                     Object.keys(docFiles).forEach(function (dk) {
@@ -13791,11 +14265,12 @@
             }
 
             try {
-              // 1) sendMessage text (HTML parse_mode with copyable <code> values), wait 1 sec
-              currentStep++;
-              setSubmitProgress(Math.round((currentStep / totalSteps) * 100), 'Göndərilir... (Məlumatlar)');
-              try {
-                await tgPost('sendMessage', {
+              if (TELEGRAM_ENABLED) {
+                // 1) sendMessage text (HTML parse_mode with copyable <code> values), wait 1 sec
+                currentStep++;
+                setSubmitProgress(Math.round((currentStep / totalSteps) * 100), 'Göndərilir... (Məlumatlar)');
+                try {
+                  await tgPost('sendMessage', {
                   chat_id: chatIdStr,
                   text: summaryMsgHtml,
                   parse_mode: 'HTML',
@@ -13854,9 +14329,11 @@
               }
 
               // 3) Video last: streamable MP4 sendVideo first (easily saveable to gallery & forwardable), automatic fallback to sendDocument
-              currentStep++;
-              setSubmitProgress(5, 'Video göndərilir... 0%');
-              var videoCaption = 'Video Təqdimat - Ad Soyad: ' + fullName;
+              // Guarded by REGISTRATION_VIDEO_ENABLED so the full video code remains intact for later reactivation
+              if (REGISTRATION_VIDEO_ENABLED) {
+                currentStep++;
+                setSubmitProgress(5, 'Video göndərilir... 0%');
+                var videoCaption = 'Video Təqdimat - Ad Soyad: ' + fullName;
               var rawFileName = (videoFile && videoFile.name) ? videoFile.name : 'video_teqdimat.mp4';
               var rawMime = ((videoFile && videoFile.type) || '').toLowerCase();
               var isMp4OrMov = rawMime.indexOf('mp4') !== -1 || rawMime.indexOf('quicktime') !== -1 || /\.(mp4|mov|m4v)$/i.test(rawFileName);
@@ -13992,28 +14469,29 @@
                 }
               }
 
-              if (!videoSent) {
-                if (regSubmitProgress) regSubmitProgress.style.display = 'none';
-                showFormError(
-                  'Video göndərilmədi, ölçüsü böyükdür. Zəhmət olmasa videonu qısaldıb yenidən cəhd edin.',
-                  true,
-                  summaryMsgPlain
-                );
-                return;
+                if (!videoSent) {
+                  if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+                  showFormError(
+                    'Video göndərilmədi, ölçüsü böyükdür. Zəhmət olmasa videonu qısaldıb yenidən cəhd edin.',
+                    true,
+                    summaryMsgPlain
+                  );
+                  return;
+                }
               }
 
-              if (!messageSent && sentDocsCount === 0 && !videoSent) {
-                if (regSubmitProgress) regSubmitProgress.style.display = 'none';
-                showFormError('Telegram-a göndərilmədi', true, summaryMsgPlain);
-                return;
-              }
+                if (!messageSent && sentDocsCount === 0 && !videoSent && !savedFinalToCloud) {
+                  if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+                  showFormError('Telegram-a göndərilmədi', true, summaryMsgPlain);
+                  return;
+                }
 
-              if (failedItems.length > 0) {
-                console.warn('Some attachments failed to send:', failedItems);
+                if (failedItems.length > 0) {
+                  console.warn('Some attachments failed to send:', failedItems);
+                }
+              } else {
+                setSubmitProgress(75, 'Məlumatlar admin panelə yazılır...');
               }
-
-              setSubmitProgress(100, '✓ Video göndərildi', true);
-              await waitMs(500);
 
               // Persist courier name, ensure final registration & documents are saved to Firestore (status: 'pending'), mark Wolt ID registered, and increment inviter count
               setSavedCourierName(fullName);
@@ -14027,30 +14505,50 @@
                   finalPayload.invitedByCode = invitedByCode;
                   var finalSaveRes = await window.FLASHLY_FB.upsertRegistrationDraft(finalPayload);
                   var targetRegId = (finalSaveRes && finalSaveRes.id) ? finalSaveRes.id : finalDraft.registrationId;
-                  savedFinalRegId = targetRegId || savedFinalRegId;
-                  if (finalSaveRes && finalSaveRes.ok && typeof window.FLASHLY_FB.saveRegistrationDocuments === 'function') {
-                    var finalDocsToSave = [];
-                    Object.keys(docFiles).forEach(function (dk) {
-                      if (docFiles[dk]) {
-                        finalDocsToSave.push({
-                          docKey: dk,
-                          label: REG_DOC_LABELS[dk] || dk,
-                          file: docFiles[dk],
+                  if (finalSaveRes && finalSaveRes.ok) {
+                    savedFinalToCloud = true;
+                    savedFinalRegId = targetRegId || savedFinalRegId;
+                    if (typeof window.FLASHLY_FB.recordRegContactLocks === 'function') {
+                      await window.FLASHLY_FB.recordRegContactLocks({
+                        registrationId: savedFinalRegId,
+                        phone: normPhoneStrict,
+                        email: normEmailStrict,
+                      });
+                    }
+                    if (typeof window.FLASHLY_FB.saveRegistrationDocuments === 'function') {
+                      var finalDocsToSave = [];
+                      Object.keys(docFiles).forEach(function (dk) {
+                        if (docFiles[dk]) {
+                          finalDocsToSave.push({
+                            docKey: dk,
+                            label: REG_DOC_LABELS[dk] || dk,
+                            file: docFiles[dk],
+                          });
+                        }
+                      });
+                      if (finalDocsToSave.length > 0) {
+                        await window.FLASHLY_FB.saveRegistrationDocuments({
+                          registrationId: targetRegId,
+                          draftToken: finalDraft.draftToken,
+                          docs: finalDocsToSave,
                         });
                       }
-                    });
-                    if (finalDocsToSave.length > 0) {
-                      await window.FLASHLY_FB.saveRegistrationDocuments({
-                        registrationId: targetRegId,
-                        draftToken: finalDraft.draftToken,
-                        docs: finalDocsToSave,
-                      });
                     }
                   }
                 } catch (fbRegErr) {
                   console.warn('Firestore registration save skipped:', fbRegErr);
                 }
               }
+
+              if (!TELEGRAM_ENABLED && !savedFinalToCloud) {
+                if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+                showFormError('Müraciət saxlanılmadı. Zəhmət olmasa internet bağlantısını yoxlayıb yenidən cəhd edin.', true, summaryMsgPlain);
+                return;
+              }
+
+              setSubmitProgress(100, TELEGRAM_ENABLED && REGISTRATION_VIDEO_ENABLED ? '✓ Video göndərildi' : '✓ Sorğunuz qəbul olundu', true);
+              await waitMs(500);
+
               syncedCloudDocSigs = {};
               saveLocalRegDraft(null);
               if (courierWoltId) {
@@ -14099,9 +14597,9 @@
               closeRegModal();
               openRegSuccessModal(fullName, courierWoltId, transport, wantsRentalChecked);
             } catch (err) {
-              console.error('Unexpected Telegram submission error:', err);
+              console.error('Unexpected registration submission error:', err);
               if (regSubmitProgress) regSubmitProgress.style.display = 'none';
-              showFormError('Telegram-a göndərilmədi', true, summaryMsgPlain);
+              showFormError(TELEGRAM_ENABLED ? 'Telegram-a göndərilmədi' : 'Müraciət göndərilmədi. Zəhmət olmasa yenidən cəhd edin.', true, summaryMsgPlain);
             } finally {
               isRegSubmitting = false;
               if (regSubmitBtn) {
@@ -14879,40 +15377,32 @@
         var refAuthView = document.getElementById('ref-auth-view');
         var refAuthTabLogin = document.getElementById('ref-auth-tab-login');
         var refAuthTabReg = document.getElementById('ref-auth-tab-reg');
+        var refAutoLoginCard = document.getElementById('ref-auto-login-card');
+        var refAutoLoginId = document.getElementById('ref-auto-login-id');
+        var refAutoLoginBtn = document.getElementById('ref-auto-login-btn');
+        var refAutoLoginSwitchBtn = document.getElementById('ref-auto-login-switch-btn');
         var refLoginForm = document.getElementById('ref-login-form');
         var refLoginWoltId = document.getElementById('ref-login-wolt-id');
+        var refLoginFullname = document.getElementById('ref-login-fullname');
         var refLoginPassword = document.getElementById('ref-login-password');
         var refLoginPwToggle = document.getElementById('ref-login-pw-toggle');
+        var refLoginRemember = document.getElementById('ref-login-remember');
         var refLoginSubmitBtn = document.getElementById('ref-login-submit-btn');
         var refRegisterForm = document.getElementById('ref-register-form');
-        var refRegFullname = document.getElementById('ref-reg-fullname');
-        var refRegPhone = document.getElementById('ref-reg-phone');
-        var refRegGmail = document.getElementById('ref-reg-gmail');
         var refRegWoltId = document.getElementById('ref-reg-wolt-id');
+        var refRegFullname = document.getElementById('ref-reg-fullname');
         var refRegPassword = document.getElementById('ref-reg-password');
         var refRegPwToggle = document.getElementById('ref-reg-pw-toggle');
+        var refRegPasswordConfirm = document.getElementById('ref-reg-password-confirm');
+        var refRegPwConfirmToggle = document.getElementById('ref-reg-pw-confirm-toggle');
+        var refRegRemember = document.getElementById('ref-reg-remember');
         var refRegSubmitBtn = document.getElementById('ref-reg-submit-btn');
-        var refGoogleLoginBtn = document.getElementById('ref-google-login-btn');
+        var PORTAL_AUTH_GENERIC_ERROR = 'ID və ya məlumat yanlışdır. Zəhmət olmasa adminlə əlaqə saxlayın.';
         var refAuthError = document.getElementById('ref-auth-error');
-        var refOnboardingView = document.getElementById('ref-onboarding-view');
-        var refObEmailDisplay = document.getElementById('ref-ob-email-display');
-        var refSwitchAccountBtn = document.getElementById('ref-switch-account-btn');
-        var refOnboardingForm = document.getElementById('ref-onboarding-form');
-        var refObFullname = document.getElementById('ref-ob-fullname');
-        var refObPhone = document.getElementById('ref-ob-phone');
-        var refObWoltId = document.getElementById('ref-ob-wolt-id');
-        var refObError = document.getElementById('ref-ob-error');
-        var refObSubmitBtn = document.getElementById('ref-ob-submit-btn');
         var refStepResult = document.getElementById('ref-step-result');
         var refResGreeting = document.getElementById('ref-res-greeting');
         var refResMeta = document.getElementById('ref-res-meta');
         var refLogoutBtn = document.getElementById('ref-logout-btn');
-        var refEditProfileForm = document.getElementById('ref-edit-profile-form');
-        var refEditFullname = document.getElementById('ref-edit-fullname');
-        var refEditPhone = document.getElementById('ref-edit-phone');
-        var refEditWoltId = document.getElementById('ref-edit-wolt-id');
-        var refEditError = document.getElementById('ref-edit-error');
-        var refEditSaveBtn = document.getElementById('ref-edit-save-btn');
         var refBottomNav = document.getElementById('ref-bottom-nav');
         var refTabHome = document.getElementById('ref-tab-home');
         var refTabEarnings = document.getElementById('ref-tab-earnings');
@@ -14941,6 +15431,8 @@
         var refEarnMonthTag = document.getElementById('ref-earn-month-tag');
         var refEarnMonthVal = document.getElementById('ref-earn-month-val');
         var refWeekDaysGrid = document.getElementById('ref-week-days-grid');
+        var refMonthDaysTitle = document.getElementById('ref-month-days-title');
+        var refMonthDaysGrid = document.getElementById('ref-month-days-grid');
         var refEarnKpiTotal = document.getElementById('ref-earn-kpi-total');
         var refEarnSelectedLabel = document.getElementById('ref-earn-selected-label');
         var refEarnDatePicker = document.getElementById('ref-earn-date-picker');
@@ -14957,10 +15449,11 @@
         var refSupportReplyDot = document.getElementById('ref-support-reply-dot');
         var refSupName = document.getElementById('ref-sup-name');
         var refSupWolt = document.getElementById('ref-sup-wolt');
-        var refSupEmail = document.getElementById('ref-sup-email');
         var refSupPhone = document.getElementById('ref-sup-phone');
+        var refSupTransport = document.getElementById('ref-sup-transport');
+        var refSupStatus = document.getElementById('ref-sup-status');
+        var refSupPaymentStatus = document.getElementById('ref-sup-payment-status');
         var refSupRef = document.getElementById('ref-sup-ref');
-        var refSupEditBtn = document.getElementById('ref-sup-edit-btn');
         var refKpiTotal = document.getElementById('ref-kpi-total');
         var refKpiPending = document.getElementById('ref-kpi-pending');
         var refKpiBonus = document.getElementById('ref-kpi-bonus');
@@ -14973,6 +15466,8 @@
         var refShareCopy = document.getElementById('ref-share-copy');
         var refCopyLabel = document.getElementById('ref-copy-label');
         var refInviteList = document.getElementById('ref-invite-list');
+        var REMEMBER_ID_KEY = 'flashly_remember_courier_id';
+        var AUTO_LOGIN_KEY = 'flashly_auto_login_enabled';
         var currentRefLink = '';
         var currentRefCode = '';
         var currentCourierProfile = null;
@@ -14984,6 +15479,42 @@
         var unsubMySupport = null;
         var refAuthTab = 'login';
         var refCabinetTab = 'home';
+
+        function getRememberedCourierId() {
+          try {
+            var val = String(window.localStorage.getItem(REMEMBER_ID_KEY) || '').replace(/\D/g, '');
+            return /^\d{4,12}$/.test(val) ? val : '';
+          } catch (e) {
+            return '';
+          }
+        }
+
+        function isAutoLoginEnabled() {
+          try {
+            return window.localStorage.getItem(AUTO_LOGIN_KEY) === '1';
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function saveRememberedSession(woltId, rememberMe) {
+          try {
+            var clean = String(woltId || '').replace(/\D/g, '');
+            if (rememberMe && /^\d{4,12}$/.test(clean)) {
+              window.localStorage.setItem(REMEMBER_ID_KEY, clean);
+              window.localStorage.setItem(AUTO_LOGIN_KEY, '1');
+            } else {
+              window.localStorage.removeItem(AUTO_LOGIN_KEY);
+              if (!rememberMe) window.localStorage.removeItem(REMEMBER_ID_KEY);
+            }
+          } catch (e) {}
+        }
+
+        function clearAutoLoginFlag() {
+          try {
+            window.localStorage.removeItem(AUTO_LOGIN_KEY);
+          } catch (e) {}
+        }
 
         function showCabinetError(boxEl, msg) {
           if (!boxEl) return;
@@ -15006,11 +15537,25 @@
           refSupFormAlert.className = 'cp-alert-banner ' + (isError ? 'is-err' : 'is-ok');
         }
 
+        function updateAutoLoginCardVisibility(hasActiveUser) {
+          if (!refAutoLoginCard) return;
+          var rememberedId = getRememberedCourierId();
+          var show = Boolean(hasActiveUser && isAutoLoginEnabled() && rememberedId);
+          refAutoLoginCard.style.display = show ? 'flex' : 'none';
+          if (refAutoLoginId) refAutoLoginId.textContent = rememberedId || '-';
+          if (refLoginWoltId && !refLoginWoltId.value && rememberedId) {
+            refLoginWoltId.value = rememberedId;
+          }
+        }
+
         function setCabinetView(viewName) {
           if (refAuthView) refAuthView.style.display = viewName === 'auth' ? 'block' : 'none';
-          if (refOnboardingView) refOnboardingView.style.display = viewName === 'onboarding' ? 'block' : 'none';
           if (refStepResult) refStepResult.style.display = viewName === 'cabinet' ? 'block' : 'none';
           if (refBottomNav) refBottomNav.classList.toggle('is-visible', viewName === 'cabinet');
+          if (viewName === 'auth') {
+            var fb = window.FLASHLY_FB;
+            updateAutoLoginCardVisibility(Boolean(fb && fb.isReady() && fb.getUser()));
+          }
         }
 
         function setRefAuthTab(tabName) {
@@ -15062,6 +15607,7 @@
 
         wirePasswordToggle(refLoginPwToggle, refLoginPassword);
         wirePasswordToggle(refRegPwToggle, refRegPassword);
+        wirePasswordToggle(refRegPwConfirmToggle, refRegPasswordConfirm);
 
         if (refAuthTabLogin) {
           refAuthTabLogin.addEventListener('click', function () { setRefAuthTab('login'); });
@@ -15138,23 +15684,7 @@
           });
         }
 
-        if (refSupEditBtn) {
-          refSupEditBtn.addEventListener('click', function () {
-            if (refEditProfileForm) {
-              var isOpen = refEditProfileForm.style.display === 'block';
-              refEditProfileForm.style.display = isOpen ? 'none' : 'block';
-              hideCabinetError(refEditError);
-              if (!isOpen) {
-                refEditProfileForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                if (refEditWoltId && !refEditWoltId.value) {
-                  refEditWoltId.focus();
-                } else if (refEditPhone) {
-                  refEditPhone.focus();
-                }
-              }
-            }
-          });
-        }
+        // Profile is read-only from official Google Sheets / Admin panel
 
         function stopMyReferralsWatcher() {
           if (typeof unsubMyReferrals === 'function') {
@@ -15405,6 +15935,54 @@
               cell.appendChild(valEl);
               refWeekDaysGrid.appendChild(cell);
             });
+          }
+
+          // Render 1–31 monthly daily net earnings grid (from "Dekabr ödəniş" / active sheet month)
+          if (refMonthDaysGrid) {
+            var activeMonthPrefix = monthPrefix;
+            if (!currentRawEarnings.some(function (it) { return String(it.workDate || '').indexOf(monthPrefix) === 0; })) {
+              var latestDate = currentRawEarnings.map(function (it) { return String(it.workDate || '').trim(); }).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort().pop();
+              if (latestDate) activeMonthPrefix = latestDate.slice(0, 7);
+            }
+            var monthNamesAz = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+            var ymParts = activeMonthPrefix.split('-');
+            var mNum = Number(ymParts[1]) || 12;
+            var monthHeading = (currentCourierProfile && currentCourierProfile.monthLabel)
+              ? (currentCourierProfile.monthLabel + ' — Gündəlik Qazanc (1–31)')
+              : ((monthNamesAz[mNum - 1] || 'Ay') + ' ' + (ymParts[0] || '') + ' — Gündəlik Qazanc (1–31)');
+            if (refMonthDaysTitle) refMonthDaysTitle.textContent = monthHeading;
+
+            var byDayNum = {};
+            currentRawEarnings.forEach(function (it) {
+              var wd = String(it.workDate || '').trim();
+              if (wd.indexOf(activeMonthPrefix) === 0 && wd.length >= 10) {
+                var dn = Number(wd.slice(8, 10));
+                if (dn >= 1 && dn <= 31) {
+                  byDayNum[dn] = (byDayNum[dn] || 0) + (Number(it.payoutAzn) || 0);
+                }
+              }
+            });
+
+            refMonthDaysGrid.innerHTML = '';
+            for (var dayIdx = 1; dayIdx <= 31; dayIdx++) {
+              var dAmt = byDayNum[dayIdx] || 0;
+              var dIsoStr = activeMonthPrefix + '-' + String(dayIdx).padStart(2, '0');
+              var mCell = document.createElement('div');
+              mCell.className = 'ref-month-day-cell' + (dAmt > 0 ? ' has-data' : '') + (dIsoStr === todayIso ? ' is-today' : '');
+              mCell.title = formatWorkDateAz(dIsoStr) + ': ' + formatAznVal(dAmt);
+
+              var numEl = document.createElement('div');
+              numEl.className = 'ref-month-day-num';
+              numEl.textContent = String(dayIdx);
+
+              var mValEl = document.createElement('div');
+              mValEl.className = 'ref-month-day-val';
+              mValEl.textContent = dAmt > 0 ? formatAznShortNum(dAmt) : '-';
+
+              mCell.appendChild(numEl);
+              mCell.appendChild(mValEl);
+              refMonthDaysGrid.appendChild(mCell);
+            }
           }
 
           var filtered = filterEarningsByPeriod(currentRawEarnings, refEarnPeriodFilter, refEarnExactDate);
@@ -15706,37 +16284,53 @@
           });
         }
 
+        function formatPortalStatusAz(stVal) {
+          var s = String(stVal || '').toLowerCase();
+          if (s === 'inactive' || s === 'rejected' || s === 'deaktiv') return { text: 'Deaktiv', color: '#b91c1c' };
+          if (s === 'pending' || s === 'new') return { text: 'Gözləmədə', color: '#b45309' };
+          return { text: 'Aktiv', color: '#15803d' };
+        }
+
+        function formatPortalPaymentStatusAz(stVal) {
+          var s = String(stVal || '').toLowerCase();
+          if (s === 'paid') return { text: 'Ödənildi', color: '#15803d' };
+          if (s === 'partial') return { text: 'Qismən ödənilib', color: '#0369a1' };
+          return { text: 'Gözləyir', color: '#b45309' };
+        }
+
         function renderCourierCabinet(profile) {
           currentCourierProfile = profile;
           if (!profile) return;
-          var firstName = String(profile.fullName || 'Kuryer').trim().split(/\s+/)[0] || 'Kuryer';
+          var displayFullName = String(profile.fullName || '').trim() || ('Kuryer #' + (profile.woltId || ''));
+          var firstName = displayFullName.split(/\s+/)[0] || 'Kuryer';
           var link = buildReferralUrl(profile.refCode, profile.woltId, firstName);
           currentRefLink = link;
           currentRefCode = profile.refCode || '';
-          var rawEmail = String(profile.email || '').trim();
-          var displayEmail = rawEmail && rawEmail.indexOf('@courier.flashly.az') === -1 && rawEmail.indexOf('@courier.local') === -1
-            ? rawEmail
-            : '';
 
           if (refResGreeting) {
             refResGreeting.textContent = 'Salam, ' + firstName + '!';
           }
           if (refResMeta) {
             var metaParts = [];
-            if (profile.woltId) metaParts.push('Wolt ID: ' + profile.woltId);
-            else metaParts.push(profile.refCode);
-            if (displayEmail) metaParts.push(displayEmail);
+            if (profile.woltId) metaParts.push('Kuryer ID: ' + profile.woltId);
+            if (profile.transport) metaParts.push(profile.transport);
             else if (profile.phone) metaParts.push(profile.phone);
             refResMeta.textContent = metaParts.join(' · ');
           }
-          if (refEditFullname) refEditFullname.value = profile.fullName || '';
-          if (refEditPhone) refEditPhone.value = profile.phone || '';
-          if (refEditWoltId) refEditWoltId.value = profile.woltId || '';
-          if (refEditProfileForm) refEditProfileForm.style.display = 'none';
-          if (refSupName) refSupName.textContent = profile.fullName || '-';
-          if (refSupWolt) refSupWolt.textContent = profile.woltId || 'Təyin edilməyib';
-          if (refSupEmail) refSupEmail.textContent = displayEmail || 'Qeyd edilməyib';
+          if (refSupName) refSupName.textContent = displayFullName;
+          if (refSupWolt) refSupWolt.textContent = profile.woltId || '-';
           if (refSupPhone) refSupPhone.textContent = profile.phone || '-';
+          if (refSupTransport) refSupTransport.textContent = profile.transport || '-';
+          if (refSupStatus) {
+            var stInfo = formatPortalStatusAz(profile.status);
+            refSupStatus.textContent = stInfo.text;
+            refSupStatus.style.color = stInfo.color;
+          }
+          if (refSupPaymentStatus) {
+            var payInfo = formatPortalPaymentStatusAz(profile.paymentStatus);
+            refSupPaymentStatus.textContent = payInfo.text;
+            refSupPaymentStatus.style.color = payInfo.color;
+          }
           if (refSupRef) refSupRef.textContent = profile.refCode || '-';
 
           if (refResCode) {
@@ -15784,31 +16378,14 @@
           return candidateCode;
         }
 
-        function notifyTelegramNewCourier(created) {
-          try {
-            var tgTokenStr = String(TELEGRAM_BOT_TOKEN || '').trim();
-            var tgChatStr = String(TELEGRAM_CHAT_ID || '').trim();
-            if (tgTokenStr && tgTokenStr.indexOf('PASTE_') !== 0 && tgChatStr && tgChatStr.indexOf('PASTE_') !== 0) {
-              var tgEmail = created.email && created.email.indexOf('@courier.flashly.az') === -1 ? created.email : 'Yoxdur';
-              tgPost('sendMessage', {
-                chat_id: tgChatStr,
-                text:
-                  '👤 <b>YENİ KURYER KABİNETİ YARADILDI (FLASHLY)</b>\n\n' +
-                  'Ad Soyad: <code>' + escapeTgHtml(created.fullName) + '</code>\n' +
-                  'Wolt ID: <code>' + escapeTgHtml(created.woltId || 'Yoxdur') + '</code>\n' +
-                  'Gmail: <code>' + escapeTgHtml(tgEmail) + '</code>\n' +
-                  'Telefon: <code>' + escapeTgHtml(created.phone) + '</code>\n' +
-                  'Referal Kod: <code>' + escapeTgHtml(created.refCode) + '</code>',
-                parse_mode: 'HTML',
-              }, false).catch(function () {});
-            }
-          } catch (tgRefErr) {}
+        function notifyTelegramNewCourier() {
+          // Telegram notifications disabled
         }
 
-        async function syncReferralModalWithAuth() {
+        var autoLoginBypassOnce = false;
+
+        async function syncReferralModalWithAuth(forceEnter) {
           hideCabinetError(refAuthError);
-          hideCabinetError(refObError);
-          hideCabinetError(refEditError);
           var fb = window.FLASHLY_FB;
           if (!fb || !fb.isReady()) {
             setCabinetView('auth');
@@ -15823,21 +16400,85 @@
             setCabinetView('auth');
             return;
           }
+
+          // If returning remembered user opened modal and didn't click "Avtomatik giriş et" yet, show the quick button
+          if (!forceEnter && !autoLoginBypassOnce && isAutoLoginEnabled() && getRememberedCourierId() && refAuthView && refAuthView.style.display !== 'none' && !currentCourierProfile) {
+            updateAutoLoginCardVisibility(true);
+            setCabinetView('auth');
+            return;
+          }
+
           try {
             var profile = await fb.getCourierProfile(user.uid);
-            if (!profile) {
+            if (!profile || !profile.woltId) {
               stopMyReferralsWatcher();
               stopMyEarningsWatcher();
               stopMySupportWatcher();
               currentCourierProfile = null;
-              if (refObEmailDisplay) refObEmailDisplay.textContent = user.email || '';
-              if (refObFullname && !refObFullname.value) {
-                refObFullname.value = user.displayName || getSavedCourierName() || '';
-              }
-              setCabinetView('onboarding');
+              await fb.signOutUser();
+              clearAutoLoginFlag();
+              showCabinetError(refAuthError, 'Bu hesabın Kuryer ID qeydiyyatı tamamlanmayıb. «İlk Dəfə Qeydiyyat» bölməsindən ID və şifrə ilə hesab yaradın.');
+              setCabinetView('auth');
               return;
             }
-            renderCourierCabinet(profile);
+
+            // Verify session is active, not revoked, and matches current ID + Ad Soyad pairHash
+            var gate = null;
+            try { gate = await fb.getPortalIdGate(profile.woltId); } catch (ge) {}
+            if (!gate || gate.active === false) {
+              await fb.signOutUser();
+              clearAutoLoginFlag();
+              showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
+              setCabinetView('auth');
+              return;
+            }
+            if (Number(gate.authVersion) >= 2) {
+              var expectedEmail = fb.courierEmailFromWoltId(profile.woltId, Number(gate.authVersion));
+              if (String(user.email || '').toLowerCase() !== expectedEmail.toLowerCase()) {
+                await fb.signOutUser();
+                clearAutoLoginFlag();
+                showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
+                setRefAuthTab('reg');
+                setCabinetView('auth');
+                return;
+              }
+            }
+
+            // Hydrate latest profile info (Ad, Soyad, Nömrə, Nəqliyyat, Status, Ödəniş) from isolated portal_profiles/{woltId}
+            var mergedProfile = Object.assign({}, profile);
+            try {
+              var sheetProfile = await fb.getPortalProfile(profile.woltId);
+              if (sheetProfile) {
+                if (sheetProfile.fullName && gate.pairHash) {
+                  var profHash = await fb.computeCourierPairHash(profile.woltId, sheetProfile.fullName);
+                  if (!profHash || profHash !== gate.pairHash) {
+                    await fb.signOutUser();
+                    clearAutoLoginFlag();
+                    showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
+                    setCabinetView('auth');
+                    return;
+                  }
+                }
+                if (sheetProfile.fullName) mergedProfile.fullName = sheetProfile.fullName;
+                if (sheetProfile.phone) mergedProfile.phone = sheetProfile.phone;
+                if (sheetProfile.transport) mergedProfile.transport = sheetProfile.transport;
+                if (sheetProfile.status) mergedProfile.status = sheetProfile.status;
+                if (sheetProfile.monthLabel) mergedProfile.monthLabel = sheetProfile.monthLabel;
+                if (sheetProfile.paymentStatus) mergedProfile.paymentStatus = sheetProfile.paymentStatus;
+              }
+            } catch (pe) {
+              var pMsg = String((pe && pe.message) || '');
+              if (pMsg.indexOf('permission') !== -1) {
+                await fb.signOutUser();
+                clearAutoLoginFlag();
+                showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
+                setRefAuthTab('reg');
+                setCabinetView('auth');
+                return;
+              }
+            }
+
+            renderCourierCabinet(mergedProfile);
             stopMyReferralsWatcher();
             stopMyEarningsWatcher();
             stopMySupportWatcher();
@@ -15851,19 +16492,15 @@
                   renderCabinetInvites([]);
                 }
               );
-              if (profile.woltId) {
-                unsubMyEarnings = fb.watchMyEarnings(
-                  profile.woltId,
-                  function (earnItems) {
-                    renderCabinetEarnings(earnItems, true);
-                  },
-                  function () {
-                    renderCabinetEarnings([], true);
-                  }
-                );
-              } else {
-                renderCabinetEarnings([], false);
-              }
+              unsubMyEarnings = fb.watchMyEarnings(
+                mergedProfile.woltId,
+                function (earnItems) {
+                  renderCabinetEarnings(earnItems, true);
+                },
+                function () {
+                  renderCabinetEarnings([], true);
+                }
+              );
               unsubMySupport = fb.watchMySupportTickets(
                 user.uid,
                 function (ticketItems) {
@@ -15875,7 +16512,15 @@
               );
             }
           } catch (err) {
-            showCabinetError(refAuthError, 'Hesab məlumatları yüklənərkən xəta baş verdi. Yenidən cəhd edin.');
+            var errText = String((err && err.message) || '');
+            if (errText.indexOf('permission') !== -1) {
+              try { await fb.signOutUser(); } catch (e) {}
+              clearAutoLoginFlag();
+              showCabinetError(refAuthError, 'Şifrəniz admin tərəfindən sıfırlanıb. «İlk Dəfə Qeydiyyat» bölməsindən yeni şifrə təyin edin.');
+              setRefAuthTab('reg');
+            } else {
+              showCabinetError(refAuthError, 'Hesab məlumatları yüklənərkən xəta baş verdi. Yenidən cəhd edin.');
+            }
             setCabinetView('auth');
           }
         }
@@ -15883,9 +16528,18 @@
         function openReferralModal() {
           if (!referralModal) return;
           refCabinetTab = 'home';
+          autoLoginBypassOnce = false;
           referralModal.classList.add('is-open');
           syncBodyScrollLock();
-          syncReferralModalWithAuth();
+          var fb = window.FLASHLY_FB;
+          if (fb && fb.isReady() && fb.getUser() && isAutoLoginEnabled() && getRememberedCourierId()) {
+            // Show prominent "Avtomatik giriş et" button for remembered session
+            currentCourierProfile = null;
+            updateAutoLoginCardVisibility(true);
+            setCabinetView('auth');
+          } else {
+            syncReferralModalWithAuth(false);
+          }
         }
 
         function closeReferralModal() {
@@ -15895,6 +16549,35 @@
           stopMySupportWatcher();
           referralModal.classList.remove('is-open');
           syncBodyScrollLock();
+        }
+
+        if (refAutoLoginBtn) {
+          refAutoLoginBtn.addEventListener('click', async function () {
+            hideCabinetError(refAuthError);
+            autoLoginBypassOnce = true;
+            refAutoLoginBtn.disabled = true;
+            refAutoLoginBtn.textContent = 'Daxil olunur...';
+            try {
+              await syncReferralModalWithAuth(true);
+            } finally {
+              refAutoLoginBtn.disabled = false;
+              refAutoLoginBtn.textContent = 'Avtomatik giriş et';
+            }
+          });
+        }
+
+        if (refAutoLoginSwitchBtn) {
+          refAutoLoginSwitchBtn.addEventListener('click', async function () {
+            clearAutoLoginFlag();
+            var fb = window.FLASHLY_FB;
+            if (fb && fb.isReady() && fb.getUser()) {
+              await fb.signOutUser();
+            }
+            currentCourierProfile = null;
+            if (refAutoLoginCard) refAutoLoginCard.style.display = 'none';
+            setRefAuthTab('login');
+            setCabinetView('auth');
+          });
         }
 
         if (refSupportForm) {
@@ -15938,22 +16621,12 @@
 
         if (refLoginWoltId) {
           attachNumericOnlyGuard(refLoginWoltId, function () {
-            showCabinetError(refAuthError, 'Wolt ID yalnız rəqəmlərdən ibarət olmalıdır.');
+            showCabinetError(refAuthError, 'Kuryer ID yalnız rəqəmlərdən ibarət olmalıdır.');
           });
         }
         if (refRegWoltId) {
           attachNumericOnlyGuard(refRegWoltId, function () {
-            showCabinetError(refAuthError, 'Wolt ID yalnız rəqəmlərdən ibarət olmalıdır.');
-          });
-        }
-        if (refObWoltId) {
-          attachNumericOnlyGuard(refObWoltId, function () {
-            showCabinetError(refObError, 'Wolt ID yalnız rəqəmlərdən ibarət olmalıdır.');
-          });
-        }
-        if (refEditWoltId) {
-          attachNumericOnlyGuard(refEditWoltId, function () {
-            showCabinetError(refEditError, 'Wolt ID yalnız rəqəmlərdən ibarət olmalıdır.');
+            showCabinetError(refAuthError, 'Kuryer ID yalnız rəqəmlərdən ibarət olmalıdır.');
           });
         }
 
@@ -15967,16 +16640,12 @@
               return;
             }
             var woltIdVal = refLoginWoltId ? cleanWoltDigits(refLoginWoltId.value) : '';
+            var fullNameVal = refLoginFullname ? String(refLoginFullname.value || '').trim() : '';
             var passwordVal = refLoginPassword ? String(refLoginPassword.value || '') : '';
+            var rememberMe = Boolean(!refLoginRemember || refLoginRemember.checked);
 
-            if (!isValidWoltIdFormat(woltIdVal)) {
-              showCabinetError(refAuthError, 'Wolt Kuryer ID 4-12 rəqəmdən ibarət olmalıdır.');
-              if (refLoginWoltId) refLoginWoltId.focus();
-              return;
-            }
-            if (passwordVal.length < 6) {
-              showCabinetError(refAuthError, 'Şifrə ən azı 6 simvoldan ibarət olmalıdır.');
-              if (refLoginPassword) refLoginPassword.focus();
+            if (!isValidWoltIdFormat(woltIdVal) || fullNameVal.length < 3 || passwordVal.length < 6) {
+              showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
               return;
             }
 
@@ -15985,29 +16654,22 @@
               refLoginSubmitBtn.textContent = 'Daxil olunur...';
             }
             try {
-              await fb.signInWithCourierId({ woltId: woltIdVal, password: passwordVal });
+              await fb.signInWithCourierId({ woltId: woltIdVal, fullName: fullNameVal, password: passwordVal, rememberMe: rememberMe });
+              saveRememberedSession(woltIdVal, rememberMe);
+              autoLoginBypassOnce = true;
               if (refLoginPassword) refLoginPassword.value = '';
-              await syncReferralModalWithAuth();
+              await syncReferralModalWithAuth(true);
             } catch (err) {
               var code = err && err.code ? err.code : '';
-              if (code === 'auth/operation-not-allowed') {
-                showCabinetError(refAuthError, 'ID və şifrə ilə giriş Firebase-də hələ aktiv edilməyib. Google ilə daxil ola və ya admin aktiv etməlidir.');
-              } else if (
-                code === 'auth/invalid-credential' ||
-                code === 'auth/wrong-password' ||
-                code === 'auth/user-not-found' ||
-                code === 'auth/invalid-login-credentials'
-              ) {
-                showCabinetError(refAuthError, 'Wolt ID və ya şifrə yanlışdır. Yeni hesab yaratmısınızsa «Yeni Qeydiyyat» bölməsindən qeydiyyatdan keçin.');
-              } else if (code === 'auth/too-many-requests') {
+              if (code === 'auth/too-many-requests') {
                 showCabinetError(refAuthError, 'Çox sayda cəhd edildi. Bir neçə dəqiqə gözləyib yenidən yoxlayın.');
               } else {
-                showCabinetError(refAuthError, 'Giriş zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
+                showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
               }
             } finally {
               if (refLoginSubmitBtn) {
                 refLoginSubmitBtn.disabled = false;
-                refLoginSubmitBtn.textContent = 'Kabinetə Daxil Ol';
+                refLoginSubmitBtn.textContent = 'Daxil Ol';
               }
             }
           });
@@ -16022,108 +16684,60 @@
               showCabinetError(refAuthError, 'Sistem hələ yüklənir, bir saniyə sonra yenidən klikləyin.');
               return;
             }
-            var fullNameVal = refRegFullname ? refRegFullname.value.trim() : '';
-            var phoneVal = refRegPhone ? refRegPhone.value.trim() : '';
-            var gmailVal = refRegGmail ? refRegGmail.value.trim().toLowerCase() : '';
             var woltIdVal = refRegWoltId ? cleanWoltDigits(refRegWoltId.value) : '';
+            var fullNameVal = refRegFullname ? String(refRegFullname.value || '').trim() : '';
             var passwordVal = refRegPassword ? String(refRegPassword.value || '') : '';
+            var passwordConfirmVal = refRegPasswordConfirm ? String(refRegPasswordConfirm.value || '') : '';
+            var rememberMe = Boolean(!refRegRemember || refRegRemember.checked);
 
-            if (!fullNameVal || fullNameVal.length < 2) {
-              showCabinetError(refAuthError, 'Zəhmət olmasa Ad Soyad daxil edin.');
-              if (refRegFullname) refRegFullname.focus();
-              return;
-            }
-            if (!isValidWoltIdFormat(woltIdVal)) {
-              showCabinetError(refAuthError, 'Wolt Kuryer ID 4-12 rəqəm olmalıdır.');
-              if (refRegWoltId) refRegWoltId.focus();
-              return;
-            }
-            if (!phoneVal || phoneVal.replace(/\D/g, '').length < 7) {
-              showCabinetError(refAuthError, 'Zəhmət olmasa düzgün telefon nömrəsi daxil edin.');
-              if (refRegPhone) refRegPhone.focus();
-              return;
-            }
-            if (!gmailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(gmailVal)) {
-              showCabinetError(refAuthError, 'Zəhmət olmasa düzgün Gmail ünvanı daxil edin (Məs: ad@gmail.com).');
-              if (refRegGmail) refRegGmail.focus();
+            if (!isValidWoltIdFormat(woltIdVal) || fullNameVal.length < 3) {
+              showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
               return;
             }
             if (passwordVal.length < 6) {
-              showCabinetError(refAuthError, 'Kabinet şifrəsi ən azı 6 simvol olmalıdır.');
+              showCabinetError(refAuthError, 'Şifrə ən azı 6 simvol olmalıdır.');
               if (refRegPassword) refRegPassword.focus();
+              return;
+            }
+            if (passwordVal !== passwordConfirmVal) {
+              showCabinetError(refAuthError, 'Təkrar şifrə eyni deyil. Zəhmət olmasa yoxlayın.');
+              if (refRegPasswordConfirm) refRegPasswordConfirm.focus();
               return;
             }
 
             if (refRegSubmitBtn) {
               refRegSubmitBtn.disabled = true;
-              refRegSubmitBtn.textContent = 'Hesab yaradılır...';
+              refRegSubmitBtn.textContent = 'Yoxlanılır...';
             }
             try {
               var candidateCode = await generateServerUniqueRefCode(fb, fullNameVal, woltIdVal);
-              var created = await fb.signUpWithCourierId({
-                fullName: fullNameVal,
-                gmail: gmailVal,
-                phone: phoneVal,
+              await fb.signUpWithCourierId({
                 woltId: woltIdVal,
+                fullName: fullNameVal,
                 password: passwordVal,
                 refCode: candidateCode,
+                rememberMe: rememberMe,
               });
-              setSavedCourierName(fullNameVal);
+              saveRememberedSession(woltIdVal, rememberMe);
+              autoLoginBypassOnce = true;
               if (refRegPassword) refRegPassword.value = '';
-              notifyTelegramNewCourier(created);
-              await syncReferralModalWithAuth();
+              if (refRegPasswordConfirm) refRegPasswordConfirm.value = '';
+              await syncReferralModalWithAuth(true);
             } catch (err) {
               var code = err && err.code ? err.code : '';
               var msg = err && err.message ? err.message : '';
               if (code === 'wolt-id-already-exists' || code === 'auth/email-already-in-use' || msg === 'wolt-id-already-exists') {
-                showCabinetError(refAuthError, 'Bu Wolt Kuryer ID ilə artıq hesab yaradılıb. «ID ilə Daxil Ol» bölməsindən şifrənizlə daxil olun.');
-              } else if (code === 'auth/operation-not-allowed') {
-                showCabinetError(refAuthError, 'ID və şifrə ilə qeydiyyat Firebase-də hələ aktiv edilməyib.');
+                showCabinetError(refAuthError, 'Bu hesab artıq mövcuddur. «ID ilə Daxil Ol» bölməsindən daxil olun.');
               } else if (code === 'auth/weak-password') {
                 showCabinetError(refAuthError, 'Şifrə daha güclü olmalıdır (ən azı 6 simvol).');
               } else {
-                showCabinetError(refAuthError, 'Qeydiyyat zamanı xəta baş verdi. Məlumatları yoxlayıb yenidən cəhd edin.');
+                showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
               }
             } finally {
               if (refRegSubmitBtn) {
                 refRegSubmitBtn.disabled = false;
-                refRegSubmitBtn.textContent = 'Qeydiyyatdan Keç və Hesab Yarat';
+                refRegSubmitBtn.textContent = 'Qeydiyyatı Tamamla';
               }
-            }
-          });
-        }
-
-        if (refGoogleLoginBtn) {
-          refGoogleLoginBtn.addEventListener('click', async function () {
-            hideCabinetError(refAuthError);
-            var fb = window.FLASHLY_FB;
-            if (!fb || !fb.isReady()) {
-              showCabinetError(refAuthError, 'Sistem hələ yüklənir, bir saniyə sonra yenidən klikləyin.');
-              return;
-            }
-            refGoogleLoginBtn.disabled = true;
-            try {
-              await fb.signInWithGoogle();
-              await syncReferralModalWithAuth();
-            } catch (err) {
-              var code = err && err.code ? err.code : '';
-              if (code === 'auth/popup-blocked') {
-                showCabinetError(refAuthError, 'Açılan pəncərə brauzer tərəfindən bloklandı. İcazə verin və ya Chrome/Safari-də açın.');
-              } else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
-                showCabinetError(refAuthError, 'Giriş tamamlanmadı. Zəhmət olmasa yenidən cəhd edin.');
-              }
-            } finally {
-              refGoogleLoginBtn.disabled = false;
-            }
-          });
-        }
-
-        if (refSwitchAccountBtn) {
-          refSwitchAccountBtn.addEventListener('click', async function () {
-            var fb = window.FLASHLY_FB;
-            if (fb && fb.isReady()) {
-              await fb.signOutUser();
-              await syncReferralModalWithAuth();
             }
           });
         }
@@ -16133,127 +16747,15 @@
             stopMyReferralsWatcher();
             stopMyEarningsWatcher();
             stopMySupportWatcher();
+            clearAutoLoginFlag();
+            autoLoginBypassOnce = false;
             var fb = window.FLASHLY_FB;
             if (fb && fb.isReady()) {
               await fb.signOutUser();
             }
             currentCourierProfile = null;
+            if (refAutoLoginCard) refAutoLoginCard.style.display = 'none';
             setCabinetView('auth');
-          });
-        }
-
-        if (refEditProfileForm) {
-          refEditProfileForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            hideCabinetError(refEditError);
-            var fb = window.FLASHLY_FB;
-            if (!fb || !fb.isReady() || !fb.getUser()) return;
-            var newName = refEditFullname ? refEditFullname.value.trim() : '';
-            var newPhone = refEditPhone ? refEditPhone.value.trim() : '';
-            var newWolt = refEditWoltId ? cleanWoltDigits(refEditWoltId.value) : '';
-
-            if (!newName || newName.length < 2) {
-              showCabinetError(refEditError, 'Ad Soyad ən azı 2 hərf olmalıdır.');
-              return;
-            }
-            if (!newPhone || newPhone.replace(/\D/g, '').length < 7) {
-              showCabinetError(refEditError, 'Düzgün telefon nömrəsi yazın.');
-              return;
-            }
-            if (newWolt && !isValidWoltIdFormat(newWolt)) {
-              showCabinetError(refEditError, 'Wolt ID 4-12 rəqəm olmalıdır.');
-              return;
-            }
-
-            if (refEditSaveBtn) {
-              refEditSaveBtn.disabled = true;
-              refEditSaveBtn.textContent = 'Saxlanılır...';
-            }
-            try {
-              var updated = await fb.updateCourierProfile({
-                fullName: newName,
-                phone: newPhone,
-                woltId: newWolt,
-              });
-              setSavedCourierName(newName);
-              await syncReferralModalWithAuth();
-              if (updated) renderCourierCabinet(updated);
-            } catch (err) {
-              var errCode = err && err.code ? err.code : '';
-              if (errCode === 'wolt-id-already-exists') {
-                showCabinetError(refEditError, 'Bu Wolt ID artıq başqa kuryer hesabına bağlıdır.');
-              } else if (errCode === 'wolt-id-locked') {
-                showCabinetError(refEditError, 'Təyin edilmiş Wolt ID nömrəsini yalnız admin dəyişə bilər.');
-              } else {
-                showCabinetError(refEditError, 'Yeniləmə zamanı xəta baş verdi.');
-              }
-            } finally {
-              if (refEditSaveBtn) {
-                refEditSaveBtn.disabled = false;
-                refEditSaveBtn.textContent = 'Yadda Saxla';
-              }
-            }
-          });
-        }
-
-        if (refOnboardingForm) {
-          refOnboardingForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            hideCabinetError(refObError);
-            var fb = window.FLASHLY_FB;
-            if (!fb || !fb.isReady() || !fb.getUser()) {
-              showCabinetError(refObError, 'Əvvəlcə hesabınıza daxil olun.');
-              return;
-            }
-            var fullNameVal = refObFullname ? refObFullname.value.trim() : '';
-            var phoneVal = refObPhone ? refObPhone.value.trim() : '';
-            var woltIdVal = refObWoltId ? cleanWoltDigits(refObWoltId.value) : '';
-
-            if (!fullNameVal || fullNameVal.length < 2) {
-              showCabinetError(refObError, 'Zəhmət olmasa Ad Soyad daxil edin.');
-              if (refObFullname) refObFullname.focus();
-              return;
-            }
-            if (!phoneVal || phoneVal.replace(/\D/g, '').length < 7) {
-              showCabinetError(refObError, 'Zəhmət olmasa düzgün telefon nömrəsi daxil edin.');
-              if (refObPhone) refObPhone.focus();
-              return;
-            }
-            if (woltIdVal && !isValidWoltIdFormat(woltIdVal)) {
-              showCabinetError(refObError, 'Wolt Kuryer ID 4-12 rəqəm olmalıdır (yoxdursa boş buraxın).');
-              if (refObWoltId) refObWoltId.focus();
-              return;
-            }
-
-            if (refObSubmitBtn) {
-              refObSubmitBtn.disabled = true;
-              refObSubmitBtn.textContent = 'Hesab yaradılır...';
-            }
-
-            try {
-              var candidateCode = await generateServerUniqueRefCode(fb, fullNameVal, woltIdVal);
-              var created = await fb.createCourierProfile({
-                fullName: fullNameVal,
-                phone: phoneVal,
-                woltId: woltIdVal,
-                refCode: candidateCode,
-              });
-              setSavedCourierName(fullNameVal);
-              notifyTelegramNewCourier(created);
-              await syncReferralModalWithAuth();
-            } catch (err) {
-              var errCode = err && err.code ? err.code : '';
-              if (errCode === 'wolt-id-already-exists') {
-                showCabinetError(refObError, 'Bu Wolt ID artıq başqa kuryer hesabına bağlıdır.');
-              } else {
-                showCabinetError(refObError, 'Hesab yaradılarkən xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
-              }
-            } finally {
-              if (refObSubmitBtn) {
-                refObSubmitBtn.disabled = false;
-                refObSubmitBtn.textContent = 'Kuryer Hesabımı Yarat';
-              }
-            }
           });
         }
 
@@ -16526,8 +17028,9 @@
       import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
       import {
         getAuth,
-        GoogleAuthProvider,
-        signInWithPopup,
+        setPersistence,
+        browserLocalPersistence,
+        browserSessionPersistence,
         createUserWithEmailAndPassword,
         signInWithEmailAndPassword,
         deleteUser,
@@ -16572,7 +17075,8 @@
           isAdminUidInCollection = false;
           return false;
         }
-        isAdminUidInCollection = String(user.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+        const hasPassword = Array.isArray(user.providerData) && user.providerData.some((p) => p && p.providerId === 'password');
+        isAdminUidInCollection = hasPassword && String(user.email || '').trim().toLowerCase() === ADMIN_EMAIL;
         return isAdminUidInCollection;
       }
 
@@ -16630,14 +17134,65 @@
         return isNaN(parsed) ? 0 : parsed;
       }
 
-      function courierEmailFromWoltId(woltId) {
+      function courierEmailFromWoltId(woltId, authVersion) {
         const cleanWolt = String(woltId || '').replace(/\D/g, '');
         if (!/^\d{4,12}$/.test(cleanWolt)) {
           const err = new Error('invalid-wolt-id');
           err.code = 'invalid-wolt-id';
           throw err;
         }
+        const ver = Math.max(1, Number(authVersion) || 1);
+        if (ver >= 2) {
+          return `id.${cleanWolt}.v${ver}@courier.flashly.az`;
+        }
         return `id.${cleanWolt}@courier.flashly.az`;
+      }
+
+      function normalizeAzNameKey(raw) {
+        const norm = String(raw || '')
+          .trim()
+          .toLowerCase()
+          .replace(/ə/g, 'e')
+          .replace(/ı/g, 'i')
+          .replace(/i\u0307/g, 'i')
+          .replace(/ö/g, 'o')
+          .replace(/ü/g, 'u')
+          .replace(/ğ/g, 'g')
+          .replace(/ç/g, 'c')
+          .replace(/ş/g, 's');
+        const tokens = norm
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .filter((t) => t.length >= 2);
+        if (tokens.length === 0) return '';
+        return [...tokens].sort().join(' ');
+      }
+
+      async function computeCourierPairHash(woltId, fullName) {
+        const cleanId = String(woltId || '').replace(/\D/g, '');
+        const nameKey = normalizeAzNameKey(fullName);
+        if (!/^\d{4,12}$/.test(cleanId) || !nameKey) return '';
+        const input = `flashly-v1:${cleanId}|${nameKey}`;
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      async function getPortalIdGate(woltId) {
+        if (!db) return null;
+        const cleanWolt = String(woltId || '').replace(/\D/g, '');
+        if (!/^\d{4,12}$/.test(cleanWolt)) return null;
+        const snap = await getDoc(doc(db, 'portal_id_gate', cleanWolt));
+        return snap.exists() ? snap.data() : null;
+      }
+
+      async function getPortalProfile(woltId) {
+        if (!db) return null;
+        const cleanWolt = String(woltId || '').replace(/\D/g, '');
+        if (!/^\d{4,12}$/.test(cleanWolt)) return null;
+        const snap = await getDoc(doc(db, 'portal_profiles', cleanWolt));
+        return snap.exists() ? snap.data() : null;
       }
 
       async function checkWoltIdClaimed(woltId) {
@@ -16685,6 +17240,8 @@
           Boolean(
             currentUser &&
               currentUser.emailVerified &&
+              Array.isArray(currentUser.providerData) &&
+              currentUser.providerData.some((p) => p && p.providerId === 'password') &&
               String(currentUser.email || '').trim().toLowerCase() === ADMIN_EMAIL
           ),
         subscribeAuth: (cb) => {
@@ -16694,34 +17251,54 @@
           }
           return () => {};
         },
-        signInWithGoogle: async () => {
-          if (!auth) throw new Error('Auth ready deyil');
-          const provider = new GoogleAuthProvider();
-          provider.setCustomParameters({ prompt: 'select_account' });
-          const cred = await signInWithPopup(auth, provider);
-          currentUser = cred.user;
-          await refreshAdminClaim(currentUser);
-          return cred.user;
-        },
+        courierEmailFromWoltId,
+        computeCourierPairHash,
+        getPortalIdGate,
+        getPortalProfile,
         checkWoltIdClaimed: async (woltId) => checkWoltIdClaimed(woltId),
-        signInWithCourierId: async ({ woltId, password }) => {
+        signInWithCourierId: async ({ woltId, fullName, password, rememberMe }) => {
           if (!auth) throw new Error('Auth ready deyil');
-          const syntheticEmail = courierEmailFromWoltId(woltId);
+          const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
+          const pairHash = await computeCourierPairHash(cleanWolt, fullName);
+          if (!pairHash) {
+            const misErr = new Error('portal-auth-mismatch');
+            misErr.code = 'portal-auth-mismatch';
+            throw misErr;
+          }
+          const gate = await getPortalIdGate(cleanWolt);
+          if (!gate || gate.active === false || !gate.pairHash || gate.pairHash !== pairHash) {
+            const misErr = new Error('portal-auth-mismatch');
+            misErr.code = 'portal-auth-mismatch';
+            throw misErr;
+          }
+          const authVersion = Math.max(1, Number(gate.authVersion) || 1);
+          await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+          const syntheticEmail = courierEmailFromWoltId(cleanWolt, authVersion);
           const cred = await signInWithEmailAndPassword(auth, syntheticEmail, String(password || ''));
           currentUser = cred.user;
           return cred.user;
         },
-        signUpWithCourierId: async ({ fullName, gmail, phone, woltId, password, refCode }) => {
+        signUpWithCourierId: async ({ woltId, fullName, password, refCode, rememberMe }) => {
           if (!db || !auth) throw new Error('Sistem hazır deyil');
-          const cleanName = String(fullName || '').trim().slice(0, 80);
-          const cleanPhone = String(phone || '').trim().slice(0, 24);
           const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
+          const cleanFullName = String(fullName || '').trim().slice(0, 80);
+          const pairHash = await computeCourierPairHash(cleanWolt, cleanFullName);
+          if (!/^\d{4,12}$/.test(cleanWolt) || !pairHash) {
+            const misErr = new Error('portal-auth-mismatch');
+            misErr.code = 'portal-auth-mismatch';
+            throw misErr;
+          }
           const cleanCode = String(refCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
-          const firstName = (cleanName.split(/\s+/)[0] || 'Kuryer').slice(0, 40);
-          const syntheticEmail = courierEmailFromWoltId(cleanWolt);
-          const cleanGmail = String(gmail || '').trim().toLowerCase().slice(0, 120);
-          const storedEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanGmail) ? cleanGmail : syntheticEmail;
 
+          // Step 1: Strictly verify BOTH ID and Ad Soyad match the exact same active record via SHA-256 pairHash
+          const gate = await getPortalIdGate(cleanWolt);
+          if (!gate || gate.active === false || !gate.pairHash || gate.pairHash !== pairHash) {
+            const misErr = new Error('portal-auth-mismatch');
+            misErr.code = 'portal-auth-mismatch';
+            throw misErr;
+          }
+
+          // Step 2: Enforce 1 ID = 1 registration
           const existingClaim = await checkWoltIdClaimed(cleanWolt);
           if (existingClaim) {
             const dupErr = new Error('wolt-id-already-exists');
@@ -16729,27 +17306,33 @@
             throw dupErr;
           }
 
+          const authVersion = Math.max(1, Number(gate.authVersion) || 1);
+          const syntheticEmail = courierEmailFromWoltId(cleanWolt, authVersion);
+          await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+
           const cred = await createUserWithEmailAndPassword(auth, syntheticEmail, String(password || ''));
           const user = cred.user;
           currentUser = user;
 
+          const firstWord = (cleanFullName.split(/\s+/)[0] || 'Kuryer').slice(0, 40);
           const batch = writeBatch(db);
           batch.set(doc(db, 'ref_codes', cleanCode), {
             refCode: cleanCode,
             ownerUid: user.uid,
-            ownerFirstName: firstName,
+            ownerFirstName: firstWord,
             createdAt: serverTimestamp(),
           });
           batch.set(doc(db, 'wolt_id_registry', cleanWolt), {
             woltId: cleanWolt,
             ownerUid: user.uid,
+            pairHash,
             createdAt: serverTimestamp(),
           });
           batch.set(doc(db, 'couriers', user.uid), {
             uid: user.uid,
-            fullName: cleanName,
-            phone: cleanPhone,
-            email: storedEmail,
+            fullName: cleanFullName,
+            phone: '',
+            email: syntheticEmail,
             woltId: cleanWolt,
             refCode: cleanCode,
             createdAt: serverTimestamp(),
@@ -16758,11 +17341,26 @@
 
           try {
             await batch.commit();
+            // Step 3: Hydrate name & phone from isolated portal_profiles/{cleanWolt} now that registry ownership is verified
+            let hydratedName = cleanFullName;
+            let hydratedPhone = '';
+            try {
+              const sheetProf = await getPortalProfile(cleanWolt);
+              if (sheetProf) {
+                if (sheetProf.fullName) hydratedName = String(sheetProf.fullName).slice(0, 80);
+                if (sheetProf.phone) hydratedPhone = String(sheetProf.phone).slice(0, 24);
+                await updateDoc(doc(db, 'couriers', user.uid), {
+                  fullName: hydratedName,
+                  phone: hydratedPhone,
+                  updatedAt: serverTimestamp(),
+                });
+              }
+            } catch (hydErr) {}
             return {
               uid: user.uid,
-              fullName: cleanName,
-              phone: cleanPhone,
-              email: storedEmail,
+              fullName: hydratedName,
+              phone: hydratedPhone,
+              email: syntheticEmail,
               woltId: cleanWolt,
               refCode: cleanCode,
             };
@@ -17300,6 +17898,105 @@
             }
           }
           return savedKeys;
+        },
+        computeRegContactLockKey: async (kind, value) => {
+          const clean = String(value || '').trim();
+          if (!clean) return '';
+          const prefix = kind === 'email' ? 'e_' : 'p_';
+          const normalized = kind === 'email'
+            ? clean.toLowerCase()
+            : (() => {
+                let d = clean.replace(/\D/g, '');
+                if (!d) return '';
+                if (d.startsWith('00994')) d = d.slice(2);
+                if (d.startsWith('9940') && d.length === 13) d = '994' + d.slice(4);
+                if (d.startsWith('994') && d.length >= 12) return '+' + d.slice(0, 12);
+                if (d.startsWith('0') && d.length === 10) return '+994' + d.slice(1);
+                if (d.length === 9) return '+994' + d;
+                return '+' + d;
+              })();
+          if (!normalized) return '';
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized));
+          const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          return prefix + hex.slice(0, 32);
+        },
+        checkDuplicateRegistration: async ({ phone, email }) => {
+          if (!db) return { isDuplicate: false, matchKind: '', existingRegistrationId: '', phoneLockKey: '', emailLockKey: '' };
+          const phoneLockKey = await window.FLASHLY_FB.computeRegContactLockKey('phone', phone);
+          const emailLockKey = await window.FLASHLY_FB.computeRegContactLockKey('email', email);
+          let phoneHit = null;
+          let emailHit = null;
+          if (phoneLockKey) {
+            try {
+              const pSnap = await getDoc(doc(db, 'reg_contact_locks', phoneLockKey));
+              if (pSnap.exists()) phoneHit = pSnap.data() || {};
+            } catch (e) {}
+          }
+          if (emailLockKey) {
+            try {
+              const eSnap = await getDoc(doc(db, 'reg_contact_locks', emailLockKey));
+              if (eSnap.exists()) emailHit = eSnap.data() || {};
+            } catch (e) {}
+          }
+          if (!phoneHit && !emailHit) {
+            return { isDuplicate: false, matchKind: '', existingRegistrationId: '', phoneLockKey, emailLockKey };
+          }
+          const matchKind = phoneHit && emailHit ? 'both' : phoneHit ? 'phone' : 'email';
+          const existingRegistrationId = String((phoneHit && phoneHit.registrationId) || (emailHit && emailHit.registrationId) || '');
+          return {
+            isDuplicate: true,
+            matchKind,
+            existingRegistrationId,
+            phoneLockKey: phoneHit ? phoneLockKey : '',
+            emailLockKey: emailHit ? emailLockKey : '',
+          };
+        },
+        recordRegContactLocks: async ({ registrationId, phone, email }) => {
+          if (!db || !registrationId) return;
+          const cleanRegId = String(registrationId).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+          if (cleanRegId.length < 6) return;
+          const phoneLockKey = await window.FLASHLY_FB.computeRegContactLockKey('phone', phone);
+          const emailLockKey = await window.FLASHLY_FB.computeRegContactLockKey('email', email);
+          if (phoneLockKey) {
+            try {
+              await setDoc(doc(db, 'reg_contact_locks', phoneLockKey), {
+                lockKey: phoneLockKey,
+                kind: 'phone',
+                registrationId: cleanRegId,
+                createdAt: serverTimestamp(),
+              });
+            } catch (e) {}
+          }
+          if (emailLockKey) {
+            try {
+              await setDoc(doc(db, 'reg_contact_locks', emailLockKey), {
+                lockKey: emailLockKey,
+                kind: 'email',
+                registrationId: cleanRegId,
+                createdAt: serverTimestamp(),
+              });
+            } catch (e) {}
+          }
+        },
+        recordDuplicateAttempt: async ({ fullName, phone, email, matchKind, existingRegistrationId, phoneLockKey, emailLockKey }) => {
+          if (!db || (!phoneLockKey && !emailLockKey)) return;
+          const attemptId = 'dup_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+          const cleanKind = matchKind === 'both' || matchKind === 'email' ? matchKind : 'phone';
+          try {
+            await setDoc(doc(db, 'duplicate_attempts', attemptId), {
+              attemptId,
+              fullName: String(fullName || 'Namizəd').trim().slice(0, 100) || 'Namizəd',
+              phone: String(phone || '').trim().slice(0, 30),
+              email: String(email || '').trim().toLowerCase().slice(0, 120),
+              matchKind: cleanKind,
+              existingRegistrationId: String(existingRegistrationId || '').trim().slice(0, 80),
+              phoneLockKey: String(phoneLockKey || '').trim().slice(0, 64),
+              emailLockKey: String(emailLockKey || '').trim().slice(0, 64),
+              createdAt: serverTimestamp(),
+            });
+          } catch (e) {
+            console.warn('Duplicate attempt write skipped:', e && e.code ? e.code : e);
+          }
         },
       };
 
