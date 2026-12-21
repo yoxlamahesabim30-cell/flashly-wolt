@@ -69,8 +69,9 @@
       }
 
       .font-mono {
-        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-family: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         font-variant-numeric: tabular-nums;
+        font-feature-settings: "zero" 0;
       }
 
       .tabular {
@@ -1531,7 +1532,9 @@
       }
 
       .ejs-hint code {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "zero" 0;
         font-size: 11.5px;
         background: var(--bg-subtle);
         border: 1px solid var(--border);
@@ -1663,6 +1666,69 @@
 
       .toast.is-success {
         background: #065f46;
+      }
+
+      /* Document Archive */
+      .archive-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .archive-toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .archive-status-line {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+      }
+
+      .archive-groups-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .archive-group-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .archive-group-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 13px 16px;
+        background: var(--bg-subtle);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .archive-group-title {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .archive-group-meta {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .archive-group-body {
+        padding: 14px 16px;
       }
 
       /* Responsive Rules */
@@ -1866,8 +1932,20 @@
             <span>İdarə Paneli</span>
           </button>
           <button type="button" class="nav-item" data-view="couriers">
-            <span>Kuryerlər</span>
+            <span>Qeydiyyatlar</span>
             <span id="nav-couriers-count" class="nav-count font-mono">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="active">
+            <span>Aktiv Kuryerlər</span>
+            <span id="nav-active-count" class="nav-count font-mono">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="portal-codes">
+            <span>Portal Giriş</span>
+            <span id="nav-portal-codes-count" class="nav-count font-mono" style="display: none">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="archive">
+            <span>Sənəd Arxivi</span>
+            <span id="nav-archive-count" class="nav-count font-mono" style="display: none">0</span>
           </button>
           <button type="button" class="nav-item" data-view="support">
             <span>Dəstək Sorğuları</span>
@@ -1933,8 +2011,8 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Bütün Kuryerlər</h2>
-                  <p class="card-sub">Ad, Soyad, Nömrə, ID, Tarix, Aktiv/Deaktiv, Nəqliyyat, qazanc və ödəniş — ətraflı baxış üçün sətrə klikləyin</p>
+                  <h2 class="card-title">Qeydiyyat Sorğuları</h2>
+                  <p class="card-sub">Yeni müraciətlər — «Qeydiyyat olundu» klik etdikdə kuryer buradan çıxıb Aktiv Kuryerlər bölməsinə düşür</p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap">
                   <button type="button" id="dash-export-new-csv-btn" class="btn">Yeni qeydiyyatlar CSV</button>
@@ -2013,7 +2091,6 @@
                     <button type="button" class="filter-btn is-active" data-status="all">Hamısı</button>
                     <button type="button" class="filter-btn" data-status="new">Yeni</button>
                     <button type="button" class="filter-btn" data-status="messaged">Mesaj göndərilib</button>
-                    <button type="button" class="filter-btn" data-status="active">Qəbul edildi</button>
                     <button type="button" class="filter-btn" data-status="rejected">Rədd edildi</button>
                   </div>
                 </div>
@@ -2038,7 +2115,7 @@
                       <div id="detail-subline" class="detail-subline"></div>
                     </div>
                     <div class="detail-actions">
-                      <button type="button" id="detail-approve-btn" class="btn btn-approve">Qəbul et</button>
+                      <button type="button" id="detail-approve-btn" class="btn btn-approve">Qeydiyyat olundu</button>
                       <button type="button" id="detail-reject-btn" class="btn btn-danger-outline">Rədd et</button>
                       <a id="detail-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a>
                       <button type="button" id="detail-gmail-btn" class="btn btn-gmail">Gmail</button>
@@ -2113,7 +2190,7 @@
                           <option value="new">Yeni</option>
                           <option value="messaged">Mesaj göndərilib</option>
                           <option value="bag_picked">Çantanı alıb</option>
-                          <option value="active">Qəbul edildi (Aktiv)</option>
+                          <option value="active">Qeydiyyat olundu (Aktiv)</option>
                           <option value="rejected">Rədd edildi</option>
                         </select>
                       </div>
@@ -2343,8 +2420,259 @@
             </div>
           </section>
 
+          <!-- VIEW 2B: ACTIVE COURIERS -->
+          <section id="view-active" class="view-section" aria-label="Aktiv Kuryerlər">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Aktiv Kuryerlər</h2>
+                  <p class="card-sub">«Qeydiyyat olundu» edilmiş bütün kuryerlər — ətraflı məlumat və sənədlər üçün sətrə klikləyin</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                  <input
+                    type="search"
+                    id="active-search-input"
+                    class="input"
+                    style="width: 240px; max-width: 100%"
+                    placeholder="Ad, nömrə və ya ID axtar..."
+                    aria-label="Aktiv kuryer axtarışı"
+                  />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ad Soyad</th>
+                      <th>Nömrə</th>
+                      <th>ID</th>
+                      <th>Tarix</th>
+                      <th>Status</th>
+                      <th>Nəqliyyat</th>
+                      <th>Qazanc</th>
+                      <th>Ödəniş</th>
+                      <th>Əməliyyat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="active-couriers-tbody">
+                    <tr>
+                      <td colspan="9" class="empty-row">Hələ aktiv kuryer yoxdur.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2B: PORTAL ACTIVATION CODES (WHATSAPP 6-DIGIT OTP) -->
+          <section id="view-portal-codes" class="view-section" aria-label="Portal Giriş">
+            <div class="card" style="margin-bottom: 16px">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">WhatsApp Birdəfəlik Aktivasiya Kodu</h2>
+                  <p class="card-sub">Kuryer portalına ilk qeydiyyat və mövcud hesabların yenidən təsdiqi üçün 6 rəqəmli birdəfəlik kod yaradın və WhatsApp-la göndərin.</p>
+                </div>
+                <span id="portal-codes-count-label" class="nav-count font-mono">0</span>
+              </div>
+              <div style="padding: 16px">
+                <form id="portal-code-form" autocomplete="off" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end">
+                  <div style="display: flex; flex-direction: column; gap: 4px; width: 190px; max-width: 100%">
+                    <label for="portal-code-wolt-input" style="font-size: 12px; font-weight: 700; color: var(--text-muted)">Kuryer ID *</label>
+                    <input
+                      type="text"
+                      id="portal-code-wolt-input"
+                      class="input font-mono"
+                      inputmode="numeric"
+                      maxlength="12"
+                      placeholder="Məs: 7423684"
+                      required
+                    />
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 4px; width: 220px; max-width: 100%">
+                    <label for="portal-code-name-input" style="font-size: 12px; font-weight: 700; color: var(--text-muted)">Ad Soyad (istəyə bağlı)</label>
+                    <input
+                      type="text"
+                      id="portal-code-name-input"
+                      class="input"
+                      maxlength="100"
+                      placeholder="Məs: Əli Məmmədov"
+                    />
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 4px; width: 200px; max-width: 100%">
+                    <label for="portal-code-phone-input" style="font-size: 12px; font-weight: 700; color: var(--text-muted)">WhatsApp nömrəsi (istəyə bağlı)</label>
+                    <input
+                      type="tel"
+                      id="portal-code-phone-input"
+                      class="input font-mono"
+                      maxlength="30"
+                      placeholder="Məs: 0501234567"
+                    />
+                  </div>
+                  <button type="submit" id="portal-code-create-btn" class="btn btn-navy" style="height: 40px">
+                    6 Rəqəmli Kod Yarat
+                  </button>
+                </form>
+
+                <div
+                  id="portal-code-latest-box"
+                  style="display: none; margin-top: 14px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 12px 14px; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"
+                >
+                  <div style="display: flex; flex-direction: column; gap: 2px">
+                    <span style="font-size: 12px; font-weight: 700; color: #0369a1">Hazır birdəfəlik kod</span>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+                      <span id="portal-code-latest-id" class="font-mono" style="font-size: 13.5px; font-weight: 700; color: var(--navy)">-</span>
+                      <span id="portal-code-latest-val" class="font-mono" style="font-size: 20px; font-weight: 800; letter-spacing: 0.14em; color: #0c4a6e">-</span>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <a
+                      id="portal-code-latest-wa"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-approve btn-sm"
+                      style="text-decoration: none"
+                    >
+                      WhatsApp-la Göndər
+                    </a>
+                    <button type="button" id="portal-code-latest-copy" class="btn btn-sm">
+                      Kopyala
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Aktivasiya Kodları Siyahısı</h2>
+                  <p class="card-sub">Hər kod yalnız 1 dəfə istifadə olunur. «Çıxış etdir» kliklədikdə kuryer dərhal portaldan çıxarılır və yeni kodla təsdiqlənir.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                  <input
+                    type="search"
+                    id="portal-codes-search-input"
+                    class="input"
+                    style="width: 220px; max-width: 100%"
+                    placeholder="ID, ad və ya nömrə axtar..."
+                    aria-label="Aktivasiya kodu axtarışı"
+                  />
+                  <button type="button" id="portal-codes-refresh-btn" class="btn btn-navy btn-sm">Yenilə</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Kuryer ID</th>
+                      <th>Ad Soyad / Nömrə</th>
+                      <th>Kod</th>
+                      <th>Status</th>
+                      <th>Yenilənib</th>
+                      <th>Əməliyyat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="portal-codes-tbody">
+                    <tr>
+                      <td colspan="6" class="empty-row">Hələ aktivasiya kodu yaradılmayıb.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: DOCUMENT ARCHIVE -->
+          <section id="view-archive" class="view-section" aria-label="Sənəd Arxivi">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Sənəd Arxivi</h2>
+                  <p class="card-sub">Qeydiyyatdan keçən bütün kuryerlərin sənədləri avtomatik burada saxlanılır və heç vaxt avtomatik silinmir — yalnız özünüz silə bilərsiniz.</p>
+                </div>
+                <div class="archive-toolbar-actions">
+                  <button type="button" id="archive-sync-btn" class="btn">Köhnə sənədləri arxivlə</button>
+                  <button type="button" id="archive-refresh-btn" class="btn btn-navy">Yenilə</button>
+                </div>
+              </div>
+              <div style="padding: 16px">
+                <div class="archive-toolbar">
+                  <input
+                    type="search"
+                    id="archive-search-input"
+                    class="input"
+                    style="max-width: 340px"
+                    placeholder="Ad, nömrə, ID, Gmail və ya sənəd növü axtar..."
+                    aria-label="Arxivdə sənəd axtarışı"
+                  />
+                  <span id="archive-summary-text" class="archive-status-line" style="margin-bottom: 0">0 sənəd</span>
+                </div>
+                <div id="archive-status-line" class="archive-status-line" style="display: none"></div>
+                <div id="archive-groups-container" class="archive-groups-stack">
+                  <div class="empty-row">Sənədləri görmək üçün bölmə açılır...</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- VIEW 4: SUPPORT TICKETS -->
           <section id="view-support" class="view-section" aria-label="Dəstək Sorğuları">
+            <div class="card" style="margin-bottom: 16px">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Nağd Hesab Statusu (ID ilə)</h2>
+                  <p class="card-sub">Kuryer ID yazıb Aktiv və ya Deaktiv seçin. Burada qeyd olunmayan ID-lər portalda neytral («Qeyd edilməyib») görünür.</p>
+                </div>
+                <span id="cash-status-count-label" class="nav-count font-mono">0</span>
+              </div>
+              <div style="padding: 14px 16px">
+                <form id="cash-status-form" autocomplete="off" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                  <input
+                    type="text"
+                    id="cash-status-wolt-input"
+                    class="input font-mono"
+                    inputmode="numeric"
+                    maxlength="12"
+                    placeholder="Kuryer ID (məs: 7423684)"
+                    aria-label="Kuryer ID"
+                    style="width: 210px; max-width: 100%"
+                    required
+                  />
+                  <select id="cash-status-select" class="select" aria-label="Nağd hesab statusu" style="width: 150px">
+                    <option value="active">Aktiv</option>
+                    <option value="inactive">Deaktiv</option>
+                  </select>
+                  <button type="submit" id="cash-status-save-btn" class="btn btn-navy">Yadda Saxla</button>
+                  <input
+                    type="search"
+                    id="cash-status-search-input"
+                    class="input"
+                    placeholder="Siyahıda ID axtar..."
+                    aria-label="Nağd hesab ID axtarışı"
+                    style="width: 190px; max-width: 100%; margin-left: auto"
+                  />
+                </form>
+                <div class="table-wrap" style="margin-top: 12px">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Kuryer ID</th>
+                        <th>Nağd Hesab</th>
+                        <th>Yenilənib</th>
+                        <th>Əməliyyat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cash-status-tbody">
+                      <tr>
+                        <td colspan="4" class="empty-row">Hələ heç bir ID üçün status qeyd edilməyib.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
             <div id="support-split" class="couriers-split">
               <!-- LEFT TICKET LIST -->
               <div class="couriers-list-panel">
@@ -2704,6 +3032,7 @@
         writeBatch,
         collection,
         query,
+        where,
         orderBy,
         limit,
         onSnapshot,
@@ -2737,7 +3066,7 @@
         new: 'Yeni',
         messaged: 'Mesaj göndərilib',
         bag_picked: 'Çantanı alıb',
-        active: 'Qəbul edildi',
+        active: 'Qeydiyyat olundu',
         rejected: 'Rədd edildi',
       };
       const OperationType = {
@@ -2766,9 +3095,43 @@
       const adminAccountLabel = document.getElementById('admin-account-label');
       const signoutBtn = document.getElementById('signout-btn');
       const navCouriersCountEl = document.getElementById('nav-couriers-count');
+      const navActiveCountEl = document.getElementById('nav-active-count');
+      const navPortalCodesCountEl = document.getElementById('nav-portal-codes-count');
+      const navArchiveCountEl = document.getElementById('nav-archive-count');
       const navSupportBadgeEl = document.getElementById('nav-support-badge');
       const navReferralsBadgeEl = document.getElementById('nav-referrals-badge');
       const navSheetsBadgeEl = document.getElementById('nav-sheets-badge');
+
+      const portalCodeForm = document.getElementById('portal-code-form');
+      const portalCodeWoltInput = document.getElementById('portal-code-wolt-input');
+      const portalCodeNameInput = document.getElementById('portal-code-name-input');
+      const portalCodePhoneInput = document.getElementById('portal-code-phone-input');
+      const portalCodeCreateBtn = document.getElementById('portal-code-create-btn');
+      const portalCodesCountLabelEl = document.getElementById('portal-codes-count-label');
+      const portalCodeLatestBox = document.getElementById('portal-code-latest-box');
+      const portalCodeLatestIdEl = document.getElementById('portal-code-latest-id');
+      const portalCodeLatestValEl = document.getElementById('portal-code-latest-val');
+      const portalCodeLatestWaEl = document.getElementById('portal-code-latest-wa');
+      const portalCodeLatestCopyBtn = document.getElementById('portal-code-latest-copy');
+      const portalCodesSearchInput = document.getElementById('portal-codes-search-input');
+      const portalCodesRefreshBtn = document.getElementById('portal-codes-refresh-btn');
+      const portalCodesTbody = document.getElementById('portal-codes-tbody');
+
+      const activeSearchInput = document.getElementById('active-search-input');
+      const activeCouriersTbody = document.getElementById('active-couriers-tbody');
+      const archiveSearchInput = document.getElementById('archive-search-input');
+      const archiveSyncBtn = document.getElementById('archive-sync-btn');
+      const archiveRefreshBtn = document.getElementById('archive-refresh-btn');
+      const archiveSummaryTextEl = document.getElementById('archive-summary-text');
+      const archiveStatusLineEl = document.getElementById('archive-status-line');
+      const archiveGroupsContainer = document.getElementById('archive-groups-container');
+      const cashStatusForm = document.getElementById('cash-status-form');
+      const cashStatusWoltInput = document.getElementById('cash-status-wolt-input');
+      const cashStatusSelect = document.getElementById('cash-status-select');
+      const cashStatusSaveBtn = document.getElementById('cash-status-save-btn');
+      const cashStatusSearchInput = document.getElementById('cash-status-search-input');
+      const cashStatusCountLabelEl = document.getElementById('cash-status-count-label');
+      const cashStatusTbody = document.getElementById('cash-status-tbody');
 
       const dashSupportAlertEl = document.getElementById('dash-support-alert');
       const dashSupportAlertTextEl = document.getElementById('dash-support-alert-text');
@@ -2932,6 +3295,21 @@
       let allReferrals = [];
       let sheetsReviews = [];
       let duplicateAttempts = [];
+      let archiveDocs = [];
+      let archiveLoaded = false;
+      let archiveLoading = false;
+      let archiveSyncBusy = false;
+      let archiveDeleteArmedKey = null;
+      let archiveDeleteTimer = null;
+      let cashStatusList = [];
+      let cashStatusLoaded = false;
+      let cashStatusLoading = false;
+      let portalCodesList = [];
+      let portalCodesLoaded = false;
+      let portalCodesLoading = false;
+      let portalCodeLatestItem = null;
+      let portalCodeDeleteArmedId = null;
+      let portalCodeDeleteTimer = null;
       let activeAdminUid = null;
       let registrationsLoaded = false;
       let registrationsLoadError = '';
@@ -3549,7 +3927,10 @@
       // View Navigation
       const VIEW_TITLES = {
         dashboard: 'İdarə Paneli',
-        couriers: 'Kuryerlər',
+        couriers: 'Qeydiyyatlar',
+        active: 'Aktiv Kuryerlər',
+        'portal-codes': 'Portal Giriş',
+        archive: 'Sənəd Arxivi',
         support: 'Dəstək Sorğuları',
         referrals: 'Dəvət & Depozit',
         sheets: 'Sheets & Yoxla',
@@ -3752,6 +4133,15 @@
         if (topbarSectionLabel) {
           topbarSectionLabel.textContent = VIEW_TITLES[activeView];
         }
+        if (activeView === 'active') {
+          renderActiveCouriersView();
+        } else if (activeView === 'portal-codes' && !portalCodesLoaded && !portalCodesLoading && db) {
+          loadPortalCodesList(false);
+        } else if (activeView === 'archive' && !archiveLoaded && !archiveLoading && db) {
+          loadArchiveDocuments(false);
+        } else if (activeView === 'support' && !cashStatusLoaded && !cashStatusLoading && db) {
+          loadCashStatusList(false);
+        }
       }
 
       document.querySelectorAll('.nav-item').forEach((btn) => {
@@ -3924,7 +4314,9 @@
 
         const globalTotals = computeEarningsTotals(allEarnings);
 
-        if (navCouriersCountEl) navCouriersCountEl.textContent = String(total);
+        const pendingList = candidates.filter((c) => normalizeCourierStatus(c.status) !== 'active');
+        if (navCouriersCountEl) navCouriersCountEl.textContent = String(pendingList.length);
+        if (navActiveCountEl) navActiveCountEl.textContent = String(activeCount);
         if (kpiTotalEl) kpiTotalEl.textContent = String(total);
         if (kpiNewEl) kpiNewEl.textContent = String(newCount);
         if (kpiActiveEl) kpiActiveEl.textContent = String(activeCount);
@@ -3935,7 +4327,7 @@
         if (!dashRecentTbody) return;
         dashRecentTbody.innerHTML = '';
 
-        const recent = candidates;
+        const recent = pendingList;
         if (recent.length === 0) {
           const tr = document.createElement('tr');
           const td = document.createElement('td');
@@ -3958,7 +4350,10 @@
           } else if (!registrationsLoaded) {
             td.textContent = 'Məlumatlar yüklənir...';
           } else {
-            td.textContent = 'Firestore bazasında hələ qeydiyyat yoxdur.';
+            td.textContent =
+              candidates.length === 0
+                ? 'Firestore bazasında hələ qeydiyyat yoxdur.'
+                : 'Gözləyən qeydiyyat sorğusu yoxdur. Aktiv kuryerlər «Aktiv Kuryerlər» bölməsindədir.';
           }
           tr.appendChild(td);
           dashRecentTbody.appendChild(tr);
@@ -4038,7 +4433,7 @@
           const acceptBtn = document.createElement('button');
           acceptBtn.type = 'button';
           acceptBtn.className = 'btn btn-approve btn-sm';
-          acceptBtn.textContent = 'Qəbul et';
+          acceptBtn.textContent = 'Qeydiyyat olundu';
           acceptBtn.disabled = normSt === 'active';
           acceptBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -4174,10 +4569,18 @@
             cand.id,
             'status_change',
             `Status dəyişdirildi: ${getStatusLabel(prevNorm)} → ${getStatusLabel(nextStatus)}`,
-            nextStatus === 'active' ? 'Kuryer qəbul edildi' : 'Kuryer rədd edildi'
+            nextStatus === 'active'
+              ? 'Qeydiyyat olundu — Aktiv Kuryerlər bölməsinə keçirildi'
+              : nextStatus === 'new'
+              ? 'Qeydiyyatlar bölməsinə qaytarıldı'
+              : 'Kuryer rədd edildi'
           );
           showToast(
-            nextStatus === 'active' ? '✓ Kuryer qəbul edildi.' : 'Kuryer rədd edildi.',
+            nextStatus === 'active'
+              ? '✓ Qeydiyyat olundu! Kuryer Aktiv Kuryerlər bölməsinə köçürüldü.'
+              : nextStatus === 'new'
+              ? 'Kuryer Qeydiyyatlar bölməsinə qaytarıldı.'
+              : 'Kuryer rədd edildi.',
             nextStatus === 'active' ? 'success' : undefined
           );
         } catch (error) {
@@ -4190,13 +4593,14 @@
         }
       }
 
-      // Render Left Courier List
+      // Render Left Courier List (Pending / In-progress registrations only; active couriers live in Aktiv Kuryerlər)
       function renderCourierList() {
         if (!courierListItemsEl) return;
         const q = searchInput ? String(searchInput.value || '').trim().toLowerCase() : '';
 
         const filtered = candidates.filter((c) => {
           const norm = normalizeCourierStatus(c.status);
+          if (norm === 'active') return false;
           if (statusFilter !== 'all' && norm !== statusFilter) return false;
           if (!q) return true;
           const fullName = getCandidateDisplayName(c).toLowerCase();
@@ -4223,7 +4627,9 @@
             emptyDiv.textContent =
               candidates.length === 0
                 ? 'Hələ qeydiyyat yoxdur.'
-                : 'Axtarışa və ya seçilmiş statusa uyğun kuryer tapılmadı.';
+                : q || statusFilter !== 'all'
+                ? 'Axtarışa və ya seçilmiş statusa uyğun kuryer tapılmadı.'
+                : 'Gözləyən qeydiyyat yoxdur. Aktiv kuryerlər «Aktiv Kuryerlər» bölməsindədir.';
           }
           courierListItemsEl.appendChild(emptyDiv);
           return;
@@ -4403,6 +4809,29 @@
               sizeBytes: Number(d.sizeBytes) || 0,
             });
           });
+          if (list.length === 0) {
+            try {
+              const archSnap = await getDocs(
+                query(collection(db, 'document_archive'), where('registrationId', '==', cand.id), limit(20))
+              );
+              if (cand.id !== selectedCourierId) return;
+              archSnap.forEach((docSnap) => {
+                const d = docSnap.data() || {};
+                const docKey = String(d.docKey || '');
+                if (!docKey || docKey === 'video_thumb') return;
+                const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
+                if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) return;
+                list.push({
+                  docKey,
+                  label: DOC_KEY_LABELS[docKey] || String(d.label || docKey || 'Sənəd'),
+                  dataUrl,
+                  sizeBytes: Number(d.sizeBytes) || 0,
+                });
+              });
+            } catch (archErr) {
+              console.warn('Archive fallback read skipped:', archErr);
+            }
+          }
           list.sort((a, b) => {
             const ia = DOC_DISPLAY_ORDER.indexOf(a.docKey);
             const ib = DOC_DISPLAY_ORDER.indexOf(b.docKey);
@@ -4414,7 +4843,7 @@
           if (detailDocsContainer) {
             detailDocsContainer.innerHTML = '<div class="docs-empty">Sənədləri oxumaq mümkün olmadı.</div>';
           }
-          handleFirestoreError(error, OperationType.LIST, `registrations/${cand.id}/documents`);
+          logFirestoreErrorSafe(error, OperationType.LIST, `registrations/${cand.id}/documents`);
         }
       }
 
@@ -4680,7 +5109,7 @@
         // Quick Accept / Reject buttons state
         if (detailApproveBtn) {
           detailApproveBtn.disabled = normStatus === 'active';
-          detailApproveBtn.textContent = normStatus === 'active' ? 'Qəbul edildi ✓' : 'Qəbul et';
+          detailApproveBtn.textContent = normStatus === 'active' ? 'Qeydiyyat olundu ✓' : 'Qeydiyyat olundu';
         }
         if (detailRejectBtn) {
           detailRejectBtn.disabled = normStatus === 'rejected';
@@ -5200,17 +5629,50 @@
               getDocs(collection(db, 'registrations', cand.id, 'documents')),
               getDocs(collection(db, 'registrations', cand.id, 'history')),
             ]);
+            // Preserve all courier documents permanently in document_archive before deleting registration
+            for (const dSnap of docsSnap.docs) {
+              const d = dSnap.data() || {};
+              const docKey = String(d.docKey || dSnap.id || '');
+              if (!docKey || docKey === 'video_thumb') continue;
+              const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
+              if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) continue;
+              const archiveId = `${cand.id}__${docKey}`.slice(0, 110);
+              try {
+                const existingArch = await getDoc(doc(db, 'document_archive', archiveId));
+                if (!existingArch.exists()) {
+                  await setDoc(doc(db, 'document_archive', archiveId), {
+                    archiveId,
+                    registrationId: String(cand.id).slice(0, 80),
+                    draftToken: String(d.draftToken || cand.draftToken || 'archived_token').slice(0, 80),
+                    docKey,
+                    label: String(DOC_KEY_LABELS[docKey] || d.label || docKey).slice(0, 80),
+                    mimeType: ['image/jpeg', 'image/png', 'image/webp'].includes(d.mimeType) ? d.mimeType : 'image/jpeg',
+                    dataUrl,
+                    sizeBytes: Math.max(10, Math.min(550000, Number(d.sizeBytes) || dataUrl.length)),
+                    fullName: getCandidateDisplayName(cand).slice(0, 120),
+                    phone: String(cand.phone || cand.whatsapp || '').slice(0, 30),
+                    woltId: String(cand.woltId || '').slice(0, 20),
+                    email: String(cand.email || '').slice(0, 120),
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp(),
+                  });
+                }
+              } catch (archErr) {
+                console.warn('Archive preserve before delete skipped:', archErr);
+              }
+            }
             const batch = writeBatch(db);
             docsSnap.forEach((d) => batch.delete(d.ref));
             histSnap.forEach((h) => batch.delete(h.ref));
             batch.delete(doc(db, 'registrations', cand.id));
             await batch.commit();
+            if (archiveLoaded) archiveLoaded = false;
             selectedCourierId = null;
             selectedCourierDocs = [];
             selectedCourierHistory = [];
             if (couriersSplitEl) couriersSplitEl.classList.remove('has-mobile-detail');
             renderCourierDetail(null, false);
-            showToast('Kuryer qeydiyyatı silindi.', 'success');
+            showToast('Kuryer qeydiyyatı silindi. Sənədləri «Sənəd Arxivi»ndə saxlanıldı.', 'success');
           } catch (error) {
             detailDeleteBtn.disabled = false;
             detailDeleteBtn.className = 'btn btn-danger-outline';
@@ -5232,6 +5694,543 @@
 
       if (searchInput) {
         searchInput.addEventListener('input', renderCourierList);
+      }
+
+      // Active Couriers View
+      function renderActiveCouriersView() {
+        if (!activeCouriersTbody) return;
+        const q = activeSearchInput ? String(activeSearchInput.value || '').trim().toLowerCase() : '';
+        const list = candidates.filter((c) => {
+          if (normalizeCourierStatus(c.status) !== 'active') return false;
+          if (!q) return true;
+          const fullName = getCandidateDisplayName(c).toLowerCase();
+          return (
+            fullName.indexOf(q) !== -1 ||
+            String(c.phone || '').toLowerCase().indexOf(q) !== -1 ||
+            String(c.whatsapp || '').toLowerCase().indexOf(q) !== -1 ||
+            String(c.woltId || '').toLowerCase().indexOf(q) !== -1 ||
+            String(c.email || '').toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        activeCouriersTbody.innerHTML = '';
+        if (list.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 9;
+          td.className = 'empty-row';
+          if (candidates.length === 0 && registrationsLoadError) {
+            td.style.color = '#b91c1c';
+            td.textContent = registrationsLoadError;
+          } else if (candidates.length === 0 && !registrationsLoaded) {
+            td.textContent = 'Məlumatlar yüklənir...';
+          } else {
+            td.textContent = q
+              ? 'Axtarışa uyğun aktiv kuryer tapılmadı.'
+              : 'Hələ aktiv kuryer yoxdur. Qeydiyyatlar bölməsindən «Qeydiyyat olundu» klik etdikdə kuryerlər buraya düşəcək.';
+          }
+          tr.appendChild(td);
+          activeCouriersTbody.appendChild(tr);
+          return;
+        }
+
+        list.forEach((cand) => {
+          const tr = document.createElement('tr');
+          tr.className = 'is-clickable';
+          tr.addEventListener('click', () => {
+            switchView('couriers');
+            selectCourier(cand.id, true);
+          });
+
+          const tdName = document.createElement('td');
+          tdName.className = 'cell-name';
+          tdName.textContent = getCandidateDisplayName(cand);
+
+          const tdPhone = document.createElement('td');
+          tdPhone.className = 'font-mono cell-nowrap';
+          tdPhone.textContent = cand.phone || cand.whatsapp || '-';
+
+          const tdId = document.createElement('td');
+          tdId.className = 'font-mono cell-nowrap';
+          tdId.textContent = cand.woltId ? cand.woltId : 'Boşdur';
+          if (!cand.woltId) tdId.style.color = 'var(--text-muted)';
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'font-mono cell-nowrap';
+          tdDate.style.fontSize = '12.5px';
+          tdDate.textContent = formatDateAz(cand.createdAt);
+
+          const tdStatus = document.createElement('td');
+          tdStatus.className = 'cell-nowrap';
+          const stSpan = document.createElement('span');
+          stSpan.className = 'status-text';
+          stSpan.setAttribute('data-status', 'active');
+          stSpan.textContent = 'Qeydiyyat olundu';
+          tdStatus.appendChild(stSpan);
+
+          const tdTransport = document.createElement('td');
+          tdTransport.className = 'cell-nowrap';
+          tdTransport.textContent = cand.transport || '-';
+          if (!cand.transport) tdTransport.style.color = 'var(--text-muted)';
+
+          const earnInfo = getCourierSummaryEarningsAndPayment(cand);
+          const tdEarn = document.createElement('td');
+          tdEarn.className = 'font-mono cell-nowrap';
+          tdEarn.style.fontWeight = '700';
+          tdEarn.style.color = earnInfo.totalAzn > 0 ? '#15803d' : 'var(--text-muted)';
+          tdEarn.textContent = formatAzn(earnInfo.totalAzn);
+
+          const tdPay = document.createElement('td');
+          tdPay.className = 'cell-nowrap';
+          tdPay.style.fontSize = '12.5px';
+          tdPay.style.fontWeight = '700';
+          if (earnInfo.payStatus === 'paid') {
+            tdPay.style.color = '#15803d';
+            tdPay.textContent = 'Ödənildi';
+          } else if (earnInfo.paidAzn > 0) {
+            tdPay.style.color = '#007eb8';
+            tdPay.textContent = formatAzn(earnInfo.paidAzn);
+          } else if (earnInfo.totalAzn > 0) {
+            tdPay.style.color = '#b45309';
+            tdPay.textContent = 'Gözləyir';
+          } else {
+            tdPay.style.color = 'var(--text-muted)';
+            tdPay.textContent = '-';
+          }
+
+          const tdActions = document.createElement('td');
+          tdActions.className = 'cell-nowrap';
+          const actionsWrap = document.createElement('div');
+          actionsWrap.className = 'row-actions';
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'btn btn-navy btn-sm';
+          openBtn.textContent = 'Ətraflı';
+          openBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            switchView('couriers');
+            selectCourier(cand.id, true);
+          });
+
+          const returnBtn = document.createElement('button');
+          returnBtn.type = 'button';
+          returnBtn.className = 'btn btn-sm';
+          returnBtn.textContent = 'Geri qaytar';
+          returnBtn.title = 'Qeydiyyatlar bölməsinə qaytar';
+          returnBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setCourierApprovalStatus(cand, 'new', returnBtn);
+          });
+
+          actionsWrap.appendChild(openBtn);
+          actionsWrap.appendChild(returnBtn);
+          tdActions.appendChild(actionsWrap);
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdPhone);
+          tr.appendChild(tdId);
+          tr.appendChild(tdDate);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdTransport);
+          tr.appendChild(tdEarn);
+          tr.appendChild(tdPay);
+          tr.appendChild(tdActions);
+          activeCouriersTbody.appendChild(tr);
+        });
+      }
+
+      if (activeSearchInput) {
+        activeSearchInput.addEventListener('input', renderActiveCouriersView);
+      }
+
+      // Permanent Document Archive View
+      function setArchiveStatusLine(text, isError) {
+        if (!archiveStatusLineEl) return;
+        if (!text) {
+          archiveStatusLineEl.style.display = 'none';
+          archiveStatusLineEl.textContent = '';
+          return;
+        }
+        archiveStatusLineEl.style.display = 'block';
+        archiveStatusLineEl.textContent = String(text);
+        archiveStatusLineEl.style.color = isError ? '#b91c1c' : 'var(--text-muted)';
+      }
+
+      function updateArchiveNavBadge() {
+        if (!navArchiveCountEl) return;
+        if (archiveDocs.length > 0) {
+          navArchiveCountEl.textContent = String(archiveDocs.length);
+          navArchiveCountEl.style.display = 'inline-flex';
+        } else {
+          navArchiveCountEl.style.display = 'none';
+        }
+      }
+
+      function resetArchiveDeleteConfirm() {
+        archiveDeleteArmedKey = null;
+        if (archiveDeleteTimer) {
+          window.clearTimeout(archiveDeleteTimer);
+          archiveDeleteTimer = null;
+        }
+      }
+
+      async function deleteArchiveEntries(entries, keyToArm, triggerBtn) {
+        if (!db || !Array.isArray(entries) || entries.length === 0) return;
+        if (archiveDeleteArmedKey !== keyToArm) {
+          resetArchiveDeleteConfirm();
+          archiveDeleteArmedKey = keyToArm;
+          if (triggerBtn) {
+            triggerBtn.className = 'btn btn-danger-solid btn-sm';
+            triggerBtn.textContent = entries.length > 1 ? 'Bəli, hamısını sil' : 'Bəli, sil';
+          }
+          archiveDeleteTimer = window.setTimeout(() => {
+            resetArchiveDeleteConfirm();
+            renderArchiveView();
+          }, 4500);
+          return;
+        }
+
+        resetArchiveDeleteConfirm();
+        if (triggerBtn) {
+          triggerBtn.disabled = true;
+          triggerBtn.textContent = 'Silinir...';
+        }
+        try {
+          const batch = writeBatch(db);
+          entries.forEach((item) => {
+            batch.delete(doc(db, 'document_archive', item.archiveId));
+          });
+          await batch.commit();
+          const deletedIds = new Set(entries.map((e) => e.archiveId));
+          archiveDocs = archiveDocs.filter((d) => !deletedIds.has(d.archiveId));
+          updateArchiveNavBadge();
+          renderArchiveView();
+          showToast(entries.length > 1 ? 'Seçilmiş sənədlər arxivdən silindi.' : 'Sənəd arxivdən silindi.', 'success');
+        } catch (error) {
+          showToast('Arxiv sənədini silmək mümkün olmadı.', 'error');
+          logFirestoreErrorSafe(error, OperationType.DELETE, 'document_archive');
+          renderArchiveView();
+        }
+      }
+
+      function renderArchiveView() {
+        if (!archiveGroupsContainer) return;
+        const q = archiveSearchInput ? String(archiveSearchInput.value || '').trim().toLowerCase() : '';
+
+        const filtered = archiveDocs.filter((d) => {
+          if (!q) return true;
+          const label = String(DOC_KEY_LABELS[d.docKey] || d.label || '').toLowerCase();
+          return (
+            String(d.fullName || '').toLowerCase().indexOf(q) !== -1 ||
+            String(d.phone || '').toLowerCase().indexOf(q) !== -1 ||
+            String(d.woltId || '').toLowerCase().indexOf(q) !== -1 ||
+            String(d.email || '').toLowerCase().indexOf(q) !== -1 ||
+            label.indexOf(q) !== -1
+          );
+        });
+
+        const groupsMap = new Map();
+        filtered.forEach((docItem) => {
+          const key = String(docItem.registrationId || docItem.archiveId || 'other');
+          if (!groupsMap.has(key)) {
+            const matchedCand = candidates.find((c) => c.id === key);
+            groupsMap.set(key, {
+              registrationId: key,
+              fullName: String(docItem.fullName || (matchedCand ? getCandidateDisplayName(matchedCand) : 'Kuryer')).trim() || 'Kuryer',
+              phone: String(docItem.phone || (matchedCand ? (matchedCand.phone || matchedCand.whatsapp || '') : '')).trim(),
+              woltId: String(docItem.woltId || (matchedCand ? (matchedCand.woltId || '') : '')).trim(),
+              email: String(docItem.email || (matchedCand ? (matchedCand.email || '') : '')).trim(),
+              createdAtMs: getTimestampMs(docItem.createdAt || docItem.updatedAt),
+              docs: [],
+            });
+          }
+          const grp = groupsMap.get(key);
+          const ts = getTimestampMs(docItem.createdAt || docItem.updatedAt);
+          if (ts > grp.createdAtMs) grp.createdAtMs = ts;
+          grp.docs.push(docItem);
+        });
+
+        const groups = Array.from(groupsMap.values()).sort((a, b) => b.createdAtMs - a.createdAtMs);
+        if (archiveSummaryTextEl) {
+          archiveSummaryTextEl.textContent = `${groups.length} kuryer · ${filtered.length} sənəd`;
+        }
+
+        archiveGroupsContainer.innerHTML = '';
+        if (archiveLoading) {
+          archiveGroupsContainer.innerHTML = '<div class="empty-row">Arxiv sənədləri yüklənir...</div>';
+          return;
+        }
+        if (groups.length === 0) {
+          archiveGroupsContainer.innerHTML = `<div class="empty-row">${
+            archiveDocs.length === 0
+              ? 'Arxivdə hələ sənəd yoxdur. Yeni qeydiyyatların sənədləri avtomatik buraya düşəcək; köhnə sənədlər üçün «Köhnə sənədləri arxivlə» düyməsinə basın.'
+              : 'Axtarışa uyğun sənəd tapılmadı.'
+          }</div>`;
+          return;
+        }
+
+        groups.forEach((grp) => {
+          grp.docs.sort((a, b) => {
+            const ia = DOC_DISPLAY_ORDER.indexOf(a.docKey);
+            const ib = DOC_DISPLAY_ORDER.indexOf(b.docKey);
+            return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+          });
+
+          const card = document.createElement('div');
+          card.className = 'archive-group-card';
+
+          const head = document.createElement('div');
+          head.className = 'archive-group-head';
+
+          const info = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'archive-group-title';
+          title.textContent = grp.fullName;
+
+          const meta = document.createElement('div');
+          meta.className = 'archive-group-meta font-mono';
+          const parts = [];
+          if (grp.phone) parts.push(grp.phone);
+          if (grp.woltId) parts.push('ID: ' + grp.woltId);
+          if (grp.email) parts.push(grp.email);
+          parts.push(`${grp.docs.length} sənəd`);
+          if (grp.createdAtMs) parts.push(formatDateAz(grp.createdAtMs));
+          meta.textContent = parts.join(' · ');
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const headActions = document.createElement('div');
+          headActions.style.display = 'flex';
+          headActions.style.gap = '8px';
+          headActions.style.flexWrap = 'wrap';
+
+          const delAllBtn = document.createElement('button');
+          delAllBtn.type = 'button';
+          delAllBtn.className = 'btn btn-danger-outline btn-sm';
+          delAllBtn.textContent = 'Hamısını sil';
+          delAllBtn.addEventListener('click', () => {
+            deleteArchiveEntries(grp.docs, 'grp_' + grp.registrationId, delAllBtn);
+          });
+          headActions.appendChild(delAllBtn);
+
+          head.appendChild(info);
+          head.appendChild(headActions);
+
+          const body = document.createElement('div');
+          body.className = 'archive-group-body';
+
+          const grid = document.createElement('div');
+          grid.className = 'docs-grid';
+
+          const previewItems = grp.docs.map((item) => ({
+            docKey: item.docKey,
+            label: `${grp.fullName} — ${DOC_KEY_LABELS[item.docKey] || item.label || item.docKey}`,
+            dataUrl: item.dataUrl,
+          }));
+
+          grp.docs.forEach((item, idx) => {
+            const docCard = document.createElement('div');
+            docCard.className = 'doc-card';
+
+            const thumbBtn = document.createElement('button');
+            thumbBtn.type = 'button';
+            thumbBtn.className = 'doc-thumb-btn';
+            thumbBtn.addEventListener('click', () => openLightbox(previewItems, idx));
+
+            const img = document.createElement('img');
+            img.className = 'doc-thumb';
+            img.src = item.dataUrl;
+            img.alt = DOC_KEY_LABELS[item.docKey] || item.label || 'Sənəd';
+            img.loading = 'lazy';
+            thumbBtn.appendChild(img);
+
+            const docBody = document.createElement('div');
+            docBody.className = 'doc-card-body';
+
+            const lbl = document.createElement('div');
+            lbl.className = 'doc-card-label';
+            lbl.textContent = DOC_KEY_LABELS[item.docKey] || item.label || item.docKey;
+            docBody.appendChild(lbl);
+
+            const kb = formatKb(item.sizeBytes);
+            if (kb) {
+              const sizeEl = document.createElement('div');
+              sizeEl.className = 'doc-card-meta font-mono';
+              sizeEl.textContent = kb;
+              docBody.appendChild(sizeEl);
+            }
+
+            const actRow = document.createElement('div');
+            actRow.className = 'doc-card-actions';
+
+            const viewBtn = document.createElement('button');
+            viewBtn.type = 'button';
+            viewBtn.className = 'btn btn-sm';
+            viewBtn.textContent = 'Bax';
+            viewBtn.addEventListener('click', () => openLightbox(previewItems, idx));
+
+            const dlLink = document.createElement('a');
+            dlLink.className = 'btn btn-sm';
+            dlLink.href = item.dataUrl;
+            const safeName = grp.fullName.replace(/[^A-Za-z0-9ƏəÖöÜüĞğİıÇçŞş_-]+/g, '_').slice(0, 40) || 'kuryer';
+            dlLink.download = `${safeName}_${item.docKey || 'doc'}.jpg`;
+            dlLink.textContent = 'Endir';
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-danger-outline btn-sm';
+            delBtn.textContent = 'Sil';
+            delBtn.addEventListener('click', () => {
+              deleteArchiveEntries([item], 'doc_' + item.archiveId, delBtn);
+            });
+
+            actRow.appendChild(viewBtn);
+            actRow.appendChild(dlLink);
+            actRow.appendChild(delBtn);
+            docBody.appendChild(actRow);
+
+            docCard.appendChild(thumbBtn);
+            docCard.appendChild(docBody);
+            grid.appendChild(docCard);
+          });
+
+          body.appendChild(grid);
+          card.appendChild(head);
+          card.appendChild(body);
+          archiveGroupsContainer.appendChild(card);
+        });
+      }
+
+      async function loadArchiveDocuments(force) {
+        if (!db || archiveLoading) return;
+        if (archiveLoaded && !force) {
+          renderArchiveView();
+          return;
+        }
+        archiveLoading = true;
+        setArchiveStatusLine('Arxiv sənədləri oxunur...', false);
+        renderArchiveView();
+        try {
+          const snap = await getDocs(query(collection(db, 'document_archive'), limit(500)));
+          const list = [];
+          snap.forEach((docSnap) => {
+            const d = docSnap.data() || {};
+            const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
+            if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) return;
+            list.push({
+              archiveId: String(d.archiveId || docSnap.id),
+              registrationId: String(d.registrationId || ''),
+              draftToken: String(d.draftToken || ''),
+              docKey: String(d.docKey || ''),
+              label: String(d.label || d.docKey || 'Sənəd'),
+              dataUrl,
+              sizeBytes: Number(d.sizeBytes) || dataUrl.length,
+              fullName: String(d.fullName || ''),
+              phone: String(d.phone || ''),
+              woltId: String(d.woltId || ''),
+              email: String(d.email || ''),
+              createdAt: d.createdAt || d.updatedAt || null,
+              updatedAt: d.updatedAt || d.createdAt || null,
+            });
+          });
+          archiveDocs = sortDocsDesc(list, 'createdAt');
+          archiveLoaded = true;
+          updateArchiveNavBadge();
+          setArchiveStatusLine('', false);
+        } catch (error) {
+          const code = error && error.code ? String(error.code) : '';
+          setArchiveStatusLine(
+            'Sənəd arxivini oxumaq mümkün olmadı' + (code ? ` (${code}).` : '.'),
+            true
+          );
+          logFirestoreErrorSafe(error, OperationType.LIST, 'document_archive');
+        } finally {
+          archiveLoading = false;
+          renderArchiveView();
+        }
+      }
+
+      async function syncLegacyDocsToArchive() {
+        if (!db || archiveSyncBusy) return;
+        if (!Array.isArray(candidates) || candidates.length === 0) {
+          showToast('Arxivlənəcək qeydiyyat tapılmadı.', undefined);
+          return;
+        }
+        archiveSyncBusy = true;
+        if (archiveSyncBtn) {
+          archiveSyncBtn.disabled = true;
+          archiveSyncBtn.textContent = 'Arxivlənir...';
+        }
+        try {
+          if (!archiveLoaded) await loadArchiveDocuments(true);
+          const existingIds = new Set(archiveDocs.map((d) => d.archiveId));
+          let addedCount = 0;
+          for (let i = 0; i < candidates.length; i++) {
+            const cand = candidates[i];
+            if (!cand || !cand.id) continue;
+            setArchiveStatusLine(`Köhnə sənədlər yoxlanılır (${i + 1}/${candidates.length})...`, false);
+            try {
+              const docsSnap = await getDocs(collection(db, 'registrations', cand.id, 'documents'));
+              for (const dSnap of docsSnap.docs) {
+                const d = dSnap.data() || {};
+                const docKey = String(d.docKey || dSnap.id || '');
+                if (!docKey || docKey === 'video_thumb') continue;
+                const archiveId = `${cand.id}__${docKey}`.slice(0, 110);
+                if (existingIds.has(archiveId)) continue;
+                const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
+                if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) continue;
+                await setDoc(doc(db, 'document_archive', archiveId), {
+                  archiveId,
+                  registrationId: String(cand.id).slice(0, 80),
+                  draftToken: String(d.draftToken || cand.draftToken || 'archived_token').slice(0, 80),
+                  docKey,
+                  label: String(DOC_KEY_LABELS[docKey] || d.label || docKey).slice(0, 80),
+                  mimeType: ['image/jpeg', 'image/png', 'image/webp'].includes(d.mimeType) ? d.mimeType : 'image/jpeg',
+                  dataUrl,
+                  sizeBytes: Math.max(10, Math.min(550000, Number(d.sizeBytes) || dataUrl.length)),
+                  fullName: getCandidateDisplayName(cand).slice(0, 120),
+                  phone: String(cand.phone || cand.whatsapp || '').slice(0, 30),
+                  woltId: String(cand.woltId || '').slice(0, 20),
+                  email: String(cand.email || '').slice(0, 120),
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp(),
+                });
+                existingIds.add(archiveId);
+                addedCount += 1;
+              }
+            } catch (perErr) {
+              console.warn('Legacy doc sync skipped for', cand.id, perErr);
+            }
+          }
+          await loadArchiveDocuments(true);
+          const msg =
+            addedCount > 0
+              ? `✓ ${addedCount} köhnə sənəd arxivə əlavə edildi.`
+              : '✓ Bütün mövcud sənədlər artıq arxivdədir.';
+          setArchiveStatusLine(msg, false);
+          showToast(msg, 'success');
+        } catch (error) {
+          setArchiveStatusLine('Arxivləmə zamanı xəta baş verdi.', true);
+          showToast('Arxivləmə zamanı xəta baş verdi.', 'error');
+        } finally {
+          archiveSyncBusy = false;
+          if (archiveSyncBtn) {
+            archiveSyncBtn.disabled = false;
+            archiveSyncBtn.textContent = 'Köhnə sənədləri arxivlə';
+          }
+        }
+      }
+
+      if (archiveSearchInput) {
+        archiveSearchInput.addEventListener('input', renderArchiveView);
+      }
+      if (archiveRefreshBtn) {
+        archiveRefreshBtn.addEventListener('click', () => loadArchiveDocuments(true));
+      }
+      if (archiveSyncBtn) {
+        archiveSyncBtn.addEventListener('click', () => syncLegacyDocsToArchive());
       }
 
       // Support Tickets Inbox Helpers & Handlers
@@ -5500,6 +6499,643 @@
         supportTopicFilterEl.addEventListener('change', renderSupportList);
       }
 
+      // Admin Cash Account Status Management (keyed by Wolt ID)
+      function renderCashStatusList() {
+        if (cashStatusCountLabelEl) {
+          cashStatusCountLabelEl.textContent = String(cashStatusList.length);
+        }
+        if (!cashStatusTbody) return;
+        const q = cashStatusSearchInput ? String(cashStatusSearchInput.value || '').replace(/\D/g, '') : '';
+        const filtered = cashStatusList.filter((item) => !q || String(item.woltId || '').indexOf(q) !== -1);
+
+        cashStatusTbody.innerHTML = '';
+        if (cashStatusLoading) {
+          cashStatusTbody.innerHTML = '<tr><td colspan="4" class="empty-row">Məlumatlar yüklənir...</td></tr>';
+          return;
+        }
+        if (filtered.length === 0) {
+          const msg =
+            cashStatusList.length === 0
+              ? 'Hələ heç bir ID üçün status qeyd edilməyib. Yuxarıdan ID yazıb əlavə edə bilərsiniz.'
+              : 'Bu ID tapılmadı.';
+          cashStatusTbody.innerHTML = `<tr><td colspan="4" class="empty-row">${msg}</td></tr>`;
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const tr = document.createElement('tr');
+
+          const tdId = document.createElement('td');
+          tdId.className = 'font-mono cell-nowrap';
+          tdId.style.fontWeight = '700';
+          tdId.textContent = item.woltId;
+
+          const tdSt = document.createElement('td');
+          tdSt.className = 'cell-nowrap';
+          const stSpan = document.createElement('span');
+          stSpan.className = 'status-text';
+          stSpan.setAttribute('data-status', item.active ? 'active' : 'rejected');
+          stSpan.textContent = item.active ? 'Aktiv' : 'Deaktiv';
+          tdSt.appendChild(stSpan);
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'font-mono cell-nowrap';
+          tdDate.style.fontSize = '12.5px';
+          tdDate.textContent = formatDateAz(item.updatedAt);
+
+          const tdAct = document.createElement('td');
+          tdAct.className = 'cell-nowrap';
+          const wrap = document.createElement('div');
+          wrap.className = 'row-actions';
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = item.active ? 'btn btn-sm' : 'btn btn-approve btn-sm';
+          toggleBtn.textContent = item.active ? 'Deaktiv et' : 'Aktiv et';
+          toggleBtn.addEventListener('click', async () => {
+            if (!db) return;
+            toggleBtn.disabled = true;
+            try {
+              const nextActive = !item.active;
+              await setDoc(doc(db, 'cash_account_status', item.woltId), {
+                woltId: item.woltId,
+                active: nextActive,
+                updatedAt: serverTimestamp(),
+              });
+              item.active = nextActive;
+              item.updatedAt = new Date();
+              renderCashStatusList();
+              showToast(`✓ ID ${item.woltId}: ${nextActive ? 'Aktiv' : 'Deaktiv'} olaraq yeniləndi.`, 'success');
+            } catch (error) {
+              showToast('Status yenilənə bilmədi.', 'error');
+              logFirestoreErrorSafe(error, OperationType.WRITE, `cash_account_status/${item.woltId}`);
+              toggleBtn.disabled = false;
+            }
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'btn btn-danger-outline btn-sm';
+          removeBtn.textContent = 'Sıfırla';
+          removeBtn.title = 'Statusu sil və portalda neytral («Qeyd edilməyib») göstər';
+          removeBtn.addEventListener('click', async () => {
+            if (!db) return;
+            removeBtn.disabled = true;
+            try {
+              await deleteDoc(doc(db, 'cash_account_status', item.woltId));
+              cashStatusList = cashStatusList.filter((x) => x.woltId !== item.woltId);
+              renderCashStatusList();
+              showToast(`ID ${item.woltId} sıfırlandı (portalda neytral görünəcək).`, 'success');
+            } catch (error) {
+              showToast('Status sıfırlana bilmədi.', 'error');
+              logFirestoreErrorSafe(error, OperationType.DELETE, `cash_account_status/${item.woltId}`);
+              removeBtn.disabled = false;
+            }
+          });
+
+          wrap.appendChild(toggleBtn);
+          wrap.appendChild(removeBtn);
+          tdAct.appendChild(wrap);
+
+          tr.appendChild(tdId);
+          tr.appendChild(tdSt);
+          tr.appendChild(tdDate);
+          tr.appendChild(tdAct);
+          cashStatusTbody.appendChild(tr);
+        });
+      }
+
+      async function loadCashStatusList(force) {
+        if (!db || cashStatusLoading) return;
+        if (cashStatusLoaded && !force) {
+          renderCashStatusList();
+          return;
+        }
+        cashStatusLoading = true;
+        renderCashStatusList();
+        try {
+          const snap = await getDocs(query(collection(db, 'cash_account_status'), limit(500)));
+          const items = [];
+          snap.forEach((dSnap) => {
+            const d = dSnap.data() || {};
+            const wid = String(d.woltId || dSnap.id || '').replace(/\D/g, '');
+            if (!/^\d{4,12}$/.test(wid)) return;
+            items.push({
+              woltId: wid,
+              active: Boolean(d.active),
+              updatedAt: d.updatedAt || null,
+            });
+          });
+          cashStatusList = sortDocsDesc(items, 'updatedAt');
+          cashStatusLoaded = true;
+        } catch (error) {
+          showToast('Nağd hesab statuslarını oxumaq mümkün olmadı.', 'error');
+          logFirestoreErrorSafe(error, OperationType.LIST, 'cash_account_status');
+        } finally {
+          cashStatusLoading = false;
+          renderCashStatusList();
+        }
+      }
+
+      if (cashStatusSearchInput) {
+        cashStatusSearchInput.addEventListener('input', renderCashStatusList);
+      }
+
+      if (cashStatusForm) {
+        cashStatusForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!db) return;
+          const cleanWolt = String((cashStatusWoltInput && cashStatusWoltInput.value) || '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(cleanWolt)) {
+            showToast('Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) yazın.', 'error');
+            return;
+          }
+          const isActive = (cashStatusSelect ? cashStatusSelect.value : 'active') === 'active';
+          if (cashStatusSaveBtn) {
+            cashStatusSaveBtn.disabled = true;
+            cashStatusSaveBtn.textContent = 'Saxlanır...';
+          }
+          try {
+            await setDoc(doc(db, 'cash_account_status', cleanWolt), {
+              woltId: cleanWolt,
+              active: isActive,
+              updatedAt: serverTimestamp(),
+            });
+            const existingIdx = cashStatusList.findIndex((x) => x.woltId === cleanWolt);
+            const nextItem = { woltId: cleanWolt, active: isActive, updatedAt: new Date() };
+            if (existingIdx >= 0) cashStatusList[existingIdx] = nextItem;
+            else cashStatusList.unshift(nextItem);
+            cashStatusList = sortDocsDesc(cashStatusList, 'updatedAt');
+            cashStatusLoaded = true;
+            renderCashStatusList();
+            if (cashStatusWoltInput) cashStatusWoltInput.value = '';
+            showToast(`✓ ID ${cleanWolt}: ${isActive ? 'Aktiv' : 'Deaktiv'} olaraq saxlandı.`, 'success');
+          } catch (error) {
+            showToast('Status yadda saxlanıla bilmədi.', 'error');
+            logFirestoreErrorSafe(error, OperationType.WRITE, `cash_account_status/${cleanWolt}`);
+          } finally {
+            if (cashStatusSaveBtn) {
+              cashStatusSaveBtn.disabled = false;
+              cashStatusSaveBtn.textContent = 'Yadda Saxla';
+            }
+          }
+        });
+      }
+
+      // Admin Portal Giriş — WhatsApp 6-digit One-Time Activation Codes
+      function generateSixDigitActivationCode() {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return String(arr[0] % 1000000).padStart(6, '0');
+      }
+
+      async function computeActivationCodeHash(woltId, code6) {
+        const cleanId = String(woltId || '').replace(/\D/g, '');
+        const cleanCode = String(code6 || '').replace(/\D/g, '');
+        if (!/^\d{4,12}$/.test(cleanId) || !/^\d{6}$/.test(cleanCode)) return '';
+        const input = `flashly-act-v1:${cleanId}:${cleanCode}`;
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      function normalizeWaPhoneDigits(rawPhone) {
+        let d = String(rawPhone || '').replace(/\D/g, '');
+        if (!d) return '';
+        if (d.startsWith('00')) d = d.slice(2);
+        if (d.length === 10 && d.startsWith('0')) d = '994' + d.slice(1);
+        else if (d.length === 9 && !d.startsWith('994')) d = '994' + d;
+        return d.length >= 9 && d.length <= 15 ? d : '';
+      }
+
+      function buildPortalActivationMessage(item) {
+        const namePart = item && item.fullName ? ` ${item.fullName}` : '';
+        return (
+          `Salam${namePart}!\n\n` +
+          `FLASHLY Kuryer Portalına giriş üçün birdəfəlik təsdiq kodunuz:\n` +
+          `Kuryer ID: ${item.woltId}\n` +
+          `Aktivasiya kodu: ${item.plainCode}\n\n` +
+          `Daxil olmaq üçün: https://flashly.az\n` +
+          `Bu kod yalnız 1 dəfə istifadə olunur. Zəhmət olmasa heç kimlə paylaşmayın.`
+        );
+      }
+
+      function buildPortalActivationWaUrl(item) {
+        const msg = buildPortalActivationMessage(item);
+        const waDigits = normalizeWaPhoneDigits(item && item.phone);
+        return waDigits
+          ? `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+
+      function copyPortalCodeText(text, successMsg) {
+        const done = () => showToast(successMsg || 'Kopyalandı ✓', 'success');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      }
+
+      function showLatestPortalCode(item) {
+        portalCodeLatestItem = item || null;
+        if (!portalCodeLatestBox) return;
+        if (!item) {
+          portalCodeLatestBox.style.display = 'none';
+          return;
+        }
+        portalCodeLatestBox.style.display = 'flex';
+        if (portalCodeLatestIdEl) portalCodeLatestIdEl.textContent = `ID: ${item.woltId}`;
+        if (portalCodeLatestValEl) portalCodeLatestValEl.textContent = item.plainCode;
+        if (portalCodeLatestWaEl) portalCodeLatestWaEl.href = buildPortalActivationWaUrl(item);
+      }
+
+      if (portalCodeLatestCopyBtn) {
+        portalCodeLatestCopyBtn.addEventListener('click', () => {
+          if (!portalCodeLatestItem) return;
+          copyPortalCodeText(buildPortalActivationMessage(portalCodeLatestItem), `ID ${portalCodeLatestItem.woltId} kodu kopyalandı ✓`);
+        });
+      }
+
+      async function issuePortalActivationCode({ woltId, fullName, phone, forceLogoutUid }) {
+        if (!db) return null;
+        const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
+        if (!/^\d{4,12}$/.test(cleanWolt)) {
+          throw new Error('Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) yazın.');
+        }
+        const cleanName = String(fullName || '').trim().slice(0, 100);
+        const cleanPhone = String(phone || '').trim().slice(0, 30);
+        const plainCode = generateSixDigitActivationCode();
+        const codeHash = await computeActivationCodeHash(cleanWolt, plainCode);
+
+        const batch = writeBatch(db);
+        batch.set(doc(db, 'portal_activation_codes', cleanWolt), {
+          woltId: cleanWolt,
+          codeHash,
+          used: false,
+          usedByUid: '',
+          usedAt: null,
+          submittedHash: '',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        batch.set(doc(db, 'admin_activation_codes', cleanWolt), {
+          woltId: cleanWolt,
+          fullName: cleanName,
+          phone: cleanPhone,
+          plainCode,
+          updatedAt: serverTimestamp(),
+        });
+        if (forceLogoutUid) {
+          batch.update(doc(db, 'couriers', forceLogoutUid), {
+            portalApproved: false,
+            portalApprovalGen: 0,
+            updatedAt: serverTimestamp(),
+          });
+        }
+        await batch.commit();
+
+        const nextItem = {
+          woltId: cleanWolt,
+          fullName: cleanName,
+          phone: cleanPhone,
+          plainCode,
+          used: false,
+          usedByUid: '',
+          usedAt: null,
+          updatedAt: new Date(),
+        };
+        const idx = portalCodesList.findIndex((x) => x.woltId === cleanWolt);
+        if (idx >= 0) portalCodesList[idx] = nextItem;
+        else portalCodesList.unshift(nextItem);
+        portalCodesList = sortDocsDesc(portalCodesList, 'updatedAt');
+        portalCodesLoaded = true;
+        showLatestPortalCode(nextItem);
+        renderPortalCodesList();
+        return nextItem;
+      }
+
+      function renderPortalCodesList() {
+        const waitingCount = portalCodesList.filter((x) => !x.used).length;
+        if (portalCodesCountLabelEl) portalCodesCountLabelEl.textContent = String(portalCodesList.length);
+        if (navPortalCodesCountEl) {
+          if (waitingCount > 0) {
+            navPortalCodesCountEl.textContent = String(waitingCount);
+            navPortalCodesCountEl.style.display = 'inline-flex';
+          } else {
+            navPortalCodesCountEl.style.display = 'none';
+          }
+        }
+        if (!portalCodesTbody) return;
+        const q = portalCodesSearchInput ? String(portalCodesSearchInput.value || '').trim().toLowerCase() : '';
+        const filtered = portalCodesList.filter((item) => {
+          if (!q) return true;
+          return (
+            String(item.woltId || '').toLowerCase().includes(q) ||
+            String(item.fullName || '').toLowerCase().includes(q) ||
+            String(item.phone || '').toLowerCase().includes(q) ||
+            String(item.plainCode || '').toLowerCase().includes(q)
+          );
+        });
+
+        portalCodesTbody.innerHTML = '';
+        if (portalCodesLoading) {
+          portalCodesTbody.innerHTML = '<tr><td colspan="6" class="empty-row">Kodlar yüklənir...</td></tr>';
+          return;
+        }
+        if (filtered.length === 0) {
+          portalCodesTbody.innerHTML = `<tr><td colspan="6" class="empty-row">${
+            portalCodesList.length === 0 ? 'Hələ aktivasiya kodu yaradılmayıb.' : 'Axtarışa uyğun kod tapılmadı.'
+          }</td></tr>`;
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const tr = document.createElement('tr');
+
+          const tdId = document.createElement('td');
+          tdId.className = 'font-mono cell-nowrap';
+          tdId.style.fontWeight = '700';
+          tdId.textContent = item.woltId;
+
+          const tdMeta = document.createElement('td');
+          const nameLine = document.createElement('div');
+          nameLine.style.fontWeight = '600';
+          nameLine.style.color = 'var(--navy)';
+          nameLine.textContent = item.fullName || '—';
+          tdMeta.appendChild(nameLine);
+          if (item.phone) {
+            const phLine = document.createElement('div');
+            phLine.className = 'font-mono';
+            phLine.style.fontSize = '12px';
+            phLine.style.color = 'var(--text-muted)';
+            phLine.textContent = item.phone;
+            tdMeta.appendChild(phLine);
+          }
+
+          const tdCode = document.createElement('td');
+          tdCode.className = 'font-mono cell-nowrap';
+          tdCode.style.fontWeight = '800';
+          tdCode.style.letterSpacing = '0.12em';
+          tdCode.style.color = item.used ? 'var(--text-muted)' : '#0c4a6e';
+          tdCode.textContent = item.plainCode || '••••••';
+
+          const tdStatus = document.createElement('td');
+          tdStatus.className = 'cell-nowrap';
+          const badge = document.createElement('span');
+          badge.className = item.used ? 'badge badge-active' : 'badge badge-pending';
+          badge.textContent = item.used ? 'İstifadə olunub' : 'Gözləyir';
+          tdStatus.appendChild(badge);
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'cell-nowrap';
+          tdDate.style.fontSize = '12.5px';
+          tdDate.textContent = formatDateAz(item.used && item.usedAt ? item.usedAt : item.updatedAt);
+
+          const tdAct = document.createElement('td');
+          tdAct.className = 'cell-nowrap';
+          const wrap = document.createElement('div');
+          wrap.className = 'row-actions';
+
+          if (!item.used && item.plainCode) {
+            const waLink = document.createElement('a');
+            waLink.className = 'btn btn-approve btn-sm';
+            waLink.style.textDecoration = 'none';
+            waLink.href = buildPortalActivationWaUrl(item);
+            waLink.target = '_blank';
+            waLink.rel = 'noopener noreferrer';
+            waLink.textContent = 'WhatsApp';
+            wrap.appendChild(waLink);
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn btn-sm';
+            copyBtn.textContent = 'Kopyala';
+            copyBtn.addEventListener('click', () => {
+              copyPortalCodeText(buildPortalActivationMessage(item), `ID ${item.woltId} kodu kopyalandı ✓`);
+            });
+            wrap.appendChild(copyBtn);
+          }
+
+          const regenBtn = document.createElement('button');
+          regenBtn.type = 'button';
+          regenBtn.className = 'btn btn-sm';
+          regenBtn.textContent = item.used ? 'Yeni kod' : 'Yenilə';
+          regenBtn.addEventListener('click', async () => {
+            regenBtn.disabled = true;
+            try {
+              const res = await issuePortalActivationCode({
+                woltId: item.woltId,
+                fullName: item.fullName,
+                phone: item.phone,
+                forceLogoutUid: '',
+              });
+              showToast(`✓ ID ${res.woltId} üçün yeni kod yaradıldı: ${res.plainCode}`, 'success');
+            } catch (error) {
+              showToast('Yeni kod yaradıla bilmədi.', 'error');
+              logFirestoreErrorSafe(error, OperationType.WRITE, `portal_activation_codes/${item.woltId}`);
+              regenBtn.disabled = false;
+            }
+          });
+          wrap.appendChild(regenBtn);
+
+          if (item.usedByUid) {
+            const logoutBtn = document.createElement('button');
+            logoutBtn.type = 'button';
+            logoutBtn.className = 'btn btn-sm';
+            logoutBtn.style.color = '#b45309';
+            logoutBtn.textContent = 'Çıxış etdir';
+            logoutBtn.title = 'Kuryeri portaldan çıxar və yeni kod təyin et';
+            logoutBtn.addEventListener('click', async () => {
+              logoutBtn.disabled = true;
+              try {
+                const res = await issuePortalActivationCode({
+                  woltId: item.woltId,
+                  fullName: item.fullName,
+                  phone: item.phone,
+                  forceLogoutUid: item.usedByUid,
+                });
+                showToast(`✓ ID ${res.woltId} çıxış etdirildi. Yeni kod: ${res.plainCode}`, 'success');
+              } catch (error) {
+                showToast('Əməliyyat tamamlanmadı.', 'error');
+                logFirestoreErrorSafe(error, OperationType.WRITE, `couriers/${item.usedByUid}`);
+                logoutBtn.disabled = false;
+              }
+            });
+            wrap.appendChild(logoutBtn);
+          }
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          const isArmed = portalCodeDeleteArmedId === item.woltId;
+          delBtn.className = isArmed ? 'btn btn-danger btn-sm' : 'btn btn-danger-outline btn-sm';
+          delBtn.textContent = isArmed ? 'Təsdiq?' : 'Sil';
+          delBtn.addEventListener('click', async () => {
+            if (portalCodeDeleteArmedId !== item.woltId) {
+              portalCodeDeleteArmedId = item.woltId;
+              if (portalCodeDeleteTimer) window.clearTimeout(portalCodeDeleteTimer);
+              portalCodeDeleteTimer = window.setTimeout(() => {
+                portalCodeDeleteArmedId = null;
+                renderPortalCodesList();
+              }, 4000);
+              renderPortalCodesList();
+              return;
+            }
+            delBtn.disabled = true;
+            portalCodeDeleteArmedId = null;
+            if (portalCodeDeleteTimer) {
+              window.clearTimeout(portalCodeDeleteTimer);
+              portalCodeDeleteTimer = null;
+            }
+            try {
+              const batch = writeBatch(db);
+              batch.delete(doc(db, 'portal_activation_codes', item.woltId));
+              batch.delete(doc(db, 'admin_activation_codes', item.woltId));
+              await batch.commit();
+              portalCodesList = portalCodesList.filter((x) => x.woltId !== item.woltId);
+              if (portalCodeLatestItem && portalCodeLatestItem.woltId === item.woltId) {
+                showLatestPortalCode(null);
+              }
+              renderPortalCodesList();
+              showToast(`ID ${item.woltId} kodu silindi.`, 'success');
+            } catch (error) {
+              showToast('Kod silinə bilmədi.', 'error');
+              logFirestoreErrorSafe(error, OperationType.DELETE, `portal_activation_codes/${item.woltId}`);
+              delBtn.disabled = false;
+            }
+          });
+          wrap.appendChild(delBtn);
+
+          tdAct.appendChild(wrap);
+          tr.appendChild(tdId);
+          tr.appendChild(tdMeta);
+          tr.appendChild(tdCode);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdDate);
+          tr.appendChild(tdAct);
+          portalCodesTbody.appendChild(tr);
+        });
+      }
+
+      async function loadPortalCodesList(force) {
+        if (!db || portalCodesLoading) return;
+        if (portalCodesLoaded && !force) {
+          renderPortalCodesList();
+          return;
+        }
+        portalCodesLoading = true;
+        renderPortalCodesList();
+        try {
+          const [metaSnap, gateSnap] = await Promise.all([
+            getDocs(query(collection(db, 'admin_activation_codes'), limit(500))),
+            getDocs(query(collection(db, 'portal_activation_codes'), limit(500))),
+          ]);
+          const byId = new Map();
+          metaSnap.forEach((dSnap) => {
+            const d = dSnap.data() || {};
+            const wid = String(d.woltId || dSnap.id || '').replace(/\D/g, '');
+            if (!/^\d{4,12}$/.test(wid)) return;
+            byId.set(wid, {
+              woltId: wid,
+              fullName: String(d.fullName || ''),
+              phone: String(d.phone || ''),
+              plainCode: String(d.plainCode || ''),
+              used: false,
+              usedByUid: '',
+              usedAt: null,
+              updatedAt: d.updatedAt || null,
+            });
+          });
+          gateSnap.forEach((dSnap) => {
+            const d = dSnap.data() || {};
+            const wid = String(d.woltId || dSnap.id || '').replace(/\D/g, '');
+            if (!/^\d{4,12}$/.test(wid)) return;
+            const prev = byId.get(wid) || {
+              woltId: wid,
+              fullName: '',
+              phone: '',
+              plainCode: '',
+              updatedAt: d.updatedAt || null,
+            };
+            prev.used = Boolean(d.used);
+            prev.usedByUid = String(d.usedByUid || '');
+            prev.usedAt = d.usedAt || null;
+            prev.updatedAt = d.updatedAt || prev.updatedAt || null;
+            byId.set(wid, prev);
+          });
+          portalCodesList = sortDocsDesc(Array.from(byId.values()), 'updatedAt');
+          portalCodesLoaded = true;
+        } catch (error) {
+          showToast('Aktivasiya kodlarını oxumaq mümkün olmadı.', 'error');
+          logFirestoreErrorSafe(error, OperationType.LIST, 'portal_activation_codes');
+        } finally {
+          portalCodesLoading = false;
+          renderPortalCodesList();
+        }
+      }
+
+      if (portalCodesSearchInput) {
+        portalCodesSearchInput.addEventListener('input', renderPortalCodesList);
+      }
+
+      if (portalCodesRefreshBtn) {
+        portalCodesRefreshBtn.addEventListener('click', () => loadPortalCodesList(true));
+      }
+
+      if (portalCodeForm) {
+        portalCodeForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!db) return;
+          const cleanWolt = String((portalCodeWoltInput && portalCodeWoltInput.value) || '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(cleanWolt)) {
+            showToast('Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) yazın.', 'error');
+            if (portalCodeWoltInput) portalCodeWoltInput.focus();
+            return;
+          }
+          const fullName = portalCodeNameInput ? portalCodeNameInput.value : '';
+          const phone = portalCodePhoneInput ? portalCodePhoneInput.value : '';
+          if (portalCodeCreateBtn) {
+            portalCodeCreateBtn.disabled = true;
+            portalCodeCreateBtn.textContent = 'Yaradılır...';
+          }
+          try {
+            const res = await issuePortalActivationCode({
+              woltId: cleanWolt,
+              fullName,
+              phone,
+              forceLogoutUid: '',
+            });
+            if (portalCodeWoltInput) portalCodeWoltInput.value = '';
+            if (portalCodeNameInput) portalCodeNameInput.value = '';
+            if (portalCodePhoneInput) portalCodePhoneInput.value = '';
+            showToast(`✓ ID ${res.woltId} üçün kod yaradıldı: ${res.plainCode}`, 'success');
+          } catch (error) {
+            showToast((error && error.message) || 'Kod yaradıla bilmədi.', 'error');
+            logFirestoreErrorSafe(error, OperationType.WRITE, `portal_activation_codes/${cleanWolt}`);
+          } finally {
+            if (portalCodeCreateBtn) {
+              portalCodeCreateBtn.disabled = false;
+              portalCodeCreateBtn.textContent = '6 Rəqəmli Kod Yarat';
+            }
+          }
+        });
+      }
+
       if (supportApproveBtn) {
         supportApproveBtn.addEventListener('click', async () => {
           const ticket = getSelectedSupportTicket();
@@ -5514,6 +7150,19 @@
             if (ticket.topic === 'Nağd hesab') {
               const activate = ticket.requestAction === 'activate';
               courierUpdate.cashAccountActive = activate;
+              const ticketWolt = String(ticket.woltId || '').replace(/\D/g, '').slice(0, 12);
+              if (/^\d{4,12}$/.test(ticketWolt)) {
+                await setDoc(doc(db, 'cash_account_status', ticketWolt), {
+                  woltId: ticketWolt,
+                  active: activate,
+                  updatedAt: serverTimestamp(),
+                });
+                const idx = cashStatusList.findIndex((x) => x.woltId === ticketWolt);
+                const nextEntry = { woltId: ticketWolt, active: activate, updatedAt: new Date() };
+                if (idx >= 0) cashStatusList[idx] = nextEntry;
+                else cashStatusList.unshift(nextEntry);
+                renderCashStatusList();
+              }
               autoReply = activate
                 ? 'Təsdiqləndi. Nağd hesabınız aktiv edildi.'
                 : 'Təsdiqləndi. Nağd hesabınız deaktiv edildi.';
@@ -8039,6 +9688,11 @@
               console.error('renderCourierList error:', err);
             }
             try {
+              renderActiveCouriersView();
+            } catch (err) {
+              console.error('renderActiveCouriersView error:', err);
+            }
+            try {
               renderReferralsView();
             } catch (err) {
               console.error('renderReferralsView error:', err);
@@ -8062,6 +9716,7 @@
             registrationsLoadError = formatRegistrationsErrorMessage(error);
             renderDashboard();
             renderCourierList();
+            renderActiveCouriersView();
             showToast('Qeydiyyat siyahısını oxumaq mümkün olmadı.', 'error');
           }
         );
@@ -8076,6 +9731,7 @@
           (items) => {
             allEarnings = items;
             renderDashboard();
+            renderActiveCouriersView();
             const current = getSelectedCourier();
             if (current) {
               renderCourierEarnings(current);
@@ -8312,6 +9968,9 @@
               activeAdminUid = null;
               registrationsLoaded = false;
               registrationsLoadError = '';
+              portalCodesList = [];
+              portalCodesLoaded = false;
+              showLatestPortalCode(null);
               stopWatchers();
               if (adminAppEl) adminAppEl.style.display = 'none';
               if (authGateEl) authGateEl.style.display = 'flex';
@@ -8335,6 +9994,9 @@
               activeAdminUid = null;
               registrationsLoaded = false;
               registrationsLoadError = '';
+              portalCodesList = [];
+              portalCodesLoaded = false;
+              showLatestPortalCode(null);
               stopWatchers();
               candidates = [];
               allEarnings = [];

@@ -138,6 +138,12 @@
           "minLength": 0,
           "maxLength": 40
         },
+        "portalApproved": {
+          "type": "boolean"
+        },
+        "portalApprovalGen": {
+          "type": "number"
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -1013,6 +1019,193 @@
         "paymentStatus",
         "updatedAt"
       ]
+    },
+    "DocumentArchive": {
+      "title": "DocumentArchive",
+      "description": "Permanent archive copy of courier registration documents that is never auto-deleted when a registration is moved or deleted; admin deletes manually.",
+      "type": "object",
+      "properties": {
+        "archiveId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 110,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "registrationId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "draftToken": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "docKey": {
+          "type": "string",
+          "enum": ["id_front", "id_back", "selfie", "dl_front", "dl_back", "tech_front", "tech_back", "parent_consent"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp"]
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 550000,
+          "pattern": "^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$"
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "woltId": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "archiveId",
+        "registrationId",
+        "draftToken",
+        "docKey",
+        "label",
+        "mimeType",
+        "dataUrl",
+        "sizeBytes",
+        "fullName",
+        "phone",
+        "woltId",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CashAccountStatus": {
+      "title": "CashAccountStatus",
+      "description": "PII-free cash account active/inactive status keyed by courier Wolt ID, managed strictly by Admin and readable only by the matching courier UID.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["woltId", "active", "updatedAt"]
+    },
+    "PortalActivationCode": {
+      "title": "PortalActivationCode",
+      "description": "Hashed one-time 6-digit activation code keyed by courier Wolt ID; plaintext is never stored here and only Admin can read or create codes.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "codeHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "used": {
+          "type": "boolean"
+        },
+        "usedByUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "usedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "submittedHash": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["woltId", "codeHash", "used", "usedByUid", "usedAt", "submittedHash", "createdAt", "updatedAt"]
+    },
+    "AdminActivationCode": {
+      "title": "AdminActivationCode",
+      "description": "Strictly admin-only record holding plaintext 6-digit activation code and optional contact metadata for WhatsApp delivery.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "plainCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^\\d{6}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["woltId", "fullName", "phone", "plainCode", "updatedAt"]
     }
   },
   "firestore": {
@@ -1083,6 +1276,22 @@
     "/portal_profiles/{woltId}": {
       "schema": { "$ref": "#/entities/PortalProfile" },
       "description": "Private courier portal profile synced from Yeni qeydiyyatlar, Ümumi məlumat, and Dekabr ödəniş sheets, readable strictly by Admin or the owning UID."
+    },
+    "/document_archive/{archiveId}": {
+      "schema": { "$ref": "#/entities/DocumentArchive" },
+      "description": "Permanent courier document archive readable and deletable strictly by verified Admin; created automatically upon registration upload."
+    },
+    "/cash_account_status/{woltId}": {
+      "schema": { "$ref": "#/entities/CashAccountStatus" },
+      "description": "Admin-managed cash account active/inactive status keyed by courier ID; unset IDs show neutrally in the courier portal."
+    },
+    "/portal_activation_codes/{woltId}": {
+      "schema": { "$ref": "#/entities/PortalActivationCode" },
+      "description": "Hashed one-time WhatsApp activation codes consumed atomically during courier registration or legacy re-approval."
+    },
+    "/admin_activation_codes/{woltId}": {
+      "schema": { "$ref": "#/entities/AdminActivationCode" },
+      "description": "Strictly admin-only plaintext activation code directory for WhatsApp sending and regeneration."
     }
   }
 }
