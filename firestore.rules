@@ -94,7 +94,7 @@ service cloud.firestore {
 
     function isValidCourierDoc(data, uidPath) {
       return data.keys().hasAll(['uid', 'fullName', 'phone', 'email', 'woltId', 'refCode', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'fullName', 'phone', 'email', 'woltId', 'refCode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'phone', 'email', 'woltId', 'refCode', 'cashAccountActive', 'contactEmail', 'transport', 'createdAt', 'updatedAt'])
         && data.uid is string
         && data.uid == uidPath
         && isValidId(data.uid)
@@ -111,6 +111,9 @@ service cloud.firestore {
         && data.woltId.matches('^(\\d{4,12})?$')
         && data.refCode is string
         && isValidRefCodeId(data.refCode)
+        && (!('cashAccountActive' in data) || data.cashAccountActive is bool)
+        && (!('contactEmail' in data) || (data.contactEmail is string && data.contactEmail.size() <= 120))
+        && (!('transport' in data) || (data.transport is string && data.transport.size() <= 40))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -610,6 +613,8 @@ service cloud.firestore {
           'courierWoltId',
           'courierPhone',
           'topic',
+          'requestAction',
+          'requestedValue',
           'message',
           'status',
           'adminReply',
@@ -635,12 +640,14 @@ service cloud.firestore {
         && data.courierPhone is string
         && data.courierPhone.size() <= 24
         && data.topic is string
-        && data.topic in ['Ödəniş', 'Qazanc', 'Hesab', 'Digər']
+        && data.topic in ['Nağd hesab', 'Nömrə dəyişikliyi', 'Gmail dəyişikliyi', 'Ödəniş', 'Qazanc', 'Hesab', 'Digər']
+        && (!('requestAction' in data) || (data.requestAction is string && data.requestAction in ['', 'activate', 'deactivate']))
+        && (!('requestedValue' in data) || (data.requestedValue is string && data.requestedValue.size() <= 120))
         && data.message is string
         && data.message.size() >= 3
         && data.message.size() <= 1500
         && data.status is string
-        && data.status in ['new', 'replied', 'closed']
+        && data.status in ['new', 'replied', 'approved', 'rejected', 'closed']
         && data.adminReply is string
         && data.adminReply.size() <= 2000
         && (data.repliedAt == null || data.repliedAt is timestamp)
@@ -838,16 +845,7 @@ service cloud.firestore {
         && isValidWoltIdClaimDoc(incoming(), woltId)
         && incoming().ownerUid == request.auth.uid
         && incoming().createdAt == request.time
-        && !exists(/databases/$(database)/documents/wolt_id_registry/$(woltId))
-        && (
-          isAdmin() || (
-            exists(/databases/$(database)/documents/portal_id_gate/$(woltId))
-            && get(/databases/$(database)/documents/portal_id_gate/$(woltId)).data.active == true
-            && ('pairHash' in incoming())
-            && ('pairHash' in get(/databases/$(database)/documents/portal_id_gate/$(woltId)).data)
-            && incoming().pairHash == get(/databases/$(database)/documents/portal_id_gate/$(woltId)).data.pairHash
-          )
-        );
+        && !exists(/databases/$(database)/documents/wolt_id_registry/$(woltId));
       allow update: if isAdmin()
         && isValidWoltId(woltId)
         && isValidWoltIdClaimDoc(incoming(), woltId)
@@ -878,7 +876,7 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
-          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'refCode', 'updatedAt'])) ||
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'refCode', 'cashAccountActive', 'contactEmail', 'transport', 'updatedAt'])) ||
           (
             isOwner(uid)
             && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'woltId', 'updatedAt'])

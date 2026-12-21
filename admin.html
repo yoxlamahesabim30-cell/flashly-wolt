@@ -572,15 +572,65 @@
       }
 
       .support-status-badge[data-status='replied'] {
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        color: var(--blue-text);
+      }
+
+      .support-status-badge[data-status='approved'] {
         background: var(--green-bg);
         border: 1px solid var(--green-border);
         color: var(--green);
+      }
+
+      .support-status-badge[data-status='rejected'] {
+        background: var(--red-bg);
+        border: 1px solid var(--red-border);
+        color: var(--red);
       }
 
       .support-status-badge[data-status='closed'] {
         background: #f1f5f9;
         border: 1px solid var(--border-strong);
         color: var(--text-secondary);
+      }
+
+      .support-req-action-box {
+        margin-bottom: 14px;
+        padding: 13px 15px;
+        border-radius: var(--radius-sm);
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .support-req-action-text {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--navy);
+        word-break: break-word;
+      }
+
+      .support-req-action-btns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn-approve-solid {
+        background: #15803d;
+        color: #ffffff;
+        border: 1px solid #15803d;
+      }
+
+      .btn-approve-solid:hover {
+        background: #166534;
+        border-color: #166534;
       }
 
       .support-topic-tag {
@@ -2310,8 +2360,19 @@
                     <button type="button" class="filter-btn support-filter-btn is-active" data-sup-status="all">Hamısı</button>
                     <button type="button" class="filter-btn support-filter-btn" data-sup-status="new">Yeni</button>
                     <button type="button" class="filter-btn support-filter-btn" data-sup-status="replied">Cavablandı</button>
+                    <button type="button" class="filter-btn support-filter-btn" data-sup-status="approved">Təsdiqləndi</button>
+                    <button type="button" class="filter-btn support-filter-btn" data-sup-status="rejected">Rədd edildi</button>
                     <button type="button" class="filter-btn support-filter-btn" data-sup-status="closed">Bağlandı</button>
                   </div>
+                  <select id="support-topic-filter" class="select" aria-label="Sorğu mövzu filtri" style="margin-top: 8px">
+                    <option value="all">Bütün mövzular</option>
+                    <option value="Nağd hesab">Nağd hesab</option>
+                    <option value="Nömrə dəyişikliyi">Nömrə dəyişikliyi</option>
+                    <option value="Gmail dəyişikliyi">Gmail dəyişikliyi</option>
+                    <option value="Ödəniş">Ödəniş</option>
+                    <option value="Hesab">Hesab / Problem</option>
+                    <option value="Digər">Digər</option>
+                  </select>
                 </div>
                 <div id="support-list-items" class="list-scroll">
                   <div class="empty-row">Dəstək sorğuları yüklənir...</div>
@@ -2372,8 +2433,18 @@
                         <select id="support-status-select" class="select" aria-label="Sorğu statusu">
                           <option value="new">Yeni</option>
                           <option value="replied">Cavablandı</option>
+                          <option value="approved">Təsdiqləndi</option>
+                          <option value="rejected">Rədd edildi</option>
                           <option value="closed">Bağlandı</option>
                         </select>
+                      </div>
+                    </div>
+
+                    <div id="support-structured-action-box" class="support-req-action-box" style="display: none">
+                      <div id="support-structured-action-text" class="support-req-action-text">-</div>
+                      <div class="support-req-action-btns">
+                        <button type="button" id="support-approve-btn" class="btn btn-approve-solid">Təsdiqlə</button>
+                        <button type="button" id="support-reject-btn" class="btn btn-danger-outline">Rədd et</button>
                       </div>
                     </div>
 
@@ -2787,7 +2858,12 @@
       const supportInfoPhoneEl = document.getElementById('support-info-phone');
       const supportInfoTopicEl = document.getElementById('support-info-topic');
       const supportInfoCreatedEl = document.getElementById('support-info-created');
+      const supportTopicFilterEl = document.getElementById('support-topic-filter');
       const supportStatusSelect = document.getElementById('support-status-select');
+      const supportStructuredActionBox = document.getElementById('support-structured-action-box');
+      const supportStructuredActionText = document.getElementById('support-structured-action-text');
+      const supportApproveBtn = document.getElementById('support-approve-btn');
+      const supportRejectBtn = document.getElementById('support-reject-btn');
       const supportInfoMessageEl = document.getElementById('support-info-message');
       const supportCurrentReplyWrap = document.getElementById('support-current-reply-wrap');
       const supportCurrentReplyMeta = document.getElementById('support-current-reply-meta');
@@ -2856,6 +2932,9 @@
       let allReferrals = [];
       let sheetsReviews = [];
       let duplicateAttempts = [];
+      let activeAdminUid = null;
+      let registrationsLoaded = false;
+      let registrationsLoadError = '';
       let contactLocksBackfilled = false;
       let statusFilter = 'all';
       let supportFilter = 'all';
@@ -3003,7 +3082,20 @@
       async function checkIsAdminUser(user) {
         if (!user || !user.emailVerified || !db) return false;
         const emailOk = String(user.email || '').trim().toLowerCase() === ADMIN_EMAIL;
-        return emailOk && hasPasswordProvider(user);
+        if (!emailOk || !hasPasswordProvider(user)) return false;
+        try {
+          const tokenResult = await user.getIdTokenResult();
+          if (tokenResult && tokenResult.claims && tokenResult.claims.email_verified !== true) {
+            return false;
+          }
+          if (tokenResult && tokenResult.signInProvider && tokenResult.signInProvider !== 'password') {
+            return false;
+          }
+          return true;
+        } catch (err) {
+          console.warn('Admin token verification failed:', err);
+          return false;
+        }
       }
 
       function stopWatchers() {
@@ -3052,6 +3144,9 @@
       }
 
       async function denyAndExit(reason) {
+        activeAdminUid = null;
+        registrationsLoaded = false;
+        registrationsLoadError = '';
         stopWatchers();
         candidates = [];
         allEarnings = [];
@@ -3064,6 +3159,7 @@
         document.title = 'FLASHLY Admin';
         if (adminAppEl) adminAppEl.style.display = 'none';
         if (authGateEl) authGateEl.style.display = 'flex';
+        if (adminLoginForm) adminLoginForm.style.display = 'flex';
         if (adminVerifyWrap) adminVerifyWrap.style.display = 'none';
         setAuthAlert(reason || 'Bu bölməyə yalnız admin daxil ola bilər.', 'error');
         if (auth && auth.currentUser) {
@@ -3071,7 +3167,6 @@
             await signOut(auth);
           } catch (e) {}
         }
-        window.location.replace('/');
       }
 
       // Status & Candidate Helpers
@@ -3689,7 +3784,11 @@
       // EmailJS Settings Load & Save
       async function loadEmailJsSettings() {
         if (!db) return null;
-        if (ejsSavedStateEl) ejsSavedStateEl.textContent = 'Oxunur...';
+        if (ejsSavedStateEl) {
+          ejsSavedStateEl.textContent = 'Oxunur...';
+          ejsSavedStateEl.style.color = 'var(--text-muted)';
+        }
+        setEjsBanner('', false);
         try {
           const snap = await getDoc(doc(db, 'admin_settings', 'emailjs'));
           if (snap.exists()) {
@@ -3711,14 +3810,31 @@
             }
             return cachedEmailJsConfig;
           }
+          if (ejsSavedStateEl) {
+            ejsSavedStateEl.textContent = 'Hələ daxil edilməyib';
+            ejsSavedStateEl.style.color = '#b45309';
+          }
+          return null;
         } catch (error) {
           console.warn('EmailJS config read failed:', error);
+          const code = error && error.code ? String(error.code) : '';
+          const msg = error && error.message ? String(error.message) : '';
+          if (ejsSavedStateEl) {
+            ejsSavedStateEl.textContent = code ? 'Oxunmadı (' + code + ')' : 'Oxunmadı';
+            ejsSavedStateEl.style.color = '#b91c1c';
+          }
+          if (code === 'resource-exhausted' || /quota/i.test(msg)) {
+            setEjsBanner('Kodlar silinməyib. Firebase gündəlik sorğu limiti dolub (resource-exhausted). Limit yeniləndikdən sonra kodlar görünəcək.', true);
+          } else if (code === 'permission-denied' || /permission/i.test(msg)) {
+            setEjsBanner('Kodlar silinməyib. Admin sessiyasının bazanı oxumaq icazəsi təsdiqlənmədi (permission-denied). Çıxış edib flashfleet6@gmail.com və şifrə ilə yenidən daxil olun.', true);
+          } else {
+            setEjsBanner(
+              'Kodlar silinməyib. EmailJS ayarları bazadan oxunarkən xəta baş verdi' + (code ? ' (' + code + ').' : '.'),
+              true
+            );
+          }
+          return null;
         }
-        if (ejsSavedStateEl) {
-          ejsSavedStateEl.textContent = 'Hələ daxil edilməyib';
-          ejsSavedStateEl.style.color = '#b45309';
-        }
-        return null;
       }
 
       if (ejsSettingsForm) {
@@ -3753,8 +3869,9 @@
             setEjsBanner('✓ EmailJS ayarları Firestore-da yadda saxlandı.', false);
             showToast('EmailJS ayarları yadda saxlandı.', 'success');
           } catch (error) {
-            setEjsBanner('Ayarlar Firestore-a yazıla bilmədi.', true);
-            handleFirestoreError(error, OperationType.WRITE, 'admin_settings/emailjs');
+            const code = error && error.code ? String(error.code) : '';
+            setEjsBanner('Ayarlar Firestore-a yazıla bilmədi' + (code ? ' (' + code + ').' : '.'), true);
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'admin_settings/emailjs');
           } finally {
             if (ejsSaveBtn) {
               ejsSaveBtn.disabled = false;
@@ -3824,7 +3941,25 @@
           const td = document.createElement('td');
           td.colSpan = 9;
           td.className = 'empty-row';
-          td.textContent = 'Firestore bazasında hələ qeydiyyat yoxdur.';
+          if (registrationsLoadError) {
+            td.style.color = '#b91c1c';
+            const msgEl = document.createElement('div');
+            msgEl.textContent = registrationsLoadError;
+            msgEl.style.marginBottom = '10px';
+            const retryBtn = document.createElement('button');
+            retryBtn.type = 'button';
+            retryBtn.className = 'btn btn-navy btn-sm';
+            retryBtn.textContent = 'Yenidən yoxla';
+            retryBtn.addEventListener('click', () => {
+              startRealtimeWatchers();
+            });
+            td.appendChild(msgEl);
+            td.appendChild(retryBtn);
+          } else if (!registrationsLoaded) {
+            td.textContent = 'Məlumatlar yüklənir...';
+          } else {
+            td.textContent = 'Firestore bazasında hələ qeydiyyat yoxdur.';
+          }
           tr.appendChild(td);
           dashRecentTbody.appendChild(tr);
           return;
@@ -4079,10 +4214,17 @@
         if (filtered.length === 0) {
           const emptyDiv = document.createElement('div');
           emptyDiv.className = 'empty-row';
-          emptyDiv.textContent =
-            candidates.length === 0
-              ? 'Hələ qeydiyyat yoxdur.'
-              : 'Axtarışa və ya seçilmiş statusa uyğun kuryer tapılmadı.';
+          if (candidates.length === 0 && registrationsLoadError) {
+            emptyDiv.style.color = '#b91c1c';
+            emptyDiv.textContent = registrationsLoadError;
+          } else if (candidates.length === 0 && !registrationsLoaded) {
+            emptyDiv.textContent = 'Məlumatlar yüklənir...';
+          } else {
+            emptyDiv.textContent =
+              candidates.length === 0
+                ? 'Hələ qeydiyyat yoxdur.'
+                : 'Axtarışa və ya seçilmiş statusa uyğun kuryer tapılmadı.';
+          }
           courierListItemsEl.appendChild(emptyDiv);
           return;
         }
@@ -5096,13 +5238,42 @@
       const SUPPORT_STATUS_LABELS = {
         new: 'Yeni',
         replied: 'Cavablandı',
+        approved: 'Təsdiqləndi',
+        rejected: 'Rədd edildi',
         closed: 'Bağlandı',
       };
 
       function normalizeSupportStatus(st) {
         if (st === 'replied') return 'replied';
+        if (st === 'approved') return 'approved';
+        if (st === 'rejected') return 'rejected';
         if (st === 'closed') return 'closed';
         return 'new';
+      }
+
+      function describeSupportStructuredRequest(ticket) {
+        if (!ticket) return '';
+        if (ticket.topic === 'Nağd hesab') {
+          if (ticket.requestAction === 'activate') return 'Tələb: Nağd hesabı AKTİV ET';
+          if (ticket.requestAction === 'deactivate') return 'Tələb: Nağd hesabı DEAKTİV ET';
+        }
+        if (ticket.topic === 'Nömrə dəyişikliyi' && ticket.requestedValue) {
+          return `Yeni telefon nömrəsi: ${ticket.requestedValue}`;
+        }
+        if (ticket.topic === 'Gmail dəyişikliyi' && ticket.requestedValue) {
+          return `Yeni Gmail ünvanı: ${ticket.requestedValue}`;
+        }
+        return '';
+      }
+
+      function isStructuredRequestTicket(ticket) {
+        if (!ticket) return false;
+        if (ticket.topic === 'Nağd hesab' && (ticket.requestAction === 'activate' || ticket.requestAction === 'deactivate')) {
+          return true;
+        }
+        if (ticket.topic === 'Nömrə dəyişikliyi' && ticket.requestedValue) return true;
+        if (ticket.topic === 'Gmail dəyişikliyi' && ticket.requestedValue) return true;
+        return false;
       }
 
       function getSelectedSupportTicket() {
@@ -5141,16 +5312,19 @@
       function renderSupportList() {
         if (!supportListItemsEl) return;
         const q = supportSearchInput ? String(supportSearchInput.value || '').trim().toLowerCase() : '';
+        const topicFilter = supportTopicFilterEl ? String(supportTopicFilterEl.value || 'all') : 'all';
 
         const filtered = supportTickets.filter((t) => {
           const norm = normalizeSupportStatus(t.status);
           if (supportFilter !== 'all' && norm !== supportFilter) return false;
+          if (topicFilter !== 'all' && String(t.topic || '') !== topicFilter) return false;
           if (!q) return true;
           return (
             String(t.courierName || '').toLowerCase().includes(q) ||
             String(t.courierWoltId || '').toLowerCase().includes(q) ||
             String(t.courierPhone || '').toLowerCase().includes(q) ||
             String(t.topic || '').toLowerCase().includes(q) ||
+            String(t.requestedValue || '').toLowerCase().includes(q) ||
             String(t.message || '').toLowerCase().includes(q)
           );
         });
@@ -5197,7 +5371,8 @@
 
           const snippet = document.createElement('div');
           snippet.className = 'support-row-snippet';
-          snippet.textContent = (ticket.topic ? `[${ticket.topic}] ` : '') + (ticket.message || '');
+          const reqPreview = describeSupportStructuredRequest(ticket);
+          snippet.textContent = (ticket.topic ? `[${ticket.topic}] ` : '') + (reqPreview || ticket.message || '');
 
           const meta = document.createElement('div');
           meta.className = 'courier-row-meta';
@@ -5258,6 +5433,25 @@
         if (supportInfoTopicEl) supportInfoTopicEl.textContent = ticket.topic || 'Digər';
         if (supportInfoCreatedEl) supportInfoCreatedEl.textContent = createdFmt;
         if (supportStatusSelect) supportStatusSelect.value = norm;
+        const reqSummary = describeSupportStructuredRequest(ticket);
+        if (supportStructuredActionBox && supportStructuredActionText) {
+          if (isStructuredRequestTicket(ticket)) {
+            supportStructuredActionBox.style.display = 'flex';
+            supportStructuredActionText.textContent = reqSummary;
+            const resolved = norm === 'approved' || norm === 'rejected';
+            if (supportApproveBtn) {
+              supportApproveBtn.disabled = norm === 'approved';
+              supportApproveBtn.textContent = norm === 'approved' ? '✓ Təsdiqlənib' : 'Təsdiqlə';
+            }
+            if (supportRejectBtn) {
+              supportRejectBtn.disabled = norm === 'rejected';
+              supportRejectBtn.textContent = norm === 'rejected' ? 'Rədd edilib' : 'Rədd et';
+            }
+            void resolved;
+          } else {
+            supportStructuredActionBox.style.display = 'none';
+          }
+        }
         if (supportInfoMessageEl) supportInfoMessageEl.textContent = ticket.message || '';
 
         if (supportCurrentReplyWrap && supportCurrentReplyText && supportCurrentReplyMeta) {
@@ -5300,6 +5494,83 @@
 
       if (supportSearchInput) {
         supportSearchInput.addEventListener('input', renderSupportList);
+      }
+
+      if (supportTopicFilterEl) {
+        supportTopicFilterEl.addEventListener('change', renderSupportList);
+      }
+
+      if (supportApproveBtn) {
+        supportApproveBtn.addEventListener('click', async () => {
+          const ticket = getSelectedSupportTicket();
+          if (!ticket || !isStructuredRequestTicket(ticket)) return;
+          supportApproveBtn.disabled = true;
+          if (supportRejectBtn) supportRejectBtn.disabled = true;
+          supportApproveBtn.textContent = 'Təsdiqlənir...';
+
+          try {
+            const courierUpdate = { updatedAt: serverTimestamp() };
+            let autoReply = '';
+            if (ticket.topic === 'Nağd hesab') {
+              const activate = ticket.requestAction === 'activate';
+              courierUpdate.cashAccountActive = activate;
+              autoReply = activate
+                ? 'Təsdiqləndi. Nağd hesabınız aktiv edildi.'
+                : 'Təsdiqləndi. Nağd hesabınız deaktiv edildi.';
+            } else if (ticket.topic === 'Nömrə dəyişikliyi' && ticket.requestedValue) {
+              courierUpdate.phone = String(ticket.requestedValue).trim().slice(0, 24);
+              autoReply = `Təsdiqləndi. Telefon nömrəniz ${courierUpdate.phone} olaraq yeniləndi.`;
+            } else if (ticket.topic === 'Gmail dəyişikliyi' && ticket.requestedValue) {
+              courierUpdate.contactEmail = String(ticket.requestedValue).trim().toLowerCase().slice(0, 120);
+              autoReply = `Təsdiqləndi. Gmail ünvanınız ${courierUpdate.contactEmail} olaraq yeniləndi.`;
+            }
+
+            if (ticket.courierUid) {
+              await updateDoc(doc(db, 'couriers', ticket.courierUid), courierUpdate);
+            }
+            const customReply = supportReplyInput ? String(supportReplyInput.value || '').trim().slice(0, 2000) : '';
+            await updateDoc(doc(db, 'support_tickets', ticket.id), {
+              status: 'approved',
+              adminReply: customReply && customReply !== ticket.adminReply ? customReply : (ticket.adminReply || autoReply),
+              repliedAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+            showToast('✓ Müraciət təsdiqləndi və kuryer hesabı yeniləndi.', 'success');
+          } catch (error) {
+            showToast('Təsdiqləmə zamanı xəta baş verdi.', 'error');
+            handleFirestoreError(error, OperationType.UPDATE, `support_tickets/${ticket.id}`);
+          } finally {
+            renderSupportDetail(getSelectedSupportTicket());
+          }
+        });
+      }
+
+      if (supportRejectBtn) {
+        supportRejectBtn.addEventListener('click', async () => {
+          const ticket = getSelectedSupportTicket();
+          if (!ticket) return;
+          supportRejectBtn.disabled = true;
+          if (supportApproveBtn) supportApproveBtn.disabled = true;
+          supportRejectBtn.textContent = 'Rədd edilir...';
+
+          try {
+            const customReply = supportReplyInput ? String(supportReplyInput.value || '').trim().slice(0, 2000) : '';
+            await updateDoc(doc(db, 'support_tickets', ticket.id), {
+              status: 'rejected',
+              adminReply: customReply && customReply !== ticket.adminReply
+                ? customReply
+                : (ticket.adminReply || 'Müraciətiniz rədd edildi. Ətraflı məlumat üçün adminlə əlaqə saxlayın.'),
+              repliedAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+            showToast('Müraciət rədd edildi.', 'success');
+          } catch (error) {
+            showToast('Əməliyyat zamanı xəta baş verdi.', 'error');
+            handleFirestoreError(error, OperationType.UPDATE, `support_tickets/${ticket.id}`);
+          } finally {
+            renderSupportDetail(getSelectedSupportTicket());
+          }
+        });
       }
 
       if (supportStatusSelect) {
@@ -5364,9 +5635,10 @@
           }
           try {
             const currentNorm = normalizeSupportStatus(ticket.status);
+            const preserveStatus = currentNorm === 'closed' || currentNorm === 'approved' || currentNorm === 'rejected';
             await updateDoc(doc(db, 'support_tickets', ticket.id), {
               adminReply: replyText,
-              status: currentNorm === 'closed' ? 'closed' : 'replied',
+              status: preserveStatus ? currentNorm : 'replied',
               repliedAt: serverTimestamp(),
               updatedAt: serverTimestamp(),
             });
@@ -7651,19 +7923,131 @@
       });
 
       // Realtime Listeners
+      function logFirestoreErrorSafe(error, operationType, path) {
+        try {
+          handleFirestoreError(error, operationType, path);
+        } catch (_) {
+          // Structured error already logged to console by handleFirestoreError.
+        }
+      }
+
+      function getTimestampMs(val) {
+        if (!val) return 0;
+        if (typeof val.toMillis === 'function') return val.toMillis();
+        if (typeof val.toDate === 'function') {
+          const d = val.toDate();
+          return d && !isNaN(d.getTime()) ? d.getTime() : 0;
+        }
+        if (typeof val === 'number' && isFinite(val)) return val;
+        const parsed = new Date(val).getTime();
+        return isNaN(parsed) ? 0 : parsed;
+      }
+
+      function sortDocsDesc(list, field) {
+        if (!Array.isArray(list)) return [];
+        return list.slice().sort((a, b) => {
+          if (field === 'workDate') {
+            return String((b && b.workDate) || '').localeCompare(String((a && a.workDate) || ''));
+          }
+          return getTimestampMs(b && b[field]) - getTimestampMs(a && a[field]);
+        });
+      }
+
+      function formatRegistrationsErrorMessage(error) {
+        const code = error && error.code ? String(error.code) : '';
+        const msg = error && error.message ? String(error.message) : '';
+        if (code === 'resource-exhausted' || /quota/i.test(msg)) {
+          return 'Heç bir məlumat silinməyib. Firebase gündəlik sorğu limiti dolub (resource-exhausted). Limit yeniləndikdən sonra məlumatlar avtomatik görünəcək.';
+        }
+        if (code === 'permission-denied' || /permission/i.test(msg)) {
+          return 'Heç bir məlumat silinməyib. Admin sessiyasının bazanı oxumaq icazəsi təsdiqlənmədi (permission-denied). Çıxış edib flashfleet6@gmail.com və şifrə ilə yenidən daxil olun.';
+        }
+        if (code === 'unavailable' || /offline|network/i.test(msg)) {
+          return 'Heç bir məlumat silinməyib. Bazaya qoşulmaq alınmadı (şəbəkə xətası). İnterneti yoxlayıb yenidən cəhd edin.';
+        }
+        const suffix = code ? ' (' + code + ')' : '';
+        return 'Heç bir məlumat silinməyib. Məlumatları bazadan oxuyarkən xəta baş verdi' + suffix + '. Yenidən yoxlayın.';
+      }
+
+      function isIndexFallbackError(error) {
+        const code = error && error.code ? String(error.code) : '';
+        return code === 'failed-precondition' || code === 'invalid-argument';
+      }
+
       function startRealtimeWatchers() {
         stopWatchers();
         if (!db) return;
 
-        const regQ = query(collection(db, 'registrations'), orderBy('createdAt', 'desc'), limit(1000));
-        unsubscribeRegistrations = onSnapshot(
-          regQ,
-          (snapshot) => {
-            candidates = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderDashboard();
-            renderCourierList();
-            renderReferralsView();
-            renderDuplicateAttempts();
+        registrationsLoaded = false;
+        registrationsLoadError = '';
+        renderDashboard();
+        renderCourierList();
+
+        const attachWatchedQuery = (colName, orderField, maxDocs, setter, onData, onFatalError) => {
+          let usingFallback = false;
+          const subscribe = (useOrderBy) => {
+            const q = useOrderBy
+              ? query(collection(db, colName), orderBy(orderField, 'desc'), limit(maxDocs))
+              : query(collection(db, colName), limit(maxDocs));
+            const unsub = onSnapshot(
+              q,
+              (snapshot) => {
+                const items = sortDocsDesc(
+                  snapshot.docs.map((d) => ({ id: d.id, ...d.data() })),
+                  orderField
+                );
+                onData(items);
+              },
+              (error) => {
+                if (useOrderBy && !usingFallback && isIndexFallbackError(error)) {
+                  usingFallback = true;
+                  try {
+                    unsub();
+                  } catch (e) {}
+                  setter(subscribe(false));
+                  return;
+                }
+                if (typeof onFatalError === 'function') onFatalError(error);
+                logFirestoreErrorSafe(error, OperationType.LIST, colName);
+              }
+            );
+            return unsub;
+          };
+          const initialUnsub = subscribe(true);
+          setter(initialUnsub);
+        };
+
+        attachWatchedQuery(
+          'registrations',
+          'createdAt',
+          1000,
+          (u) => {
+            unsubscribeRegistrations = u;
+          },
+          (items) => {
+            candidates = items;
+            registrationsLoaded = true;
+            registrationsLoadError = '';
+            try {
+              renderDashboard();
+            } catch (err) {
+              console.error('renderDashboard error:', err);
+            }
+            try {
+              renderCourierList();
+            } catch (err) {
+              console.error('renderCourierList error:', err);
+            }
+            try {
+              renderReferralsView();
+            } catch (err) {
+              console.error('renderReferralsView error:', err);
+            }
+            try {
+              renderDuplicateAttempts();
+            } catch (err) {
+              console.error('renderDuplicateAttempts error:', err);
+            }
             backfillExistingRegistrationLocks(candidates).catch(() => {});
             const current = getSelectedCourier();
             if (current) {
@@ -7674,16 +8058,23 @@
             }
           },
           (error) => {
+            registrationsLoaded = false;
+            registrationsLoadError = formatRegistrationsErrorMessage(error);
+            renderDashboard();
+            renderCourierList();
             showToast('Qeydiyyat siyahısını oxumaq mümkün olmadı.', 'error');
-            handleFirestoreError(error, OperationType.LIST, 'registrations');
           }
         );
 
-        const earnQ = query(collection(db, 'courier_earnings'), orderBy('workDate', 'desc'), limit(1500));
-        unsubscribeEarnings = onSnapshot(
-          earnQ,
-          (snapshot) => {
-            allEarnings = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        attachWatchedQuery(
+          'courier_earnings',
+          'workDate',
+          1500,
+          (u) => {
+            unsubscribeEarnings = u;
+          },
+          (items) => {
+            allEarnings = items;
             renderDashboard();
             const current = getSelectedCourier();
             if (current) {
@@ -7692,15 +8083,18 @@
           },
           (error) => {
             console.warn('Earnings listener failed:', error);
-            handleFirestoreError(error, OperationType.LIST, 'courier_earnings');
           }
         );
 
-        const supportQ = query(collection(db, 'support_tickets'), orderBy('createdAt', 'desc'), limit(250));
-        unsubscribeSupport = onSnapshot(
-          supportQ,
-          (snapshot) => {
-            supportTickets = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        attachWatchedQuery(
+          'support_tickets',
+          'createdAt',
+          250,
+          (u) => {
+            unsubscribeSupport = u;
+          },
+          (items) => {
+            supportTickets = items;
             renderSupportBadge();
             renderSupportList();
             const currentTicket = getSelectedSupportTicket();
@@ -7713,51 +8107,60 @@
           },
           (error) => {
             console.warn('Support listener failed:', error);
-            handleFirestoreError(error, OperationType.LIST, 'support_tickets');
           }
         );
 
-        const refQ = query(collection(db, 'referrals'), orderBy('createdAt', 'desc'), limit(300));
-        unsubscribeReferrals = onSnapshot(
-          refQ,
-          (snapshot) => {
-            allReferrals = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        attachWatchedQuery(
+          'referrals',
+          'createdAt',
+          300,
+          (u) => {
+            unsubscribeReferrals = u;
+          },
+          (items) => {
+            allReferrals = items;
             renderReferralsView();
           },
           (error) => {
             console.warn('Referrals listener failed:', error);
-            handleFirestoreError(error, OperationType.LIST, 'referrals');
           }
         );
 
-        const reviewsQ = query(collection(db, 'sheets_reviews'), orderBy('createdAt', 'desc'), limit(200));
-        unsubscribeSheetsReviews = onSnapshot(
-          reviewsQ,
-          (snapshot) => {
-            sheetsReviews = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        attachWatchedQuery(
+          'sheets_reviews',
+          'createdAt',
+          200,
+          (u) => {
+            unsubscribeSheetsReviews = u;
+          },
+          (items) => {
+            sheetsReviews = items;
             renderYoxlaQueue();
           },
           (error) => {
             console.warn('Sheets reviews listener failed:', error);
-            handleFirestoreError(error, OperationType.LIST, 'sheets_reviews');
           }
         );
 
-        const dupQ = query(collection(db, 'duplicate_attempts'), orderBy('createdAt', 'desc'), limit(200));
-        unsubscribeDuplicateAttempts = onSnapshot(
-          dupQ,
-          (snapshot) => {
-            duplicateAttempts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        attachWatchedQuery(
+          'duplicate_attempts',
+          'createdAt',
+          200,
+          (u) => {
+            unsubscribeDuplicateAttempts = u;
+          },
+          (items) => {
+            duplicateAttempts = items;
             renderDuplicateAttempts();
           },
           (error) => {
             console.warn('Duplicate attempts listener failed:', error);
-            handleFirestoreError(error, OperationType.LIST, 'duplicate_attempts');
           }
         );
       }
 
       function openAuthorizedPanel(user) {
+        const uid = user && user.uid ? String(user.uid) : '';
         if (authGateEl) authGateEl.style.display = 'none';
         if (adminVerifyWrap) adminVerifyWrap.style.display = 'none';
         if (adminAppEl) adminAppEl.style.display = 'flex';
@@ -7767,12 +8170,19 @@
         if (earningDateInput && !earningDateInput.value) {
           earningDateInput.value = getTodayIsoDate();
         }
+        if (uid && activeAdminUid === uid && typeof unsubscribeRegistrations === 'function' && !registrationsLoadError) {
+          return;
+        }
+        activeAdminUid = uid || null;
         loadEmailJsSettings();
         loadSheetsSettings();
         startRealtimeWatchers();
       }
 
       function showVerifyGate() {
+        activeAdminUid = null;
+        registrationsLoaded = false;
+        registrationsLoadError = '';
         stopWatchers();
         if (adminAppEl) adminAppEl.style.display = 'none';
         if (authGateEl) authGateEl.style.display = 'flex';
@@ -7785,6 +8195,9 @@
 
       if (signoutBtn) {
         signoutBtn.addEventListener('click', async () => {
+          activeAdminUid = null;
+          registrationsLoaded = false;
+          registrationsLoadError = '';
           stopWatchers();
           if (auth) {
             try {
@@ -7896,6 +8309,9 @@
 
           onAuthStateChanged(auth, async (user) => {
             if (!user) {
+              activeAdminUid = null;
+              registrationsLoaded = false;
+              registrationsLoadError = '';
               stopWatchers();
               if (adminAppEl) adminAppEl.style.display = 'none';
               if (authGateEl) authGateEl.style.display = 'flex';
@@ -7916,6 +8332,9 @@
 
             const ok = await checkIsAdminUser(user);
             if (!ok) {
+              activeAdminUid = null;
+              registrationsLoaded = false;
+              registrationsLoadError = '';
               stopWatchers();
               candidates = [];
               allEarnings = [];
@@ -7924,7 +8343,19 @@
               sheetsReviews = [];
               duplicateAttempts = [];
               if (adminAppEl) adminAppEl.style.display = 'none';
-              window.location.replace('/');
+              if (authGateEl) authGateEl.style.display = 'flex';
+              if (adminLoginForm) adminLoginForm.style.display = 'flex';
+              if (adminVerifyWrap) adminVerifyWrap.style.display = 'none';
+              if (authGateDescEl) {
+                authGateDescEl.textContent = 'Yalnız təsdiqlənmiş flashfleet6@gmail.com hesabı və şifrə ilə giriş mümkündür.';
+              }
+              setAuthAlert(
+                emailNorm === ADMIN_EMAIL
+                  ? 'Admin sessiyasını təsdiqləmək üçün flashfleet6@gmail.com və şifrə ilə yenidən daxil olun.'
+                  : 'Hazırda başqa hesab (məsələn, kuryer hesabı) açıqdır. Admin girişi üçün flashfleet6@gmail.com və şifrə ilə daxil olun.',
+                'error'
+              );
+              if (adminLoginSubmitBtn) adminLoginSubmitBtn.disabled = false;
               return;
             }
             openAuthorizedPanel(user);

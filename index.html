@@ -4945,10 +4945,137 @@
         color: var(--cp-blue);
       }
 
-      .cp-ticket-badge[data-status='closed'] {
+      .cp-ticket-badge[data-status='approved'] {
         background: var(--cp-green-bg);
         border-color: var(--cp-green-border);
         color: var(--cp-green);
+      }
+
+      .cp-ticket-badge[data-status='rejected'] {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #b91c1c;
+      }
+
+      .cp-ticket-badge[data-status='closed'] {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #475569;
+      }
+
+      .cp-ticket-req-detail {
+        margin-bottom: 6px;
+        padding: 6px 10px;
+        border-radius: 7px;
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        color: #0369a1;
+        font-size: 12.5px;
+        font-weight: 700;
+        word-break: break-word;
+      }
+
+      .cp-cash-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 14px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 12px;
+      }
+
+      .cp-cash-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 800;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+
+      .cp-cash-pill.is-active {
+        background: var(--cp-green-bg);
+        border-color: var(--cp-green-border);
+        color: var(--cp-green);
+      }
+
+      .cp-cash-pill.is-inactive {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #475569;
+      }
+
+      .cp-quick-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .cp-quick-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 3px;
+        min-height: 64px;
+        padding: 11px 12px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: var(--cp-navy);
+        text-align: left;
+        cursor: pointer;
+        font-family: inherit;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .cp-quick-tile:hover {
+        border-color: var(--cp-cyan);
+        background: #f0f9ff;
+      }
+
+      .cp-quick-tile-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--cp-navy);
+      }
+
+      .cp-quick-tile-sub {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--cp-muted);
+      }
+
+      .cp-cash-action-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .cp-cash-action-btn {
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .cp-cash-action-btn.is-active {
+        border-color: var(--cp-navy);
+        background: var(--cp-navy);
+        color: #ffffff;
       }
 
       .cp-ticket-msg {
@@ -5027,11 +5154,11 @@
         border-bottom: 0;
       }
 
-      /* Fixed Bottom Navigation (5 Tabs) */
+      /* Fixed Bottom Navigation (4 Tabs) */
       .ref-bottom-nav {
         display: none;
         flex-shrink: 0;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         background: #ffffff;
         border-top: 1px solid var(--cp-border);
         padding: 4px 2px calc(6px + env(safe-area-inset-bottom, 0px));
@@ -9158,16 +9285,11 @@
 
               <div id="ref-auth-error" class="reg-error-box" style="display: none; margin-top: 12px;"></div>
 
-              <!-- TAB 1: LOGIN WITH COURIER ID + FULL NAME + PASSWORD -->
+              <!-- TAB 1: LOGIN WITH COURIER ID + PASSWORD -->
               <form id="ref-login-form" novalidate style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px;">
                 <div>
                   <label for="ref-login-wolt-id" class="cp-field-label">Kuryer ID nömrəsi <span class="reg-req">*</span></label>
                   <input id="ref-login-wolt-id" type="text" inputmode="numeric" pattern="[0-9]*" class="cp-input font-mono" placeholder="Məs: 847392" maxlength="12" required autocomplete="username" />
-                </div>
-
-                <div>
-                  <label for="ref-login-fullname" class="cp-field-label">Ad Soyad <span class="reg-req">*</span></label>
-                  <input id="ref-login-fullname" type="text" class="cp-input" placeholder="Məs: Əli Məmmədov" maxlength="80" required autocomplete="name" />
                 </div>
 
                 <div>
@@ -9248,7 +9370,7 @@
                 </label>
 
                 <div class="ref-helper-note">
-                  İlk dəfə daxil olursunuzsa, Kuryer ID nömrənizi və Ad Soyadınızı daxil edib özünüzə şifrə təyin edin.
+                  Hər Kuryer ID ilə yalnız 1 dəfə qeydiyyat mümkündür. Sonrakı girişlərdə yalnız ID və şifrə kifayətdir.
                 </div>
 
                 <button type="submit" id="ref-reg-submit-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 48px; font-size: 15px; margin-top: 2px;">
@@ -9272,52 +9394,51 @@
 
             <!-- TAB 1: ANA SƏHİFƏ -->
             <div id="ref-home-panel">
-              <div id="ref-home-no-id-note" style="display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; font-weight: 600;">
-                Bu hesab üzrə Kuryer ID tapılmadı. Dəstək bölməsindən və ya WhatsApp ilə adminə müraciət edin.
+              <div class="cp-card">
+                <div class="cp-card-head">
+                  <div>
+                    <h3 class="cp-card-title">Nağd Hesab Statusu</h3>
+                    <p class="cp-card-sub">Nağd sifarişlərin aktiv/deaktiv vəziyyəti və müraciət</p>
+                  </div>
+                </div>
+
+                <div class="cp-cash-card">
+                  <div>
+                    <div style="font-size: 11.5px; font-weight: 700; color: #64748b;">Cari vəziyyət</div>
+                    <div id="ref-home-cash-desc" style="margin-top: 2px; font-size: 13.5px; font-weight: 800; color: #0a1f33;">Nağd hesab deaktivdir</div>
+                  </div>
+                  <span id="ref-home-cash-pill" class="cp-cash-pill is-inactive">Deaktiv</span>
+                </div>
+
+                <button type="button" id="ref-home-cash-action-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 44px;">
+                  Aktiv etmək üçün müraciət et
+                </button>
               </div>
 
               <div class="cp-card">
                 <div class="cp-card-head">
                   <div>
-                    <h3 class="cp-card-title">Qazanc Özəti</h3>
-                    <p class="cp-card-sub">Sizə çatacaq yekun qazanc məbləğləri</p>
+                    <h3 class="cp-card-title">Tez Müraciətlər</h3>
+                    <p class="cp-card-sub">Məlumat dəyişikliyi və ya problem üçün bölmə seçin</p>
                   </div>
                 </div>
 
-                <div class="cp-earn-summary-grid">
-                  <div class="cp-earn-card">
-                    <div class="cp-earn-card-top">
-                      <span class="cp-earn-label">Bu gün</span>
-                    </div>
-                    <div id="ref-home-today-val" class="cp-earn-amount">0.00 AZN</div>
-                  </div>
-
-                  <div class="cp-earn-card">
-                    <div class="cp-earn-card-top">
-                      <span class="cp-earn-label">Bu ay</span>
-                    </div>
-                    <div id="ref-home-month-val" class="cp-earn-amount">0.00 AZN</div>
-                  </div>
-
-                  <div class="cp-earn-card is-navy">
-                    <div class="cp-earn-card-top">
-                      <span class="cp-earn-label">Bu həftə</span>
-                      <span id="ref-home-week-range" class="cp-earn-tag">B.e – B.</span>
-                    </div>
-                    <div id="ref-home-week-val" class="cp-earn-amount">0.00 AZN</div>
-                    <div class="cp-earn-sub">Hər bazar ertəsi yenilənir</div>
-                  </div>
-                </div>
-
-                <div class="cp-quick-actions">
-                  <button type="button" id="ref-home-go-earnings" class="cp-btn cp-btn-navy">
-                    Qazancıma Bax
+                <div class="cp-quick-grid-2">
+                  <button type="button" id="ref-home-go-cash" class="cp-quick-tile">
+                    <span class="cp-quick-tile-title">Nağd hesab</span>
+                    <span class="cp-quick-tile-sub">Aktiv / Deaktiv</span>
                   </button>
-                  <button type="button" id="ref-home-go-invites" class="cp-btn">
-                    Dəvətlərim (+5 AZN)
+                  <button type="button" id="ref-home-go-phone" class="cp-quick-tile">
+                    <span class="cp-quick-tile-title">Nömrə dəyiş</span>
+                    <span class="cp-quick-tile-sub">Yeni +994 nömrə</span>
                   </button>
-                  <button type="button" id="ref-home-go-support" class="cp-btn" style="grid-column: 1 / -1;">
-                    Dəstəyə Yaz
+                  <button type="button" id="ref-home-go-email" class="cp-quick-tile">
+                    <span class="cp-quick-tile-title">Gmail dəyiş</span>
+                    <span class="cp-quick-tile-sub">Yeni Gmail ünvanı</span>
+                  </button>
+                  <button type="button" id="ref-home-go-support" class="cp-quick-tile">
+                    <span class="cp-quick-tile-title">Problem bildir</span>
+                    <span class="cp-quick-tile-sub">Dəstəyə yazın</span>
                   </button>
                 </div>
               </div>
@@ -9329,9 +9450,9 @@
                     <p class="cp-card-sub">Dəvət etdiyin kuryer 40 AZN depozit yığdıqda 5 AZN bonus qazan</p>
                   </div>
                 </div>
-                <p style="font-size: 13px; color: #475569; font-weight: 600; line-height: 1.45;">
-                  Şəxsi dəvət kodunuzu, linkinizi və dəvət etdiyiniz kuryerlərin depozit gedişini aşağıdakı <strong>Dəvətlərim</strong> bölməsindən izləyə bilərsiniz.
-                </p>
+                <button type="button" id="ref-home-go-invites" class="cp-btn" style="width: 100%; min-height: 44px;">
+                  Dəvətlərim (+5 AZN)
+                </button>
               </div>
             </div>
 
@@ -9400,134 +9521,61 @@
               </div>
             </div>
 
-            <!-- TAB 2: QAZANCIM (NET PAYOUT ONLY + 1-31 MONTHLY GRID + DATE PICKER) -->
-            <div id="ref-earnings-panel" style="display: none;">
-              <div id="ref-earn-no-id-note" style="display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; font-weight: 600;">
-                Bu hesab üzrə Kuryer ID tapılmadı. Dəstək bölməsindən və ya WhatsApp ilə adminə müraciət edin.
-              </div>
-
-              <div class="cp-earn-summary-grid">
-                <div class="cp-earn-card">
-                  <div class="cp-earn-card-top">
-                    <span class="cp-earn-label">Bu gün</span>
-                    <span id="ref-earn-today-tag" class="cp-earn-tag">Bu gün</span>
-                  </div>
-                  <div id="ref-earn-today-val" class="cp-earn-amount">0.00 AZN</div>
-                  <div id="ref-earn-today-sub" class="cp-earn-sub">Sizə çatacaq qazanc</div>
-                </div>
-
-                <div class="cp-earn-card">
-                  <div class="cp-earn-card-top">
-                    <span class="cp-earn-label">Bu ay</span>
-                    <span id="ref-earn-month-tag" class="cp-earn-tag">Ay</span>
-                  </div>
-                  <div id="ref-earn-month-val" class="cp-earn-amount">0.00 AZN</div>
-                  <div class="cp-earn-sub">Aylıq yekun qazanc</div>
-                </div>
-
-                <div class="cp-earn-card is-navy">
-                  <div class="cp-earn-card-top">
-                    <span class="cp-earn-label">Bu həftə</span>
-                    <span id="ref-earn-week-range" class="cp-earn-tag">B.e – B.</span>
-                  </div>
-                  <div id="ref-earn-week-val" class="cp-earn-amount">0.00 AZN</div>
-                  <div id="ref-earn-week-sub" class="cp-earn-sub">Hər bazar ertəsi sıfırlanır</div>
-                </div>
-              </div>
-
-              <div class="ref-week-strip" aria-label="Həftənin günləri üzrə qazanc">
-                <div class="ref-week-strip-head">
-                  <span>Həftəlik Cədvəl (Bazar ertəsi – Bazar)</span>
-                  <span style="color: #007eb8;">Hər 1-ci gün yenilənir</span>
-                </div>
-                <div id="ref-week-days-grid" class="ref-week-days-grid"></div>
-              </div>
-
-              <div class="cp-card" style="margin-top: 12px;">
-                <div class="cp-card-head">
-                  <div>
-                    <h3 id="ref-month-days-title" class="cp-card-title">Aylıq Gündəlik Cədvəl (1–31)</h3>
-                    <p class="cp-card-sub">Yalnız sizə çatacaq gündəlik qazanc məbləği (AZN)</p>
-                  </div>
-                </div>
-                <div id="ref-month-days-grid" class="ref-month-days-grid" aria-label="1-dən 31-ə qədər gündəlik qazanc"></div>
-              </div>
-
-              <div class="cp-card" style="margin-top: 12px;">
-                <div class="cp-card-head">
-                  <div>
-                    <h3 class="cp-card-title">Tarixə Görə Baxış</h3>
-                    <p class="cp-card-sub">Dövr seçin və ya konkret tarix daxil edin</p>
-                  </div>
-                  <span id="ref-earn-count-note" style="font-size: 12px; font-weight: 600; color: #64748b;">Canlı yenilənir</span>
-                </div>
-
-                <div class="ref-filter-bar">
-                  <div class="ref-period-pills" role="group" aria-label="Qazanc dövrü">
-                    <button type="button" class="ref-period-pill js-ref-earn-period" data-period="today">Bu gün</button>
-                    <button type="button" class="ref-period-pill js-ref-earn-period is-active" data-period="week">Bu həftə</button>
-                    <button type="button" class="ref-period-pill js-ref-earn-period" data-period="month">Bu ay</button>
-                    <button type="button" class="ref-period-pill js-ref-earn-period" data-period="all">Hamısı</button>
-                  </div>
-
-                  <div class="cp-date-picker-row">
-                    <div class="cp-date-picker-wrap">
-                      <label for="ref-earn-date-picker" class="cp-field-label" style="font-size: 12px; margin-bottom: 3px;">Tarix seçin</label>
-                      <input id="ref-earn-date-picker" type="date" class="cp-input font-mono" style="min-height: 42px;" aria-label="Tarix seçib qazanca baxın" />
-                    </div>
-                    <button type="button" id="ref-earn-date-clear" class="cp-btn" style="min-height: 42px; margin-top: 18px; display: none;">
-                      Sıfırla
-                    </button>
-                  </div>
-                </div>
-
-                <div class="cp-selected-total-bar">
-                  <div>
-                    <div id="ref-earn-selected-label" style="font-size: 12.5px; font-weight: 700; color: #475569;">Seçilmiş dövr üzrə qazancınız</div>
-                  </div>
-                  <div id="ref-earn-kpi-total" class="font-mono" style="font-size: 19px; font-weight: 800; color: #15803d;">0.00 AZN</div>
-                </div>
-
-                <div id="ref-earnings-list" class="ref-earnings-list"></div>
-              </div>
-            </div>
-
-            <!-- TAB 3: DƏSTƏK XİDMƏTİ -->
+            <!-- TAB 2: MÜRACİƏTLƏR & DƏSTƏK -->
             <div id="ref-support-panel" style="display: none;">
               <div class="cp-card">
                 <div class="cp-card-head">
                   <div>
-                    <h3 class="cp-card-title">Dəstəyə Sorğu Göndər</h3>
-                    <p class="cp-card-sub">Mövzu seçin və mesajınızı yazın, admin cavabını burada izləyin</p>
+                    <h3 class="cp-card-title">Yeni Müraciət Göndər</h3>
+                    <p class="cp-card-sub">Nağd hesab, nömrə/Gmail dəyişikliyi və ya problem üçün yazın</p>
                   </div>
                 </div>
 
                 <form id="ref-support-form" novalidate style="display: flex; flex-direction: column; gap: 11px;">
                   <div>
-                    <label for="ref-sup-topic" class="cp-field-label">Mövzu <span class="reg-req">*</span></label>
+                    <label for="ref-sup-topic" class="cp-field-label">Müraciət növü <span class="reg-req">*</span></label>
                     <select id="ref-sup-topic" class="cp-select" required>
+                      <option value="Nağd hesab">Nağd hesab (Aktiv / Deaktiv)</option>
+                      <option value="Nömrə dəyişikliyi">Nömrə dəyişikliyi</option>
+                      <option value="Gmail dəyişikliyi">Gmail dəyişikliyi</option>
                       <option value="Ödəniş">Ödəniş</option>
-                      <option value="Qazanc">Qazanc</option>
-                      <option value="Hesab">Hesab</option>
+                      <option value="Hesab">Hesab / Problem</option>
                       <option value="Digər">Digər</option>
                     </select>
                   </div>
 
+                  <div id="ref-sup-cash-wrap">
+                    <div class="cp-field-label">İstədiyiniz əməliyyat <span class="reg-req">*</span></div>
+                    <div class="cp-cash-action-group" role="group" aria-label="Nağd hesab əməliyyatı">
+                      <button type="button" id="ref-sup-cash-activate" class="cp-cash-action-btn is-active" data-action="activate">Aktiv et</button>
+                      <button type="button" id="ref-sup-cash-deactivate" class="cp-cash-action-btn" data-action="deactivate">Deaktiv et</button>
+                    </div>
+                  </div>
+
+                  <div id="ref-sup-phone-wrap" style="display: none;">
+                    <label for="ref-sup-new-phone" class="cp-field-label">Yeni telefon nömrəsi <span class="reg-req">*</span></label>
+                    <input id="ref-sup-new-phone" type="tel" class="cp-input font-mono" maxlength="24" placeholder="+994 50 123 45 67" autocomplete="tel" />
+                  </div>
+
+                  <div id="ref-sup-email-wrap" style="display: none;">
+                    <label for="ref-sup-new-email" class="cp-field-label">Yeni Gmail ünvanı <span class="reg-req">*</span></label>
+                    <input id="ref-sup-new-email" type="email" class="cp-input" maxlength="120" placeholder="yeni@gmail.com" autocomplete="email" />
+                  </div>
+
                   <div>
-                    <label for="ref-sup-message" class="cp-field-label">Mesajınız <span class="reg-req">*</span></label>
+                    <label for="ref-sup-message" class="cp-field-label">Qeyd / Mesajınız <span id="ref-sup-msg-req" class="reg-req" style="display: none;">*</span></label>
                     <textarea
                       id="ref-sup-message"
                       class="cp-textarea"
                       maxlength="1500"
-                      placeholder="Sualınızı və ya müraciətinizi ətraflı yazın..."
-                      required
+                      placeholder="Əlavə qeydiniz varsa yazın..."
                     ></textarea>
                   </div>
 
                   <div id="ref-sup-form-alert" class="cp-alert-banner" role="status" aria-live="polite"></div>
 
                   <button type="submit" id="ref-sup-submit-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 48px;">
-                    Sorğunu Göndər
+                    Müraciəti Göndər
                   </button>
                 </form>
               </div>
@@ -9535,20 +9583,20 @@
               <div class="cp-card">
                 <div class="cp-card-head">
                   <div>
-                    <h3 class="cp-card-title">Mənim Sorğularım</h3>
-                    <p class="cp-card-sub">Yalnız öz göndərdiyiniz sorğular və statusları görünür</p>
+                    <h3 class="cp-card-title">Mənim Müraciətlərim</h3>
+                    <p class="cp-card-sub">Status və admin cavabları burada canlı yenilənir</p>
                   </div>
                 </div>
 
                 <div id="ref-support-list" class="cp-ticket-list">
                   <div style="padding: 18px 12px; text-align: center; color: #64748b; font-size: 13px; font-weight: 600;">
-                    Sorğular yüklənir...
+                    Müraciətlər yüklənir...
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- TAB 4: PROFİL (READ-ONLY FROM SHEETS / ADMIN) -->
+            <!-- TAB 4: PROFİL -->
             <div id="ref-profile-panel" style="display: none;">
               <div class="cp-card">
                 <div class="cp-card-head">
@@ -9572,16 +9620,20 @@
                     <strong id="ref-sup-phone" class="font-mono" style="color: #0a1f33;">-</strong>
                   </div>
                   <div class="ref-portal-kv-row">
+                    <span>Gmail</span>
+                    <strong id="ref-sup-email" style="color: #0a1f33; word-break: break-all;">-</strong>
+                  </div>
+                  <div class="ref-portal-kv-row">
                     <span>Nəqliyyat</span>
                     <strong id="ref-sup-transport" style="color: #0a1f33;">-</strong>
                   </div>
                   <div class="ref-portal-kv-row">
-                    <span>Status</span>
-                    <strong id="ref-sup-status" style="color: #15803d;">Aktiv</strong>
+                    <span>Nağd hesab</span>
+                    <strong id="ref-sup-cash-status" style="color: #475569;">Deaktiv</strong>
                   </div>
                   <div class="ref-portal-kv-row">
-                    <span>Ödəniş Statusu</span>
-                    <strong id="ref-sup-payment-status" style="color: #0a1f33;">-</strong>
+                    <span>Status</span>
+                    <strong id="ref-sup-status" style="color: #15803d;">Aktiv</strong>
                   </div>
                   <div class="ref-portal-kv-row">
                     <span>Referal Kod</span>
@@ -9623,7 +9675,7 @@
           </div>
         </div>
 
-        <!-- FIXED BOTTOM NAVIGATION (MOBILE & DESKTOP CABINET MENU) -->
+        <!-- FIXED BOTTOM NAVIGATION (4 TABS) -->
         <nav id="ref-bottom-nav" class="ref-bottom-nav" aria-label="Kuryer portalı menyusu">
           <button type="button" id="ref-tab-home" class="ref-bottom-btn is-active" aria-selected="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -9633,12 +9685,12 @@
             <span>Ana səhifə</span>
           </button>
 
-          <button type="button" id="ref-tab-earnings" class="ref-bottom-btn" aria-selected="false">
+          <button type="button" id="ref-tab-support" class="ref-bottom-btn" aria-selected="false">
+            <span id="ref-support-reply-dot" class="cp-nav-dot" aria-hidden="true"></span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-              <path d="M2 10h20"></path>
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
             </svg>
-            <span>Qazancım</span>
+            <span>Müraciətlər</span>
           </button>
 
           <button type="button" id="ref-tab-invites" class="ref-bottom-btn" aria-selected="false">
@@ -9649,14 +9701,6 @@
               <line x1="23" y1="11" x2="17" y2="11"></line>
             </svg>
             <span>Dəvətlərim</span>
-          </button>
-
-          <button type="button" id="ref-tab-support" class="ref-bottom-btn" aria-selected="false">
-            <span id="ref-support-reply-dot" class="cp-nav-dot" aria-hidden="true"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>Dəstək</span>
           </button>
 
           <button type="button" id="ref-tab-profile" class="ref-bottom-btn" aria-selected="false">
@@ -15383,7 +15427,6 @@
         var refAutoLoginSwitchBtn = document.getElementById('ref-auto-login-switch-btn');
         var refLoginForm = document.getElementById('ref-login-form');
         var refLoginWoltId = document.getElementById('ref-login-wolt-id');
-        var refLoginFullname = document.getElementById('ref-login-fullname');
         var refLoginPassword = document.getElementById('ref-login-password');
         var refLoginPwToggle = document.getElementById('ref-login-pw-toggle');
         var refLoginRemember = document.getElementById('ref-login-remember');
@@ -15397,7 +15440,7 @@
         var refRegPwConfirmToggle = document.getElementById('ref-reg-pw-confirm-toggle');
         var refRegRemember = document.getElementById('ref-reg-remember');
         var refRegSubmitBtn = document.getElementById('ref-reg-submit-btn');
-        var PORTAL_AUTH_GENERIC_ERROR = 'ID və ya məlumat yanlışdır. Zəhmət olmasa adminlə əlaqə saxlayın.';
+        var PORTAL_AUTH_GENERIC_ERROR = 'Kuryer ID və ya şifrə yanlışdır.';
         var refAuthError = document.getElementById('ref-auth-error');
         var refStepResult = document.getElementById('ref-step-result');
         var refResGreeting = document.getElementById('ref-res-greeting');
@@ -15405,43 +15448,31 @@
         var refLogoutBtn = document.getElementById('ref-logout-btn');
         var refBottomNav = document.getElementById('ref-bottom-nav');
         var refTabHome = document.getElementById('ref-tab-home');
-        var refTabEarnings = document.getElementById('ref-tab-earnings');
         var refTabInvites = document.getElementById('ref-tab-invites');
         var refTabSupport = document.getElementById('ref-tab-support');
         var refTabProfile = document.getElementById('ref-tab-profile');
         var refHomePanel = document.getElementById('ref-home-panel');
-        var refEarningsPanel = document.getElementById('ref-earnings-panel');
         var refInvitesPanel = document.getElementById('ref-invites-panel');
         var refSupportPanel = document.getElementById('ref-support-panel');
         var refProfilePanel = document.getElementById('ref-profile-panel');
-        var refHomeNoIdNote = document.getElementById('ref-home-no-id-note');
-        var refHomeTodayVal = document.getElementById('ref-home-today-val');
-        var refHomeWeekVal = document.getElementById('ref-home-week-val');
-        var refHomeWeekRange = document.getElementById('ref-home-week-range');
-        var refHomeMonthVal = document.getElementById('ref-home-month-val');
-        var refHomeGoEarnings = document.getElementById('ref-home-go-earnings');
+        var refHomeCashDesc = document.getElementById('ref-home-cash-desc');
+        var refHomeCashPill = document.getElementById('ref-home-cash-pill');
+        var refHomeCashActionBtn = document.getElementById('ref-home-cash-action-btn');
+        var refHomeGoCash = document.getElementById('ref-home-go-cash');
+        var refHomeGoPhone = document.getElementById('ref-home-go-phone');
+        var refHomeGoEmail = document.getElementById('ref-home-go-email');
         var refHomeGoInvites = document.getElementById('ref-home-go-invites');
         var refHomeGoSupport = document.getElementById('ref-home-go-support');
-        var refEarnTodayTag = document.getElementById('ref-earn-today-tag');
-        var refEarnTodayVal = document.getElementById('ref-earn-today-val');
-        var refEarnTodaySub = document.getElementById('ref-earn-today-sub');
-        var refEarnWeekRange = document.getElementById('ref-earn-week-range');
-        var refEarnWeekVal = document.getElementById('ref-earn-week-val');
-        var refEarnWeekSub = document.getElementById('ref-earn-week-sub');
-        var refEarnMonthTag = document.getElementById('ref-earn-month-tag');
-        var refEarnMonthVal = document.getElementById('ref-earn-month-val');
-        var refWeekDaysGrid = document.getElementById('ref-week-days-grid');
-        var refMonthDaysTitle = document.getElementById('ref-month-days-title');
-        var refMonthDaysGrid = document.getElementById('ref-month-days-grid');
-        var refEarnKpiTotal = document.getElementById('ref-earn-kpi-total');
-        var refEarnSelectedLabel = document.getElementById('ref-earn-selected-label');
-        var refEarnDatePicker = document.getElementById('ref-earn-date-picker');
-        var refEarnDateClear = document.getElementById('ref-earn-date-clear');
-        var refEarnCountNote = document.getElementById('ref-earn-count-note');
-        var refEarnNoIdNote = document.getElementById('ref-earn-no-id-note');
-        var refEarningsList = document.getElementById('ref-earnings-list');
         var refSupportForm = document.getElementById('ref-support-form');
         var refSupTopic = document.getElementById('ref-sup-topic');
+        var refSupCashWrap = document.getElementById('ref-sup-cash-wrap');
+        var refSupCashActivate = document.getElementById('ref-sup-cash-activate');
+        var refSupCashDeactivate = document.getElementById('ref-sup-cash-deactivate');
+        var refSupPhoneWrap = document.getElementById('ref-sup-phone-wrap');
+        var refSupNewPhone = document.getElementById('ref-sup-new-phone');
+        var refSupEmailWrap = document.getElementById('ref-sup-email-wrap');
+        var refSupNewEmail = document.getElementById('ref-sup-new-email');
+        var refSupMsgReq = document.getElementById('ref-sup-msg-req');
         var refSupMessage = document.getElementById('ref-sup-message');
         var refSupFormAlert = document.getElementById('ref-sup-form-alert');
         var refSupSubmitBtn = document.getElementById('ref-sup-submit-btn');
@@ -15450,9 +15481,10 @@
         var refSupName = document.getElementById('ref-sup-name');
         var refSupWolt = document.getElementById('ref-sup-wolt');
         var refSupPhone = document.getElementById('ref-sup-phone');
+        var refSupEmail = document.getElementById('ref-sup-email');
         var refSupTransport = document.getElementById('ref-sup-transport');
+        var refSupCashStatus = document.getElementById('ref-sup-cash-status');
         var refSupStatus = document.getElementById('ref-sup-status');
-        var refSupPaymentStatus = document.getElementById('ref-sup-payment-status');
         var refSupRef = document.getElementById('ref-sup-ref');
         var refKpiTotal = document.getElementById('ref-kpi-total');
         var refKpiPending = document.getElementById('ref-kpi-pending');
@@ -15471,11 +15503,9 @@
         var currentRefLink = '';
         var currentRefCode = '';
         var currentCourierProfile = null;
-        var currentRawEarnings = [];
-        var refEarnPeriodFilter = 'week';
-        var refEarnExactDate = '';
+        var selectedCashAction = 'activate';
+        var unsubMyProfile = null;
         var unsubMyReferrals = null;
-        var unsubMyEarnings = null;
         var unsubMySupport = null;
         var refAuthTab = 'login';
         var refCabinetTab = 'home';
@@ -15574,13 +15604,12 @@
         }
 
         function setRefCabinetTab(tabName) {
-          var allowedTabs = { home: true, earnings: true, invites: true, support: true, profile: true };
+          var allowedTabs = { home: true, invites: true, support: true, profile: true };
           refCabinetTab = allowedTabs[tabName] ? tabName : 'home';
           var map = [
             { id: 'home', btn: refTabHome, panel: refHomePanel },
-            { id: 'earnings', btn: refTabEarnings, panel: refEarningsPanel },
-            { id: 'invites', btn: refTabInvites, panel: refInvitesPanel },
             { id: 'support', btn: refTabSupport, panel: refSupportPanel },
+            { id: 'invites', btn: refTabInvites, panel: refInvitesPanel },
             { id: 'profile', btn: refTabProfile, panel: refProfilePanel },
           ];
           map.forEach(function (t) {
@@ -15595,6 +15624,43 @@
           });
           var bodyEl = referralModal ? referralModal.querySelector('.ref-cabinet-body') : null;
           if (bodyEl) bodyEl.scrollTop = 0;
+        }
+
+        function setCashActionSelection(actionVal) {
+          selectedCashAction = actionVal === 'deactivate' ? 'deactivate' : 'activate';
+          if (refSupCashActivate) {
+            refSupCashActivate.classList.toggle('is-active', selectedCashAction === 'activate');
+          }
+          if (refSupCashDeactivate) {
+            refSupCashDeactivate.classList.toggle('is-active', selectedCashAction === 'deactivate');
+          }
+        }
+
+        function syncSupportTopicFields() {
+          var topic = refSupTopic ? String(refSupTopic.value || '') : 'Nağd hesab';
+          var isCash = topic === 'Nağd hesab';
+          var isPhone = topic === 'Nömrə dəyişikliyi';
+          var isEmail = topic === 'Gmail dəyişikliyi';
+          var isStructured = isCash || isPhone || isEmail;
+          if (refSupCashWrap) refSupCashWrap.style.display = isCash ? 'block' : 'none';
+          if (refSupPhoneWrap) refSupPhoneWrap.style.display = isPhone ? 'block' : 'none';
+          if (refSupEmailWrap) refSupEmailWrap.style.display = isEmail ? 'block' : 'none';
+          if (refSupMsgReq) refSupMsgReq.style.display = isStructured ? 'none' : 'inline';
+          if (refSupMessage) {
+            refSupMessage.placeholder = isStructured
+              ? 'Əlavə qeydiniz varsa yazın (istəyə bağlı)...'
+              : 'Sualınızı və ya probleminizi ətraflı yazın...';
+          }
+        }
+
+        function openSupportWithPreset(topic, cashAction) {
+          setSupportAlert('', false);
+          if (refSupTopic && topic) refSupTopic.value = topic;
+          if (cashAction === 'activate' || cashAction === 'deactivate') {
+            setCashActionSelection(cashAction);
+          }
+          syncSupportTopicFields();
+          setRefCabinetTab('support');
         }
 
         function wirePasswordToggle(btn, inputEl) {
@@ -15618,85 +15684,64 @@
         if (refTabHome) {
           refTabHome.addEventListener('click', function () { setRefCabinetTab('home'); });
         }
-        if (refTabEarnings) {
-          refTabEarnings.addEventListener('click', function () { setRefCabinetTab('earnings'); });
-        }
         if (refTabInvites) {
           refTabInvites.addEventListener('click', function () { setRefCabinetTab('invites'); });
         }
         if (refTabSupport) {
-          refTabSupport.addEventListener('click', function () { setRefCabinetTab('support'); });
+          refTabSupport.addEventListener('click', function () {
+            syncSupportTopicFields();
+            setRefCabinetTab('support');
+          });
         }
         if (refTabProfile) {
           refTabProfile.addEventListener('click', function () { setRefCabinetTab('profile'); });
         }
-        if (refHomeGoEarnings) {
-          refHomeGoEarnings.addEventListener('click', function () { setRefCabinetTab('earnings'); });
+        if (refHomeCashActionBtn) {
+          refHomeCashActionBtn.addEventListener('click', function () {
+            var isCashOn = Boolean(currentCourierProfile && currentCourierProfile.cashAccountActive);
+            openSupportWithPreset('Nağd hesab', isCashOn ? 'deactivate' : 'activate');
+          });
+        }
+        if (refHomeGoCash) {
+          refHomeGoCash.addEventListener('click', function () {
+            var isCashOn = Boolean(currentCourierProfile && currentCourierProfile.cashAccountActive);
+            openSupportWithPreset('Nağd hesab', isCashOn ? 'deactivate' : 'activate');
+          });
+        }
+        if (refHomeGoPhone) {
+          refHomeGoPhone.addEventListener('click', function () { openSupportWithPreset('Nömrə dəyişikliyi'); });
+        }
+        if (refHomeGoEmail) {
+          refHomeGoEmail.addEventListener('click', function () { openSupportWithPreset('Gmail dəyişikliyi'); });
         }
         if (refHomeGoInvites) {
           refHomeGoInvites.addEventListener('click', function () { setRefCabinetTab('invites'); });
         }
         if (refHomeGoSupport) {
-          refHomeGoSupport.addEventListener('click', function () { setRefCabinetTab('support'); });
+          refHomeGoSupport.addEventListener('click', function () { openSupportWithPreset('Hesab'); });
         }
-
-        document.querySelectorAll('.js-ref-earn-period').forEach(function (pillBtn) {
-          pillBtn.addEventListener('click', function () {
-            refEarnExactDate = '';
-            if (refEarnDatePicker) refEarnDatePicker.value = '';
-            if (refEarnDateClear) refEarnDateClear.style.display = 'none';
-            refEarnPeriodFilter = pillBtn.getAttribute('data-period') || 'week';
-            document.querySelectorAll('.js-ref-earn-period').forEach(function (b) {
-              b.classList.toggle('is-active', b === pillBtn);
-            });
-            renderCabinetEarnings(currentRawEarnings, Boolean(currentCourierProfile && currentCourierProfile.woltId));
-          });
-        });
-
-        if (refEarnDatePicker) {
-          refEarnDatePicker.addEventListener('change', function () {
-            var val = String(refEarnDatePicker.value || '').trim();
-            if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
-              refEarnExactDate = val;
-              refEarnPeriodFilter = 'date';
-              document.querySelectorAll('.js-ref-earn-period').forEach(function (b) {
-                b.classList.remove('is-active');
-              });
-              if (refEarnDateClear) refEarnDateClear.style.display = 'inline-flex';
-            } else {
-              refEarnExactDate = '';
-              refEarnPeriodFilter = 'week';
-              if (refEarnDateClear) refEarnDateClear.style.display = 'none';
-              document.querySelectorAll('.js-ref-earn-period').forEach(function (b) {
-                b.classList.toggle('is-active', b.getAttribute('data-period') === 'week');
-              });
-            }
-            renderCabinetEarnings(currentRawEarnings, Boolean(currentCourierProfile && currentCourierProfile.woltId));
-          });
+        if (refSupTopic) {
+          refSupTopic.addEventListener('change', syncSupportTopicFields);
         }
-
-        if (refEarnDateClear) {
-          refEarnDateClear.addEventListener('click', function () {
-            refEarnExactDate = '';
-            if (refEarnDatePicker) refEarnDatePicker.value = '';
-            refEarnDateClear.style.display = 'none';
-            setRefEarnPeriodFilter('week');
-          });
+        if (refSupCashActivate) {
+          refSupCashActivate.addEventListener('click', function () { setCashActionSelection('activate'); });
         }
+        if (refSupCashDeactivate) {
+          refSupCashDeactivate.addEventListener('click', function () { setCashActionSelection('deactivate'); });
+        }
+        syncSupportTopicFields();
 
-        // Profile is read-only from official Google Sheets / Admin panel
+        function stopMyProfileWatcher() {
+          if (typeof unsubMyProfile === 'function') {
+            try { unsubMyProfile(); } catch (e) {}
+            unsubMyProfile = null;
+          }
+        }
 
         function stopMyReferralsWatcher() {
           if (typeof unsubMyReferrals === 'function') {
             try { unsubMyReferrals(); } catch (e) {}
             unsubMyReferrals = null;
-          }
-        }
-
-        function stopMyEarningsWatcher() {
-          if (typeof unsubMyEarnings === 'function') {
-            try { unsubMyEarnings(); } catch (e) {}
-            unsubMyEarnings = null;
           }
         }
 
@@ -15851,266 +15896,34 @@
           });
         }
 
-        function setRefEarnPeriodFilter(nextPeriod) {
-          refEarnPeriodFilter = nextPeriod || 'week';
-          document.querySelectorAll('.js-ref-earn-period').forEach(function (b) {
-            b.classList.toggle('is-active', (b.getAttribute('data-period') || '') === refEarnPeriodFilter);
-          });
-          renderCabinetEarnings(currentRawEarnings, Boolean(currentCourierProfile && currentCourierProfile.woltId));
-        }
-
-        function renderCabinetEarnings(entries, hasWoltId) {
-          currentRawEarnings = Array.isArray(entries) ? entries : [];
-          if (refHomeNoIdNote) refHomeNoIdNote.style.display = hasWoltId ? 'none' : 'block';
-          if (refEarnNoIdNote) refEarnNoIdNote.style.display = hasWoltId ? 'none' : 'block';
-
-          var todayIso = getBakuTodayIso();
-          var monthPrefix = todayIso.slice(0, 7);
-          var weekRange = getMondayWeekRange(todayIso);
-          var todayTotal = 0;
-          var weekTotal = 0;
-          var monthTotal = 0;
-          var todayOrders = 0;
-          var weekOrders = 0;
-          var weekByDate = {};
-
-          currentRawEarnings.forEach(function (item) {
-            var wd = String(item.workDate || '').trim();
-            var rowPayout = Number(item.payoutAzn) || 0;
-            var rowOrders = Number(item.ordersCount) || 0;
-            if (wd === todayIso) {
-              todayTotal += rowPayout;
-              todayOrders += rowOrders;
-            }
-            if (weekRange && wd >= weekRange.mondayIso && wd <= weekRange.sundayIso) {
-              weekTotal += rowPayout;
-              weekOrders += rowOrders;
-              weekByDate[wd] = (weekByDate[wd] || 0) + rowPayout;
-            }
-            if (wd.indexOf(monthPrefix) === 0) {
-              monthTotal += rowPayout;
-            }
-          });
-
-          if (refHomeTodayVal) refHomeTodayVal.textContent = formatAznVal(todayTotal);
-          if (refHomeWeekVal) refHomeWeekVal.textContent = formatAznVal(weekTotal);
-          if (refHomeMonthVal) refHomeMonthVal.textContent = formatAznVal(monthTotal);
-          if (refHomeWeekRange && weekRange) refHomeWeekRange.textContent = weekRange.rangeLabel;
-
-          if (refEarnTodayTag) refEarnTodayTag.textContent = formatWorkDateAz(todayIso);
-          if (refEarnTodayVal) refEarnTodayVal.textContent = formatAznVal(todayTotal);
-          if (refEarnTodaySub) {
-            refEarnTodaySub.textContent = todayOrders > 0
-              ? (todayOrders + ' sifariş · Sizə çatacaq')
-              : 'Sizə çatacaq qazanc';
-          }
-
-          if (refEarnWeekRange && weekRange) refEarnWeekRange.textContent = weekRange.rangeLabel;
-          if (refEarnWeekVal) refEarnWeekVal.textContent = formatAznVal(weekTotal);
-          if (refEarnWeekSub) {
-            refEarnWeekSub.textContent = weekOrders > 0
-              ? (weekOrders + ' sifariş · Hər bazar ertəsi sıfırlanır')
-              : 'Hər bazar ertəsi sıfırlanır';
-          }
-          if (refEarnMonthTag) refEarnMonthTag.textContent = todayIso.slice(5, 7) + '.' + todayIso.slice(0, 4);
-          if (refEarnMonthVal) refEarnMonthVal.textContent = formatAznVal(monthTotal);
-
-          if (refWeekDaysGrid && weekRange) {
-            refWeekDaysGrid.innerHTML = '';
-            weekRange.days.forEach(function (dObj) {
-              var amt = weekByDate[dObj.iso] || 0;
-              var cell = document.createElement('div');
-              cell.className = 'ref-week-day-cell' + (amt > 0 ? ' has-data' : '') + (dObj.iso === todayIso ? ' is-today' : '');
-              cell.title = formatWorkDateAz(dObj.iso) + ': ' + formatAznVal(amt);
-
-              var nameEl = document.createElement('div');
-              nameEl.className = 'ref-week-day-name';
-              nameEl.textContent = dObj.shortName;
-
-              var valEl = document.createElement('div');
-              valEl.className = 'ref-week-day-val';
-              valEl.textContent = amt > 0 ? (formatAznShortNum(amt) + ' ₼') : '0';
-
-              cell.appendChild(nameEl);
-              cell.appendChild(valEl);
-              refWeekDaysGrid.appendChild(cell);
-            });
-          }
-
-          // Render 1–31 monthly daily net earnings grid (from "Dekabr ödəniş" / active sheet month)
-          if (refMonthDaysGrid) {
-            var activeMonthPrefix = monthPrefix;
-            if (!currentRawEarnings.some(function (it) { return String(it.workDate || '').indexOf(monthPrefix) === 0; })) {
-              var latestDate = currentRawEarnings.map(function (it) { return String(it.workDate || '').trim(); }).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort().pop();
-              if (latestDate) activeMonthPrefix = latestDate.slice(0, 7);
-            }
-            var monthNamesAz = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
-            var ymParts = activeMonthPrefix.split('-');
-            var mNum = Number(ymParts[1]) || 12;
-            var monthHeading = (currentCourierProfile && currentCourierProfile.monthLabel)
-              ? (currentCourierProfile.monthLabel + ' — Gündəlik Qazanc (1–31)')
-              : ((monthNamesAz[mNum - 1] || 'Ay') + ' ' + (ymParts[0] || '') + ' — Gündəlik Qazanc (1–31)');
-            if (refMonthDaysTitle) refMonthDaysTitle.textContent = monthHeading;
-
-            var byDayNum = {};
-            currentRawEarnings.forEach(function (it) {
-              var wd = String(it.workDate || '').trim();
-              if (wd.indexOf(activeMonthPrefix) === 0 && wd.length >= 10) {
-                var dn = Number(wd.slice(8, 10));
-                if (dn >= 1 && dn <= 31) {
-                  byDayNum[dn] = (byDayNum[dn] || 0) + (Number(it.payoutAzn) || 0);
-                }
-              }
-            });
-
-            refMonthDaysGrid.innerHTML = '';
-            for (var dayIdx = 1; dayIdx <= 31; dayIdx++) {
-              var dAmt = byDayNum[dayIdx] || 0;
-              var dIsoStr = activeMonthPrefix + '-' + String(dayIdx).padStart(2, '0');
-              var mCell = document.createElement('div');
-              mCell.className = 'ref-month-day-cell' + (dAmt > 0 ? ' has-data' : '') + (dIsoStr === todayIso ? ' is-today' : '');
-              mCell.title = formatWorkDateAz(dIsoStr) + ': ' + formatAznVal(dAmt);
-
-              var numEl = document.createElement('div');
-              numEl.className = 'ref-month-day-num';
-              numEl.textContent = String(dayIdx);
-
-              var mValEl = document.createElement('div');
-              mValEl.className = 'ref-month-day-val';
-              mValEl.textContent = dAmt > 0 ? formatAznShortNum(dAmt) : '-';
-
-              mCell.appendChild(numEl);
-              mCell.appendChild(mValEl);
-              refMonthDaysGrid.appendChild(mCell);
-            }
-          }
-
-          var filtered = filterEarningsByPeriod(currentRawEarnings, refEarnPeriodFilter, refEarnExactDate);
-          var totalSelected = 0;
-          filtered.forEach(function (item) {
-            totalSelected += Number(item.payoutAzn) || 0;
-          });
-
-          if (refEarnSelectedLabel) {
-            if (refEarnPeriodFilter === 'date' && refEarnExactDate) {
-              refEarnSelectedLabel.textContent = formatWorkDateAz(refEarnExactDate) + ' tarixi üzrə qazanc';
-            } else if (refEarnPeriodFilter === 'today') {
-              refEarnSelectedLabel.textContent = 'Bu gün üzrə qazanc';
-            } else if (refEarnPeriodFilter === 'week') {
-              refEarnSelectedLabel.textContent = 'Bu həftə üzrə qazanc';
-            } else if (refEarnPeriodFilter === 'month') {
-              refEarnSelectedLabel.textContent = 'Bu ay üzrə qazanc';
-            } else {
-              refEarnSelectedLabel.textContent = 'Bütün dövrlər üzrə qazanc';
-            }
-          }
-          if (refEarnKpiTotal) refEarnKpiTotal.textContent = formatAznVal(totalSelected);
-
-          if (refEarnCountNote) {
-            refEarnCountNote.textContent = filtered.length > 0
-              ? (filtered.length + ' qeyd')
-              : 'Qeyd yoxdur';
-          }
-
-          if (!refEarningsList) return;
-          refEarningsList.innerHTML = '';
-          if (!hasWoltId) return;
-
-          if (filtered.length === 0) {
-            var emptyBox = document.createElement('div');
-            emptyBox.style.padding = '16px 12px';
-            emptyBox.style.borderRadius = '9px';
-            emptyBox.style.background = '#f8fafc';
-            emptyBox.style.border = '1px dashed #cbd5e1';
-            emptyBox.style.fontSize = '13px';
-            emptyBox.style.fontWeight = '600';
-            emptyBox.style.color = '#475569';
-            emptyBox.style.textAlign = 'center';
-
-            if (currentRawEarnings.length === 0) {
-              emptyBox.textContent = 'Bu Wolt ID üzrə hələ qazanc əlavə edilməyib.';
-            } else {
-              var msgSpan = document.createElement('div');
-              msgSpan.textContent = refEarnPeriodFilter === 'date'
-                ? 'Seçilmiş tarixdə qazanc qeydi tapılmadı.'
-                : 'Seçilmiş dövr üzrə qazanc qeydi tapılmadı.';
-              emptyBox.appendChild(msgSpan);
-
-              if (refEarnPeriodFilter !== 'all') {
-                var allJumpBtn = document.createElement('button');
-                allJumpBtn.type = 'button';
-                allJumpBtn.className = 'ref-mini-btn';
-                allJumpBtn.style.marginTop = '10px';
-                allJumpBtn.textContent = 'Bütün qazanclara bax →';
-                allJumpBtn.addEventListener('click', function () {
-                  refEarnExactDate = '';
-                  if (refEarnDatePicker) refEarnDatePicker.value = '';
-                  if (refEarnDateClear) refEarnDateClear.style.display = 'none';
-                  setRefEarnPeriodFilter('all');
-                });
-                emptyBox.appendChild(allJumpBtn);
-              }
-            }
-            refEarningsList.appendChild(emptyBox);
-            return;
-          }
-
-          filtered.forEach(function (item) {
-            var row = document.createElement('div');
-            row.className = 'ref-earning-row';
-
-            var left = document.createElement('div');
-            left.style.minWidth = '0';
-
-            var dateEl = document.createElement('div');
-            dateEl.className = 'font-mono';
-            dateEl.style.fontSize = '13.5px';
-            dateEl.style.fontWeight = '700';
-            dateEl.style.color = '#0a1f33';
-            dateEl.textContent = formatWorkDateAz(item.workDate);
-
-            var subEl = document.createElement('div');
-            subEl.style.fontSize = '12px';
-            subEl.style.fontWeight = '600';
-            subEl.style.color = '#64748b';
-            var subParts = [];
-            if (Number(item.ordersCount) > 0) subParts.push(String(item.ordersCount) + ' sifariş');
-            if (item.note) subParts.push(String(item.note));
-            subEl.textContent = subParts.join(' · ') || 'Gündəlik qazanc';
-
-            left.appendChild(dateEl);
-            left.appendChild(subEl);
-
-            var right = document.createElement('div');
-            right.className = 'ref-earning-right';
-
-            var netEl = document.createElement('div');
-            netEl.className = 'ref-earning-net';
-            netEl.textContent = formatAznVal(Number(item.payoutAzn) || 0);
-
-            var isPaid = item.payoutStatus === 'paid';
-            var payoutPill = document.createElement('span');
-            payoutPill.className = 'cp-payout-pill ' + (isPaid ? 'is-paid' : 'is-pending');
-            payoutPill.textContent = isPaid ? 'Ödənildi' : 'Gözləyir';
-
-            right.appendChild(netEl);
-            right.appendChild(payoutPill);
-
-            row.appendChild(left);
-            row.appendChild(right);
-            refEarningsList.appendChild(row);
-          });
-        }
-
         function formatTicketStatusLabel(st) {
+          if (st === 'approved') return 'Təsdiqləndi';
+          if (st === 'rejected') return 'Rədd edildi';
           if (st === 'replied') return 'Cavablandı';
           if (st === 'closed') return 'Bağlandı';
           return 'Yeni';
         }
 
+        function formatTicketRequestSummary(t) {
+          if (!t) return '';
+          if (t.topic === 'Nağd hesab') {
+            if (t.requestAction === 'activate') return 'Tələb: Nağd hesabı aktiv et';
+            if (t.requestAction === 'deactivate') return 'Tələb: Nağd hesabı deaktiv et';
+          }
+          if (t.topic === 'Nömrə dəyişikliyi' && t.requestedValue) {
+            return 'Yeni nömrə: ' + String(t.requestedValue);
+          }
+          if (t.topic === 'Gmail dəyişikliyi' && t.requestedValue) {
+            return 'Yeni Gmail: ' + String(t.requestedValue);
+          }
+          return '';
+        }
+
         function renderSupportTickets(tickets) {
           var list = Array.isArray(tickets) ? tickets : [];
-          var hasReplied = list.some(function (t) { return t.status === 'replied' && t.adminReply; });
+          var hasReplied = list.some(function (t) {
+            return (t.status === 'replied' || t.status === 'approved' || t.status === 'rejected') && t.adminReply;
+          });
           if (refSupportReplyDot) {
             refSupportReplyDot.classList.toggle('is-visible', hasReplied);
           }
@@ -16128,7 +15941,7 @@
             emptyBox.style.fontWeight = '600';
             emptyBox.style.color = '#64748b';
             emptyBox.style.textAlign = 'center';
-            emptyBox.textContent = 'Hələ dəstək sorğusu göndərməmisiniz.';
+            emptyBox.textContent = 'Hələ müraciət göndərməmisiniz.';
             refSupportList.appendChild(emptyBox);
             return;
           }
@@ -16144,7 +15957,7 @@
             topicEl.className = 'cp-ticket-topic';
             topicEl.textContent = t.topic || 'Digər';
 
-            var stVal = t.status === 'replied' || t.status === 'closed' ? t.status : 'new';
+            var stVal = ['replied', 'approved', 'rejected', 'closed'].indexOf(t.status) !== -1 ? t.status : 'new';
             var badge = document.createElement('span');
             badge.className = 'cp-ticket-badge';
             badge.setAttribute('data-status', stVal);
@@ -16153,6 +15966,14 @@
             head.appendChild(topicEl);
             head.appendChild(badge);
             card.appendChild(head);
+
+            var reqSummary = formatTicketRequestSummary(t);
+            if (reqSummary) {
+              var reqEl = document.createElement('div');
+              reqEl.className = 'cp-ticket-req-detail';
+              reqEl.textContent = reqSummary;
+              card.appendChild(reqEl);
+            }
 
             var msgEl = document.createElement('div');
             msgEl.className = 'cp-ticket-msg';
@@ -16320,16 +16141,31 @@
           if (refSupName) refSupName.textContent = displayFullName;
           if (refSupWolt) refSupWolt.textContent = profile.woltId || '-';
           if (refSupPhone) refSupPhone.textContent = profile.phone || '-';
+          if (refSupEmail) refSupEmail.textContent = profile.contactEmail || '-';
           if (refSupTransport) refSupTransport.textContent = profile.transport || '-';
+          var cashOn = Boolean(profile.cashAccountActive);
+          if (refSupCashStatus) {
+            refSupCashStatus.textContent = cashOn ? 'Aktiv' : 'Deaktiv';
+            refSupCashStatus.style.color = cashOn ? '#15803d' : '#475569';
+          }
+          if (refHomeCashPill) {
+            refHomeCashPill.textContent = cashOn ? 'Aktiv' : 'Deaktiv';
+            refHomeCashPill.className = 'cp-cash-pill ' + (cashOn ? 'is-active' : 'is-inactive');
+          }
+          if (refHomeCashDesc) {
+            refHomeCashDesc.textContent = cashOn
+              ? 'Nağd hesab aktivdir'
+              : 'Nağd hesab deaktivdir';
+          }
+          if (refHomeCashActionBtn) {
+            refHomeCashActionBtn.textContent = cashOn
+              ? 'Deaktiv etmək üçün müraciət et'
+              : 'Aktiv etmək üçün müraciət et';
+          }
           if (refSupStatus) {
             var stInfo = formatPortalStatusAz(profile.status);
             refSupStatus.textContent = stInfo.text;
             refSupStatus.style.color = stInfo.color;
-          }
-          if (refSupPaymentStatus) {
-            var payInfo = formatPortalPaymentStatusAz(profile.paymentStatus);
-            refSupPaymentStatus.textContent = payInfo.text;
-            refSupPaymentStatus.style.color = payInfo.color;
           }
           if (refSupRef) refSupRef.textContent = profile.refCode || '-';
 
@@ -16393,8 +16229,8 @@
           }
           var user = fb.getUser();
           if (!user) {
+            stopMyProfileWatcher();
             stopMyReferralsWatcher();
-            stopMyEarningsWatcher();
             stopMySupportWatcher();
             currentCourierProfile = null;
             setCabinetView('auth');
@@ -16411,8 +16247,8 @@
           try {
             var profile = await fb.getCourierProfile(user.uid);
             if (!profile || !profile.woltId) {
+              stopMyProfileWatcher();
               stopMyReferralsWatcher();
-              stopMyEarningsWatcher();
               stopMySupportWatcher();
               currentCourierProfile = null;
               await fb.signOutUser();
@@ -16422,67 +16258,35 @@
               return;
             }
 
-            // Verify session is active, not revoked, and matches current ID + Ad Soyad pairHash
-            var gate = null;
-            try { gate = await fb.getPortalIdGate(profile.woltId); } catch (ge) {}
-            if (!gate || gate.active === false) {
-              await fb.signOutUser();
-              clearAutoLoginFlag();
-              showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
-              setCabinetView('auth');
-              return;
-            }
-            if (Number(gate.authVersion) >= 2) {
-              var expectedEmail = fb.courierEmailFromWoltId(profile.woltId, Number(gate.authVersion));
-              if (String(user.email || '').toLowerCase() !== expectedEmail.toLowerCase()) {
-                await fb.signOutUser();
-                clearAutoLoginFlag();
-                showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
-                setRefAuthTab('reg');
-                setCabinetView('auth');
-                return;
-              }
-            }
-
-            // Hydrate latest profile info (Ad, Soyad, Nömrə, Nəqliyyat, Status, Ödəniş) from isolated portal_profiles/{woltId}
-            var mergedProfile = Object.assign({}, profile);
+            // Optional check ONLY if admin previously reset password via authVersion
             try {
-              var sheetProfile = await fb.getPortalProfile(profile.woltId);
-              if (sheetProfile) {
-                if (sheetProfile.fullName && gate.pairHash) {
-                  var profHash = await fb.computeCourierPairHash(profile.woltId, sheetProfile.fullName);
-                  if (!profHash || profHash !== gate.pairHash) {
-                    await fb.signOutUser();
-                    clearAutoLoginFlag();
-                    showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
-                    setCabinetView('auth');
-                    return;
-                  }
+              var gate = await fb.getPortalIdGate(profile.woltId);
+              if (gate && Number(gate.authVersion) >= 2) {
+                var expectedEmail = fb.courierEmailFromWoltId(profile.woltId, Number(gate.authVersion));
+                if (String(user.email || '').toLowerCase() !== expectedEmail.toLowerCase()) {
+                  await fb.signOutUser();
+                  clearAutoLoginFlag();
+                  showCabinetError(refAuthError, 'Şifrəniz admin tərəfindən sıfırlanıb. «İlk Dəfə Qeydiyyat» bölməsindən yeni şifrə təyin edin.');
+                  setRefAuthTab('reg');
+                  setCabinetView('auth');
+                  return;
                 }
-                if (sheetProfile.fullName) mergedProfile.fullName = sheetProfile.fullName;
-                if (sheetProfile.phone) mergedProfile.phone = sheetProfile.phone;
-                if (sheetProfile.transport) mergedProfile.transport = sheetProfile.transport;
-                if (sheetProfile.status) mergedProfile.status = sheetProfile.status;
-                if (sheetProfile.monthLabel) mergedProfile.monthLabel = sheetProfile.monthLabel;
-                if (sheetProfile.paymentStatus) mergedProfile.paymentStatus = sheetProfile.paymentStatus;
               }
-            } catch (pe) {
-              var pMsg = String((pe && pe.message) || '');
-              if (pMsg.indexOf('permission') !== -1) {
-                await fb.signOutUser();
-                clearAutoLoginFlag();
-                showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
-                setRefAuthTab('reg');
-                setCabinetView('auth');
-                return;
-              }
-            }
+            } catch (ge) {}
 
-            renderCourierCabinet(mergedProfile);
+            renderCourierCabinet(profile);
+            stopMyProfileWatcher();
             stopMyReferralsWatcher();
-            stopMyEarningsWatcher();
             stopMySupportWatcher();
             if (referralModal && referralModal.classList.contains('is-open')) {
+              unsubMyProfile = fb.watchMyProfile(
+                user.uid,
+                function (freshProfile) {
+                  if (freshProfile && freshProfile.woltId) {
+                    renderCourierCabinet(freshProfile);
+                  }
+                }
+              );
               unsubMyReferrals = fb.watchMyReferrals(
                 user.uid,
                 function (items) {
@@ -16490,15 +16294,6 @@
                 },
                 function () {
                   renderCabinetInvites([]);
-                }
-              );
-              unsubMyEarnings = fb.watchMyEarnings(
-                mergedProfile.woltId,
-                function (earnItems) {
-                  renderCabinetEarnings(earnItems, true);
-                },
-                function () {
-                  renderCabinetEarnings([], true);
                 }
               );
               unsubMySupport = fb.watchMySupportTickets(
@@ -16516,8 +16311,8 @@
             if (errText.indexOf('permission') !== -1) {
               try { await fb.signOutUser(); } catch (e) {}
               clearAutoLoginFlag();
-              showCabinetError(refAuthError, 'Şifrəniz admin tərəfindən sıfırlanıb. «İlk Dəfə Qeydiyyat» bölməsindən yeni şifrə təyin edin.');
-              setRefAuthTab('reg');
+              showCabinetError(refAuthError, 'Şifrəniz yenilənib. Zəhmət olmasa yenidən daxil olun.');
+              setRefAuthTab('login');
             } else {
               showCabinetError(refAuthError, 'Hesab məlumatları yüklənərkən xəta baş verdi. Yenidən cəhd edin.');
             }
@@ -16533,7 +16328,6 @@
           syncBodyScrollLock();
           var fb = window.FLASHLY_FB;
           if (fb && fb.isReady() && fb.getUser() && isAutoLoginEnabled() && getRememberedCourierId()) {
-            // Show prominent "Avtomatik giriş et" button for remembered session
             currentCourierProfile = null;
             updateAutoLoginCardVisibility(true);
             setCabinetView('auth');
@@ -16544,8 +16338,8 @@
 
         function closeReferralModal() {
           if (!referralModal) return;
+          stopMyProfileWatcher();
           stopMyReferralsWatcher();
-          stopMyEarningsWatcher();
           stopMySupportWatcher();
           referralModal.classList.remove('is-open');
           syncBodyScrollLock();
@@ -16590,12 +16384,47 @@
               return;
             }
             var topicVal = refSupTopic ? String(refSupTopic.value || '').trim() : 'Digər';
-            var msgVal = refSupMessage ? String(refSupMessage.value || '').trim() : '';
-            if (msgVal.length < 3) {
-              setSupportAlert('Zəhmət olmasa mesajınızı ətraflı yazın (ən azı 3 simvol).', true);
-              if (refSupMessage) refSupMessage.focus();
-              return;
+            var rawNote = refSupMessage ? String(refSupMessage.value || '').trim() : '';
+            var reqAction = '';
+            var reqValue = '';
+            var finalMsg = rawNote;
+
+            if (topicVal === 'Nağd hesab') {
+              reqAction = selectedCashAction === 'deactivate' ? 'deactivate' : 'activate';
+              if (!finalMsg) {
+                finalMsg = reqAction === 'activate'
+                  ? 'Nağd hesabımın aktiv edilməsini xahiş edirəm.'
+                  : 'Nağd hesabımın deaktiv edilməsini xahiş edirəm.';
+              }
+            } else if (topicVal === 'Nömrə dəyişikliyi') {
+              reqValue = refSupNewPhone ? String(refSupNewPhone.value || '').trim().slice(0, 24) : '';
+              var digits = reqValue.replace(/\D/g, '');
+              if (digits.length < 9) {
+                setSupportAlert('Zəhmət olmasa düzgün yeni telefon nömrəsi daxil edin.', true);
+                if (refSupNewPhone) refSupNewPhone.focus();
+                return;
+              }
+              if (!finalMsg) {
+                finalMsg = 'Telefon nömrəmin dəyişdirilməsini xahiş edirəm: ' + reqValue;
+              }
+            } else if (topicVal === 'Gmail dəyişikliyi') {
+              reqValue = refSupNewEmail ? String(refSupNewEmail.value || '').trim().toLowerCase().slice(0, 120) : '';
+              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reqValue)) {
+                setSupportAlert('Zəhmət olmasa düzgün yeni Gmail ünvanı daxil edin.', true);
+                if (refSupNewEmail) refSupNewEmail.focus();
+                return;
+              }
+              if (!finalMsg) {
+                finalMsg = 'Gmail ünvanımın dəyişdirilməsini xahiş edirəm: ' + reqValue;
+              }
+            } else {
+              if (finalMsg.length < 3) {
+                setSupportAlert('Zəhmət olmasa mesajınızı ətraflı yazın (ən azı 3 simvol).', true);
+                if (refSupMessage) refSupMessage.focus();
+                return;
+              }
             }
+
             if (refSupSubmitBtn) {
               refSupSubmitBtn.disabled = true;
               refSupSubmitBtn.textContent = 'Göndərilir...';
@@ -16603,17 +16432,21 @@
             try {
               await fb.createSupportTicket({
                 topic: topicVal,
-                message: msgVal,
+                message: finalMsg,
+                requestAction: reqAction,
+                requestedValue: reqValue,
                 profile: currentCourierProfile,
               });
               if (refSupMessage) refSupMessage.value = '';
-              setSupportAlert('✓ Sorğunuz göndərildi. Admin cavab yazdıqda burada görünəcək.', false);
+              if (refSupNewPhone) refSupNewPhone.value = '';
+              if (refSupNewEmail) refSupNewEmail.value = '';
+              setSupportAlert('✓ Müraciətiniz göndərildi. Admin nəticəsi burada canlı görünəcək.', false);
             } catch (err) {
-              setSupportAlert('Sorğu göndərilə bilmədi. Zəhmət olmasa yenidən cəhd edin.', true);
+              setSupportAlert('Müraciət göndərilə bilmədi. Zəhmət olmasa yenidən cəhd edin.', true);
             } finally {
               if (refSupSubmitBtn) {
                 refSupSubmitBtn.disabled = false;
-                refSupSubmitBtn.textContent = 'Sorğunu Göndər';
+                refSupSubmitBtn.textContent = 'Müraciəti Göndər';
               }
             }
           });
@@ -16640,12 +16473,11 @@
               return;
             }
             var woltIdVal = refLoginWoltId ? cleanWoltDigits(refLoginWoltId.value) : '';
-            var fullNameVal = refLoginFullname ? String(refLoginFullname.value || '').trim() : '';
             var passwordVal = refLoginPassword ? String(refLoginPassword.value || '') : '';
             var rememberMe = Boolean(!refLoginRemember || refLoginRemember.checked);
 
-            if (!isValidWoltIdFormat(woltIdVal) || fullNameVal.length < 3 || passwordVal.length < 6) {
-              showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
+            if (!isValidWoltIdFormat(woltIdVal) || passwordVal.length < 6) {
+              showCabinetError(refAuthError, 'Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) və şifrə daxil edin.');
               return;
             }
 
@@ -16654,7 +16486,7 @@
               refLoginSubmitBtn.textContent = 'Daxil olunur...';
             }
             try {
-              await fb.signInWithCourierId({ woltId: woltIdVal, fullName: fullNameVal, password: passwordVal, rememberMe: rememberMe });
+              await fb.signInWithCourierId({ woltId: woltIdVal, password: passwordVal, rememberMe: rememberMe });
               saveRememberedSession(woltIdVal, rememberMe);
               autoLoginBypassOnce = true;
               if (refLoginPassword) refLoginPassword.value = '';
@@ -16690,8 +16522,14 @@
             var passwordConfirmVal = refRegPasswordConfirm ? String(refRegPasswordConfirm.value || '') : '';
             var rememberMe = Boolean(!refRegRemember || refRegRemember.checked);
 
-            if (!isValidWoltIdFormat(woltIdVal) || fullNameVal.length < 3) {
-              showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
+            if (!isValidWoltIdFormat(woltIdVal)) {
+              showCabinetError(refAuthError, 'Kuryer ID 4–12 rəqəmdən ibarət olmalıdır.');
+              if (refRegWoltId) refRegWoltId.focus();
+              return;
+            }
+            if (fullNameVal.length < 3) {
+              showCabinetError(refAuthError, 'Zəhmət olmasa Ad və Soyadınızı yazın.');
+              if (refRegFullname) refRegFullname.focus();
               return;
             }
             if (passwordVal.length < 6) {
@@ -16707,7 +16545,7 @@
 
             if (refRegSubmitBtn) {
               refRegSubmitBtn.disabled = true;
-              refRegSubmitBtn.textContent = 'Yoxlanılır...';
+              refRegSubmitBtn.textContent = 'Qeydiyyat edilir...';
             }
             try {
               var candidateCode = await generateServerUniqueRefCode(fb, fullNameVal, woltIdVal);
@@ -16727,11 +16565,11 @@
               var code = err && err.code ? err.code : '';
               var msg = err && err.message ? err.message : '';
               if (code === 'wolt-id-already-exists' || code === 'auth/email-already-in-use' || msg === 'wolt-id-already-exists') {
-                showCabinetError(refAuthError, 'Bu hesab artıq mövcuddur. «ID ilə Daxil Ol» bölməsindən daxil olun.');
+                showCabinetError(refAuthError, 'Bu Kuryer ID artıq qeydiyyatdan keçib. «ID ilə Daxil Ol» bölməsindən daxil olun.');
               } else if (code === 'auth/weak-password') {
                 showCabinetError(refAuthError, 'Şifrə daha güclü olmalıdır (ən azı 6 simvol).');
               } else {
-                showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
+                showCabinetError(refAuthError, 'Qeydiyyat zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
               }
             } finally {
               if (refRegSubmitBtn) {
@@ -16744,8 +16582,8 @@
 
         if (refLogoutBtn) {
           refLogoutBtn.addEventListener('click', async function () {
+            stopMyProfileWatcher();
             stopMyReferralsWatcher();
-            stopMyEarningsWatcher();
             stopMySupportWatcher();
             clearAutoLoginFlag();
             autoLoginBypassOnce = false;
@@ -17256,22 +17094,21 @@
         getPortalIdGate,
         getPortalProfile,
         checkWoltIdClaimed: async (woltId) => checkWoltIdClaimed(woltId),
-        signInWithCourierId: async ({ woltId, fullName, password, rememberMe }) => {
+        signInWithCourierId: async ({ woltId, password, rememberMe }) => {
           if (!auth) throw new Error('Auth ready deyil');
           const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
-          const pairHash = await computeCourierPairHash(cleanWolt, fullName);
-          if (!pairHash) {
+          if (!/^\d{4,12}$/.test(cleanWolt)) {
             const misErr = new Error('portal-auth-mismatch');
             misErr.code = 'portal-auth-mismatch';
             throw misErr;
           }
-          const gate = await getPortalIdGate(cleanWolt);
-          if (!gate || gate.active === false || !gate.pairHash || gate.pairHash !== pairHash) {
-            const misErr = new Error('portal-auth-mismatch');
-            misErr.code = 'portal-auth-mismatch';
-            throw misErr;
-          }
-          const authVersion = Math.max(1, Number(gate.authVersion) || 1);
+          let authVersion = 1;
+          try {
+            const gate = await getPortalIdGate(cleanWolt);
+            if (gate && Number(gate.authVersion) >= 2) {
+              authVersion = Math.max(1, Number(gate.authVersion) || 1);
+            }
+          } catch (ge) {}
           await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
           const syntheticEmail = courierEmailFromWoltId(cleanWolt, authVersion);
           const cred = await signInWithEmailAndPassword(auth, syntheticEmail, String(password || ''));
@@ -17282,23 +17119,14 @@
           if (!db || !auth) throw new Error('Sistem hazır deyil');
           const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
           const cleanFullName = String(fullName || '').trim().slice(0, 80);
-          const pairHash = await computeCourierPairHash(cleanWolt, cleanFullName);
-          if (!/^\d{4,12}$/.test(cleanWolt) || !pairHash) {
+          if (!/^\d{4,12}$/.test(cleanWolt) || cleanFullName.length < 3) {
             const misErr = new Error('portal-auth-mismatch');
             misErr.code = 'portal-auth-mismatch';
             throw misErr;
           }
           const cleanCode = String(refCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
 
-          // Step 1: Strictly verify BOTH ID and Ad Soyad match the exact same active record via SHA-256 pairHash
-          const gate = await getPortalIdGate(cleanWolt);
-          if (!gate || gate.active === false || !gate.pairHash || gate.pairHash !== pairHash) {
-            const misErr = new Error('portal-auth-mismatch');
-            misErr.code = 'portal-auth-mismatch';
-            throw misErr;
-          }
-
-          // Step 2: Enforce 1 ID = 1 registration
+          // Enforce strictly 1 ID = 1 registration (no Sheets dependency)
           const existingClaim = await checkWoltIdClaimed(cleanWolt);
           if (existingClaim) {
             const dupErr = new Error('wolt-id-already-exists');
@@ -17306,7 +17134,13 @@
             throw dupErr;
           }
 
-          const authVersion = Math.max(1, Number(gate.authVersion) || 1);
+          let authVersion = 1;
+          try {
+            const gate = await getPortalIdGate(cleanWolt);
+            if (gate && Number(gate.authVersion) >= 2) {
+              authVersion = Math.max(1, Number(gate.authVersion) || 1);
+            }
+          } catch (ge) {}
           const syntheticEmail = courierEmailFromWoltId(cleanWolt, authVersion);
           await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
 
@@ -17325,7 +17159,6 @@
           batch.set(doc(db, 'wolt_id_registry', cleanWolt), {
             woltId: cleanWolt,
             ownerUid: user.uid,
-            pairHash,
             createdAt: serverTimestamp(),
           });
           batch.set(doc(db, 'couriers', user.uid), {
@@ -17341,25 +17174,10 @@
 
           try {
             await batch.commit();
-            // Step 3: Hydrate name & phone from isolated portal_profiles/{cleanWolt} now that registry ownership is verified
-            let hydratedName = cleanFullName;
-            let hydratedPhone = '';
-            try {
-              const sheetProf = await getPortalProfile(cleanWolt);
-              if (sheetProf) {
-                if (sheetProf.fullName) hydratedName = String(sheetProf.fullName).slice(0, 80);
-                if (sheetProf.phone) hydratedPhone = String(sheetProf.phone).slice(0, 24);
-                await updateDoc(doc(db, 'couriers', user.uid), {
-                  fullName: hydratedName,
-                  phone: hydratedPhone,
-                  updatedAt: serverTimestamp(),
-                });
-              }
-            } catch (hydErr) {}
             return {
               uid: user.uid,
-              fullName: hydratedName,
-              phone: hydratedPhone,
+              fullName: cleanFullName,
+              phone: '',
               email: syntheticEmail,
               woltId: cleanWolt,
               refCode: cleanCode,
@@ -17601,13 +17419,36 @@
             try { unsubAdmin(); } catch (e) {}
           };
         },
-        createSupportTicket: async ({ topic, message, profile }) => {
+        watchMyProfile: (uid, onData) => {
+          if (!db || !uid) return () => {};
+          return onSnapshot(
+            doc(db, 'couriers', uid),
+            (snap) => {
+              if (snap.exists() && typeof onData === 'function') {
+                onData(snap.data());
+              }
+            },
+            () => {}
+          );
+        },
+        createSupportTicket: async ({ topic, message, requestAction, requestedValue, profile }) => {
           if (!db || !auth || !auth.currentUser) throw new Error('Auth tələb olunur');
           const user = auth.currentUser;
-          const allowedTopics = new Set(['Ödəniş', 'Qazanc', 'Hesab', 'Digər']);
+          const allowedTopics = new Set([
+            'Nağd hesab',
+            'Nömrə dəyişikliyi',
+            'Gmail dəyişikliyi',
+            'Ödəniş',
+            'Hesab',
+            'Digər',
+          ]);
           const cleanTopic = allowedTopics.has(topic) ? topic : 'Digər';
           const cleanMsg = String(message || '').trim().slice(0, 1500);
           if (cleanMsg.length < 3) throw new Error('Mesaj çox qısadır');
+
+          const allowedActions = new Set(['', 'activate', 'deactivate']);
+          const cleanAction = allowedActions.has(requestAction) ? requestAction : '';
+          const cleanReqVal = String(requestedValue || '').trim().slice(0, 120);
 
           const cleanName = String((profile && profile.fullName) || user.displayName || 'Kuryer').trim().slice(0, 80) || 'Kuryer';
           const rawWolt = String((profile && profile.woltId) || '').replace(/\D/g, '').slice(0, 16);
@@ -17616,21 +17457,25 @@
           const ticketId = 'sup_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
           const path = `support_tickets/${ticketId}`;
 
+          const payload = {
+            ticketId,
+            courierUid: user.uid,
+            courierName: cleanName,
+            courierWoltId: cleanWolt,
+            courierPhone: cleanPhone,
+            topic: cleanTopic,
+            message: cleanMsg,
+            status: 'new',
+            adminReply: '',
+            repliedAt: null,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          };
+          if (cleanAction) payload.requestAction = cleanAction;
+          if (cleanReqVal) payload.requestedValue = cleanReqVal;
+
           try {
-            await setDoc(doc(db, 'support_tickets', ticketId), {
-              ticketId,
-              courierUid: user.uid,
-              courierName: cleanName,
-              courierWoltId: cleanWolt,
-              courierPhone: cleanPhone,
-              topic: cleanTopic,
-              message: cleanMsg,
-              status: 'new',
-              adminReply: '',
-              repliedAt: null,
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp(),
-            });
+            await setDoc(doc(db, 'support_tickets', ticketId), payload);
             return ticketId;
           } catch (error) {
             handleFirestoreError(error, OperationType.CREATE, path);
