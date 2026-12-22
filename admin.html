@@ -2017,6 +2017,53 @@
         white-space: nowrap;
       }
 
+      .pay-meta-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        margin-top: 4px;
+      }
+
+      .pay-meta-line {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        font-size: 11.5px;
+        color: #334155;
+        font-weight: 600;
+      }
+
+      .pay-copy-btn {
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: inherit;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 5px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .pay-copy-btn:hover {
+        background: #e2e8f0;
+      }
+
+      .pay-copy-btn.is-copied {
+        background: #ecfdf5;
+        border-color: #6ee7b7;
+        color: #047857;
+      }
+
+      .pay-net-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
       .dearn-minus-val {
         color: #b91c1c;
         font-weight: 700;
@@ -3775,6 +3822,128 @@
                   <tbody id="debt-tbody">
                     <tr>
                       <td colspan="5" class="empty-row">Qeydə alınmış depozit / borc yoxdur.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">m10 &amp; Bank Ödəniş Məlumatları (Yalnız Admin)</h2>
+                  <p class="card-sub">
+                    <strong>Kuryer ID</strong>, <strong>Ad Soyad</strong> və <strong>m10 nömrəsi</strong> olan Excel/CSV faylını yükləyin və ya birbaşa yapışdırın — sistem hər kuryerə uyğun m10-u özü tapıb yuxarıdakı qazanc cədvəlində hazır göstərəcək. Bu bölmə <strong>yalnız sizə</strong> görünür.
+                  </p>
+                </div>
+                <span id="mpay-count-badge" class="sheets-status-pill">0 ödəniş qeydi</span>
+              </div>
+
+              <div class="dir-upload-zone">
+                <div>
+                  <div style="font-size: 13.5px; font-weight: 800; color: var(--navy)">
+                    m10 / Bank siyahısı (.xlsx, .xls, .csv)
+                  </div>
+                  <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px">
+                    Sütunlar: <strong>Kuryer ID</strong>, <strong>Ad Soyad</strong>, <strong>m10</strong>, <em>Bank / son 4 rəqəm (istəyə bağlı)</em>. Tam 16 rəqəmli kart nömrəsi yazılarsa təhlükəsizlik üçün avtomatik <code>****1234</code> şəklinə salınır.
+                  </div>
+                </div>
+                <div class="dir-upload-actions">
+                  <input type="file" id="mpay-excel-input" accept=".xlsx,.xls,.csv,text/csv" style="display: none" />
+                  <button type="button" id="mpay-excel-btn" class="btn btn-navy">Excel / CSV Yüklə</button>
+                  <button type="button" id="mpay-from-regs-btn" class="btn">Qeydiyyatlardan m10 gətir</button>
+                  <button type="button" id="mpay-sample-btn" class="btn">Nümunə CSV</button>
+                </div>
+              </div>
+
+              <details class="dearn-details-box">
+                <summary>Alternativ: Siyahını birbaşa kopyalayıb yapışdır</summary>
+                <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 6px">
+                  Hər sətirdə: <strong>Kuryer ID</strong>, <strong>Ad Soyad</strong>, <strong>m10 nömrəsi</strong> (istəsəniz 4-cü sütuna Bank / kartın son 4 rəqəmini yazın).
+                </p>
+                <textarea
+                  id="mpay-paste-input"
+                  class="textarea"
+                  rows="4"
+                  placeholder="123456	Əli Məmmədov	050 123 45 67	Kapital • ****1234&#10;654321	Rəşad Əliyev	055 765 43 21"
+                ></textarea>
+                <div style="display: flex; justify-content: flex-end; margin-top: 8px">
+                  <button type="button" id="mpay-paste-parse-btn" class="btn btn-navy">Cədvələ Çevir və Yoxla</button>
+                </div>
+              </details>
+
+              <div id="mpay-preview-wrap" class="dir-preview-wrap">
+                <div class="dir-preview-scroll" style="max-height: 300px">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Kuryer ID</th>
+                        <th>Ad Soyad</th>
+                        <th>m10 nömrəsi</th>
+                        <th>Bank / Son 4 rəqəm</th>
+                        <th>Nəticə</th>
+                      </tr>
+                    </thead>
+                    <tbody id="mpay-preview-tbody"></tbody>
+                  </table>
+                </div>
+                <div class="dir-preview-footer">
+                  <span style="font-size: 12px; color: var(--text-muted)">
+                    Mövcud telefon, Gmail və nəqliyyat məlumatlarına toxunulmur — yalnız boş olmayan m10/bank sahələri yenilənir.
+                  </span>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <button type="button" id="mpay-sync-clear-btn" class="btn">Ləğv et</button>
+                    <button type="button" id="mpay-sync-confirm-btn" class="btn btn-approve-solid">Təsdiqlə və Saxla</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="mpay-sync-banner" class="status-banner" role="status" aria-live="polite" style="margin-top: 10px"></div>
+
+              <form id="mpay-form" class="dearn-debt-form" autocomplete="off" style="margin-top: 14px">
+                <div class="dearn-field" style="width: 135px">
+                  <label for="mpay-wolt-input">Kuryer ID *</label>
+                  <input type="text" id="mpay-wolt-input" class="input" maxlength="12" placeholder="123456" required />
+                </div>
+                <div class="dearn-field" style="flex: 1 1 160px; min-width: 140px">
+                  <label for="mpay-name-input">Ad Soyad</label>
+                  <input type="text" id="mpay-name-input" class="input" maxlength="80" placeholder="Avtomatik doldurulur" />
+                </div>
+                <div class="dearn-field" style="flex: 1 1 150px; min-width: 140px">
+                  <label for="mpay-m10-input">m10 nömrəsi</label>
+                  <input type="text" id="mpay-m10-input" class="input" maxlength="40" placeholder="050 123 45 67" />
+                </div>
+                <div class="dearn-field" style="flex: 1 1 180px; min-width: 160px">
+                  <label for="mpay-bank-input">Bank / Kart (son 4 rəqəm)</label>
+                  <input type="text" id="mpay-bank-input" class="input" maxlength="80" placeholder="Məs: Kapital • ****1234" />
+                </div>
+                <button type="submit" id="mpay-save-btn" class="btn btn-navy">Yadda Saxla</button>
+              </form>
+
+              <div class="dearn-toolbar" style="margin-bottom: 10px">
+                <input
+                  type="search"
+                  id="mpay-search-input"
+                  class="input"
+                  style="flex: 1 1 220px; min-width: 180px"
+                  placeholder="Ad, Kuryer ID, m10 və ya bank axtar..."
+                />
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kuryer ID</th>
+                      <th>Ad Soyad</th>
+                      <th>m10 nömrəsi</th>
+                      <th>Bank / Son 4 rəqəm</th>
+                      <th>Əməliyyat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mpay-tbody">
+                    <tr>
+                      <td colspan="5" class="empty-row">Hələ m10 və ya bank məlumatı əlavə edilməyib.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -8235,11 +8404,16 @@
               phone: String(d.phone || '').trim().slice(0, 24),
               contactEmail: String(d.contactEmail || '').trim().toLowerCase().slice(0, 120),
               transport: String(d.transport || '').trim().slice(0, 40),
+              m10: String(d.m10 || '').trim().slice(0, 40),
+              bankInfo: String(d.bankInfo || '').trim().slice(0, 80),
             });
           });
           courierDirectoryMap = nextMap;
           courierDirectoryLoaded = true;
           updateDirSavedBadge();
+          if (typeof renderMpayDirectoryTable === 'function') renderMpayDirectoryTable();
+          if (typeof renderDailyEarningsTable === 'function' && dailyEarningsLoaded) renderDailyEarningsTable();
+          if (typeof renderDearnPreview === 'function' && dearnPendingRows.length) renderDearnPreview();
         } catch (error) {
           console.warn('Courier directory load failed:', error);
         } finally {
@@ -8672,6 +8846,8 @@
                   phone: '',
                   contactEmail: '',
                   transport: '',
+                  m10: '',
+                  bankInfo: '',
                 };
                 const mergedDir = {
                   woltId: row.woltId,
@@ -8679,6 +8855,8 @@
                   phone: String(row.phone || prevDir.phone || '').trim().slice(0, 24),
                   contactEmail: String(row.contactEmail || prevDir.contactEmail || '').trim().toLowerCase().slice(0, 120),
                   transport: String(row.transport || prevDir.transport || '').trim().slice(0, 40),
+                  m10: String(prevDir.m10 || '').trim().slice(0, 40),
+                  bankInfo: String(prevDir.bankInfo || '').trim().slice(0, 80),
                 };
                 batch.set(doc(db, 'courier_directory', row.woltId), {
                   ...mergedDir,
@@ -9060,8 +9238,14 @@
           tr.appendChild(tdId);
 
           const tdName = document.createElement('td');
-          tdName.style.fontWeight = '700';
-          tdName.textContent = row.courierName || '—';
+          const nameWrap = document.createElement('div');
+          nameWrap.style.fontWeight = '700';
+          nameWrap.textContent = row.courierName || '—';
+          tdName.appendChild(nameWrap);
+          if (row.validId && !row.didNotWork) {
+            const pMeta = buildPayMetaElement(row.woltId);
+            if (pMeta) tdName.appendChild(pMeta);
+          }
           tr.appendChild(tdName);
 
           const tdGross = document.createElement('td');
@@ -9082,7 +9266,18 @@
           const tdDed = document.createElement('td');
           const tdNet = document.createElement('td');
           tdNet.className = 'dearn-net-val';
-          tdNet.textContent = row.didNotWork || !row.validId ? '—' : formatAznText(row.netAzn);
+          const netTextSpan = document.createElement('span');
+          netTextSpan.textContent = row.didNotWork || !row.validId ? '—' : formatAznText(row.netAzn);
+          if (row.validId && !row.didNotWork) {
+            const netCell = document.createElement('span');
+            netCell.className = 'pay-net-cell';
+            netCell.appendChild(netTextSpan);
+            const amtCopyBtn = createPayCopyButton(() => formatAznCompact(row.netAzn), 'Kopyala');
+            netCell.appendChild(amtCopyBtn);
+            tdNet.appendChild(netCell);
+          } else {
+            tdNet.appendChild(netTextSpan);
+          }
 
           const tdNote = document.createElement('td');
 
@@ -9111,7 +9306,7 @@
 
             const refreshRowLive = () => {
               computeDearnRowMath(row);
-              tdNet.textContent = formatAznText(row.netAzn);
+              netTextSpan.textContent = formatAznText(row.netAzn);
               if (row.debtAppliedAzn > 0 && curDebt > 0) {
                 const rem = round2Money(Math.max(0, curDebt - row.debtAppliedAzn));
                 debtHintEl.textContent = `Borc: ${formatAznCompact(curDebt)} → ${formatAznCompact(rem)} AZN`;
@@ -9350,6 +9545,7 @@
         if (dearnFilterDate && !dearnFilterDate.value) dearnFilterDate.value = today;
         updateDearnDateBadge();
         loadCourierDirectory(false);
+        if (typeof renderMpayDirectoryTable === 'function') renderMpayDirectoryTable();
         loadCourierDebts(false);
         loadDailyEarnings(false);
       }
@@ -9420,6 +9616,10 @@
           idDiv.textContent = `ID: ${it.woltId}`;
           tdCourier.appendChild(nameDiv);
           tdCourier.appendChild(idDiv);
+          if (!it.didNotWork) {
+            const pMeta = buildPayMetaElement(it.woltId);
+            if (pMeta) tdCourier.appendChild(pMeta);
+          }
           tr.appendChild(tdCourier);
 
           const tdGross = document.createElement('td');
@@ -9445,7 +9645,18 @@
 
           const tdNet = document.createElement('td');
           tdNet.className = 'dearn-net-val';
-          tdNet.textContent = it.didNotWork ? '—' : formatAznText(it.netAzn + it.bonusAzn);
+          if (it.didNotWork) {
+            tdNet.textContent = '—';
+          } else {
+            const finalPay = round2Money(it.netAzn + it.bonusAzn);
+            const netCell = document.createElement('span');
+            netCell.className = 'pay-net-cell';
+            const netVal = document.createElement('span');
+            netVal.textContent = formatAznText(finalPay);
+            netCell.appendChild(netVal);
+            netCell.appendChild(createPayCopyButton(() => formatAznCompact(finalPay), 'Kopyala'));
+            tdNet.appendChild(netCell);
+          }
           tr.appendChild(tdNet);
 
           const tdNote = document.createElement('td');
@@ -9954,15 +10165,18 @@
             return;
           }
           const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Təmiz', 'Tutulma (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'm10', 'Bank / Son 4', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Təmiz', 'Tutulma (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
           const lines = [header.map(csvEsc).join(';')];
           rows.forEach((it) => {
             const clean = round2Money(it.grossAzn - it.commissionAzn);
             const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
+            const payInfo = getCourierPaymentInfo(it.woltId);
             lines.push([
               formatIsoDateAzLabel(it.workDate),
               it.woltId,
               it.courierName,
+              payInfo.m10 || '',
+              payInfo.bankInfo || '',
               it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
               it.didNotWork ? '0' : String(it.commissionPct),
               it.didNotWork ? '0' : formatAznCompact(it.commissionAzn),
@@ -10101,6 +10315,538 @@
           }
         });
       }
+
+      // ────────────────────────────────────────────────────────────────
+      // m10 & BANK PAYMENT DIRECTORY (ADMIN-ONLY, AUTO-MASKING, COPY)
+      // ────────────────────────────────────────────────────────────────
+      const mpayCountBadge = document.getElementById('mpay-count-badge');
+      const mpayExcelInput = document.getElementById('mpay-excel-input');
+      const mpayExcelBtn = document.getElementById('mpay-excel-btn');
+      const mpayFromRegsBtn = document.getElementById('mpay-from-regs-btn');
+      const mpaySampleBtn = document.getElementById('mpay-sample-btn');
+      const mpayPasteInput = document.getElementById('mpay-paste-input');
+      const mpayPasteParseBtn = document.getElementById('mpay-paste-parse-btn');
+      const mpayPreviewWrap = document.getElementById('mpay-preview-wrap');
+      const mpayPreviewTbody = document.getElementById('mpay-preview-tbody');
+      const mpaySyncClearBtn = document.getElementById('mpay-sync-clear-btn');
+      const mpaySyncConfirmBtn = document.getElementById('mpay-sync-confirm-btn');
+      const mpaySyncBanner = document.getElementById('mpay-sync-banner');
+      const mpayForm = document.getElementById('mpay-form');
+      const mpayWoltInput = document.getElementById('mpay-wolt-input');
+      const mpayNameInput = document.getElementById('mpay-name-input');
+      const mpayM10Input = document.getElementById('mpay-m10-input');
+      const mpayBankInput = document.getElementById('mpay-bank-input');
+      const mpaySaveBtn = document.getElementById('mpay-save-btn');
+      const mpaySearchInput = document.getElementById('mpay-search-input');
+      const mpayTbody = document.getElementById('mpay-tbody');
+      let mpayPendingRows = [];
+      let mpaySyncBusy = false;
+
+      function sanitizeBankInfo(raw) {
+        const s = String(raw || '').trim().replace(/\s+/g, ' ');
+        if (!s) return '';
+        // Mask any raw 13-19 digit bank card sequence to ****1234 for safety
+        const masked = s.replace(/\b(?:\d[\s-]?){13,19}\b/g, (m) => {
+          const d = m.replace(/\D/g, '');
+          if (d.length >= 13 && d.length <= 19) return '****' + d.slice(-4);
+          return m;
+        });
+        return masked.slice(0, 80);
+      }
+
+      function getCourierPaymentInfo(woltId) {
+        const cleanId = String(woltId || '').replace(/\D/g, '');
+        if (!cleanId) return { m10: '', bankInfo: '' };
+        const dir = courierDirectoryMap.get(cleanId);
+        let m10 = dir && dir.m10 ? String(dir.m10).trim() : '';
+        const bankInfo = dir && dir.bankInfo ? String(dir.bankInfo).trim() : '';
+        if (!m10) {
+          const reg = candidates.find((c) => String(c.woltId || '').replace(/\D/g, '') === cleanId && String(c.m10 || '').trim());
+          if (reg && reg.m10) m10 = String(reg.m10).trim().slice(0, 40);
+        }
+        return { m10, bankInfo };
+      }
+
+      function createPayCopyButton(getText, label) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pay-copy-btn';
+        btn.textContent = label || 'Kopyala';
+        btn.addEventListener('click', async () => {
+          const val = String(typeof getText === 'function' ? getText() : getText || '').trim();
+          if (!val) return;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(val);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = val;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            const prev = btn.textContent;
+            btn.textContent = '✓';
+            btn.classList.add('is-copied');
+            setTimeout(() => {
+              btn.textContent = prev;
+              btn.classList.remove('is-copied');
+            }, 1300);
+          } catch (e) {
+            showToast('Kopyalama mümkün olmadı.', 'error');
+          }
+        });
+        return btn;
+      }
+
+      function buildPayMetaElement(woltId) {
+        const info = getCourierPaymentInfo(woltId);
+        if (!info.m10 && !info.bankInfo) return null;
+        const wrap = document.createElement('div');
+        wrap.className = 'pay-meta-wrap';
+        if (info.m10) {
+          const line = document.createElement('div');
+          line.className = 'pay-meta-line';
+          const txt = document.createElement('span');
+          txt.textContent = 'm10: ' + info.m10;
+          line.appendChild(txt);
+          line.appendChild(createPayCopyButton(info.m10, 'Kopyala'));
+          wrap.appendChild(line);
+        }
+        if (info.bankInfo) {
+          const line = document.createElement('div');
+          line.className = 'pay-meta-line';
+          const txt = document.createElement('span');
+          txt.textContent = info.bankInfo;
+          line.appendChild(txt);
+          line.appendChild(createPayCopyButton(info.bankInfo, 'Kopyala'));
+          wrap.appendChild(line);
+        }
+        return wrap;
+      }
+
+      function setMpayBanner(msg, isError) {
+        if (!mpaySyncBanner) return;
+        if (!msg) {
+          mpaySyncBanner.textContent = '';
+          mpaySyncBanner.className = 'status-banner';
+          return;
+        }
+        mpaySyncBanner.textContent = msg;
+        mpaySyncBanner.className = 'status-banner is-visible ' + (isError ? 'is-error' : 'is-success');
+      }
+
+      function detectMpayHeaderMapping(rowCells) {
+        const map = { id: -1, fullName: -1, m10: -1, bank: -1 };
+        let hits = 0;
+        rowCells.forEach((raw, idx) => {
+          const h = normalizeHeaderToken(raw);
+          if (!h) return;
+          if (map.id < 0 && /(kuryer id|wolt id|courier id|woltid|kuryerid|^id$|айди|^ид$)/.test(h)) {
+            map.id = idx;
+            hits += 1;
+          } else if (map.m10 < 0 && /(m10|pul kis|pul qab|wallet|telefon|nomre|phone|number|номер|кошелек)/.test(h)) {
+            map.m10 = idx;
+            hits += 1;
+          } else if (map.bank < 0 && /(bank|kart|card|iban|hesab|карта|банк)/.test(h)) {
+            map.bank = idx;
+            hits += 1;
+          } else if (map.fullName < 0 && /(ad soyad|soyad ad|full name|fullname|kuryer adi|фио|^name$|^ad$|^kuryer$)/.test(h)) {
+            map.fullName = idx;
+            hits += 1;
+          }
+        });
+        return hits >= 2 ? map : null;
+      }
+
+      function buildMpayPreviewFromMatrix(matrix) {
+        if (!Array.isArray(matrix) || !matrix.length) {
+          setMpayBanner('Faylda oxunacaq məlumat tapılmadı.', true);
+          return;
+        }
+        const headerMap = detectMpayHeaderMapping(matrix[0]);
+        const startIdx = headerMap ? 1 : 0;
+        const byId = new Map();
+        const invalidRows = [];
+
+        for (let r = startIdx; r < matrix.length; r += 1) {
+          const cells = Array.isArray(matrix[r]) ? matrix[r].map((c) => String(c == null ? '' : c).trim()) : [];
+          if (!cells.some((c) => c.length > 0)) continue;
+
+          let woltId = '';
+          let fullName = '';
+          let m10 = '';
+          let bankInfo = '';
+
+          if (headerMap) {
+            if (headerMap.id >= 0) woltId = String(cells[headerMap.id] || '').replace(/\D/g, '').slice(0, 12);
+            if (headerMap.fullName >= 0) fullName = String(cells[headerMap.fullName] || '').trim();
+            if (headerMap.m10 >= 0) m10 = String(cells[headerMap.m10] || '').trim();
+            if (headerMap.bank >= 0) bankInfo = sanitizeBankInfo(cells[headerMap.bank]);
+          } else {
+            cells.forEach((val) => {
+              if (!val) return;
+              const digits = val.replace(/\D/g, '');
+              if (!woltId && /^\d{4,12}$/.test(digits) && digits === val.replace(/\s/g, '') && !/^0\d{9}$/.test(digits)) {
+                woltId = digits;
+              } else if (!m10 && (val.startsWith('+') || /^(994|050|051|055|070|077|099|010|50|51|55|70|77|99|10)/.test(digits)) && digits.length >= 9 && digits.length <= 13) {
+                m10 = val;
+              } else if (!bankInfo && (digits.length >= 13 || /bank|kapital|abb|leo|bir|unibank|pasha|az\d{2}/i.test(val) || /\*{2,}/.test(val))) {
+                bankInfo = sanitizeBankInfo(val);
+              } else if (!fullName && /[a-zA-ZəğıöüçşƏĞİÖÜÇŞа-яА-Я]/.test(val)) {
+                fullName = val;
+              }
+            });
+          }
+
+          m10 = m10.slice(0, 40);
+          fullName = (fullName || (woltId ? lookupKnownCourierName(woltId) : '')).slice(0, 80);
+
+          if (!/^\d{4,12}$/.test(woltId)) {
+            invalidRows.push({ woltId: woltId || `Sətir ${r + 1}`, fullName, m10, bankInfo, valid: false, reason: 'Düzgün ID yoxdur' });
+            continue;
+          }
+          if (!m10 && !bankInfo) {
+            invalidRows.push({ woltId, fullName, m10, bankInfo, valid: false, reason: 'm10/bank boşdur' });
+            continue;
+          }
+
+          const prev = byId.get(woltId) || { woltId, fullName: '', m10: '', bankInfo: '', valid: true };
+          if (fullName) prev.fullName = fullName;
+          if (m10) prev.m10 = m10;
+          if (bankInfo) prev.bankInfo = bankInfo;
+          byId.set(woltId, prev);
+        }
+
+        mpayPendingRows = Array.from(byId.values()).concat(invalidRows);
+        setMpayBanner('', false);
+        renderMpayPreview();
+      }
+
+      function renderMpayPreview() {
+        if (!mpayPreviewWrap || !mpayPreviewTbody) return;
+        if (!mpayPendingRows.length) {
+          mpayPreviewWrap.classList.remove('is-visible');
+          mpayPreviewTbody.innerHTML = '';
+          return;
+        }
+        mpayPreviewWrap.classList.add('is-visible');
+        mpayPreviewTbody.innerHTML = '';
+        const validCount = mpayPendingRows.filter((r) => r.valid).length;
+        if (mpaySyncConfirmBtn) {
+          mpaySyncConfirmBtn.disabled = validCount === 0 || mpaySyncBusy;
+          mpaySyncConfirmBtn.textContent = validCount > 0 ? `Təsdiqlə və Saxla (${validCount})` : 'Təsdiqlə və Saxla';
+        }
+        mpayPendingRows.forEach((row) => {
+          const tr = document.createElement('tr');
+          const tdId = document.createElement('td');
+          tdId.className = 'dearn-num';
+          tdId.textContent = row.woltId || '—';
+          const tdName = document.createElement('td');
+          tdName.textContent = row.fullName || '—';
+          const tdM10 = document.createElement('td');
+          tdM10.className = 'dearn-num';
+          tdM10.textContent = row.m10 || '—';
+          const tdBank = document.createElement('td');
+          tdBank.textContent = row.bankInfo || '—';
+          const tdRes = document.createElement('td');
+          const pill = document.createElement('span');
+          if (row.valid) {
+            pill.className = 'dearn-pill is-ready';
+            pill.textContent = 'Hazır';
+          } else {
+            pill.className = 'dearn-pill is-error';
+            pill.textContent = row.reason || 'Xətalı';
+          }
+          tdRes.appendChild(pill);
+          tr.appendChild(tdId);
+          tr.appendChild(tdName);
+          tr.appendChild(tdM10);
+          tr.appendChild(tdBank);
+          tr.appendChild(tdRes);
+          mpayPreviewTbody.appendChild(tr);
+        });
+      }
+
+      async function saveCourierPaymentMetaBatch(rows) {
+        if (!db || !rows.length) return 0;
+        if (!courierDirectoryLoaded) await loadCourierDirectory(false);
+        let saved = 0;
+        const CHUNK = 180;
+        for (let i = 0; i < rows.length; i += CHUNK) {
+          const slice = rows.slice(i, i + CHUNK);
+          const batch = writeBatch(db);
+          const localUpdates = [];
+          slice.forEach((row) => {
+            const prev = courierDirectoryMap.get(row.woltId) || {
+              woltId: row.woltId,
+              fullName: '',
+              phone: '',
+              contactEmail: '',
+              transport: '',
+              m10: '',
+              bankInfo: '',
+            };
+            const merged = {
+              woltId: row.woltId,
+              fullName: String(row.fullName || prev.fullName || lookupKnownCourierName(row.woltId) || '').trim().slice(0, 80),
+              phone: String(prev.phone || '').trim().slice(0, 24),
+              contactEmail: String(prev.contactEmail || '').trim().toLowerCase().slice(0, 120),
+              transport: String(prev.transport || '').trim().slice(0, 40),
+              m10: String(row.m10 !== undefined && row.m10 !== '' ? row.m10 : (prev.m10 || '')).trim().slice(0, 40),
+              bankInfo: sanitizeBankInfo(row.bankInfo !== undefined && row.bankInfo !== '' ? row.bankInfo : (prev.bankInfo || '')),
+            };
+            batch.set(doc(db, 'courier_directory', row.woltId), {
+              ...merged,
+              updatedAt: serverTimestamp(),
+            });
+            localUpdates.push(merged);
+            saved += 1;
+          });
+          await batch.commit();
+          localUpdates.forEach((d) => courierDirectoryMap.set(d.woltId, d));
+        }
+        renderMpayDirectoryTable();
+        if (dailyEarningsLoaded) renderDailyEarningsTable();
+        if (dearnPendingRows.length) renderDearnPreview();
+        return saved;
+      }
+
+      function renderMpayDirectoryTable() {
+        if (!mpayTbody) return;
+        const q = String(mpaySearchInput ? mpaySearchInput.value : '').trim().toLowerCase();
+        const list = Array.from(courierDirectoryMap.values())
+          .filter((d) => (d.m10 || d.bankInfo))
+          .filter((d) => {
+            if (!q) return true;
+            return `${d.woltId} ${d.fullName} ${d.m10} ${d.bankInfo}`.toLowerCase().includes(q);
+          })
+          .sort((a, b) => String(a.fullName || '').localeCompare(String(b.fullName || '')));
+        const totalPay = Array.from(courierDirectoryMap.values()).filter((d) => d.m10 || d.bankInfo).length;
+        if (mpayCountBadge) mpayCountBadge.textContent = `${totalPay} ödəniş qeydi`;
+
+        mpayTbody.innerHTML = '';
+        if (!list.length) {
+          mpayTbody.innerHTML = '<tr><td colspan="5" class="empty-row">Hələ m10 və ya bank məlumatı əlavə edilməyib.</td></tr>';
+          return;
+        }
+        list.forEach((d) => {
+          const tr = document.createElement('tr');
+          const tdId = document.createElement('td');
+          tdId.className = 'dearn-num';
+          tdId.textContent = d.woltId;
+
+          const tdName = document.createElement('td');
+          tdName.style.fontWeight = '700';
+          tdName.textContent = d.fullName || lookupKnownCourierName(d.woltId) || '—';
+
+          const tdM10 = document.createElement('td');
+          if (d.m10) {
+            const line = document.createElement('span');
+            line.className = 'pay-net-cell';
+            const t = document.createElement('span');
+            t.className = 'dearn-num';
+            t.textContent = d.m10;
+            line.appendChild(t);
+            line.appendChild(createPayCopyButton(d.m10, 'Kopyala'));
+            tdM10.appendChild(line);
+          } else {
+            tdM10.textContent = '—';
+          }
+
+          const tdBank = document.createElement('td');
+          if (d.bankInfo) {
+            const line = document.createElement('span');
+            line.className = 'pay-net-cell';
+            const t = document.createElement('span');
+            t.textContent = d.bankInfo;
+            line.appendChild(t);
+            line.appendChild(createPayCopyButton(d.bankInfo, 'Kopyala'));
+            tdBank.appendChild(line);
+          } else {
+            tdBank.textContent = '—';
+          }
+
+          const tdAct = document.createElement('td');
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.textContent = 'Düzəliş';
+          editBtn.addEventListener('click', () => {
+            if (mpayWoltInput) mpayWoltInput.value = d.woltId;
+            if (mpayNameInput) mpayNameInput.value = d.fullName || '';
+            if (mpayM10Input) mpayM10Input.value = d.m10 || '';
+            if (mpayBankInput) mpayBankInput.value = d.bankInfo || '';
+            if (mpayM10Input) mpayM10Input.focus();
+          });
+          tdAct.appendChild(editBtn);
+
+          tr.appendChild(tdId);
+          tr.appendChild(tdName);
+          tr.appendChild(tdM10);
+          tr.appendChild(tdBank);
+          tr.appendChild(tdAct);
+          mpayTbody.appendChild(tr);
+        });
+      }
+
+      if (mpayExcelBtn && mpayExcelInput) {
+        mpayExcelBtn.addEventListener('click', () => {
+          mpayExcelInput.value = '';
+          mpayExcelInput.click();
+        });
+        mpayExcelInput.addEventListener('change', async () => {
+          const file = mpayExcelInput.files && mpayExcelInput.files[0];
+          if (!file) return;
+          setMpayBanner('Fayl oxunur...', false);
+          try {
+            const lowerName = String(file.name || '').toLowerCase();
+            let matrix = [];
+            if (lowerName.endsWith('.csv') || lowerName.endsWith('.tsv') || lowerName.endsWith('.txt')) {
+              matrix = parseDelimitedMatrix(await file.text());
+            } else {
+              const XLSX = await loadSheetJsLib();
+              const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+              const firstName = wb.SheetNames && wb.SheetNames[0];
+              if (!firstName) throw new Error('Excel faylında vərəq tapılmadı.');
+              matrix = XLSX.utils.sheet_to_json(wb.Sheets[firstName], { header: 1, raw: false, defval: '' });
+            }
+            buildMpayPreviewFromMatrix(matrix);
+          } catch (error) {
+            setMpayBanner((error && error.message) || 'Excel faylını oxumaq mümkün olmadı.', true);
+          }
+        });
+      }
+
+      if (mpaySampleBtn) {
+        mpaySampleBtn.addEventListener('click', () => {
+          const csv = '\uFEFFKuryer ID;Ad Soyad;m10;Bank / Son 4\r\n123456;Əli Məmmədov;050 123 45 67;Kapital • ****1234\r\n654321;Rəşad Əliyev;055 765 43 21;\r\n';
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'm10_bank_numune.csv';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      if (mpayFromRegsBtn) {
+        mpayFromRegsBtn.addEventListener('click', () => {
+          const rows = [];
+          const seen = new Set();
+          candidates.forEach((c) => {
+            const wid = String(c.woltId || '').replace(/\D/g, '').slice(0, 12);
+            const m10 = String(c.m10 || '').trim().slice(0, 40);
+            if (!/^\d{4,12}$/.test(wid) || !m10 || seen.has(wid)) return;
+            seen.add(wid);
+            rows.push({ woltId: wid, fullName: String(c.fullName || '').trim().slice(0, 80), m10, bankInfo: '', valid: true });
+          });
+          if (!rows.length) {
+            setMpayBanner('Qeydiyyatlarda ID + m10 olan sətir tapılmadı.', true);
+            return;
+          }
+          mpayPendingRows = rows;
+          setMpayBanner(`Qeydiyyatlardan ${rows.length} m10 tapıldı. Yoxlayıb «Təsdiqlə və Saxla» klikləyin.`, false);
+          renderMpayPreview();
+        });
+      }
+
+      if (mpayPasteParseBtn && mpayPasteInput) {
+        mpayPasteParseBtn.addEventListener('click', () => {
+          const raw = mpayPasteInput.value || '';
+          if (!raw.trim()) {
+            setMpayBanner('Əvvəlcə siyahını bura yapışdırın.', true);
+            return;
+          }
+          buildMpayPreviewFromMatrix(parseDelimitedMatrix(raw));
+        });
+      }
+
+      if (mpaySyncClearBtn) {
+        mpaySyncClearBtn.addEventListener('click', () => {
+          mpayPendingRows = [];
+          renderMpayPreview();
+          setMpayBanner('', false);
+        });
+      }
+
+      if (mpaySyncConfirmBtn) {
+        mpaySyncConfirmBtn.addEventListener('click', async () => {
+          if (!db || mpaySyncBusy) return;
+          const valid = mpayPendingRows.filter((r) => r.valid);
+          if (!valid.length) return;
+          mpaySyncBusy = true;
+          mpaySyncConfirmBtn.disabled = true;
+          mpaySyncConfirmBtn.textContent = 'Saxlanılır...';
+          try {
+            const count = await saveCourierPaymentMetaBatch(valid);
+            mpayPendingRows = [];
+            renderMpayPreview();
+            if (mpayPasteInput) mpayPasteInput.value = '';
+            const msg = `✓ ${count} kuryerin m10 / bank məlumatı saxlanıldı — qazanc cədvəlində canlı görünür.`;
+            setMpayBanner(msg, false);
+            showToast(msg, 'success');
+          } catch (error) {
+            setMpayBanner('m10 məlumatları saxlanıla bilmədi.', true);
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'courier_directory');
+          } finally {
+            mpaySyncBusy = false;
+            mpaySyncConfirmBtn.disabled = false;
+            mpaySyncConfirmBtn.textContent = 'Təsdiqlə və Saxla';
+          }
+        });
+      }
+
+      if (mpayWoltInput) {
+        mpayWoltInput.addEventListener('blur', () => {
+          const clean = mpayWoltInput.value.replace(/\D/g, '');
+          if (clean && mpayNameInput && !mpayNameInput.value.trim()) {
+            const found = lookupKnownCourierName(clean);
+            if (found) mpayNameInput.value = found;
+          }
+        });
+      }
+
+      if (mpayForm) {
+        mpayForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const wid = String(mpayWoltInput ? mpayWoltInput.value : '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(wid)) {
+            showToast('Düzgün Kuryer ID (4-12 rəqəm) daxil edin.', 'error');
+            return;
+          }
+          const m10 = String(mpayM10Input ? mpayM10Input.value : '').trim().slice(0, 40);
+          const bankInfo = sanitizeBankInfo(mpayBankInput ? mpayBankInput.value : '');
+          if (!m10 && !bankInfo) {
+            showToast('Ən azı m10 və ya Bank/kart məlumatı yazın.', 'error');
+            return;
+          }
+          if (mpaySaveBtn) mpaySaveBtn.disabled = true;
+          try {
+            await saveCourierPaymentMetaBatch([{
+              woltId: wid,
+              fullName: String(mpayNameInput ? mpayNameInput.value : '').trim().slice(0, 80),
+              m10,
+              bankInfo,
+            }]);
+            mpayForm.reset();
+            showToast('m10 / bank məlumatı saxlanıldı.', 'success');
+          } catch (error) {
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'courier_directory/' + wid);
+            showToast('Saxlama zamanı xəta baş verdi.', 'error');
+          } finally {
+            if (mpaySaveBtn) mpaySaveBtn.disabled = false;
+          }
+        });
+      }
+
+      if (mpaySearchInput) mpaySearchInput.addEventListener('input', renderMpayDirectoryTable);
 
       if (supportApproveBtn) {
         supportApproveBtn.addEventListener('click', async () => {

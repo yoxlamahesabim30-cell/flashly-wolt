@@ -1258,6 +1258,16 @@
           "minLength": 0,
           "maxLength": 40
         },
+        "m10": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "bankInfo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time"
