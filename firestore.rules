@@ -204,6 +204,11 @@ service cloud.firestore {
           'grossAzn',
           'netAzn',
           'bonusAzn',
+          'commissionPct',
+          'commissionAzn',
+          'deductionAzn',
+          'didNotWork',
+          'payoutStatus',
           'note',
           'updatedAt'
         ])
@@ -221,13 +226,18 @@ service cloud.firestore {
         && data.grossAzn >= 0
         && data.grossAzn <= 20000
         && (data.netAzn is int || data.netAzn is float)
-        && data.netAzn >= -500
+        && data.netAzn >= -5000
         && data.netAzn <= 20000
         && (data.bonusAzn is int || data.bonusAzn is float)
         && data.bonusAzn >= 0
         && data.bonusAzn <= 5000
+        && (!('commissionPct' in data) || ((data.commissionPct is int || data.commissionPct is float) && data.commissionPct >= 0 && data.commissionPct <= 100))
+        && (!('commissionAzn' in data) || ((data.commissionAzn is int || data.commissionAzn is float) && data.commissionAzn >= 0 && data.commissionAzn <= 20000))
+        && (!('deductionAzn' in data) || ((data.deductionAzn is int || data.deductionAzn is float) && data.deductionAzn >= 0 && data.deductionAzn <= 20000))
+        && (!('didNotWork' in data) || data.didNotWork is bool)
+        && (!('payoutStatus' in data) || (data.payoutStatus is string && data.payoutStatus in ['pending', 'paid']))
         && data.note is string
-        && data.note.size() <= 160
+        && data.note.size() <= 240
         && data.updatedAt is timestamp;
     }
 
@@ -647,6 +657,22 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidCourierDebtDoc(data, woltIdPath) {
+      return data.keys().hasAll(['woltId', 'courierName', 'debtAzn', 'note', 'updatedAt'])
+        && data.keys().hasOnly(['woltId', 'courierName', 'debtAzn', 'note', 'updatedAt'])
+        && data.woltId is string
+        && data.woltId == woltIdPath
+        && isValidWoltId(data.woltId)
+        && data.courierName is string
+        && data.courierName.size() <= 80
+        && (data.debtAzn is int || data.debtAzn is float)
+        && data.debtAzn >= 0
+        && data.debtAzn <= 5000
+        && data.note is string
+        && data.note.size() <= 200
+        && data.updatedAt is timestamp;
+    }
+
     function isValidCourierDailyEarningDoc(data) {
       return data.keys().hasAll([
           'registrationId',
@@ -986,12 +1012,14 @@ service cloud.firestore {
     match /wolt_id_registry/{woltId} {
       allow get: if isValidWoltId(woltId);
       allow list: if isAdmin();
-      allow create: if isSignedIn()
-        && isValidWoltId(woltId)
+      allow create: if isValidWoltId(woltId)
         && isValidWoltIdClaimDoc(incoming(), woltId)
-        && incoming().ownerUid == request.auth.uid
         && incoming().createdAt == request.time
-        && !exists(/databases/$(database)/documents/wolt_id_registry/$(woltId));
+        && !exists(/databases/$(database)/documents/wolt_id_registry/$(woltId))
+        && (
+          isAdmin() ||
+          (isSignedIn() && incoming().ownerUid == request.auth.uid)
+        );
       allow update: if isAdmin()
         && isValidWoltId(woltId)
         && isValidWoltIdClaimDoc(incoming(), woltId)
@@ -1472,6 +1500,20 @@ service cloud.firestore {
       allow update: if isValidWoltId(woltId)
         && isAdmin()
         && isValidCourierDirectoryDoc(incoming(), woltId)
+        && incoming().woltId == existing().woltId
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidWoltId(woltId) && isAdmin();
+    }
+
+    match /courier_debts/{woltId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidWoltId(woltId)
+        && isAdmin()
+        && isValidCourierDebtDoc(incoming(), woltId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidWoltId(woltId)
+        && isAdmin()
+        && isValidCourierDebtDoc(incoming(), woltId)
         && incoming().woltId == existing().woltId
         && incoming().updatedAt == request.time;
       allow delete: if isValidWoltId(woltId) && isAdmin();

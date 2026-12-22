@@ -4721,9 +4721,118 @@
       }
 
       .cp-payout-pill.is-pending {
-        background: var(--cp-amber-bg);
-        border-color: var(--cp-amber-border);
-        color: var(--cp-amber);
+        background: #fffbeb;
+        border-color: #fcd34d;
+        color: #b45309;
+      }
+
+      .cp-payout-pill.is-off {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #475569;
+      }
+
+      .cp-earn-card {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid var(--cp-border);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .cp-earn-card.is-off {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+      }
+
+      .cp-earn-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .cp-earn-date {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #0a1f33;
+      }
+
+      .cp-earn-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12.5px;
+        color: #475569;
+        font-weight: 600;
+      }
+
+      .cp-earn-line strong {
+        font-variant-numeric: tabular-nums;
+        color: #0a1f33;
+      }
+
+      .cp-earn-line.is-minus strong {
+        color: #b91c1c;
+      }
+
+      .cp-earn-total-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 2px;
+        padding-top: 7px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 13px;
+        font-weight: 800;
+        color: #0a1f33;
+      }
+
+      .cp-earn-total-val {
+        font-size: 16px;
+        font-weight: 800;
+        color: #15803d;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cp-earn-note {
+        margin-top: 2px;
+        padding: 7px 10px;
+        border-radius: 7px;
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        color: #0c4a6e;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .cp-earn-filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .cp-earn-filter-btn {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+
+      .cp-earn-filter-btn.is-active {
+        background: #0a1f33;
+        border-color: #0a1f33;
+        color: #ffffff;
       }
 
       /* Quick Actions Grid */
@@ -9471,6 +9580,35 @@
 
             <!-- TAB 1: ANA SƏHİFƏ -->
             <div id="ref-home-panel">
+              <div class="cp-card" id="ref-earnings-card">
+                <div class="cp-card-head">
+                  <div>
+                    <h3 class="cp-card-title">Gündəlik Qazancım</h3>
+                    <p class="cp-card-sub">Ümumi işlənən, 20% komissiya, varsa tutulma və yekun ödəniləcək məbləğ</p>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;">
+                  <div style="padding: 10px 12px; border-radius: 9px; background: #0a1f33; color: #ffffff;">
+                    <div style="font-size: 11px; font-weight: 600; opacity: 0.8;">Sizə çatacaq (Yekun)</div>
+                    <div id="ref-earn-sum-net" style="font-size: 18px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums;">0 AZN</div>
+                  </div>
+                  <div style="padding: 10px 12px; border-radius: 9px; background: #f8fafc; border: 1px solid #e2e8f0;">
+                    <div style="font-size: 11px; font-weight: 700; color: #64748b;">Ümumi işlədiyiniz</div>
+                    <div id="ref-earn-sum-gross" style="font-size: 18px; font-weight: 800; color: #0a1f33; margin-top: 2px; font-variant-numeric: tabular-nums;">0 AZN</div>
+                  </div>
+                </div>
+
+                <div class="cp-earn-filter-row" role="tablist" aria-label="Qazanc dövrü">
+                  <button type="button" class="cp-earn-filter-btn is-active" data-earn-period="month">Bu ay</button>
+                  <button type="button" class="cp-earn-filter-btn" data-earn-period="week">Bu həftə</button>
+                  <button type="button" class="cp-earn-filter-btn" data-earn-period="today">Bu gün</button>
+                  <button type="button" class="cp-earn-filter-btn" data-earn-period="all">Hamısı</button>
+                </div>
+
+                <div id="ref-earnings-list" class="ref-earnings-list"></div>
+              </div>
+
               <div class="cp-card">
                 <div class="cp-card-head">
                   <div>
@@ -15622,10 +15760,16 @@
         var currentCourierProfile = null;
         var currentCashStatusOverride = null;
         var selectedCashAction = 'activate';
+        var refEarnSumNet = document.getElementById('ref-earn-sum-net');
+        var refEarnSumGross = document.getElementById('ref-earn-sum-gross');
+        var refEarningsList = document.getElementById('ref-earnings-list');
         var unsubMyProfile = null;
         var unsubMyCashStatus = null;
+        var unsubMyEarnings = null;
         var unsubMyReferrals = null;
         var unsubMySupport = null;
+        var cachedMyEarnings = [];
+        var currentEarnPeriod = 'month';
         var refAuthTab = 'login';
         var refCabinetTab = 'home';
 
@@ -15910,6 +16054,11 @@
             try { unsubMyCashStatus(); } catch (e) {}
             unsubMyCashStatus = null;
           }
+          if (typeof unsubMyEarnings === 'function') {
+            try { unsubMyEarnings(); } catch (e) {}
+            unsubMyEarnings = null;
+          }
+          cachedMyEarnings = [];
           currentCashStatusOverride = null;
         }
 
@@ -16070,6 +16219,151 @@
             return true;
           });
         }
+
+        function formatWorkDateShortAz(isoDate) {
+          var s = String(isoDate || '').trim();
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+          if (!m) return s || '-';
+          return m[3] + '.' + m[2] + '.' + m[1];
+        }
+
+        function formatAznFixed(val) {
+          var n = Math.round((Number(val) || 0) * 100) / 100;
+          return n.toFixed(2) + ' AZN';
+        }
+
+        function renderMyEarnings(entries) {
+          if (Array.isArray(entries)) {
+            cachedMyEarnings = entries;
+          }
+          var filtered = filterEarningsByPeriod(cachedMyEarnings, currentEarnPeriod, '');
+          var sumNet = 0;
+          var sumGross = 0;
+          filtered.forEach(function (it) {
+            if (it && it.didNotWork) return;
+            sumNet += Number(it && it.payoutAzn) || 0;
+            sumGross += Number(it && it.grossAzn) > 0 ? Number(it.grossAzn) : (Number(it && it.payoutAzn) || 0);
+          });
+          if (refEarnSumNet) refEarnSumNet.textContent = formatAznShortNum(sumNet) + ' AZN';
+          if (refEarnSumGross) refEarnSumGross.textContent = formatAznShortNum(sumGross) + ' AZN';
+
+          if (!refEarningsList) return;
+          refEarningsList.innerHTML = '';
+
+          if (filtered.length === 0) {
+            var empty = document.createElement('div');
+            empty.style.padding = '16px 12px';
+            empty.style.borderRadius = '9px';
+            empty.style.background = '#f8fafc';
+            empty.style.border = '1px dashed #cbd5e1';
+            empty.style.fontSize = '12.5px';
+            empty.style.fontWeight = '600';
+            empty.style.color = '#64748b';
+            empty.style.textAlign = 'center';
+            empty.textContent = 'Bu dövr üçün hələ qazanc qeydi əlavə edilməyib.';
+            refEarningsList.appendChild(empty);
+            return;
+          }
+
+          filtered.forEach(function (it) {
+            var card = document.createElement('div');
+            var isOff = Boolean(it.didNotWork);
+            card.className = isOff ? 'cp-earn-card is-off' : 'cp-earn-card';
+
+            var head = document.createElement('div');
+            head.className = 'cp-earn-head';
+            var dateEl = document.createElement('span');
+            dateEl.className = 'cp-earn-date';
+            dateEl.textContent = formatWorkDateShortAz(it.workDate);
+
+            var pill = document.createElement('span');
+            if (isOff) {
+              pill.className = 'cp-payout-pill is-off';
+              pill.textContent = 'İşləməyib';
+            } else if (it.payoutStatus === 'paid') {
+              pill.className = 'cp-payout-pill is-paid';
+              pill.textContent = 'Ödənildi';
+            } else {
+              pill.className = 'cp-payout-pill is-pending';
+              pill.textContent = 'Gözləyir';
+            }
+            head.appendChild(dateEl);
+            head.appendChild(pill);
+            card.appendChild(head);
+
+            if (!isOff) {
+              var hasBreakdown = Number(it.grossAzn) > 0;
+              if (hasBreakdown) {
+                var grossLine = document.createElement('div');
+                grossLine.className = 'cp-earn-line';
+                grossLine.innerHTML = '<span>Ümumi işlədiyi</span><strong></strong>';
+                grossLine.querySelector('strong').textContent = formatAznFixed(it.grossAzn);
+                card.appendChild(grossLine);
+
+                var pct = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
+                var commVal = typeof it.commissionAzn === 'number' ? it.commissionAzn : Math.round(Number(it.grossAzn) * (pct / 100) * 100) / 100;
+                if (commVal > 0) {
+                  var commLine = document.createElement('div');
+                  commLine.className = 'cp-earn-line is-minus';
+                  commLine.innerHTML = '<span></span><strong></strong>';
+                  commLine.querySelector('span').textContent = 'Komissiya (' + pct + '%)';
+                  commLine.querySelector('strong').textContent = '−' + formatAznFixed(commVal);
+                  card.appendChild(commLine);
+                }
+              }
+
+              var dedVal = Number(it.deductionAzn) || 0;
+              if (dedVal > 0) {
+                var dedLine = document.createElement('div');
+                dedLine.className = 'cp-earn-line is-minus';
+                dedLine.innerHTML = '<span>Tutulma / Depozit</span><strong></strong>';
+                dedLine.querySelector('strong').textContent = '−' + formatAznFixed(dedVal);
+                card.appendChild(dedLine);
+              }
+
+              var bonusVal = Number(it.bonusAzn) || 0;
+              if (bonusVal > 0) {
+                var bonusLine = document.createElement('div');
+                bonusLine.className = 'cp-earn-line';
+                bonusLine.innerHTML = '<span>Bonus</span><strong style="color:#15803d;"></strong>';
+                bonusLine.querySelector('strong').textContent = '+' + formatAznFixed(bonusVal);
+                card.appendChild(bonusLine);
+              }
+
+              var totLine = document.createElement('div');
+              totLine.className = 'cp-earn-total-line';
+              var totLabel = document.createElement('span');
+              totLabel.textContent = 'Sizin qazancınız (Ödəniləcək)';
+              var totVal = document.createElement('span');
+              totVal.className = 'cp-earn-total-val';
+              var netPay = Number(it.payoutAzn) || 0;
+              totVal.textContent = formatAznFixed(netPay);
+              if (netPay <= 0) totVal.style.color = '#64748b';
+              totLine.appendChild(totLabel);
+              totLine.appendChild(totVal);
+              card.appendChild(totLine);
+            }
+
+            if (it.note) {
+              var noteEl = document.createElement('div');
+              noteEl.className = 'cp-earn-note';
+              noteEl.textContent = it.note;
+              card.appendChild(noteEl);
+            }
+
+            refEarningsList.appendChild(card);
+          });
+        }
+
+        document.querySelectorAll('.cp-earn-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentEarnPeriod = btn.getAttribute('data-earn-period') || 'month';
+            document.querySelectorAll('.cp-earn-filter-btn').forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            renderMyEarnings();
+          });
+        });
 
         function formatTicketStatusLabel(st) {
           if (st === 'approved') return 'Təsdiqləndi';
@@ -16609,6 +16903,17 @@
                     if (currentCourierProfile) {
                       updateCashStatusDisplay(currentCourierProfile);
                     }
+                  }
+                );
+              }
+              if (typeof fb.watchMyEarnings === 'function' && profile.woltId) {
+                unsubMyEarnings = fb.watchMyEarnings(
+                  profile.woltId,
+                  function (earnItems) {
+                    renderMyEarnings(earnItems);
+                  },
+                  function () {
+                    renderMyEarnings([]);
                   }
                 );
               }
@@ -17770,6 +18075,12 @@
                 return {
                   id: 'earn_' + d.id,
                   workDate: String(data.workDate || '').trim(),
+                  grossAzn: Math.round((Number(data.grossAzn) || 0) * 100) / 100,
+                  commissionPct: typeof data.commissionPct === 'number' ? data.commissionPct : 20,
+                  commissionAzn: typeof data.commissionAzn === 'number' ? Math.round(data.commissionAzn * 100) / 100 : null,
+                  deductionAzn: Math.round((Number(data.deductionAzn) || 0) * 100) / 100,
+                  bonusAzn: Math.round((Number(data.bonusAzn) || 0) * 100) / 100,
+                  didNotWork: Boolean(data.didNotWork),
                   payoutAzn: Math.round(payout * 100) / 100,
                   ordersCount: Number(data.ordersCount) || 0,
                   note: String(data.note || '').trim(),

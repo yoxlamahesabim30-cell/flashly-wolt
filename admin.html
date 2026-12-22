@@ -1776,6 +1776,306 @@
         border-top: 1px solid var(--border);
       }
 
+      /* Daily Earnings (Gündəlik Qazanc) */
+      .dearn-controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .dearn-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .dearn-field label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .dearn-check-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #f8fafc;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--navy);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .dearn-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (max-width: 980px) {
+        .dearn-kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .dearn-kpi-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .dearn-kpi-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .dearn-kpi-card.is-accent {
+        background: #f0fdf4;
+        border-color: #86efac;
+      }
+
+      .dearn-kpi-card.is-warn {
+        background: #fffbeb;
+        border-color: #fcd34d;
+      }
+
+      .dearn-kpi-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .dearn-kpi-val {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--navy);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dearn-kpi-card.is-accent .dearn-kpi-val {
+        color: #15803d;
+      }
+
+      .dearn-kpi-card.is-warn .dearn-kpi-val {
+        color: #b45309;
+      }
+
+      .dearn-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .dearn-inline-input {
+        width: 92px;
+        min-height: 32px;
+        padding: 4px 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--navy);
+        background: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dearn-note-input {
+        width: 210px;
+        min-height: 32px;
+        padding: 4px 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 12px;
+        color: var(--navy);
+        background: #ffffff;
+      }
+
+      .dearn-inline-input:focus,
+      .dearn-note-input:focus {
+        outline: none;
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.16);
+      }
+
+      .dearn-mini-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        margin-top: 4px;
+      }
+
+      .dearn-mini-btn {
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: inherit;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 5px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .dearn-mini-btn:hover {
+        background: #e2e8f0;
+      }
+
+      .dearn-mini-btn.is-debt {
+        background: #fffbeb;
+        border-color: #f59e0b;
+        color: #92400e;
+      }
+
+      .dearn-mini-btn.is-debt:hover {
+        background: #fef3c7;
+      }
+
+      .dearn-debt-hint {
+        font-size: 11px;
+        font-weight: 700;
+        color: #b45309;
+        margin-top: 2px;
+        white-space: nowrap;
+      }
+
+      .dearn-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+
+      .dearn-pill.is-ready,
+      .dearn-pill.is-paid {
+        background: #ecfdf5;
+        border-color: #6ee7b7;
+        color: #047857;
+      }
+
+      .dearn-pill.is-update,
+      .dearn-pill.is-pending {
+        background: #fffbeb;
+        border-color: #fcd34d;
+        color: #b45309;
+      }
+
+      .dearn-pill.is-off {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #475569;
+      }
+
+      .dearn-pill.is-error {
+        background: #fef2f2;
+        border-color: #fca5a5;
+        color: #b91c1c;
+      }
+
+      .dearn-num {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        font-weight: 700;
+      }
+
+      .dearn-net-val {
+        color: #15803d;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .dearn-minus-val {
+        color: #b91c1c;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .dearn-row-off td {
+        background: #f8fafc;
+        color: #64748b;
+      }
+
+      .dearn-debt-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+      }
+
+      .dearn-calc-preview {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        font-size: 12px;
+      }
+
+      .dearn-calc-preview strong {
+        display: block;
+        font-size: 14.5px;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dearn-details-box {
+        margin-top: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #ffffff;
+      }
+
+      .dearn-details-box summary {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--navy);
+        cursor: pointer;
+      }
+
+      .dearn-modal-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      @media (max-width: 520px) {
+        .dearn-modal-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
       .lightbox {
         position: fixed;
         inset: 0;
@@ -2147,6 +2447,9 @@
           <button type="button" class="nav-item" data-view="active">
             <span>Aktiv Kuryerlər</span>
             <span id="nav-active-count" class="nav-count font-mono">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="earnings">
+            <span>Gündəlik Qazanc</span>
           </button>
           <button type="button" class="nav-item" data-view="portal-codes">
             <span>Portal Giriş</span>
@@ -3231,6 +3534,243 @@
               </div>
             </div>
           </section>
+
+          <!-- VIEW: DAILY EARNINGS (GÜNDƏLİK QAZANC) -->
+          <section id="view-earnings" class="view-section" aria-label="Gündəlik Qazanc">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Gündəlik Qazanc Yüklə (Excel / CSV)</h2>
+                  <p class="card-sub">
+                    Tarixi seçin və 3 sütunlu Excel faylını yükləyin (<strong>Ad Soyad</strong>, <strong>Kuryer ID</strong>, <strong>Ümumi Qazanc</strong>).
+                    Sistem komissiyanı (20%) avtomatik çıxır, 80%-i hazır saxlayır və saxlamadan əvvəl əllə və ya 1 kliklə tutulma/depozit qeydi əlavə etməyə imkan verir.
+                  </p>
+                </div>
+                <span id="dearn-date-badge" class="sheets-status-pill">Tarix: —</span>
+              </div>
+
+              <div class="dearn-controls-row">
+                <div class="dearn-field">
+                  <label for="dearn-date-input">Qazanc Tarixi</label>
+                  <input type="date" id="dearn-date-input" class="input" style="min-width: 170px" />
+                </div>
+                <div class="dearn-field">
+                  <label for="dearn-pct-input">Komissiya (%)</label>
+                  <input
+                    type="number"
+                    id="dearn-pct-input"
+                    class="input"
+                    style="width: 110px"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    value="20"
+                  />
+                </div>
+                <label class="dearn-check-label" for="dearn-save-off-chk">
+                  <input type="checkbox" id="dearn-save-off-chk" checked />
+                  <span>«-» / boş / 0 sətirlərini «İşləməyib» kimi saxla</span>
+                </label>
+              </div>
+
+              <div class="dir-upload-zone">
+                <div>
+                  <div style="font-size: 13.5px; font-weight: 800; color: var(--navy)">
+                    Gündəlik Excel faylı (.xlsx, .xls, .csv)
+                  </div>
+                  <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px">
+                    Həm <code>125,50</code>, həm <code>125.50</code>, həm də <code>125 AZN</code> formatı oxunur. Eyni tarix təkrar yüklənərsə dublikat yaranmır — həmin gün yenilənir.
+                  </div>
+                </div>
+                <div class="dir-upload-actions">
+                  <input type="file" id="dearn-excel-input" accept=".xlsx,.xls,.csv,text/csv" style="display: none" />
+                  <button type="button" id="dearn-excel-btn" class="btn btn-navy">Excel / CSV Yüklə</button>
+                  <button type="button" id="dearn-sample-btn" class="btn">Nümunə CSV</button>
+                </div>
+              </div>
+
+              <details class="dearn-details-box">
+                <summary>Alternativ: Excel-dən birbaşa kopyalayıb yapışdır</summary>
+                <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 6px">
+                  Sütun sırası: <strong>Ad Soyad</strong>, <strong>Kuryer ID</strong>, <strong>Ümumi Qazanc</strong> (başlıq sətiri olsa da, olmasa da olar).
+                </p>
+                <textarea
+                  id="dearn-paste-input"
+                  class="textarea"
+                  rows="4"
+                  placeholder="Əli Məmmədov	123456	125,50&#10;Rəşad Əliyev	654321	-&#10;Kamran Həsənov	778899	40 AZN"
+                ></textarea>
+                <div style="display: flex; justify-content: flex-end; margin-top: 8px">
+                  <button type="button" id="dearn-paste-parse-btn" class="btn btn-navy">Cədvələ Çevir və Yoxla</button>
+                </div>
+              </details>
+
+              <div id="dearn-summary-row" class="dir-summary-row"></div>
+
+              <div id="dearn-preview-wrap" class="dir-preview-wrap">
+                <div class="dir-preview-scroll" style="max-height: 440px">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Kuryer ID</th>
+                        <th>Ad Soyad</th>
+                        <th>Ümumi (100%)</th>
+                        <th>Komissiya</th>
+                        <th>Təmiz</th>
+                        <th>Tutulma (AZN)</th>
+                        <th>Ödəniləcək</th>
+                        <th>Qeyd (əllə və ya kliklə)</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dearn-preview-tbody"></tbody>
+                  </table>
+                </div>
+                <div class="dir-preview-footer">
+                  <span style="font-size: 12px; color: var(--text-muted)">
+                    «Borcdan tut» kliklədikdə kuryerin borc balansından avtomatik çıxılır və qeyd doldurulur. İstəsəniz qeydi əllə də dəyişə bilərsiniz.
+                  </span>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <button type="button" id="dearn-sync-clear-btn" class="btn">Ləğv et</button>
+                    <button type="button" id="dearn-sync-confirm-btn" class="btn btn-approve-solid">Təsdiqlə və Saxla</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="dearn-sync-banner" class="status-banner" role="status" aria-live="polite" style="margin-top: 10px"></div>
+            </div>
+
+            <div class="dearn-kpi-grid">
+              <div class="dearn-kpi-card">
+                <span class="dearn-kpi-label">Ümumi İşlənən (100%)</span>
+                <span id="dearn-kpi-gross" class="dearn-kpi-val">0.00 AZN</span>
+              </div>
+              <div class="dearn-kpi-card">
+                <span class="dearn-kpi-label">Komissiya</span>
+                <span id="dearn-kpi-comm" class="dearn-kpi-val">0.00 AZN</span>
+              </div>
+              <div class="dearn-kpi-card is-warn">
+                <span class="dearn-kpi-label">Tutulmalar / Depozit</span>
+                <span id="dearn-kpi-deduct" class="dearn-kpi-val">0.00 AZN</span>
+              </div>
+              <div class="dearn-kpi-card is-accent">
+                <span class="dearn-kpi-label">Kuryerlərə Ödəniləcək</span>
+                <span id="dearn-kpi-net" class="dearn-kpi-val">0.00 AZN</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Saxlanılmış Gündəlik Qazanc Cədvəli</h2>
+                  <p class="card-sub">
+                    Hər günün qazancı burada saxlanılır və kuryerin portalında canlı olaraq ətraflı görünür.
+                  </p>
+                </div>
+                <span id="dearn-count-badge" class="sheets-status-pill">0 sətir</span>
+              </div>
+
+              <div class="dearn-toolbar">
+                <select id="dearn-filter-mode" class="input" style="min-width: 145px">
+                  <option value="day">Seçilmiş gün</option>
+                  <option value="month" selected>Seçilmiş ay</option>
+                  <option value="all">Hamısı</option>
+                </select>
+                <input type="date" id="dearn-filter-date" class="input" style="min-width: 160px" />
+                <select id="dearn-filter-status" class="input" style="min-width: 145px">
+                  <option value="all">Bütün statuslar</option>
+                  <option value="pending">Gözləyir</option>
+                  <option value="paid">Ödənildi</option>
+                  <option value="off">İşləməyib</option>
+                </select>
+                <input
+                  type="search"
+                  id="dearn-search-input"
+                  class="input"
+                  style="flex: 1 1 180px; min-width: 160px"
+                  placeholder="Ad, Kuryer ID və ya qeyd axtar..."
+                />
+                <button type="button" id="dearn-refresh-btn" class="btn">Yenilə</button>
+                <button type="button" id="dearn-bulk-paid-btn" class="btn btn-approve-solid">Günü «Ödənildi» et</button>
+                <button type="button" id="dearn-export-csv-btn" class="btn btn-navy">Excel / CSV İxrac</button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tarix</th>
+                      <th>Kuryer</th>
+                      <th>Ümumi (100%)</th>
+                      <th>Komissiya</th>
+                      <th>Təmiz</th>
+                      <th>Tutulma</th>
+                      <th>Ödəniləcək</th>
+                      <th>Qeyd</th>
+                      <th>Status</th>
+                      <th>Əməliyyat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dearn-tbody">
+                    <tr>
+                      <td colspan="10" class="empty-row">Qazanc məlumatları yüklənir...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Depozit / Borc Balansları</h2>
+                  <p class="card-sub">
+                    Çanta depoziti (məs: 40 AZN) və ya digər borcları buradan yazın. Qazanc yükləyərkən <strong>«Borcdan tut»</strong> kliklədikdə qalıq borc avtomatik hesablanacaq.
+                  </p>
+                </div>
+                <span id="debt-count-badge" class="sheets-status-pill">0 borclu</span>
+              </div>
+
+              <form id="debt-form" class="dearn-debt-form" autocomplete="off">
+                <div class="dearn-field" style="width: 140px">
+                  <label for="debt-wolt-input">Kuryer ID *</label>
+                  <input type="text" id="debt-wolt-input" class="input" maxlength="12" placeholder="123456" required />
+                </div>
+                <div class="dearn-field" style="flex: 1 1 170px; min-width: 150px">
+                  <label for="debt-name-input">Ad Soyad</label>
+                  <input type="text" id="debt-name-input" class="input" maxlength="80" placeholder="Avtomatik doldurulur" />
+                </div>
+                <div class="dearn-field" style="width: 120px">
+                  <label for="debt-amount-input">Borc (AZN) *</label>
+                  <input type="number" id="debt-amount-input" class="input" min="0" max="5000" step="0.01" placeholder="40" required />
+                </div>
+                <div class="dearn-field" style="flex: 1 1 180px; min-width: 160px">
+                  <label for="debt-note-input">Qeyd</label>
+                  <input type="text" id="debt-note-input" class="input" maxlength="200" placeholder="Məs: Çanta depoziti" />
+                </div>
+                <button type="submit" id="debt-save-btn" class="btn btn-navy">Yadda Saxla</button>
+              </form>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kuryer ID</th>
+                      <th>Ad Soyad</th>
+                      <th>Qalıq Borc</th>
+                      <th>Qeyd</th>
+                      <th>Əməliyyat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="debt-tbody">
+                    <tr>
+                      <td colspan="5" class="empty-row">Qeydə alınmış depozit / borc yoxdur.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -3246,6 +3786,13 @@
           <button type="button" id="portal-edit-close" class="btn btn-sm" aria-label="Bağla">Bağla ×</button>
         </div>
         <form id="portal-edit-form" class="portal-edit-body" autocomplete="off">
+          <div class="portal-edit-field">
+            <label for="portal-edit-wolt">Kuryer ID (Wolt ID) *</label>
+            <input type="text" id="portal-edit-wolt" class="input font-mono" maxlength="12" inputmode="numeric" placeholder="Məs: 7423684" required />
+            <div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4">
+              ID dəyişdikdə qazanc və Excel sinxronizasiyası yeni ID ilə işləyir. Kuryer çıxış edərsə, giriş üçün ilkin qeydiyyat ID-si istifadə olunur (tam yenilənmə üçün yeni ID ilə yenidən qeydiyyat məsləhətdir).
+            </div>
+          </div>
           <div class="portal-edit-field">
             <label for="portal-edit-name">Ad Soyad *</label>
             <input type="text" id="portal-edit-name" class="input" maxlength="80" placeholder="Məs: Əli Məmmədov" required />
@@ -3281,6 +3828,75 @@
           <div class="portal-edit-actions">
             <button type="button" id="portal-edit-cancel" class="btn">Ləğv et</button>
             <button type="submit" id="portal-edit-save" class="btn btn-navy">Yadda Saxla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DAILY EARNINGS EDIT MODAL -->
+    <div id="dearn-edit-modal" class="portal-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="dearn-edit-title">
+      <div class="portal-edit-dialog" style="max-width: 520px">
+        <div class="portal-edit-head">
+          <div>
+            <h3 id="dearn-edit-title" class="portal-edit-title">Qazanc Qeydini Düzəlt</h3>
+            <p id="dearn-edit-sub" class="portal-edit-sub">Kuryer — Tarix</p>
+          </div>
+          <button type="button" id="dearn-edit-close" class="btn btn-sm" aria-label="Bağla">Bağla ×</button>
+        </div>
+        <form id="dearn-edit-form" class="portal-edit-body" autocomplete="off">
+          <label class="dearn-check-label" for="dearn-edit-off" style="width: 100%; justify-content: flex-start">
+            <input type="checkbox" id="dearn-edit-off" />
+            <span>Bu gün işləməyib («-» kimi göstər)</span>
+          </label>
+          <div class="dearn-modal-grid">
+            <div class="portal-edit-field">
+              <label for="dearn-edit-gross">Ümumi Qazanc (AZN)</label>
+              <input type="number" id="dearn-edit-gross" class="input" min="0" max="20000" step="0.01" />
+            </div>
+            <div class="portal-edit-field">
+              <label for="dearn-edit-pct">Komissiya (%)</label>
+              <input type="number" id="dearn-edit-pct" class="input" min="0" max="100" step="0.5" />
+            </div>
+            <div class="portal-edit-field">
+              <label for="dearn-edit-deduct">Tutulma / Depozit (AZN)</label>
+              <div style="display: flex; gap: 6px; align-items: center">
+                <input type="number" id="dearn-edit-deduct" class="input" min="0" max="20000" step="0.01" style="flex: 1" />
+                <button type="button" id="dearn-edit-debt-btn" class="dearn-mini-btn is-debt" style="min-height: 36px; padding: 0 8px; display: none">Borcdan</button>
+              </div>
+            </div>
+            <div class="portal-edit-field">
+              <label for="dearn-edit-bonus">Bonus (AZN)</label>
+              <input type="number" id="dearn-edit-bonus" class="input" min="0" max="5000" step="0.01" />
+            </div>
+          </div>
+          <div class="dearn-calc-preview">
+            <div>
+              <span>Komissiya</span>
+              <strong id="dearn-edit-prev-comm" style="color: #b91c1c">0.00 AZN</strong>
+            </div>
+            <div>
+              <span>Təmiz</span>
+              <strong id="dearn-edit-prev-clean">0.00 AZN</strong>
+            </div>
+            <div>
+              <span>Ödəniləcək</span>
+              <strong id="dearn-edit-prev-net" style="color: #15803d">0.00 AZN</strong>
+            </div>
+          </div>
+          <div class="portal-edit-field">
+            <label for="dearn-edit-status">Ödəniş Statusu</label>
+            <select id="dearn-edit-status" class="input">
+              <option value="pending">Gözləyir</option>
+              <option value="paid">Ödənildi</option>
+            </select>
+          </div>
+          <div class="portal-edit-field">
+            <label for="dearn-edit-note">Qeyd (kuryer portalında görünəcək)</label>
+            <textarea id="dearn-edit-note" class="textarea" rows="2" maxlength="240" placeholder="Məs: Çanta depoziti: 10 AZN tutuldu, qalıq borc: 30 AZN"></textarea>
+          </div>
+          <div class="portal-edit-actions">
+            <button type="button" id="dearn-edit-cancel" class="btn">Ləğv et</button>
+            <button type="submit" id="dearn-edit-save" class="btn btn-navy">Yadda Saxla</button>
           </div>
         </form>
       </div>
@@ -3403,6 +4019,7 @@
       const portalEditCloseBtn = document.getElementById('portal-edit-close');
       const portalEditCancelBtn = document.getElementById('portal-edit-cancel');
       const portalEditForm = document.getElementById('portal-edit-form');
+      const portalEditWoltInput = document.getElementById('portal-edit-wolt');
       const portalEditNameInput = document.getElementById('portal-edit-name');
       const portalEditPhoneInput = document.getElementById('portal-edit-phone');
       const portalEditEmailInput = document.getElementById('portal-edit-email');
@@ -3627,6 +4244,19 @@
       let courierDirectoryLoading = false;
       let dirPendingPreviewRows = [];
       let dirSyncBusy = false;
+      let dailyEarningsList = [];
+      let dailyEarningsLoaded = false;
+      let dailyEarningsLoading = false;
+      let courierDebtsMap = new Map();
+      let courierDebtsLoaded = false;
+      let courierDebtsLoading = false;
+      let dearnPendingRows = [];
+      let dearnSaveBusy = false;
+      let dearnDeleteArmedId = null;
+      let dearnDeleteTimer = null;
+      let debtDeleteArmedId = null;
+      let debtDeleteTimer = null;
+      let dearnEditTargetId = null;
       let sheetJsLoadPromise = null;
       let activeAdminUid = null;
       let registrationsLoaded = false;
@@ -3860,6 +4490,11 @@
         portalCouriersLoaded = false;
         courierDirectoryMap = new Map();
         courierDirectoryLoaded = false;
+        dailyEarningsList = [];
+        dailyEarningsLoaded = false;
+        courierDebtsMap = new Map();
+        courierDebtsLoaded = false;
+        dearnPendingRows = [];
         updateDirSavedBadge();
         updatePortalApprovalBadges();
         selectedCourierId = null;
@@ -4259,6 +4894,7 @@
         dashboard: 'İdarə Paneli',
         couriers: 'Qeydiyyatlar',
         active: 'Aktiv Kuryerlər',
+        earnings: 'Gündəlik Qazanc',
         'portal-codes': 'Portal Giriş',
         archive: 'Sənəd Arxivi',
         support: 'Dəstək Sorğuları',
@@ -4473,6 +5109,8 @@
           loadCashStatusList(false);
         } else if (activeView === 'sheets' && !courierDirectoryLoaded && !courierDirectoryLoading && db) {
           loadCourierDirectory(false);
+        } else if (activeView === 'earnings' && db) {
+          initDailyEarningsView();
         }
       }
 
@@ -7337,7 +7975,11 @@
       function openPortalEditModal(item) {
         if (!portalEditModal || !item || !item.uid) return;
         portalEditTargetItem = item;
-        if (portalEditSubEl) portalEditSubEl.textContent = `Kuryer ID: ${item.woltId || '—'}`;
+        if (!courierDirectoryLoaded && !courierDirectoryLoading && db) {
+          loadCourierDirectory(false);
+        }
+        if (portalEditSubEl) portalEditSubEl.textContent = `Mövcud Kuryer ID: ${item.woltId || '—'}`;
+        if (portalEditWoltInput) portalEditWoltInput.value = String(item.woltId || '').replace(/\D/g, '').slice(0, 12);
         if (portalEditNameInput) portalEditNameInput.value = String(item.fullName || '').trim();
         if (portalEditPhoneInput) portalEditPhoneInput.value = String(item.phone || '').trim();
         if (portalEditEmailInput) portalEditEmailInput.value = String(item.contactEmail || '').trim();
@@ -7388,18 +8030,54 @@
         }
       });
 
+      if (portalEditWoltInput) {
+        portalEditWoltInput.addEventListener('blur', () => {
+          const clean = String(portalEditWoltInput.value || '').replace(/\D/g, '').slice(0, 12);
+          portalEditWoltInput.value = clean;
+          if (/^\d{4,12}$/.test(clean) && courierDirectoryMap.has(clean)) {
+            const dir = courierDirectoryMap.get(clean);
+            if (dir) {
+              if (portalEditPhoneInput && !portalEditPhoneInput.value.trim() && dir.phone) {
+                portalEditPhoneInput.value = dir.phone;
+              }
+              if (portalEditEmailInput && !portalEditEmailInput.value.trim() && dir.contactEmail) {
+                portalEditEmailInput.value = dir.contactEmail;
+              }
+              if (portalEditTransportSelect && !portalEditTransportSelect.value && dir.transport) {
+                const hasOpt = Array.from(portalEditTransportSelect.options).some((o) => o.value === dir.transport);
+                if (!hasOpt) {
+                  const customOpt = document.createElement('option');
+                  customOpt.value = dir.transport;
+                  customOpt.textContent = dir.transport;
+                  portalEditTransportSelect.appendChild(customOpt);
+                }
+                portalEditTransportSelect.value = dir.transport;
+              }
+            }
+          }
+        });
+      }
+
       if (portalEditForm) {
         portalEditForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (!db || !portalEditTargetItem || !portalEditTargetItem.uid) return;
           const uid = String(portalEditTargetItem.uid);
-          const woltId = String(portalEditTargetItem.woltId || '').replace(/\D/g, '').slice(0, 12);
+          const oldWoltId = String(portalEditTargetItem.woltId || '').replace(/\D/g, '').slice(0, 12);
+          const woltId = String(
+            portalEditWoltInput ? portalEditWoltInput.value : oldWoltId
+          ).replace(/\D/g, '').slice(0, 12);
           const fullName = String((portalEditNameInput && portalEditNameInput.value) || '').trim().slice(0, 80);
           const phone = String((portalEditPhoneInput && portalEditPhoneInput.value) || '').trim().slice(0, 24);
           const contactEmail = String((portalEditEmailInput && portalEditEmailInput.value) || '').trim().toLowerCase().slice(0, 120);
           const transport = String((portalEditTransportSelect && portalEditTransportSelect.value) || '').trim().slice(0, 40);
           const cashChoice = portalEditCashSelect ? portalEditCashSelect.value : 'unchanged';
 
+          if (!/^\d{4,12}$/.test(woltId)) {
+            showToast('Kuryer ID 4–12 rəqəmdən ibarət olmalıdır.', 'error');
+            if (portalEditWoltInput) portalEditWoltInput.focus();
+            return;
+          }
           if (!fullName) {
             showToast('Ad Soyad boş ola bilməz.', 'error');
             if (portalEditNameInput) portalEditNameInput.focus();
@@ -7411,11 +8089,18 @@
             return;
           }
 
+          const dirHint = courierDirectoryMap.get(woltId) || null;
+          const resolvedPhone = phone || (dirHint && dirHint.phone ? String(dirHint.phone).trim().slice(0, 24) : '');
+          const resolvedEmail = contactEmail || (dirHint && dirHint.contactEmail ? String(dirHint.contactEmail).trim().toLowerCase().slice(0, 120) : '');
+          const resolvedTransport = transport || (dirHint && dirHint.transport ? String(dirHint.transport).trim().slice(0, 40) : '');
+          const idChanged = woltId !== oldWoltId;
+
           const payload = {
+            woltId,
             fullName,
-            phone,
-            contactEmail,
-            transport,
+            phone: resolvedPhone,
+            contactEmail: resolvedEmail,
+            transport: resolvedTransport,
             updatedAt: serverTimestamp(),
           };
           if (cashChoice === 'active') payload.cashAccountActive = true;
@@ -7426,7 +8111,33 @@
             portalEditSaveBtn.textContent = 'Saxlanır...';
           }
           try {
-            await updateDoc(doc(db, 'couriers', uid), payload);
+            if (idChanged) {
+              const newRegSnap = await getDoc(doc(db, 'wolt_id_registry', woltId));
+              if (newRegSnap.exists() && String((newRegSnap.data() || {}).ownerUid || '') !== uid) {
+                showToast(`ID ${woltId} artıq başqa kuryerə bağlıdır.`, 'error');
+                return;
+              }
+              let deleteOldReg = false;
+              if (/^\d{4,12}$/.test(oldWoltId)) {
+                const oldRegSnap = await getDoc(doc(db, 'wolt_id_registry', oldWoltId));
+                if (oldRegSnap.exists() && String((oldRegSnap.data() || {}).ownerUid || '') === uid) {
+                  deleteOldReg = true;
+                }
+              }
+              const batch = writeBatch(db);
+              if (deleteOldReg) batch.delete(doc(db, 'wolt_id_registry', oldWoltId));
+              if (!newRegSnap.exists()) {
+                batch.set(doc(db, 'wolt_id_registry', woltId), {
+                  woltId,
+                  ownerUid: uid,
+                  createdAt: serverTimestamp(),
+                });
+              }
+              batch.update(doc(db, 'couriers', uid), payload);
+              await batch.commit();
+            } else {
+              await updateDoc(doc(db, 'couriers', uid), payload);
+            }
             if ((cashChoice === 'active' || cashChoice === 'inactive') && /^\d{4,12}$/.test(woltId)) {
               const isCashActive = cashChoice === 'active';
               await setDoc(doc(db, 'cash_account_status', woltId), {
@@ -7441,7 +8152,12 @@
               renderCashStatusList();
             }
             closePortalEditModal();
-            showToast(`✓ ID ${woltId || '-'} məlumatları yeniləndi — kuryerin portalında canlı görünəcək.`, 'success');
+            showToast(
+              idChanged
+                ? `✓ ID ${oldWoltId || '-'} → ${woltId} yeniləndi (Excel məlumatları da əlavə edildi).`
+                : `✓ ID ${woltId || '-'} məlumatları yeniləndi — kuryerin portalında canlı görünəcək.`,
+              'success'
+            );
           } catch (error) {
             showToast('Məlumatları yadda saxlamaq mümkün olmadı.', 'error');
             logFirestoreErrorSafe(error, OperationType.WRITE, `couriers/${uid}`);
@@ -7712,18 +8428,26 @@
         });
 
         const portalByWolt = new Map();
+        const portalByName = new Map();
         portalCouriersList.forEach((c) => {
           const wid = String(c.woltId || '').replace(/\D/g, '');
           if (/^\d{4,12}$/.test(wid)) portalByWolt.set(wid, c);
+          const normName = normalizeHeaderToken(c.fullName || '');
+          if (normName && normName.length >= 4 && !portalByName.has(normName)) {
+            portalByName.set(normName, c);
+          }
         });
 
         const result = [];
         byId.forEach((row) => {
           const portalCourier = portalByWolt.get(row.woltId) || null;
+          const nameKey = normalizeHeaderToken(row.fullName || '');
+          const nameMatchCourier = !portalCourier && nameKey ? (portalByName.get(nameKey) || null) : null;
           result.push({
             ...row,
             matchedUid: portalCourier ? portalCourier.uid : '',
             existingCourier: portalCourier,
+            nameMismatchCourier: nameMatchCourier && nameMatchCourier.woltId !== row.woltId ? nameMatchCourier : null,
             kind: portalCourier ? 'matched' : 'future',
           });
         });
@@ -7791,6 +8515,9 @@
           if (row.kind === 'matched') {
             pill.className = 'portal-status-pill is-approved';
             pill.textContent = 'Portalda yenilənəcək';
+          } else if (row.kind === 'future' && row.nameMismatchCourier) {
+            pill.className = 'portal-status-pill is-pending';
+            pill.textContent = `ID fərqlidir (portalda: ${row.nameMismatchCourier.woltId || '—'})`;
           } else if (row.kind === 'future') {
             pill.className = 'portal-status-pill is-pending';
             pill.textContent = 'Ehtiyat bazaya';
@@ -7983,6 +8710,1363 @@
               dirSyncConfirmBtn.disabled = false;
               dirSyncConfirmBtn.textContent = 'Təsdiqlə və Sinxronlaşdır';
             }
+          }
+        });
+      }
+
+      // ────────────────────────────────────────────────────────────────
+      // GÜNDƏLİK QAZANC (DAILY EARNINGS + 20%/80% + MANUAL/1-CLICK DEDUCTIONS + DEBTS)
+      // ────────────────────────────────────────────────────────────────
+      const dearnDateInput = document.getElementById('dearn-date-input');
+      const dearnDateBadge = document.getElementById('dearn-date-badge');
+      const dearnPctInput = document.getElementById('dearn-pct-input');
+      const dearnSaveOffChk = document.getElementById('dearn-save-off-chk');
+      const dearnExcelBtn = document.getElementById('dearn-excel-btn');
+      const dearnExcelInput = document.getElementById('dearn-excel-input');
+      const dearnSampleBtn = document.getElementById('dearn-sample-btn');
+      const dearnPasteInput = document.getElementById('dearn-paste-input');
+      const dearnPasteParseBtn = document.getElementById('dearn-paste-parse-btn');
+      const dearnSummaryRow = document.getElementById('dearn-summary-row');
+      const dearnPreviewWrap = document.getElementById('dearn-preview-wrap');
+      const dearnPreviewTbody = document.getElementById('dearn-preview-tbody');
+      const dearnSyncClearBtn = document.getElementById('dearn-sync-clear-btn');
+      const dearnSyncConfirmBtn = document.getElementById('dearn-sync-confirm-btn');
+      const dearnSyncBanner = document.getElementById('dearn-sync-banner');
+      const dearnKpiGross = document.getElementById('dearn-kpi-gross');
+      const dearnKpiComm = document.getElementById('dearn-kpi-comm');
+      const dearnKpiDeduct = document.getElementById('dearn-kpi-deduct');
+      const dearnKpiNet = document.getElementById('dearn-kpi-net');
+      const dearnCountBadge = document.getElementById('dearn-count-badge');
+      const dearnFilterMode = document.getElementById('dearn-filter-mode');
+      const dearnFilterDate = document.getElementById('dearn-filter-date');
+      const dearnFilterStatus = document.getElementById('dearn-filter-status');
+      const dearnSearchInput = document.getElementById('dearn-search-input');
+      const dearnRefreshBtn = document.getElementById('dearn-refresh-btn');
+      const dearnBulkPaidBtn = document.getElementById('dearn-bulk-paid-btn');
+      const dearnExportCsvBtn = document.getElementById('dearn-export-csv-btn');
+      const dearnTbody = document.getElementById('dearn-tbody');
+
+      const debtCountBadge = document.getElementById('debt-count-badge');
+      const debtForm = document.getElementById('debt-form');
+      const debtWoltInput = document.getElementById('debt-wolt-input');
+      const debtNameInput = document.getElementById('debt-name-input');
+      const debtAmountInput = document.getElementById('debt-amount-input');
+      const debtNoteInput = document.getElementById('debt-note-input');
+      const debtSaveBtn = document.getElementById('debt-save-btn');
+      const debtTbody = document.getElementById('debt-tbody');
+
+      const dearnEditModal = document.getElementById('dearn-edit-modal');
+      const dearnEditSub = document.getElementById('dearn-edit-sub');
+      const dearnEditClose = document.getElementById('dearn-edit-close');
+      const dearnEditCancel = document.getElementById('dearn-edit-cancel');
+      const dearnEditForm = document.getElementById('dearn-edit-form');
+      const dearnEditOff = document.getElementById('dearn-edit-off');
+      const dearnEditGross = document.getElementById('dearn-edit-gross');
+      const dearnEditPct = document.getElementById('dearn-edit-pct');
+      const dearnEditDeduct = document.getElementById('dearn-edit-deduct');
+      const dearnEditDebtBtn = document.getElementById('dearn-edit-debt-btn');
+      const dearnEditBonus = document.getElementById('dearn-edit-bonus');
+      const dearnEditPrevComm = document.getElementById('dearn-edit-prev-comm');
+      const dearnEditPrevClean = document.getElementById('dearn-edit-prev-clean');
+      const dearnEditPrevNet = document.getElementById('dearn-edit-prev-net');
+      const dearnEditStatus = document.getElementById('dearn-edit-status');
+      const dearnEditNote = document.getElementById('dearn-edit-note');
+      const dearnEditSave = document.getElementById('dearn-edit-save');
+
+      function round2Money(n) {
+        return Math.round((Number(n) || 0) * 100) / 100;
+      }
+
+      function formatAznText(n) {
+        return round2Money(n).toFixed(2) + ' AZN';
+      }
+
+      function formatAznCompact(n) {
+        const r = round2Money(n);
+        return Number.isInteger(r) ? String(r) : r.toFixed(2);
+      }
+
+      function formatIsoDateAzLabel(iso) {
+        const s = String(iso || '').trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        return m ? `${m[3]}.${m[2]}.${m[1]}` : '—';
+      }
+
+      function updateDearnDateBadge() {
+        if (!dearnDateBadge || !dearnDateInput) return;
+        const iso = dearnDateInput.value || getTodayIsoDate();
+        dearnDateBadge.textContent = 'Tarix: ' + formatIsoDateAzLabel(iso);
+      }
+
+      function getDearnPct() {
+        const raw = Number(dearnPctInput ? dearnPctInput.value : 20);
+        if (!Number.isFinite(raw)) return 20;
+        return Math.max(0, Math.min(100, round2Money(raw)));
+      }
+
+      function setDearnBanner(msg, isError) {
+        if (!dearnSyncBanner) return;
+        if (!msg) {
+          dearnSyncBanner.textContent = '';
+          dearnSyncBanner.className = 'status-banner';
+          return;
+        }
+        dearnSyncBanner.textContent = msg;
+        dearnSyncBanner.className = 'status-banner is-visible ' + (isError ? 'is-error' : 'is-success');
+      }
+
+      function parseEarningsAmountToken(rawVal) {
+        if (rawVal === null || rawVal === undefined) {
+          return { didNotWork: true, grossAzn: 0 };
+        }
+        let s = String(rawVal)
+          .replace(/\u00a0/g, ' ')
+          .replace(/azn|manat|₼/gi, '')
+          .trim();
+        if (!s || /^[-–—]+$/.test(s)) {
+          return { didNotWork: true, grossAzn: 0 };
+        }
+        s = s.replace(/\s+/g, '');
+        if (s.includes(',') && s.includes('.')) {
+          if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+            s = s.replace(/\./g, '').replace(',', '.');
+          } else {
+            s = s.replace(/,/g, '');
+          }
+        } else if (s.includes(',')) {
+          s = s.replace(',', '.');
+        }
+        const num = Number(s);
+        if (!Number.isFinite(num) || num <= 0) {
+          return { didNotWork: true, grossAzn: 0 };
+        }
+        return { didNotWork: false, grossAzn: Math.min(20000, round2Money(num)) };
+      }
+
+      function lookupKnownCourierName(woltId) {
+        const cleanId = String(woltId || '').replace(/\D/g, '');
+        if (!cleanId) return '';
+        const dir = courierDirectoryMap.get(cleanId);
+        if (dir && dir.fullName) return dir.fullName;
+        const portal = portalCouriersList.find((c) => String(c.woltId || '').replace(/\D/g, '') === cleanId);
+        if (portal && portal.fullName) return portal.fullName;
+        const debt = courierDebtsMap.get(cleanId);
+        if (debt && debt.courierName) return debt.courierName;
+        const reg = candidates.find((c) => String(c.woltId || '').replace(/\D/g, '') === cleanId);
+        if (reg && reg.fullName) return reg.fullName;
+        return '';
+      }
+
+      function detectEarningsHeaderMapping(rowCells) {
+        const map = { fullName: -1, firstName: -1, lastName: -1, id: -1, amount: -1 };
+        let hits = 0;
+        rowCells.forEach((raw, idx) => {
+          const h = normalizeHeaderToken(raw);
+          if (!h) return;
+          if (map.id < 0 && /(kuryer id|wolt id|courier id|woltid|kuryerid|^id$|айди|^ид$)/.test(h)) {
+            map.id = idx;
+            hits += 1;
+          } else if (map.fullName < 0 && /(ad soyad|soyad ad|full name|fullname|kuryer adi|фио|^name$|^kuryer$)/.test(h)) {
+            map.fullName = idx;
+            hits += 1;
+          } else if (map.firstName < 0 && /(^ad$|^first name$|^firstname$|^имя$)/.test(h)) {
+            map.firstName = idx;
+            hits += 1;
+          } else if (map.lastName < 0 && /(^soyad$|^last name$|^lastname$|^фамилия$)/.test(h)) {
+            map.lastName = idx;
+            hits += 1;
+          } else if (map.amount < 0 && /(qazanc|umumi|mebleg|gross|amount|earning|gelir|odenis|azn|total|sum|сумма|заработок)/.test(h)) {
+            map.amount = idx;
+            hits += 1;
+          }
+        });
+        return { map, hasHeader: hits >= 2 };
+      }
+
+      function buildDearnAutoDebtNote(deducted, remainingDebt, debtLabel) {
+        const prefix = String(debtLabel || '').trim() || 'Çanta depoziti';
+        return `${prefix}: ${formatAznCompact(deducted)} AZN tutuldu, qalıq borc: ${formatAznCompact(remainingDebt)} AZN`.slice(0, 240);
+      }
+
+      function computeDearnRowMath(row) {
+        const pct = getDearnPct();
+        row.commissionPct = pct;
+        if (row.didNotWork || !row.validId) {
+          row.commissionAzn = 0;
+          row.cleanAzn = 0;
+          row.deductionAzn = 0;
+          row.netAzn = 0;
+          row.debtAppliedAzn = 0;
+          return row;
+        }
+        row.commissionAzn = round2Money(row.grossAzn * (pct / 100));
+        row.cleanAzn = round2Money(row.grossAzn - row.commissionAzn);
+        const ded = Math.max(0, Math.min(20000, round2Money(row.deductionAzn)));
+        row.deductionAzn = ded;
+        row.netAzn = round2Money(row.cleanAzn - ded);
+        return row;
+      }
+
+      function buildEarningsPreviewFromMatrix(matrix) {
+        if (!Array.isArray(matrix) || matrix.length === 0) {
+          setDearnBanner('Faylda oxunacaq məlumat tapılmadı.', true);
+          return;
+        }
+        const workDate = (dearnDateInput && dearnDateInput.value) || getTodayIsoDate();
+        if (dearnDateInput && !dearnDateInput.value) dearnDateInput.value = workDate;
+        updateDearnDateBadge();
+
+        const firstRow = matrix[0].map((v) => String(v || '').trim());
+        const detected = detectEarningsHeaderMapping(firstRow);
+        const startIdx = detected.hasHeader ? 1 : 0;
+        let map = detected.map;
+        if (!detected.hasHeader) {
+          const sample = firstRow;
+          const col1IsId = /^\d{4,12}$/.test(String(sample[1] || '').replace(/\D/g, ''));
+          const col0IsId = /^\d{4,12}$/.test(String(sample[0] || '').replace(/\D/g, ''));
+          if (col0IsId && !col1IsId) {
+            map = { id: 0, fullName: 1, firstName: -1, lastName: -1, amount: 2 };
+          } else {
+            map = { fullName: 0, id: 1, firstName: -1, lastName: -1, amount: 2 };
+          }
+        }
+
+        const deduped = [];
+        const seenIds = new Map();
+        for (let r = startIdx; r < matrix.length; r += 1) {
+          const cols = matrix[r];
+          if (!Array.isArray(cols) || cols.every((c) => !String(c || '').trim())) continue;
+          const rawId = map.id >= 0 ? String(cols[map.id] || '') : '';
+          const cleanId = rawId.replace(/\D/g, '').slice(0, 12);
+          const validId = /^\d{4,12}$/.test(cleanId);
+          let name = '';
+          if (map.fullName >= 0) name = String(cols[map.fullName] || '').trim();
+          else {
+            const fn = map.firstName >= 0 ? String(cols[map.firstName] || '').trim() : '';
+            const ln = map.lastName >= 0 ? String(cols[map.lastName] || '').trim() : '';
+            name = `${fn} ${ln}`.trim();
+          }
+          if (validId && !name) name = lookupKnownCourierName(cleanId);
+          const rawAmt = map.amount >= 0 ? cols[map.amount] : cols[2];
+          const parsedAmt = parseEarningsAmountToken(rawAmt);
+          const docId = validId ? `${cleanId}_${workDate}` : '';
+          const existing = validId ? dailyEarningsList.find((e) => e.id === docId) : null;
+          const rowObj = computeDearnRowMath({
+            rowKey: 'r_' + r + '_' + (cleanId || 'bad'),
+            woltId: cleanId || rawId.trim().slice(0, 20),
+            validId,
+            courierName: (name || (validId ? `Kuryer ${cleanId}` : '')).slice(0, 80),
+            workDate,
+            docId,
+            grossAzn: parsedAmt.grossAzn,
+            didNotWork: parsedAmt.didNotWork,
+            deductionAzn: existing ? round2Money(existing.deductionAzn) : 0,
+            debtAppliedAzn: 0,
+            note: existing ? String(existing.note || '') : '',
+            isExisting: Boolean(existing),
+            existingOrdersCount: existing ? Number(existing.ordersCount) || 0 : 0,
+            existingBonusAzn: existing ? round2Money(existing.bonusAzn) : 0,
+            existingStatus: existing ? (existing.payoutStatus === 'paid' ? 'paid' : 'pending') : 'pending',
+          });
+          if (validId && seenIds.has(cleanId)) {
+            deduped[seenIds.get(cleanId)] = rowObj;
+          } else {
+            if (validId) seenIds.set(cleanId, deduped.length);
+            deduped.push(rowObj);
+          }
+        }
+
+        if (deduped.length === 0) {
+          setDearnBanner('Heç bir kuryer sətri tapılmadı. Sütunları yoxlayın: Ad Soyad | Kuryer ID | Ümumi Qazanc.', true);
+          return;
+        }
+        dearnPendingRows = deduped;
+        setDearnBanner('', false);
+        renderDearnPreview();
+      }
+
+      function renderDearnPreviewSummary() {
+        if (!dearnSummaryRow) return;
+        if (!dearnPendingRows.length) {
+          dearnSummaryRow.classList.remove('is-visible');
+          dearnSummaryRow.innerHTML = '';
+          return;
+        }
+        const saveOff = !dearnSaveOffChk || dearnSaveOffChk.checked;
+        let ready = 0;
+        let upd = 0;
+        let off = 0;
+        let err = 0;
+        let totalNet = 0;
+        dearnPendingRows.forEach((row) => {
+          if (!row.validId) err += 1;
+          else if (row.didNotWork) {
+            if (saveOff) off += 1;
+          } else {
+            if (row.isExisting) upd += 1;
+            else ready += 1;
+            totalNet += row.netAzn;
+          }
+        });
+        dearnSummaryRow.innerHTML = '';
+        const makeChip = (cls, text) => {
+          const sp = document.createElement('span');
+          sp.className = 'dir-stat-chip ' + cls;
+          sp.textContent = text;
+          dearnSummaryRow.appendChild(sp);
+        };
+        makeChip('is-matched', `Hazır: ${ready}`);
+        if (upd > 0) makeChip('is-future', `Yenilənəcək: ${upd}`);
+        makeChip('', `İşləməyib: ${off}${saveOff ? '' : ' (ötürüləcək)'}`);
+        if (err > 0) makeChip('is-error', `Xətalı ID: ${err}`);
+        makeChip('is-matched', `Cəmi Ödəniləcək: ${formatAznText(totalNet)}`);
+        dearnSummaryRow.classList.add('is-visible');
+      }
+
+      function renderDearnPreview() {
+        if (!dearnPreviewWrap || !dearnPreviewTbody) return;
+        if (!dearnPendingRows.length) {
+          dearnPreviewWrap.classList.remove('is-visible');
+          dearnPreviewTbody.innerHTML = '';
+          renderDearnPreviewSummary();
+          return;
+        }
+        const saveOff = !dearnSaveOffChk || dearnSaveOffChk.checked;
+        dearnPreviewWrap.classList.add('is-visible');
+        dearnPreviewTbody.innerHTML = '';
+
+        dearnPendingRows.forEach((row, idx) => {
+          computeDearnRowMath(row);
+          const tr = document.createElement('tr');
+          if (row.didNotWork) tr.classList.add('dearn-row-off');
+
+          const tdId = document.createElement('td');
+          tdId.className = 'dearn-num';
+          tdId.textContent = row.woltId || '—';
+          tr.appendChild(tdId);
+
+          const tdName = document.createElement('td');
+          tdName.style.fontWeight = '700';
+          tdName.textContent = row.courierName || '—';
+          tr.appendChild(tdName);
+
+          const tdGross = document.createElement('td');
+          tdGross.className = 'dearn-num';
+          tdGross.textContent = row.didNotWork ? '—' : formatAznText(row.grossAzn);
+          tr.appendChild(tdGross);
+
+          const tdComm = document.createElement('td');
+          tdComm.className = 'dearn-minus-val';
+          tdComm.textContent = row.didNotWork ? '—' : '−' + formatAznText(row.commissionAzn);
+          tr.appendChild(tdComm);
+
+          const tdClean = document.createElement('td');
+          tdClean.className = 'dearn-num';
+          tdClean.textContent = row.didNotWork ? '—' : formatAznText(row.cleanAzn);
+          tr.appendChild(tdClean);
+
+          const tdDed = document.createElement('td');
+          const tdNet = document.createElement('td');
+          tdNet.className = 'dearn-net-val';
+          tdNet.textContent = row.didNotWork || !row.validId ? '—' : formatAznText(row.netAzn);
+
+          const tdNote = document.createElement('td');
+
+          if (row.validId && !row.didNotWork) {
+            const dedInput = document.createElement('input');
+            dedInput.type = 'number';
+            dedInput.min = '0';
+            dedInput.max = '20000';
+            dedInput.step = '0.01';
+            dedInput.className = 'dearn-inline-input';
+            dedInput.value = row.deductionAzn > 0 ? String(row.deductionAzn) : '';
+            dedInput.placeholder = '0';
+
+            const noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.maxLength = 240;
+            noteInput.className = 'dearn-note-input';
+            noteInput.value = row.note || '';
+            noteInput.placeholder = 'Qeyd yaz və ya «Borcdan tut» kliklə';
+
+            const debtHintEl = document.createElement('div');
+            debtHintEl.className = 'dearn-debt-hint';
+
+            const debtEntry = courierDebtsMap.get(row.woltId);
+            const curDebt = debtEntry ? round2Money(debtEntry.debtAzn) : 0;
+
+            const refreshRowLive = () => {
+              computeDearnRowMath(row);
+              tdNet.textContent = formatAznText(row.netAzn);
+              if (row.debtAppliedAzn > 0 && curDebt > 0) {
+                const rem = round2Money(Math.max(0, curDebt - row.debtAppliedAzn));
+                debtHintEl.textContent = `Borc: ${formatAznCompact(curDebt)} → ${formatAznCompact(rem)} AZN`;
+                debtHintEl.style.display = 'block';
+              } else if (curDebt > 0) {
+                debtHintEl.textContent = `Mövcud borc: ${formatAznCompact(curDebt)} AZN`;
+                debtHintEl.style.display = 'block';
+              } else {
+                debtHintEl.style.display = 'none';
+              }
+              renderDearnPreviewSummary();
+            };
+
+            dedInput.addEventListener('input', () => {
+              const v = Number(dedInput.value);
+              row.deductionAzn = Number.isFinite(v) && v >= 0 ? round2Money(v) : 0;
+              row.debtAppliedAzn = 0;
+              refreshRowLive();
+            });
+
+            noteInput.addEventListener('input', () => {
+              row.note = noteInput.value.slice(0, 240);
+            });
+
+            const miniRow = document.createElement('div');
+            miniRow.className = 'dearn-mini-row';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.className = 'dearn-mini-btn';
+            allBtn.textContent = 'Hamısını';
+            allBtn.addEventListener('click', () => {
+              row.deductionAzn = row.cleanAzn;
+              row.debtAppliedAzn = 0;
+              dedInput.value = String(row.cleanAzn);
+              refreshRowLive();
+            });
+            miniRow.appendChild(allBtn);
+
+            if (curDebt > 0) {
+              const debtBtn = document.createElement('button');
+              debtBtn.type = 'button';
+              debtBtn.className = 'dearn-mini-btn is-debt';
+              debtBtn.textContent = 'Borcdan tut';
+              debtBtn.addEventListener('click', () => {
+                const take = round2Money(Math.min(row.cleanAzn, curDebt));
+                const rem = round2Money(Math.max(0, curDebt - take));
+                row.deductionAzn = take;
+                row.debtAppliedAzn = take;
+                dedInput.value = String(take);
+                row.note = buildDearnAutoDebtNote(take, rem, debtEntry && debtEntry.note);
+                noteInput.value = row.note;
+                refreshRowLive();
+              });
+              miniRow.appendChild(debtBtn);
+            }
+
+            if (row.deductionAzn > 0) {
+              const clrBtn = document.createElement('button');
+              clrBtn.type = 'button';
+              clrBtn.className = 'dearn-mini-btn';
+              clrBtn.textContent = '0 et';
+              clrBtn.addEventListener('click', () => {
+                row.deductionAzn = 0;
+                row.debtAppliedAzn = 0;
+                dedInput.value = '';
+                refreshRowLive();
+              });
+              miniRow.appendChild(clrBtn);
+            }
+
+            tdDed.appendChild(dedInput);
+            tdDed.appendChild(miniRow);
+            tdDed.appendChild(debtHintEl);
+            tdNote.appendChild(noteInput);
+            refreshRowLive();
+          } else {
+            tdDed.textContent = '—';
+            if (row.validId && row.didNotWork) {
+              const noteInput = document.createElement('input');
+              noteInput.type = 'text';
+              noteInput.maxLength = 240;
+              noteInput.className = 'dearn-note-input';
+              noteInput.value = row.note || '';
+              noteInput.placeholder = 'İstəyə bağlı qeyd';
+              noteInput.addEventListener('input', () => {
+                row.note = noteInput.value.slice(0, 240);
+              });
+              tdNote.appendChild(noteInput);
+            } else {
+              tdNote.textContent = 'ID düzgün deyil';
+            }
+          }
+
+          tr.appendChild(tdDed);
+          tr.appendChild(tdNet);
+          tr.appendChild(tdNote);
+
+          const tdSt = document.createElement('td');
+          const pill = document.createElement('span');
+          if (!row.validId) {
+            pill.className = 'dearn-pill is-error';
+            pill.textContent = 'Xətalı ID';
+          } else if (row.didNotWork) {
+            pill.className = 'dearn-pill is-off';
+            pill.textContent = saveOff ? 'İşləməyib' : 'Ötürüləcək';
+          } else if (row.isExisting) {
+            pill.className = 'dearn-pill is-update';
+            pill.textContent = 'Yenilənəcək';
+          } else {
+            pill.className = 'dearn-pill is-ready';
+            pill.textContent = 'Hazır';
+          }
+          tdSt.appendChild(pill);
+          tr.appendChild(tdSt);
+
+          dearnPreviewTbody.appendChild(tr);
+        });
+
+        renderDearnPreviewSummary();
+      }
+
+      function remapDearnPreviewDateAndMath() {
+        if (!dearnPendingRows.length) return;
+        const workDate = (dearnDateInput && dearnDateInput.value) || getTodayIsoDate();
+        dearnPendingRows.forEach((row) => {
+          row.workDate = workDate;
+          if (row.validId) {
+            row.docId = `${row.woltId}_${workDate}`;
+            row.isExisting = dailyEarningsList.some((e) => e.id === row.docId);
+          }
+          computeDearnRowMath(row);
+        });
+        renderDearnPreview();
+      }
+
+      async function loadDailyEarnings(force) {
+        if (!db || dailyEarningsLoading) return;
+        if (dailyEarningsLoaded && !force) {
+          renderDailyEarningsTable();
+          return;
+        }
+        dailyEarningsLoading = true;
+        try {
+          const snap = await getDocs(query(collection(db, 'earnings'), limit(1500)));
+          const items = [];
+          snap.forEach((dSnap) => {
+            const d = dSnap.data() || {};
+            const gross = round2Money(d.grossAzn);
+            const pct = typeof d.commissionPct === 'number' ? round2Money(d.commissionPct) : 20;
+            const comm = typeof d.commissionAzn === 'number' ? round2Money(d.commissionAzn) : round2Money(gross * (pct / 100));
+            const ded = round2Money(d.deductionAzn);
+            items.push({
+              id: dSnap.id,
+              woltId: String(d.woltId || '').replace(/\D/g, '').slice(0, 12),
+              courierName: String(d.courierName || '').trim().slice(0, 80),
+              workDate: String(d.workDate || '').trim(),
+              ordersCount: Number(d.ordersCount) || 0,
+              grossAzn: gross,
+              commissionPct: pct,
+              commissionAzn: comm,
+              deductionAzn: ded,
+              netAzn: round2Money(d.netAzn),
+              bonusAzn: round2Money(d.bonusAzn),
+              didNotWork: Boolean(d.didNotWork),
+              payoutStatus: d.payoutStatus === 'paid' ? 'paid' : 'pending',
+              note: String(d.note || '').trim().slice(0, 240),
+              updatedAtMs: getTimestampMs(d.updatedAt),
+            });
+          });
+          items.sort((a, b) => {
+            const cmp = String(b.workDate || '').localeCompare(String(a.workDate || ''));
+            if (cmp !== 0) return cmp;
+            return String(a.courierName || '').localeCompare(String(b.courierName || ''));
+          });
+          dailyEarningsList = items;
+          dailyEarningsLoaded = true;
+          renderDailyEarningsTable();
+        } catch (error) {
+          logFirestoreErrorSafe(error, OperationType.LIST, 'earnings');
+          if (dearnTbody) {
+            dearnTbody.innerHTML = '<tr><td colspan="10" class="empty-row">Qazanc məlumatlarını yükləmək mümkün olmadı.</td></tr>';
+          }
+        } finally {
+          dailyEarningsLoading = false;
+        }
+      }
+
+      async function loadCourierDebts(force) {
+        if (!db || courierDebtsLoading) return;
+        if (courierDebtsLoaded && !force) {
+          renderCourierDebtsTable();
+          return;
+        }
+        courierDebtsLoading = true;
+        try {
+          const snap = await getDocs(query(collection(db, 'courier_debts'), limit(1000)));
+          const nextMap = new Map();
+          snap.forEach((dSnap) => {
+            const d = dSnap.data() || {};
+            const wid = String(d.woltId || dSnap.id || '').replace(/\D/g, '').slice(0, 12);
+            if (!/^\d{4,12}$/.test(wid)) return;
+            nextMap.set(wid, {
+              woltId: wid,
+              courierName: String(d.courierName || '').trim().slice(0, 80),
+              debtAzn: Math.max(0, Math.min(5000, round2Money(d.debtAzn))),
+              note: String(d.note || '').trim().slice(0, 200),
+            });
+          });
+          courierDebtsMap = nextMap;
+          courierDebtsLoaded = true;
+          renderCourierDebtsTable();
+          if (dearnPendingRows.length) renderDearnPreview();
+        } catch (error) {
+          logFirestoreErrorSafe(error, OperationType.LIST, 'courier_debts');
+        } finally {
+          courierDebtsLoading = false;
+        }
+      }
+
+      function initDailyEarningsView() {
+        const today = getTodayIsoDate();
+        if (dearnDateInput && !dearnDateInput.value) dearnDateInput.value = today;
+        if (dearnFilterDate && !dearnFilterDate.value) dearnFilterDate.value = today;
+        updateDearnDateBadge();
+        loadCourierDirectory(false);
+        loadCourierDebts(false);
+        loadDailyEarnings(false);
+      }
+
+      function getFilteredDailyEarnings() {
+        const mode = dearnFilterMode ? dearnFilterMode.value : 'month';
+        const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
+        const refMonth = refDate.slice(0, 7);
+        const st = dearnFilterStatus ? dearnFilterStatus.value : 'all';
+        const q = String(dearnSearchInput ? dearnSearchInput.value : '').trim().toLowerCase();
+
+        return dailyEarningsList.filter((item) => {
+          if (mode === 'day' && item.workDate !== refDate) return false;
+          if (mode === 'month' && String(item.workDate || '').slice(0, 7) !== refMonth) return false;
+          if (st === 'off' && !item.didNotWork) return false;
+          if (st === 'paid' && (item.didNotWork || item.payoutStatus !== 'paid')) return false;
+          if (st === 'pending' && (item.didNotWork || item.payoutStatus === 'paid')) return false;
+          if (q) {
+            const hay = `${item.woltId} ${item.courierName} ${item.note} ${item.workDate}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderDailyEarningsTable() {
+        const rows = getFilteredDailyEarnings();
+        let sumGross = 0;
+        let sumComm = 0;
+        let sumDed = 0;
+        let sumNet = 0;
+        rows.forEach((it) => {
+          if (it.didNotWork) return;
+          sumGross += it.grossAzn;
+          sumComm += it.commissionAzn;
+          sumDed += it.deductionAzn;
+          sumNet += it.netAzn + it.bonusAzn;
+        });
+        if (dearnKpiGross) dearnKpiGross.textContent = formatAznText(sumGross);
+        if (dearnKpiComm) dearnKpiComm.textContent = formatAznText(sumComm);
+        if (dearnKpiDeduct) dearnKpiDeduct.textContent = formatAznText(sumDed);
+        if (dearnKpiNet) dearnKpiNet.textContent = formatAznText(sumNet);
+        if (dearnCountBadge) dearnCountBadge.textContent = `${rows.length} sətir`;
+        if (!dearnTbody) return;
+        dearnTbody.innerHTML = '';
+
+        if (!rows.length) {
+          dearnTbody.innerHTML = '<tr><td colspan="10" class="empty-row">Bu filtrə uyğun qazanc qeydi tapılmadı.</td></tr>';
+          return;
+        }
+
+        rows.forEach((it) => {
+          const tr = document.createElement('tr');
+          if (it.didNotWork) tr.classList.add('dearn-row-off');
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'dearn-num';
+          tdDate.textContent = formatIsoDateAzLabel(it.workDate);
+          tr.appendChild(tdDate);
+
+          const tdCourier = document.createElement('td');
+          const nameDiv = document.createElement('div');
+          nameDiv.style.fontWeight = '700';
+          nameDiv.textContent = it.courierName || '—';
+          const idDiv = document.createElement('div');
+          idDiv.style.fontSize = '11.5px';
+          idDiv.style.color = '#64748b';
+          idDiv.textContent = `ID: ${it.woltId}`;
+          tdCourier.appendChild(nameDiv);
+          tdCourier.appendChild(idDiv);
+          tr.appendChild(tdCourier);
+
+          const tdGross = document.createElement('td');
+          tdGross.className = 'dearn-num';
+          tdGross.textContent = it.didNotWork ? '—' : formatAznText(it.grossAzn);
+          tr.appendChild(tdGross);
+
+          const tdComm = document.createElement('td');
+          tdComm.className = 'dearn-minus-val';
+          tdComm.textContent = it.didNotWork ? '—' : `−${formatAznCompact(it.commissionAzn)} (${it.commissionPct}%)`;
+          tr.appendChild(tdComm);
+
+          const cleanVal = round2Money(it.grossAzn - it.commissionAzn);
+          const tdClean = document.createElement('td');
+          tdClean.className = 'dearn-num';
+          tdClean.textContent = it.didNotWork ? '—' : formatAznText(cleanVal);
+          tr.appendChild(tdClean);
+
+          const tdDed = document.createElement('td');
+          tdDed.className = it.deductionAzn > 0 ? 'dearn-minus-val' : '';
+          tdDed.textContent = !it.didNotWork && it.deductionAzn > 0 ? `−${formatAznText(it.deductionAzn)}` : '—';
+          tr.appendChild(tdDed);
+
+          const tdNet = document.createElement('td');
+          tdNet.className = 'dearn-net-val';
+          tdNet.textContent = it.didNotWork ? '—' : formatAznText(it.netAzn + it.bonusAzn);
+          tr.appendChild(tdNet);
+
+          const tdNote = document.createElement('td');
+          tdNote.style.maxWidth = '210px';
+          tdNote.style.fontSize = '12px';
+          tdNote.textContent = it.note || '—';
+          tr.appendChild(tdNote);
+
+          const tdSt = document.createElement('td');
+          const pill = document.createElement('span');
+          if (it.didNotWork) {
+            pill.className = 'dearn-pill is-off';
+            pill.textContent = 'İşləməyib';
+          } else if (it.payoutStatus === 'paid') {
+            pill.className = 'dearn-pill is-paid';
+            pill.textContent = 'Ödənildi';
+          } else {
+            pill.className = 'dearn-pill is-pending';
+            pill.textContent = 'Gözləyir';
+          }
+          tdSt.appendChild(pill);
+          tr.appendChild(tdSt);
+
+          const tdAct = document.createElement('td');
+          const actWrap = document.createElement('div');
+          actWrap.style.display = 'flex';
+          actWrap.style.flexWrap = 'wrap';
+          actWrap.style.gap = '4px';
+
+          if (!it.didNotWork) {
+            const togBtn = document.createElement('button');
+            togBtn.type = 'button';
+            togBtn.className = 'btn btn-sm';
+            togBtn.textContent = it.payoutStatus === 'paid' ? 'Gözləyir' : 'Ödənildi';
+            togBtn.addEventListener('click', () => toggleEarningPayoutStatus(it));
+            actWrap.appendChild(togBtn);
+          }
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.textContent = 'Düzəliş';
+          editBtn.addEventListener('click', () => openDearnEditModal(it));
+          actWrap.appendChild(editBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = dearnDeleteArmedId === it.id ? 'Əminsən?' : 'Sil';
+          delBtn.addEventListener('click', () => handleDeleteEarningRow(it));
+          actWrap.appendChild(delBtn);
+
+          tdAct.appendChild(actWrap);
+          tr.appendChild(tdAct);
+          dearnTbody.appendChild(tr);
+        });
+      }
+
+      async function toggleEarningPayoutStatus(item) {
+        if (!db || !item || !item.id) return;
+        const nextStatus = item.payoutStatus === 'paid' ? 'pending' : 'paid';
+        try {
+          await updateDoc(doc(db, 'earnings', item.id), {
+            payoutStatus: nextStatus,
+            updatedAt: serverTimestamp(),
+          });
+          item.payoutStatus = nextStatus;
+          renderDailyEarningsTable();
+          showToast(nextStatus === 'paid' ? 'Ödənildi olaraq işarələndi.' : 'Gözləyir statusuna qaytarıldı.', 'success');
+        } catch (error) {
+          logFirestoreErrorSafe(error, OperationType.UPDATE, 'earnings/' + item.id);
+          showToast('Status dəyişdirilə bilmədi.', 'error');
+        }
+      }
+
+      async function handleDeleteEarningRow(item) {
+        if (!db || !item || !item.id) return;
+        if (dearnDeleteArmedId !== item.id) {
+          dearnDeleteArmedId = item.id;
+          clearTimeout(dearnDeleteTimer);
+          renderDailyEarningsTable();
+          dearnDeleteTimer = setTimeout(() => {
+            dearnDeleteArmedId = null;
+            renderDailyEarningsTable();
+          }, 4000);
+          return;
+        }
+        clearTimeout(dearnDeleteTimer);
+        dearnDeleteArmedId = null;
+        try {
+          await deleteDoc(doc(db, 'earnings', item.id));
+          dailyEarningsList = dailyEarningsList.filter((x) => x.id !== item.id);
+          renderDailyEarningsTable();
+          showToast('Qazanc qeydi silindi.', 'success');
+        } catch (error) {
+          logFirestoreErrorSafe(error, OperationType.DELETE, 'earnings/' + item.id);
+          showToast('Qeyd silinə bilmədi.', 'error');
+        }
+      }
+
+      function renderCourierDebtsTable() {
+        const list = Array.from(courierDebtsMap.values()).sort((a, b) => b.debtAzn - a.debtAzn || a.courierName.localeCompare(b.courierName));
+        const activeDebtors = list.filter((x) => x.debtAzn > 0).length;
+        if (debtCountBadge) debtCountBadge.textContent = `${activeDebtors} borclu`;
+        if (!debtTbody) return;
+        debtTbody.innerHTML = '';
+
+        if (!list.length) {
+          debtTbody.innerHTML = '<tr><td colspan="5" class="empty-row">Qeydə alınmış depozit / borc yoxdur.</td></tr>';
+          return;
+        }
+
+        list.forEach((entry) => {
+          const tr = document.createElement('tr');
+          const tdId = document.createElement('td');
+          tdId.className = 'dearn-num';
+          tdId.textContent = entry.woltId;
+          tr.appendChild(tdId);
+
+          const tdName = document.createElement('td');
+          tdName.style.fontWeight = '700';
+          tdName.textContent = entry.courierName || lookupKnownCourierName(entry.woltId) || '—';
+          tr.appendChild(tdName);
+
+          const tdAmt = document.createElement('td');
+          tdAmt.className = entry.debtAzn > 0 ? 'dearn-minus-val' : 'dearn-net-val';
+          tdAmt.textContent = formatAznText(entry.debtAzn);
+          tr.appendChild(tdAmt);
+
+          const tdNote = document.createElement('td');
+          tdNote.style.fontSize = '12px';
+          tdNote.textContent = entry.note || '—';
+          tr.appendChild(tdNote);
+
+          const tdAct = document.createElement('td');
+          const wrap = document.createElement('div');
+          wrap.style.display = 'flex';
+          wrap.style.flexWrap = 'wrap';
+          wrap.style.gap = '4px';
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className = 'btn btn-sm';
+          plusBtn.textContent = '+10';
+          plusBtn.addEventListener('click', () => saveCourierDebtDoc(entry.woltId, entry.courierName, round2Money(entry.debtAzn + 10), entry.note));
+          wrap.appendChild(plusBtn);
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.textContent = 'Düzəliş';
+          editBtn.addEventListener('click', () => {
+            if (debtWoltInput) debtWoltInput.value = entry.woltId;
+            if (debtNameInput) debtNameInput.value = entry.courierName || '';
+            if (debtAmountInput) debtAmountInput.value = String(entry.debtAzn);
+            if (debtNoteInput) debtNoteInput.value = entry.note || '';
+            if (debtAmountInput) debtAmountInput.focus();
+          });
+          wrap.appendChild(editBtn);
+
+          if (entry.debtAzn > 0) {
+            const zeroBtn = document.createElement('button');
+            zeroBtn.type = 'button';
+            zeroBtn.className = 'btn btn-sm';
+            zeroBtn.textContent = 'Sıfırla';
+            zeroBtn.addEventListener('click', () => saveCourierDebtDoc(entry.woltId, entry.courierName, 0, entry.note));
+            wrap.appendChild(zeroBtn);
+          }
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-sm btn-danger';
+          delBtn.textContent = debtDeleteArmedId === entry.woltId ? 'Əminsən?' : 'Sil';
+          delBtn.addEventListener('click', async () => {
+            if (debtDeleteArmedId !== entry.woltId) {
+              debtDeleteArmedId = entry.woltId;
+              clearTimeout(debtDeleteTimer);
+              renderCourierDebtsTable();
+              debtDeleteTimer = setTimeout(() => {
+                debtDeleteArmedId = null;
+                renderCourierDebtsTable();
+              }, 4000);
+              return;
+            }
+            clearTimeout(debtDeleteTimer);
+            debtDeleteArmedId = null;
+            try {
+              await deleteDoc(doc(db, 'courier_debts', entry.woltId));
+              courierDebtsMap.delete(entry.woltId);
+              renderCourierDebtsTable();
+              if (dearnPendingRows.length) renderDearnPreview();
+              showToast('Borc qeydi silindi.', 'success');
+            } catch (error) {
+              logFirestoreErrorSafe(error, OperationType.DELETE, 'courier_debts/' + entry.woltId);
+              showToast('Borc silinə bilmədi.', 'error');
+            }
+          });
+          wrap.appendChild(delBtn);
+
+          tdAct.appendChild(wrap);
+          tr.appendChild(tdAct);
+          debtTbody.appendChild(tr);
+        });
+      }
+
+      async function saveCourierDebtDoc(rawWoltId, rawName, rawAmount, rawNote) {
+        if (!db) return;
+        const wid = String(rawWoltId || '').replace(/\D/g, '').slice(0, 12);
+        if (!/^\d{4,12}$/.test(wid)) {
+          showToast('Düzgün Kuryer ID (4-12 rəqəm) daxil edin.', 'error');
+          return;
+        }
+        const amt = Math.max(0, Math.min(5000, round2Money(rawAmount)));
+        const payload = {
+          woltId: wid,
+          courierName: String(rawName || lookupKnownCourierName(wid) || '').trim().slice(0, 80),
+          debtAzn: amt,
+          note: String(rawNote || '').trim().slice(0, 200),
+          updatedAt: serverTimestamp(),
+        };
+        try {
+          await setDoc(doc(db, 'courier_debts', wid), payload);
+          courierDebtsMap.set(wid, {
+            woltId: wid,
+            courierName: payload.courierName,
+            debtAzn: amt,
+            note: payload.note,
+          });
+          renderCourierDebtsTable();
+          if (dearnPendingRows.length) renderDearnPreview();
+          showToast('Borc balansı yadda saxlanıldı.', 'success');
+        } catch (error) {
+          logFirestoreErrorSafe(error, OperationType.WRITE, 'courier_debts/' + wid);
+          showToast('Borc balansı saxlanıla bilmədi.', 'error');
+        }
+      }
+
+      function updateDearnEditPreview() {
+        const isOff = Boolean(dearnEditOff && dearnEditOff.checked);
+        if (dearnEditGross) dearnEditGross.disabled = isOff;
+        if (dearnEditPct) dearnEditPct.disabled = isOff;
+        if (dearnEditDeduct) dearnEditDeduct.disabled = isOff;
+        if (dearnEditBonus) dearnEditBonus.disabled = isOff;
+        if (dearnEditStatus) dearnEditStatus.disabled = isOff;
+        if (isOff) {
+          if (dearnEditPrevComm) dearnEditPrevComm.textContent = '0.00 AZN';
+          if (dearnEditPrevClean) dearnEditPrevClean.textContent = '0.00 AZN';
+          if (dearnEditPrevNet) dearnEditPrevNet.textContent = '0.00 AZN';
+          return;
+        }
+        const gross = Math.max(0, round2Money(dearnEditGross ? dearnEditGross.value : 0));
+        const pct = Math.max(0, Math.min(100, round2Money(dearnEditPct ? dearnEditPct.value : 20)));
+        const ded = Math.max(0, round2Money(dearnEditDeduct ? dearnEditDeduct.value : 0));
+        const bonus = Math.max(0, round2Money(dearnEditBonus ? dearnEditBonus.value : 0));
+        const comm = round2Money(gross * (pct / 100));
+        const clean = round2Money(gross - comm);
+        const net = round2Money(clean - ded + bonus);
+        if (dearnEditPrevComm) dearnEditPrevComm.textContent = '−' + formatAznText(comm);
+        if (dearnEditPrevClean) dearnEditPrevClean.textContent = formatAznText(clean);
+        if (dearnEditPrevNet) dearnEditPrevNet.textContent = formatAznText(net);
+      }
+
+      function openDearnEditModal(item) {
+        if (!dearnEditModal || !item) return;
+        dearnEditTargetId = item.id;
+        if (dearnEditSub) dearnEditSub.textContent = `${item.courierName || 'Kuryer'} (ID: ${item.woltId}) — ${formatIsoDateAzLabel(item.workDate)}`;
+        if (dearnEditOff) dearnEditOff.checked = Boolean(item.didNotWork);
+        if (dearnEditGross) dearnEditGross.value = String(item.grossAzn || 0);
+        if (dearnEditPct) dearnEditPct.value = String(item.commissionPct);
+        if (dearnEditDeduct) dearnEditDeduct.value = String(item.deductionAzn || 0);
+        if (dearnEditBonus) dearnEditBonus.value = String(item.bonusAzn || 0);
+        if (dearnEditStatus) dearnEditStatus.value = item.payoutStatus === 'paid' ? 'paid' : 'pending';
+        if (dearnEditNote) dearnEditNote.value = item.note || '';
+        const debtEntry = courierDebtsMap.get(item.woltId);
+        if (dearnEditDebtBtn) {
+          dearnEditDebtBtn.style.display = debtEntry && debtEntry.debtAzn > 0 ? 'inline-flex' : 'none';
+        }
+        updateDearnEditPreview();
+        dearnEditModal.classList.add('is-open');
+      }
+
+      function closeDearnEditModal() {
+        dearnEditTargetId = null;
+        if (dearnEditModal) dearnEditModal.classList.remove('is-open');
+      }
+
+      if (dearnDateInput) {
+        dearnDateInput.addEventListener('change', () => {
+          updateDearnDateBadge();
+          if (dearnFilterDate && dearnFilterMode && dearnFilterMode.value === 'day') {
+            dearnFilterDate.value = dearnDateInput.value;
+            renderDailyEarningsTable();
+          }
+          remapDearnPreviewDateAndMath();
+        });
+      }
+      if (dearnPctInput) dearnPctInput.addEventListener('input', () => renderDearnPreview());
+      if (dearnSaveOffChk) dearnSaveOffChk.addEventListener('change', () => renderDearnPreview());
+
+      if (dearnExcelBtn && dearnExcelInput) {
+        dearnExcelBtn.addEventListener('click', () => {
+          dearnExcelInput.value = '';
+          dearnExcelInput.click();
+        });
+        dearnExcelInput.addEventListener('change', async () => {
+          const file = dearnExcelInput.files && dearnExcelInput.files[0];
+          if (!file) return;
+          setDearnBanner('Fayl oxunur...', false);
+          try {
+            const lowerName = String(file.name || '').toLowerCase();
+            let matrix = [];
+            if (lowerName.endsWith('.csv') || lowerName.endsWith('.tsv') || lowerName.endsWith('.txt')) {
+              const text = await file.text();
+              matrix = parseDelimitedMatrix(text);
+            } else {
+              const XLSX = await loadSheetJsLib();
+              const buf = await file.arrayBuffer();
+              const wb = XLSX.read(buf, { type: 'array' });
+              const firstName = wb.SheetNames && wb.SheetNames[0];
+              if (!firstName) throw new Error('Excel faylında vərəq tapılmadı.');
+              const ws = wb.Sheets[firstName];
+              matrix = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+            }
+            buildEarningsPreviewFromMatrix(matrix);
+          } catch (error) {
+            setDearnBanner((error && error.message) || 'Excel faylını oxumaq mümkün olmadı.', true);
+          }
+        });
+      }
+
+      if (dearnSampleBtn) {
+        dearnSampleBtn.addEventListener('click', () => {
+          const csv = '\uFEFFAd Soyad;Kuryer ID;Ümumi Qazanc\r\nƏli Məmmədov;123456;125,50\r\nRəşad Əliyev;654321;-\r\nKamran Həsənov;778899;40\r\n';
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'gundelik_qazanc_numune.csv';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      if (dearnPasteParseBtn && dearnPasteInput) {
+        dearnPasteParseBtn.addEventListener('click', () => {
+          const raw = dearnPasteInput.value || '';
+          if (!raw.trim()) {
+            setDearnBanner('Əvvəlcə Excel sətirlərini bura yapışdırın.', true);
+            return;
+          }
+          const matrix = parseDelimitedMatrix(raw);
+          buildEarningsPreviewFromMatrix(matrix);
+        });
+      }
+
+      if (dearnSyncClearBtn) {
+        dearnSyncClearBtn.addEventListener('click', () => {
+          dearnPendingRows = [];
+          renderDearnPreview();
+          setDearnBanner('', false);
+        });
+      }
+
+      if (dearnSyncConfirmBtn) {
+        dearnSyncConfirmBtn.addEventListener('click', async () => {
+          if (!db || dearnSaveBusy || !dearnPendingRows.length) return;
+          const saveOff = !dearnSaveOffChk || dearnSaveOffChk.checked;
+          const workDate = (dearnDateInput && dearnDateInput.value) || getTodayIsoDate();
+          const toSave = dearnPendingRows.filter((row) => row.validId && (!row.didNotWork || saveOff));
+          if (!toSave.length) {
+            setDearnBanner('Saxlanılacaq düzgün sətir yoxdur.', true);
+            return;
+          }
+
+          dearnSaveBusy = true;
+          dearnSyncConfirmBtn.disabled = true;
+          dearnSyncConfirmBtn.textContent = 'Saxlanılır...';
+
+          try {
+            let savedCount = 0;
+            let debtUpdatedCount = 0;
+            const CHUNK = 180;
+            for (let i = 0; i < toSave.length; i += CHUNK) {
+              const slice = toSave.slice(i, i + CHUNK);
+              const batch = writeBatch(db);
+              const localDebtUpdates = [];
+
+              slice.forEach((row) => {
+                computeDearnRowMath(row);
+                const docId = `${row.woltId}_${workDate}`;
+                const cleanName = String(row.courierName || lookupKnownCourierName(row.woltId) || `Kuryer ${row.woltId}`).trim().slice(0, 80);
+                const payload = {
+                  woltId: row.woltId,
+                  courierName: cleanName,
+                  workDate,
+                  ordersCount: Math.max(0, Math.min(2000, Number(row.existingOrdersCount) || 0)),
+                  grossAzn: row.didNotWork ? 0 : Math.min(20000, round2Money(row.grossAzn)),
+                  netAzn: row.didNotWork ? 0 : Math.max(-5000, Math.min(20000, round2Money(row.netAzn))),
+                  bonusAzn: row.didNotWork ? 0 : Math.max(0, Math.min(5000, round2Money(row.existingBonusAzn))),
+                  commissionPct: row.didNotWork ? 0 : row.commissionPct,
+                  commissionAzn: row.didNotWork ? 0 : row.commissionAzn,
+                  deductionAzn: row.didNotWork ? 0 : row.deductionAzn,
+                  didNotWork: Boolean(row.didNotWork),
+                  payoutStatus: row.existingStatus === 'paid' ? 'paid' : 'pending',
+                  note: String(row.note || '').trim().slice(0, 240),
+                  updatedAt: serverTimestamp(),
+                };
+                batch.set(doc(db, 'earnings', docId), payload);
+                savedCount += 1;
+
+                if (!row.didNotWork && row.debtAppliedAzn > 0 && courierDebtsMap.has(row.woltId)) {
+                  const prevDebt = courierDebtsMap.get(row.woltId);
+                  const nextAmt = Math.max(0, round2Money(prevDebt.debtAzn - row.debtAppliedAzn));
+                  const nextDebtObj = {
+                    woltId: row.woltId,
+                    courierName: prevDebt.courierName || cleanName,
+                    debtAzn: nextAmt,
+                    note: prevDebt.note || 'Çanta depoziti',
+                  };
+                  batch.set(doc(db, 'courier_debts', row.woltId), {
+                    ...nextDebtObj,
+                    updatedAt: serverTimestamp(),
+                  });
+                  localDebtUpdates.push(nextDebtObj);
+                  debtUpdatedCount += 1;
+                }
+              });
+
+              await batch.commit();
+              localDebtUpdates.forEach((d) => courierDebtsMap.set(d.woltId, d));
+            }
+
+            dearnPendingRows = [];
+            renderDearnPreview();
+            if (dearnPasteInput) dearnPasteInput.value = '';
+            if (dearnFilterDate) dearnFilterDate.value = workDate;
+            await loadDailyEarnings(true);
+            renderCourierDebtsTable();
+            const msg = debtUpdatedCount > 0
+              ? `✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı, ${debtUpdatedCount} kuryerin borc balansı yeniləndi.`
+              : `✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı.`;
+            setDearnBanner(msg, false);
+            showToast(msg, 'success');
+          } catch (error) {
+            setDearnBanner('Qazanc saxlanılarkən xəta baş verdi. Yenidən cəhd edin.', true);
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'earnings');
+          } finally {
+            dearnSaveBusy = false;
+            dearnSyncConfirmBtn.disabled = false;
+            dearnSyncConfirmBtn.textContent = 'Təsdiqlə və Saxla';
+          }
+        });
+      }
+
+      [dearnFilterMode, dearnFilterDate, dearnFilterStatus].forEach((el) => {
+        if (el) el.addEventListener('change', renderDailyEarningsTable);
+      });
+      if (dearnSearchInput) dearnSearchInput.addEventListener('input', renderDailyEarningsTable);
+      if (dearnRefreshBtn) {
+        dearnRefreshBtn.addEventListener('click', () => {
+          loadDailyEarnings(true);
+          loadCourierDebts(true);
+        });
+      }
+
+      if (dearnBulkPaidBtn) {
+        dearnBulkPaidBtn.addEventListener('click', async () => {
+          if (!db) return;
+          const targets = getFilteredDailyEarnings().filter((it) => !it.didNotWork && it.payoutStatus !== 'paid');
+          if (!targets.length) {
+            showToast('«Ödənildi» ediləcək gözləyən sətir yoxdur.', 'info');
+            return;
+          }
+          dearnBulkPaidBtn.disabled = true;
+          try {
+            const CHUNK = 300;
+            for (let i = 0; i < targets.length; i += CHUNK) {
+              const batch = writeBatch(db);
+              targets.slice(i, i + CHUNK).forEach((it) => {
+                batch.update(doc(db, 'earnings', it.id), {
+                  payoutStatus: 'paid',
+                  updatedAt: serverTimestamp(),
+                });
+              });
+              await batch.commit();
+            }
+            targets.forEach((it) => { it.payoutStatus = 'paid'; });
+            renderDailyEarningsTable();
+            showToast(`${targets.length} qeyd «Ödənildi» olaraq yeniləndi.`, 'success');
+          } catch (error) {
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'earnings');
+            showToast('Toplu yeniləmə alınmadı.', 'error');
+          } finally {
+            dearnBulkPaidBtn.disabled = false;
+          }
+        });
+      }
+
+      if (dearnExportCsvBtn) {
+        dearnExportCsvBtn.addEventListener('click', () => {
+          const rows = getFilteredDailyEarnings();
+          if (!rows.length) {
+            showToast('İxrac ediləcək sətir yoxdur.', 'info');
+            return;
+          }
+          const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Təmiz', 'Tutulma (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+          const lines = [header.map(csvEsc).join(';')];
+          rows.forEach((it) => {
+            const clean = round2Money(it.grossAzn - it.commissionAzn);
+            const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
+            lines.push([
+              formatIsoDateAzLabel(it.workDate),
+              it.woltId,
+              it.courierName,
+              it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
+              it.didNotWork ? '0' : String(it.commissionPct),
+              it.didNotWork ? '0' : formatAznCompact(it.commissionAzn),
+              it.didNotWork ? '-' : formatAznCompact(clean),
+              it.didNotWork ? '0' : formatAznCompact(it.deductionAzn),
+              it.didNotWork ? '0' : formatAznCompact(it.bonusAzn),
+              it.didNotWork ? '-' : formatAznCompact(it.netAzn + it.bonusAzn),
+              stText,
+              it.note,
+            ].map(csvEsc).join(';'));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `gundelik_qazanc_${(dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate()}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      if (debtWoltInput) {
+        debtWoltInput.addEventListener('blur', () => {
+          const clean = debtWoltInput.value.replace(/\D/g, '');
+          if (clean && debtNameInput && !debtNameInput.value.trim()) {
+            const found = lookupKnownCourierName(clean);
+            if (found) debtNameInput.value = found;
+          }
+        });
+      }
+
+      if (debtForm) {
+        debtForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (debtSaveBtn) debtSaveBtn.disabled = true;
+          try {
+            await saveCourierDebtDoc(
+              debtWoltInput ? debtWoltInput.value : '',
+              debtNameInput ? debtNameInput.value : '',
+              debtAmountInput ? debtAmountInput.value : 0,
+              debtNoteInput ? debtNoteInput.value : ''
+            );
+            debtForm.reset();
+          } finally {
+            if (debtSaveBtn) debtSaveBtn.disabled = false;
+          }
+        });
+      }
+
+      if (dearnEditClose) dearnEditClose.addEventListener('click', closeDearnEditModal);
+      if (dearnEditCancel) dearnEditCancel.addEventListener('click', closeDearnEditModal);
+      if (dearnEditModal) {
+        dearnEditModal.addEventListener('click', (e) => {
+          if (e.target === dearnEditModal) closeDearnEditModal();
+        });
+      }
+      [dearnEditOff, dearnEditGross, dearnEditPct, dearnEditDeduct, dearnEditBonus].forEach((el) => {
+        if (el) el.addEventListener('input', updateDearnEditPreview);
+        if (el) el.addEventListener('change', updateDearnEditPreview);
+      });
+      if (dearnEditDebtBtn) {
+        dearnEditDebtBtn.addEventListener('click', () => {
+          const target = dailyEarningsList.find((x) => x.id === dearnEditTargetId);
+          if (!target) return;
+          const debtEntry = courierDebtsMap.get(target.woltId);
+          if (!debtEntry || debtEntry.debtAzn <= 0) return;
+          const gross = Math.max(0, round2Money(dearnEditGross ? dearnEditGross.value : 0));
+          const pct = Math.max(0, Math.min(100, round2Money(dearnEditPct ? dearnEditPct.value : 20)));
+          const clean = round2Money(gross - round2Money(gross * (pct / 100)));
+          const take = round2Money(Math.min(clean, debtEntry.debtAzn));
+          const rem = round2Money(Math.max(0, debtEntry.debtAzn - take));
+          if (dearnEditDeduct) dearnEditDeduct.value = String(take);
+          if (dearnEditNote) dearnEditNote.value = buildDearnAutoDebtNote(take, rem, debtEntry.note);
+          updateDearnEditPreview();
+        });
+      }
+      if (dearnEditForm) {
+        dearnEditForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const target = dailyEarningsList.find((x) => x.id === dearnEditTargetId);
+          if (!db || !target) return;
+          const isOff = Boolean(dearnEditOff && dearnEditOff.checked);
+          const gross = isOff ? 0 : Math.max(0, Math.min(20000, round2Money(dearnEditGross ? dearnEditGross.value : 0)));
+          const pct = isOff ? 0 : Math.max(0, Math.min(100, round2Money(dearnEditPct ? dearnEditPct.value : 20)));
+          const comm = isOff ? 0 : round2Money(gross * (pct / 100));
+          const ded = isOff ? 0 : Math.max(0, Math.min(20000, round2Money(dearnEditDeduct ? dearnEditDeduct.value : 0)));
+          const bonus = isOff ? 0 : Math.max(0, Math.min(5000, round2Money(dearnEditBonus ? dearnEditBonus.value : 0)));
+          const net = isOff ? 0 : Math.max(-5000, Math.min(20000, round2Money(gross - comm - ded)));
+          const status = dearnEditStatus && dearnEditStatus.value === 'paid' ? 'paid' : 'pending';
+          const note = String(dearnEditNote ? dearnEditNote.value : '').trim().slice(0, 240);
+
+          if (dearnEditSave) dearnEditSave.disabled = true;
+          try {
+            await setDoc(doc(db, 'earnings', target.id), {
+              woltId: target.woltId,
+              courierName: String(target.courierName || `Kuryer ${target.woltId}`).trim().slice(0, 80),
+              workDate: target.workDate,
+              ordersCount: Math.max(0, Math.min(2000, Number(target.ordersCount) || 0)),
+              grossAzn: gross,
+              netAzn: net,
+              bonusAzn: bonus,
+              commissionPct: pct,
+              commissionAzn: comm,
+              deductionAzn: ded,
+              didNotWork: isOff,
+              payoutStatus: status,
+              note,
+              updatedAt: serverTimestamp(),
+            });
+            Object.assign(target, {
+              grossAzn: gross,
+              commissionPct: pct,
+              commissionAzn: comm,
+              deductionAzn: ded,
+              bonusAzn: bonus,
+              netAzn: net,
+              didNotWork: isOff,
+              payoutStatus: status,
+              note,
+            });
+            renderDailyEarningsTable();
+            closeDearnEditModal();
+            showToast('Qazanc qeydi yeniləndi.', 'success');
+          } catch (error) {
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'earnings/' + target.id);
+            showToast('Düzəliş saxlanıla bilmədi.', 'error');
+          } finally {
+            if (dearnEditSave) dearnEditSave.disabled = false;
           }
         });
       }
@@ -10847,6 +12931,11 @@
               portalCouriersLoaded = false;
               courierDirectoryMap = new Map();
               courierDirectoryLoaded = false;
+              dailyEarningsList = [];
+              dailyEarningsLoaded = false;
+              courierDebtsMap = new Map();
+              courierDebtsLoaded = false;
+              dearnPendingRows = [];
               updateDirSavedBadge();
               updatePortalApprovalBadges();
               stopWatchers();
@@ -10876,6 +12965,11 @@
               portalCouriersLoaded = false;
               courierDirectoryMap = new Map();
               courierDirectoryLoaded = false;
+              dailyEarningsList = [];
+              dailyEarningsLoaded = false;
+              courierDebtsMap = new Map();
+              courierDebtsLoaded = false;
+              dearnPendingRows = [];
               updateDirSavedBadge();
               updatePortalApprovalBadges();
               stopWatchers();

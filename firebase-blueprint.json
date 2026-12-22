@@ -274,9 +274,25 @@
         "bonusAzn": {
           "type": "number"
         },
+        "commissionPct": {
+          "type": "number"
+        },
+        "commissionAzn": {
+          "type": "number"
+        },
+        "deductionAzn": {
+          "type": "number"
+        },
+        "didNotWork": {
+          "type": "boolean"
+        },
+        "payoutStatus": {
+          "type": "string",
+          "enum": ["pending", "paid"]
+        },
         "note": {
           "type": "string",
-          "maxLength": 160
+          "maxLength": 240
         },
         "updatedAt": {
           "type": "string",
@@ -1248,6 +1264,37 @@
         }
       },
       "required": ["woltId", "fullName", "phone", "contactEmail", "transport", "updatedAt"]
+    },
+    "CourierDebt": {
+      "title": "CourierDebt",
+      "description": "Strictly admin-only courier deposit or debt balance tracker keyed by Wolt ID for automatic deduction note calculation.",
+      "type": "object",
+      "properties": {
+        "woltId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^\\d{4,12}$"
+        },
+        "courierName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "debtAzn": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["woltId", "courierName", "debtAzn", "note", "updatedAt"]
     }
   },
   "firestore": {
@@ -1338,6 +1385,10 @@
     "/courier_directory/{woltId}": {
       "schema": { "$ref": "#/entities/CourierDirectory" },
       "description": "Strictly admin-only master directory of courier contact info imported from Excel to sync existing and future portal profiles."
+    },
+    "/courier_debts/{woltId}": {
+      "schema": { "$ref": "#/entities/CourierDebt" },
+      "description": "Strictly admin-only deposit/debt balance per courier ID used during daily earnings deductions."
     }
   }
 }
