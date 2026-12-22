@@ -1948,6 +1948,16 @@
         background: #fef3c7;
       }
 
+      .dearn-mini-btn.is-done {
+        background: #ecfdf5;
+        border-color: #6ee7b7;
+        color: #047857;
+      }
+
+      .dearn-mini-btn.is-done:hover {
+        background: #d1fae5;
+      }
+
       .dearn-debt-hint {
         font-size: 11px;
         font-weight: 700;
@@ -3891,7 +3901,10 @@
             </select>
           </div>
           <div class="portal-edit-field">
-            <label for="dearn-edit-note">Qeyd (kuryer portalında görünəcək)</label>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+              <label for="dearn-edit-note" style="margin: 0">Qeyd (kuryer portalında görünəcək)</label>
+              <button type="button" id="dearn-edit-done-btn" class="dearn-mini-btn is-done">Depozit bitdi</button>
+            </div>
             <textarea id="dearn-edit-note" class="textarea" rows="2" maxlength="240" placeholder="Məs: Çanta depoziti: 10 AZN tutuldu, qalıq borc: 30 AZN"></textarea>
           </div>
           <div class="portal-edit-actions">
@@ -8771,6 +8784,7 @@
       const dearnEditPrevNet = document.getElementById('dearn-edit-prev-net');
       const dearnEditStatus = document.getElementById('dearn-edit-status');
       const dearnEditNote = document.getElementById('dearn-edit-note');
+      const dearnEditDoneBtn = document.getElementById('dearn-edit-done-btn');
       const dearnEditSave = document.getElementById('dearn-edit-save');
 
       function round2Money(n) {
@@ -9172,7 +9186,19 @@
             tdDed.appendChild(dedInput);
             tdDed.appendChild(miniRow);
             tdDed.appendChild(debtHintEl);
+            const noteQuickRow = document.createElement('div');
+            noteQuickRow.className = 'dearn-mini-row';
+            const doneNoteBtn = document.createElement('button');
+            doneNoteBtn.type = 'button';
+            doneNoteBtn.className = 'dearn-mini-btn is-done';
+            doneNoteBtn.textContent = 'Depozit bitdi';
+            doneNoteBtn.addEventListener('click', () => {
+              row.note = 'Çanta depoziti bitib';
+              noteInput.value = row.note;
+            });
+            noteQuickRow.appendChild(doneNoteBtn);
             tdNote.appendChild(noteInput);
+            tdNote.appendChild(noteQuickRow);
             refreshRowLive();
           } else {
             tdDed.textContent = '—';
@@ -9999,6 +10025,11 @@
         if (el) el.addEventListener('input', updateDearnEditPreview);
         if (el) el.addEventListener('change', updateDearnEditPreview);
       });
+      if (dearnEditDoneBtn) {
+        dearnEditDoneBtn.addEventListener('click', () => {
+          if (dearnEditNote) dearnEditNote.value = 'Çanta depoziti bitib';
+        });
+      }
       if (dearnEditDebtBtn) {
         dearnEditDebtBtn.addEventListener('click', () => {
           const target = dailyEarningsList.find((x) => x.id === dearnEditTargetId);
