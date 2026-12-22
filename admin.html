@@ -4110,6 +4110,9 @@
       } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
       import {
         getFirestore,
+        initializeFirestore,
+        persistentLocalCache,
+        persistentMultipleTabManager,
         doc,
         getDoc,
         getDocs,
@@ -4443,7 +4446,6 @@
       let activeAdminUid = null;
       let registrationsLoaded = false;
       let registrationsLoadError = '';
-      let contactLocksBackfilled = false;
       let statusFilter = 'all';
       let supportFilter = 'all';
       let referralsFilter = 'all';
@@ -4751,46 +4753,6 @@
         return prefix + hex.slice(0, 32);
       }
 
-      async function backfillExistingRegistrationLocks(list) {
-        if (!db || contactLocksBackfilled || !Array.isArray(list) || list.length === 0) return;
-        contactLocksBackfilled = true;
-        const validStatuses = new Set(['pending', 'new', 'messaged', 'bag_picked', 'active', 'completed']);
-        for (const cand of list) {
-          if (!cand || !cand.id) continue;
-          const rawSt = String(cand.status || 'new').trim();
-          if (!validStatuses.has(rawSt)) continue;
-          const cleanRegId = String(cand.id).trim();
-          if (cleanRegId.length < 6) continue;
-          const phoneKey = await computeContactLockKey('phone', cand.phone || cand.whatsapp || '');
-          const emailKey = await computeContactLockKey('email', cand.email || '');
-          if (phoneKey) {
-            try {
-              const snap = await getDoc(doc(db, 'reg_contact_locks', phoneKey));
-              if (!snap.exists()) {
-                await setDoc(doc(db, 'reg_contact_locks', phoneKey), {
-                  lockKey: phoneKey,
-                  kind: 'phone',
-                  registrationId: cleanRegId,
-                  createdAt: serverTimestamp(),
-                });
-              }
-            } catch (e) {}
-          }
-          if (emailKey) {
-            try {
-              const snap = await getDoc(doc(db, 'reg_contact_locks', emailKey));
-              if (!snap.exists()) {
-                await setDoc(doc(db, 'reg_contact_locks', emailKey), {
-                  lockKey: emailKey,
-                  kind: 'email',
-                  registrationId: cleanRegId,
-                  createdAt: serverTimestamp(),
-                });
-              }
-            } catch (e) {}
-          }
-        }
-      }
 
       const WHATSAPP_INFO_GROUP_URL = 'https://chat.whatsapp.com/GuM6qrikkJtFbOL3qkPW9m?s=cl&p=a&iam=2';
 
@@ -13414,7 +13376,6 @@
             } catch (err) {
               console.error('renderDuplicateAttempts error:', err);
             }
-            backfillExistingRegistrationLocks(candidates).catch(() => {});
             const current = getSelectedCourier();
             if (current) {
               renderCourierDetail(current, false);
@@ -13693,9 +13654,21 @@
           const cfg = await resp.json();
           const app = initializeApp(cfg);
           auth = getAuth(app);
-          db = cfg.firestoreDatabaseId
-            ? getFirestore(app, cfg.firestoreDatabaseId)
-            : getFirestore(app);
+          try {
+            const fsSettings = {
+              localCache: persistentLocalCache({
+                tabManager: persistentMultipleTabManager(),
+              }),
+            };
+            db = cfg.firestoreDatabaseId
+              ? initializeFirestore(app, fsSettings, cfg.firestoreDatabaseId)
+              : initializeFirestore(app, fsSettings);
+          } catch (cacheErr) {
+            console.warn('Persistent Firestore cache unavailable, using default memory cache:', cacheErr);
+            db = cfg.firestoreDatabaseId
+              ? getFirestore(app, cfg.firestoreDatabaseId)
+              : getFirestore(app);
+          }
 
           testConnection();
 
