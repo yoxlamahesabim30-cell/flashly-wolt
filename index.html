@@ -770,18 +770,17 @@
 
       .hero-ambient-bg {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        width: min(115vw, 540px);
-        aspect-ratio: 1 / 1;
-        transform: translate(-34%, -50%);
-        background-image: url("assets/aistudio/WhatsApp_Image_2026-12-09_at_21.43.15_beb5202a.jpeg");
-        background-size: contain;
-        background-position: center;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        background-image: url("assets/hero_courier_bg.jpg");
+        background-size: cover;
+        background-position: 76% center;
         background-repeat: no-repeat;
-        mix-blend-mode: multiply;
-        opacity: 0.14;
-        filter: drop-shadow(0 24px 48px rgba(10, 31, 51, 0.22)) saturate(1.06);
+        mix-blend-mode: normal;
+        opacity: 0.22;
+        filter: saturate(0.86) contrast(1.06);
         pointer-events: none;
         z-index: 0;
       }
@@ -792,13 +791,16 @@
           padding: 64px 0 74px;
         }
         .hero-ambient-bg {
-          width: 680px;
-          left: auto;
-          right: -6%;
-          top: 50%;
-          transform: translateY(-50%);
-          opacity: 0.12;
-          filter: drop-shadow(0 30px 60px rgba(0, 126, 156, 0.20));
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          left: 0;
+          right: 0;
+          top: 0;
+          transform: none;
+          background-position: 78% center;
+          opacity: 0.30;
+          filter: saturate(0.90) contrast(1.06);
         }
       }
 
@@ -806,8 +808,8 @@
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.54) 0%, rgba(248, 252, 254, 0.30) 48%, rgba(242, 244, 245, 0.88) 100%),
-          linear-gradient(95deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 48%, rgba(235, 246, 251, 0.18) 100%);
+          linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(246, 251, 253, 0.56) 50%, rgba(242, 244, 245, 0.90) 100%),
+          linear-gradient(96deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 252, 254, 0.76) 46%, rgba(10, 31, 51, 0.16) 100%);
         pointer-events: none;
         z-index: 1;
       }
@@ -815,8 +817,8 @@
       @media (min-width: 768px) {
         .hero-ambient-scrim {
           background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 20%, rgba(242, 244, 245, 0.85) 100%),
-            linear-gradient(92deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.84) 44%, rgba(240, 249, 252, 0.12) 100%);
+            linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 20%, rgba(242, 244, 245, 0.84) 100%),
+            linear-gradient(92deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 38%, rgba(240, 249, 252, 0.34) 64%, rgba(10, 31, 51, 0.18) 100%);
         }
       }
 
@@ -6022,9 +6024,21 @@
         gap: 10px;
       }
 
-      @media (min-width: 600px) {
+      @media (max-width: 479px) {
+        .reg-transport-grid .reg-transport-card:last-child {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (min-width: 480px) {
         .reg-transport-grid {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 680px) {
+        .reg-transport-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
         }
       }
 
@@ -8175,7 +8189,7 @@
               </button>
               <div class="faq-answer-wrap">
                 <div class="faq-answer-inner">
-                  <div class="faq-answer">Şəxsiyyət vəsiqəsi mütləqdir. Avtomobillə işləyəcəksinizsə, sürücülük vəsiqəsi və texpasport da lazımdır. Piyada, Velosiped və Skuter / Motosiklet üçün ancaq şəxsiyyət vəsiqəsi kifayətdir.</div>
+                  <div class="faq-answer">Şəxsiyyət vəsiqəsi mütləqdir. Avtomobillə işləyəcəksinizsə, sürücülük vəsiqəsi və texpasport da lazımdır. Piyada, Velosiped, Skuter və Motosiklet üçün ancaq şəxsiyyət vəsiqəsi kifayətdir.</div>
                 </div>
               </div>
             </div>
@@ -8927,14 +8941,24 @@
                       <span>Velosiped</span>
                     </label>
                     <label class="reg-transport-card is-selected">
-                      <input class="reg-transport-input" type="radio" name="reg_transport" value="Skuter / Motosiklet" checked />
+                      <input class="reg-transport-input" type="radio" name="reg_transport" value="Skuter" checked />
                       <span class="reg-tr-check" aria-hidden="true">✓</span>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="5.5" cy="17.5" r="2.5"></circle>
-                        <circle cx="18.5" cy="17.5" r="2.5"></circle>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l2 6.5M5.5 17.5H15l2.5-6H9.5"></path>
+                        <circle cx="6" cy="18" r="2.2"></circle>
+                        <circle cx="18" cy="18" r="2.2"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.2 18h7.6L14 7h2.8M11 7h3"></path>
                       </svg>
-                      <span>Skuter / Motosiklet</span>
+                      <span>Skuter</span>
+                    </label>
+                    <label class="reg-transport-card">
+                      <input class="reg-transport-input" type="radio" name="reg_transport" value="Motosiklet" />
+                      <span class="reg-tr-check" aria-hidden="true">✓</span>
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="5.5" cy="17.5" r="3"></circle>
+                        <circle cx="18.5" cy="17.5" r="3"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 14.5l3.5-4h4.5l3 4M13.5 10.5l1.5-3h3M8 14.5h8.5"></path>
+                      </svg>
+                      <span>Motosiklet</span>
                     </label>
                     <label class="reg-transport-card">
                       <input class="reg-transport-input" type="radio" name="reg_transport" value="Avtomobil" />
@@ -8948,7 +8972,7 @@
                     </label>
                   </div>
                   <div id="reg-transport-feedback" class="reg-transport-feedback" role="status" aria-live="polite">
-                    ✓ Seçildi: Skuter / Motosiklet — Yalnız Şəxsiyyət vəsiqəsi və Selfie
+                    ✓ Seçildi: Skuter — Yalnız Şəxsiyyət vəsiqəsi və Selfie
                   </div>
                   <div id="reg-transport-error" class="reg-error-box" style="display: none; margin-top: 8px;" role="alert"></div>
 
@@ -12461,7 +12485,7 @@
 
         function getSelectedTransport() {
           var el = document.querySelector('input[name="reg_transport"]:checked');
-          return el ? el.value : 'Skuter / Motosiklet';
+          return el ? el.value : 'Skuter';
         }
 
         function getSelectedBank() {
@@ -14068,7 +14092,7 @@
           var woltVal = regWoltIdInput ? cleanWoltDigits(regWoltIdInput.value).slice(0, 16) : '';
           var cityVal = regCity && regCity.value ? regCity.value.trim().slice(0, 60) : 'Bakı';
           var age = typeof getSelectedAge === 'function' ? getSelectedAge() : '18+';
-          var transport = typeof getSelectedTransport === 'function' ? getSelectedTransport() : 'Skuter / Motosiklet';
+          var transport = typeof getSelectedTransport === 'function' ? getSelectedTransport() : 'Skuter';
           var m10Val = regM10 ? regM10.value.trim().slice(0, 40) : '';
           var wantsRental =
             (transport === 'Skuter / Motosiklet' || transport === 'Skuter' || transport === 'Motosiklet' || transport === 'Velosiped') &&
