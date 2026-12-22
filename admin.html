@@ -531,6 +531,53 @@
         display: flex;
       }
 
+      .dash-portal-alert {
+        background: #fffbeb;
+        border-color: #fcd34d;
+      }
+
+      .portal-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .portal-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .portal-status-pill.is-pending {
+        background: #fffbeb;
+        color: #b45309;
+        border: 1px solid #fcd34d;
+      }
+
+      .portal-status-pill.is-approved {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #6ee7b7;
+      }
+
+      .portal-status-pill.is-rejected {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+      }
+
+      @media (max-width: 760px) {
+        .portal-kpi-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
       .dash-sheets-cleanup {
         display: none;
         align-items: center;
@@ -1567,6 +1614,168 @@
       }
 
       /* Fullscreen Lightbox */
+      .portal-edit-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(10, 31, 51, 0.56);
+        padding: 18px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .portal-edit-backdrop.is-open {
+        display: flex;
+      }
+
+      .portal-edit-dialog {
+        width: 100%;
+        max-width: 480px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: 0 24px 60px rgba(10, 31, 51, 0.24);
+        overflow: hidden;
+      }
+
+      .portal-edit-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .portal-edit-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--navy);
+        margin: 0;
+      }
+
+      .portal-edit-sub {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin: 3px 0 0;
+      }
+
+      .portal-edit-body {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .portal-edit-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .portal-edit-field label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .portal-edit-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding-top: 6px;
+      }
+
+      .dir-upload-zone {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border: 1.5px dashed #93c5fd;
+        border-radius: 10px;
+        background: #f8fbff;
+      }
+
+      .dir-upload-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .dir-summary-row {
+        display: none;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .dir-summary-row.is-visible {
+        display: flex;
+      }
+
+      .dir-stat-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--navy);
+      }
+
+      .dir-stat-chip.is-matched {
+        background: #ecfdf5;
+        border-color: #6ee7b7;
+        color: #047857;
+      }
+
+      .dir-stat-chip.is-future {
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
+      }
+
+      .dir-stat-chip.is-error {
+        background: #fef2f2;
+        border-color: #fca5a5;
+        color: #b91c1c;
+      }
+
+      .dir-preview-wrap {
+        display: none;
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .dir-preview-wrap.is-visible {
+        display: block;
+      }
+
+      .dir-preview-scroll {
+        max-height: 300px;
+        overflow: auto;
+      }
+
+      .dir-preview-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        background: #f8fafc;
+        border-top: 1px solid var(--border);
+      }
+
       .lightbox {
         position: fixed;
         inset: 0;
@@ -1941,7 +2150,7 @@
           </button>
           <button type="button" class="nav-item" data-view="portal-codes">
             <span>Portal Giriş</span>
-            <span id="nav-portal-codes-count" class="nav-count font-mono" style="display: none">0</span>
+            <span id="nav-portal-codes-count" class="nav-badge font-mono" style="display: none">0</span>
           </button>
           <button type="button" class="nav-item" data-view="archive">
             <span>Sənəd Arxivi</span>
@@ -1974,6 +2183,13 @@
                 <span id="dash-support-alert-text">0 cavabsız müraciət gözləyir</span>
               </div>
               <button type="button" id="dash-to-support-btn" class="btn btn-navy">Sorğulara Bax →</button>
+            </div>
+            <div id="dash-portal-alert" class="dash-support-alert dash-portal-alert" role="status" aria-live="polite">
+              <div>
+                <strong>Portal giriş təsdiqi gözləyir:</strong>
+                <span id="dash-portal-alert-text">0 kuryer təsdiq gözləyir</span>
+              </div>
+              <button type="button" id="dash-to-portal-btn" class="btn btn-navy">Portal Giriş →</button>
             </div>
             <div id="dash-sheets-cleanup-bar" class="dash-sheets-cleanup" role="status" aria-live="polite">
               <div>
@@ -2464,118 +2680,62 @@
             </div>
           </section>
 
-          <!-- VIEW 2B: PORTAL ACTIVATION CODES (WHATSAPP 6-DIGIT OTP) -->
+          <!-- VIEW 2B: PORTAL APPROVAL QUEUE (1-CLICK LIVE FLEET APPROVAL) -->
           <section id="view-portal-codes" class="view-section" aria-label="Portal Giriş">
-            <div class="card" style="margin-bottom: 16px">
-              <div class="card-head">
-                <div>
-                  <h2 class="card-title">WhatsApp Birdəfəlik Aktivasiya Kodu</h2>
-                  <p class="card-sub">Kuryer portalına ilk qeydiyyat və mövcud hesabların yenidən təsdiqi üçün 6 rəqəmli birdəfəlik kod yaradın və WhatsApp-la göndərin.</p>
-                </div>
-                <span id="portal-codes-count-label" class="nav-count font-mono">0</span>
+            <div class="portal-kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Təsdiq Gözləyənlər</div>
+                <div id="portal-kpi-pending" class="kpi-value is-amber font-mono">0</div>
               </div>
-              <div style="padding: 16px">
-                <form id="portal-code-form" autocomplete="off" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end">
-                  <div style="display: flex; flex-direction: column; gap: 4px; width: 190px; max-width: 100%">
-                    <label for="portal-code-wolt-input" style="font-size: 12px; font-weight: 700; color: var(--text-muted)">Kuryer ID *</label>
-                    <input
-                      type="text"
-                      id="portal-code-wolt-input"
-                      class="input font-mono"
-                      inputmode="numeric"
-                      maxlength="12"
-                      placeholder="Məs: 7423684"
-                      required
-                    />
-                  </div>
-                  <div style="display: flex; flex-direction: column; gap: 4px; width: 220px; max-width: 100%">
-                    <label for="portal-code-name-input" style="font-size: 12px; font-weight: 700; color: var(--text-muted)">Ad Soyad (istəyə bağlı)</label>
-                    <input
-                      type="text"
-                      id="portal-code-name-input"
-                      class="input"
-                      maxlength="100"
-                      placeholder="Məs: Əli Məmmədov"
-                    />
-                  </div>
-                  <div style="display: flex; flex-direction: column; gap: 4px; width: 200px; max-width: 100%">
-                    <label for="portal-code-phone-input" style="font-size: 12px; font-weight: 700; color: var(--text-muted)">WhatsApp nömrəsi (istəyə bağlı)</label>
-                    <input
-                      type="tel"
-                      id="portal-code-phone-input"
-                      class="input font-mono"
-                      maxlength="30"
-                      placeholder="Məs: 0501234567"
-                    />
-                  </div>
-                  <button type="submit" id="portal-code-create-btn" class="btn btn-navy" style="height: 40px">
-                    6 Rəqəmli Kod Yarat
-                  </button>
-                </form>
-
-                <div
-                  id="portal-code-latest-box"
-                  style="display: none; margin-top: 14px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 12px 14px; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"
-                >
-                  <div style="display: flex; flex-direction: column; gap: 2px">
-                    <span style="font-size: 12px; font-weight: 700; color: #0369a1">Hazır birdəfəlik kod</span>
-                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
-                      <span id="portal-code-latest-id" class="font-mono" style="font-size: 13.5px; font-weight: 700; color: var(--navy)">-</span>
-                      <span id="portal-code-latest-val" class="font-mono" style="font-size: 20px; font-weight: 800; letter-spacing: 0.14em; color: #0c4a6e">-</span>
-                    </div>
-                  </div>
-                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
-                    <a
-                      id="portal-code-latest-wa"
-                      href="#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-approve btn-sm"
-                      style="text-decoration: none"
-                    >
-                      WhatsApp-la Göndər
-                    </a>
-                    <button type="button" id="portal-code-latest-copy" class="btn btn-sm">
-                      Kopyala
-                    </button>
-                  </div>
-                </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Təsdiqlənmiş</div>
+                <div id="portal-kpi-approved" class="kpi-value is-green font-mono">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Rədd Edilmiş</div>
+                <div id="portal-kpi-rejected" class="kpi-value font-mono">0</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Aktivasiya Kodları Siyahısı</h2>
-                  <p class="card-sub">Hər kod yalnız 1 dəfə istifadə olunur. «Çıxış etdir» kliklədikdə kuryer dərhal portaldan çıxarılır və yeni kodla təsdiqlənir.</p>
+                  <h2 class="card-title">Kuryer Portalı — 1 Kliklə Təsdiq</h2>
+                  <p class="card-sub">Kuryer qeydiyyat sorğusu göndərdikdə burada canlı görünür. «Təsdiqlə» kliklədiyiniz an kuryerin ekranında portal avtomatik açılır — saatlar sonra da olsa.</p>
                 </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-                  <input
-                    type="search"
-                    id="portal-codes-search-input"
-                    class="input"
-                    style="width: 220px; max-width: 100%"
-                    placeholder="ID, ad və ya nömrə axtar..."
-                    aria-label="Aktivasiya kodu axtarışı"
-                  />
-                  <button type="button" id="portal-codes-refresh-btn" class="btn btn-navy btn-sm">Yenilə</button>
+                <span id="portal-codes-count-label" class="nav-count font-mono">0</span>
+              </div>
+              <div style="padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+                <div style="display: flex; gap: 6px; flex-wrap: wrap" role="tablist" aria-label="Portal giriş filtri">
+                  <button type="button" class="filter-btn portal-filter-btn is-active" data-portal-filter="pending">Təsdiq gözləyənlər</button>
+                  <button type="button" class="filter-btn portal-filter-btn" data-portal-filter="all">Hamısı</button>
+                  <button type="button" class="filter-btn portal-filter-btn" data-portal-filter="approved">Təsdiqlənmiş</button>
+                  <button type="button" class="filter-btn portal-filter-btn" data-portal-filter="rejected">Rədd edilmiş</button>
                 </div>
+                <input
+                  type="search"
+                  id="portal-codes-search-input"
+                  class="input"
+                  style="width: 240px; max-width: 100%"
+                  placeholder="ID, ad və ya nömrə axtar..."
+                  aria-label="Portal kuryer axtarışı"
+                />
               </div>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
                       <th>Kuryer ID</th>
-                      <th>Ad Soyad / Nömrə</th>
-                      <th>Kod</th>
+                      <th>Ad Soyad</th>
+                      <th>WhatsApp / Nömrə</th>
                       <th>Status</th>
-                      <th>Yenilənib</th>
+                      <th>Tarix</th>
                       <th>Əməliyyat</th>
                     </tr>
                   </thead>
                   <tbody id="portal-codes-tbody">
                     <tr>
-                      <td colspan="6" class="empty-row">Hələ aktivasiya kodu yaradılmayıb.</td>
+                      <td colspan="6" class="empty-row">Kuryer sorğuları yüklənir...</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2885,6 +3045,85 @@
 
           <!-- VIEW 6: GOOGLE SHEETS SYNC & "YOXLA" REVIEW QUEUE -->
           <section id="view-sheets" class="view-section" aria-label="Google Sheets və Yoxla">
+            <div class="card" style="margin-bottom: 16px">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Excel-dən Kuryer Məlumatlarını Sinxronlaşdır</h2>
+                  <p class="card-sub">
+                    İçində <strong>Kuryer ID</strong>, <strong>Ad Soyad</strong>, <strong>Telefon</strong>, <strong>Gmail</strong> (və istəyə bağlı <strong>Nəqliyyat</strong>) olan Excel faylı yükləyin və ya sətirləri yapışdırın. Sistem əvvəlcə uyğunluqları göstərəcək, siz təsdiqlədikdən sonra portaldakı kuryerləri yeniləyəcək.
+                  </p>
+                </div>
+                <span id="dir-saved-badge" class="nav-count font-mono" title="Ehtiyat bazadakı kuryer sayı">0</span>
+              </div>
+
+              <div class="dir-upload-zone">
+                <div>
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--navy)">Excel faylı seçin (.xlsx, .xls, .csv)</div>
+                  <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px">
+                    Portalda olan ID-lər dərhal yenilənir; hələ daxil olmamış ID-lər isə ehtiyat bazaya yazılır və təsdiqləndikdə avtomatik dolur.
+                  </div>
+                </div>
+                <div class="dir-upload-actions">
+                  <button type="button" id="dir-excel-btn" class="btn btn-navy">Excel Faylı Seç</button>
+                  <input type="file" id="dir-excel-input" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display: none" />
+                  <button type="button" id="dir-sample-btn" class="btn">Nümunə Yüklə</button>
+                </div>
+              </div>
+
+              <details style="margin-top: 10px">
+                <summary style="cursor: pointer; font-size: 12.5px; font-weight: 700; color: #0369a1; user-select: none">
+                  Və ya Excel-dən sətirləri kopyalayıb bura yapışdır
+                </summary>
+                <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+                  <textarea
+                    id="dir-paste-input"
+                    class="input font-mono"
+                    rows="4"
+                    style="width: 100%; min-height: 92px; resize: vertical; font-size: 12px"
+                    placeholder="Məsələn:&#10;7423684&#9;Aghamir Eliyev&#9;+994501234567&#9;aghamir@gmail.com&#9;Moped"
+                  ></textarea>
+                  <div style="display: flex; justify-content: flex-end">
+                    <button type="button" id="dir-paste-parse-btn" class="btn btn-navy btn-sm">Yoxla və Önizlə</button>
+                  </div>
+                </div>
+              </details>
+
+              <div id="dir-summary-row" class="dir-summary-row">
+                <span id="dir-stat-matched" class="dir-stat-chip is-matched">0 portalda yenilənəcək</span>
+                <span id="dir-stat-future" class="dir-stat-chip is-future">0 ehtiyat bazaya yazılacaq</span>
+                <span id="dir-stat-error" class="dir-stat-chip is-error" style="display: none">0 xətalı sətir</span>
+              </div>
+
+              <div id="dir-preview-wrap" class="dir-preview-wrap">
+                <div class="dir-preview-scroll">
+                  <table style="min-width: 720px">
+                    <thead>
+                      <tr>
+                        <th>Kuryer ID</th>
+                        <th>Ad Soyad</th>
+                        <th>Telefon</th>
+                        <th>Gmail</th>
+                        <th>Nəqliyyat</th>
+                        <th>Nəticə</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dir-preview-tbody"></tbody>
+                  </table>
+                </div>
+                <div class="dir-preview-footer">
+                  <span style="font-size: 12px; color: var(--text-muted)">
+                    Qeyd: Excel-də boş qalan xanalar portaldakı mövcud məlumatı silmir.
+                  </span>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <button type="button" id="dir-sync-clear-btn" class="btn">Ləğv et</button>
+                    <button type="button" id="dir-sync-confirm-btn" class="btn btn-approve-solid">Təsdiqlə və Sinxronlaşdır</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="dir-sync-banner" class="status-banner" role="status" aria-live="polite" style="margin-top: 10px"></div>
+            </div>
+
             <div class="card">
               <div class="card-head">
                 <div>
@@ -2996,6 +3235,57 @@
       </div>
     </div>
 
+    <!-- PORTAL COURIER PROFILE EDIT MODAL -->
+    <div id="portal-edit-modal" class="portal-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="portal-edit-title">
+      <div class="portal-edit-dialog">
+        <div class="portal-edit-head">
+          <div>
+            <h3 id="portal-edit-title" class="portal-edit-title">Kuryer Məlumatlarını Yenilə</h3>
+            <p id="portal-edit-sub" class="portal-edit-sub font-mono">Kuryer ID: —</p>
+          </div>
+          <button type="button" id="portal-edit-close" class="btn btn-sm" aria-label="Bağla">Bağla ×</button>
+        </div>
+        <form id="portal-edit-form" class="portal-edit-body" autocomplete="off">
+          <div class="portal-edit-field">
+            <label for="portal-edit-name">Ad Soyad *</label>
+            <input type="text" id="portal-edit-name" class="input" maxlength="80" placeholder="Məs: Əli Məmmədov" required />
+          </div>
+          <div class="portal-edit-field">
+            <label for="portal-edit-phone">Telefon / WhatsApp</label>
+            <input type="tel" id="portal-edit-phone" class="input font-mono" maxlength="24" placeholder="+994 50 123 45 67" />
+          </div>
+          <div class="portal-edit-field">
+            <label for="portal-edit-email">Gmail / E-poçt</label>
+            <input type="email" id="portal-edit-email" class="input" maxlength="120" placeholder="kuryer@gmail.com" />
+          </div>
+          <div class="portal-edit-field">
+            <label for="portal-edit-transport">Nəqliyyat</label>
+            <select id="portal-edit-transport" class="input">
+              <option value="">Boş (Qısa müddətdə yenilənəcək)</option>
+              <option value="Velosiped">Velosiped</option>
+              <option value="Elektrik velosiped">Elektrik velosiped</option>
+              <option value="Moped / Skuter">Moped / Skuter</option>
+              <option value="Motosiklet">Motosiklet</option>
+              <option value="Avtomobil">Avtomobil</option>
+              <option value="Piyada">Piyada</option>
+            </select>
+          </div>
+          <div class="portal-edit-field">
+            <label for="portal-edit-cash">Nağd hesab</label>
+            <select id="portal-edit-cash" class="input">
+              <option value="unchanged">Qeyd edilməyib (dəyişmə)</option>
+              <option value="active">Aktiv</option>
+              <option value="inactive">Deaktiv</option>
+            </select>
+          </div>
+          <div class="portal-edit-actions">
+            <button type="button" id="portal-edit-cancel" class="btn">Ləğv et</button>
+            <button type="submit" id="portal-edit-save" class="btn btn-navy">Yadda Saxla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- FULLSCREEN LIGHTBOX -->
     <div id="lightbox-modal" class="lightbox" role="dialog" aria-modal="true" aria-label="Böyük sənəd görünüşü">
       <div class="lightbox-topbar">
@@ -3102,20 +3392,24 @@
       const navReferralsBadgeEl = document.getElementById('nav-referrals-badge');
       const navSheetsBadgeEl = document.getElementById('nav-sheets-badge');
 
-      const portalCodeForm = document.getElementById('portal-code-form');
-      const portalCodeWoltInput = document.getElementById('portal-code-wolt-input');
-      const portalCodeNameInput = document.getElementById('portal-code-name-input');
-      const portalCodePhoneInput = document.getElementById('portal-code-phone-input');
-      const portalCodeCreateBtn = document.getElementById('portal-code-create-btn');
       const portalCodesCountLabelEl = document.getElementById('portal-codes-count-label');
-      const portalCodeLatestBox = document.getElementById('portal-code-latest-box');
-      const portalCodeLatestIdEl = document.getElementById('portal-code-latest-id');
-      const portalCodeLatestValEl = document.getElementById('portal-code-latest-val');
-      const portalCodeLatestWaEl = document.getElementById('portal-code-latest-wa');
-      const portalCodeLatestCopyBtn = document.getElementById('portal-code-latest-copy');
+      const portalKpiPendingEl = document.getElementById('portal-kpi-pending');
+      const portalKpiApprovedEl = document.getElementById('portal-kpi-approved');
+      const portalKpiRejectedEl = document.getElementById('portal-kpi-rejected');
       const portalCodesSearchInput = document.getElementById('portal-codes-search-input');
-      const portalCodesRefreshBtn = document.getElementById('portal-codes-refresh-btn');
       const portalCodesTbody = document.getElementById('portal-codes-tbody');
+      const portalEditModal = document.getElementById('portal-edit-modal');
+      const portalEditSubEl = document.getElementById('portal-edit-sub');
+      const portalEditCloseBtn = document.getElementById('portal-edit-close');
+      const portalEditCancelBtn = document.getElementById('portal-edit-cancel');
+      const portalEditForm = document.getElementById('portal-edit-form');
+      const portalEditNameInput = document.getElementById('portal-edit-name');
+      const portalEditPhoneInput = document.getElementById('portal-edit-phone');
+      const portalEditEmailInput = document.getElementById('portal-edit-email');
+      const portalEditTransportSelect = document.getElementById('portal-edit-transport');
+      const portalEditCashSelect = document.getElementById('portal-edit-cash');
+      const portalEditSaveBtn = document.getElementById('portal-edit-save');
+      let portalEditTargetItem = null;
 
       const activeSearchInput = document.getElementById('active-search-input');
       const activeCouriersTbody = document.getElementById('active-couriers-tbody');
@@ -3136,6 +3430,9 @@
       const dashSupportAlertEl = document.getElementById('dash-support-alert');
       const dashSupportAlertTextEl = document.getElementById('dash-support-alert-text');
       const dashToSupportBtn = document.getElementById('dash-to-support-btn');
+      const dashPortalAlertEl = document.getElementById('dash-portal-alert');
+      const dashPortalAlertTextEl = document.getElementById('dash-portal-alert-text');
+      const dashToPortalBtn = document.getElementById('dash-to-portal-btn');
       const dashSheetsCleanupBarEl = document.getElementById('dash-sheets-cleanup-bar');
       const dashSheetsCleanupTextEl = document.getElementById('dash-sheets-cleanup-text');
       const dashSheetsCleanupBtn = document.getElementById('dash-sheets-cleanup-btn');
@@ -3269,6 +3566,21 @@
       const sheetsTestBtn = document.getElementById('sheets-test-btn');
       const sheetsSyncBanner = document.getElementById('sheets-sync-banner');
       const sheetsYoxlaList = document.getElementById('sheets-yoxla-list');
+      const dirSavedBadgeEl = document.getElementById('dir-saved-badge');
+      const dirExcelBtn = document.getElementById('dir-excel-btn');
+      const dirExcelInput = document.getElementById('dir-excel-input');
+      const dirSampleBtn = document.getElementById('dir-sample-btn');
+      const dirPasteInput = document.getElementById('dir-paste-input');
+      const dirPasteParseBtn = document.getElementById('dir-paste-parse-btn');
+      const dirSummaryRowEl = document.getElementById('dir-summary-row');
+      const dirStatMatchedEl = document.getElementById('dir-stat-matched');
+      const dirStatFutureEl = document.getElementById('dir-stat-future');
+      const dirStatErrorEl = document.getElementById('dir-stat-error');
+      const dirPreviewWrapEl = document.getElementById('dir-preview-wrap');
+      const dirPreviewTbodyEl = document.getElementById('dir-preview-tbody');
+      const dirSyncClearBtn = document.getElementById('dir-sync-clear-btn');
+      const dirSyncConfirmBtn = document.getElementById('dir-sync-confirm-btn');
+      const dirSyncBannerEl = document.getElementById('dir-sync-banner');
 
       const lightboxModalEl = document.getElementById('lightbox-modal');
       const lightboxImgEl = document.getElementById('lightbox-img');
@@ -3288,6 +3600,7 @@
       let unsubscribeReferrals = null;
       let unsubscribeSheetsReviews = null;
       let unsubscribeDuplicateAttempts = null;
+      let unsubscribePortalCouriers = null;
       let activeView = 'dashboard';
       let candidates = [];
       let allEarnings = [];
@@ -3304,12 +3617,17 @@
       let cashStatusList = [];
       let cashStatusLoaded = false;
       let cashStatusLoading = false;
-      let portalCodesList = [];
-      let portalCodesLoaded = false;
-      let portalCodesLoading = false;
-      let portalCodeLatestItem = null;
-      let portalCodeDeleteArmedId = null;
-      let portalCodeDeleteTimer = null;
+      const PORTAL_APPROVAL_GEN = 2;
+      let portalCouriersList = [];
+      let portalCouriersLoaded = false;
+      let portalFilter = 'pending';
+      let portalActionBusyUid = null;
+      let courierDirectoryMap = new Map();
+      let courierDirectoryLoaded = false;
+      let courierDirectoryLoading = false;
+      let dirPendingPreviewRows = [];
+      let dirSyncBusy = false;
+      let sheetJsLoadPromise = null;
       let activeAdminUid = null;
       let registrationsLoaded = false;
       let registrationsLoadError = '';
@@ -3519,6 +3837,12 @@
           } catch (e) {}
           unsubscribeDuplicateAttempts = null;
         }
+        if (typeof unsubscribePortalCouriers === 'function') {
+          try {
+            unsubscribePortalCouriers();
+          } catch (e) {}
+          unsubscribePortalCouriers = null;
+        }
       }
 
       async function denyAndExit(reason) {
@@ -3532,6 +3856,12 @@
         allReferrals = [];
         sheetsReviews = [];
         duplicateAttempts = [];
+        portalCouriersList = [];
+        portalCouriersLoaded = false;
+        courierDirectoryMap = new Map();
+        courierDirectoryLoaded = false;
+        updateDirSavedBadge();
+        updatePortalApprovalBadges();
         selectedCourierId = null;
         selectedSupportId = null;
         document.title = 'FLASHLY Admin';
@@ -4135,12 +4465,14 @@
         }
         if (activeView === 'active') {
           renderActiveCouriersView();
-        } else if (activeView === 'portal-codes' && !portalCodesLoaded && !portalCodesLoading && db) {
-          loadPortalCodesList(false);
+        } else if (activeView === 'portal-codes') {
+          renderPortalApprovalView();
         } else if (activeView === 'archive' && !archiveLoaded && !archiveLoading && db) {
           loadArchiveDocuments(false);
         } else if (activeView === 'support' && !cashStatusLoaded && !cashStatusLoading && db) {
           loadCashStatusList(false);
+        } else if (activeView === 'sheets' && !courierDirectoryLoaded && !courierDirectoryLoading && db) {
+          loadCourierDirectory(false);
         }
       }
 
@@ -4157,6 +4489,10 @@
 
       if (dashToSupportBtn) {
         dashToSupportBtn.addEventListener('click', () => switchView('support'));
+      }
+
+      if (dashToPortalBtn) {
+        dashToPortalBtn.addEventListener('click', () => switchView('portal-codes'));
       }
 
       if (mobileBackListBtn) {
@@ -6682,24 +7018,7 @@
         });
       }
 
-      // Admin Portal Giriş — WhatsApp 6-digit One-Time Activation Codes
-      function generateSixDigitActivationCode() {
-        const arr = new Uint32Array(1);
-        window.crypto.getRandomValues(arr);
-        return String(arr[0] % 1000000).padStart(6, '0');
-      }
-
-      async function computeActivationCodeHash(woltId, code6) {
-        const cleanId = String(woltId || '').replace(/\D/g, '');
-        const cleanCode = String(code6 || '').replace(/\D/g, '');
-        if (!/^\d{4,12}$/.test(cleanId) || !/^\d{6}$/.test(cleanCode)) return '';
-        const input = `flashly-act-v1:${cleanId}:${cleanCode}`;
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-        return Array.from(new Uint8Array(buf))
-          .map((b) => b.toString(16).padStart(2, '0'))
-          .join('');
-      }
-
+      // Admin Portal Giriş — Live 1-Click Fleet Approval Queue
       function normalizeWaPhoneDigits(rawPhone) {
         let d = String(rawPhone || '').replace(/\D/g, '');
         if (!d) return '';
@@ -6709,322 +7028,305 @@
         return d.length >= 9 && d.length <= 15 ? d : '';
       }
 
-      function buildPortalActivationMessage(item) {
-        const namePart = item && item.fullName ? ` ${item.fullName}` : '';
-        return (
-          `Salam${namePart}!\n\n` +
-          `FLASHLY Kuryer Portalına giriş üçün birdəfəlik təsdiq kodunuz:\n` +
-          `Kuryer ID: ${item.woltId}\n` +
-          `Aktivasiya kodu: ${item.plainCode}\n\n` +
-          `Daxil olmaq üçün: https://flashly.az\n` +
-          `Bu kod yalnız 1 dəfə istifadə olunur. Zəhmət olmasa heç kimlə paylaşmayın.`
-        );
+      function getCourierPortalStatus(item) {
+        if (!item) return 'pending';
+        if (item.portalApproved === true && Number(item.portalApprovalGen || 0) >= PORTAL_APPROVAL_GEN) {
+          return 'approved';
+        }
+        if (String(item.portalStatus || '') === 'rejected') {
+          return 'rejected';
+        }
+        return 'pending';
       }
 
-      function buildPortalActivationWaUrl(item) {
-        const msg = buildPortalActivationMessage(item);
+      function buildPortalWaUrl(item) {
         const waDigits = normalizeWaPhoneDigits(item && item.phone);
-        return waDigits
-          ? `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`
-          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        if (!waDigits) return '';
+        const namePart = item && item.fullName ? ` ${item.fullName}` : '';
+        const st = getCourierPortalStatus(item);
+        const msg =
+          st === 'approved'
+            ? `Salam${namePart}! FLASHLY Kuryer Portalına girişiniz təsdiqləndi. https://flashly.az saytında Kuryer ID (${item.woltId || '-'}) və şifrənizlə daxil ola bilərsiniz.`
+            : `Salam${namePart}! FLASHLY Kuryer Portalı qeydiyyat sorğunuzla bağlı yazırıq (ID: ${item.woltId || '-'}).`;
+        return `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
       }
 
-      function copyPortalCodeText(text, successMsg) {
-        const done = () => showToast(successMsg || 'Kopyalandı ✓', 'success');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(() => {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(ta);
-            done();
-          });
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          done();
-        }
-      }
-
-      function showLatestPortalCode(item) {
-        portalCodeLatestItem = item || null;
-        if (!portalCodeLatestBox) return;
-        if (!item) {
-          portalCodeLatestBox.style.display = 'none';
-          return;
-        }
-        portalCodeLatestBox.style.display = 'flex';
-        if (portalCodeLatestIdEl) portalCodeLatestIdEl.textContent = `ID: ${item.woltId}`;
-        if (portalCodeLatestValEl) portalCodeLatestValEl.textContent = item.plainCode;
-        if (portalCodeLatestWaEl) portalCodeLatestWaEl.href = buildPortalActivationWaUrl(item);
-      }
-
-      if (portalCodeLatestCopyBtn) {
-        portalCodeLatestCopyBtn.addEventListener('click', () => {
-          if (!portalCodeLatestItem) return;
-          copyPortalCodeText(buildPortalActivationMessage(portalCodeLatestItem), `ID ${portalCodeLatestItem.woltId} kodu kopyalandı ✓`);
+      function updatePortalApprovalBadges() {
+        let pendingCount = 0;
+        let approvedCount = 0;
+        let rejectedCount = 0;
+        portalCouriersList.forEach((item) => {
+          const st = getCourierPortalStatus(item);
+          if (st === 'approved') approvedCount += 1;
+          else if (st === 'rejected') rejectedCount += 1;
+          else pendingCount += 1;
         });
-      }
 
-      async function issuePortalActivationCode({ woltId, fullName, phone, forceLogoutUid }) {
-        if (!db) return null;
-        const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
-        if (!/^\d{4,12}$/.test(cleanWolt)) {
-          throw new Error('Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) yazın.');
-        }
-        const cleanName = String(fullName || '').trim().slice(0, 100);
-        const cleanPhone = String(phone || '').trim().slice(0, 30);
-        const plainCode = generateSixDigitActivationCode();
-        const codeHash = await computeActivationCodeHash(cleanWolt, plainCode);
+        if (portalKpiPendingEl) portalKpiPendingEl.textContent = String(pendingCount);
+        if (portalKpiApprovedEl) portalKpiApprovedEl.textContent = String(approvedCount);
+        if (portalKpiRejectedEl) portalKpiRejectedEl.textContent = String(rejectedCount);
+        if (portalCodesCountLabelEl) portalCodesCountLabelEl.textContent = String(portalCouriersList.length);
 
-        const batch = writeBatch(db);
-        batch.set(doc(db, 'portal_activation_codes', cleanWolt), {
-          woltId: cleanWolt,
-          codeHash,
-          used: false,
-          usedByUid: '',
-          usedAt: null,
-          submittedHash: '',
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-        batch.set(doc(db, 'admin_activation_codes', cleanWolt), {
-          woltId: cleanWolt,
-          fullName: cleanName,
-          phone: cleanPhone,
-          plainCode,
-          updatedAt: serverTimestamp(),
-        });
-        if (forceLogoutUid) {
-          batch.update(doc(db, 'couriers', forceLogoutUid), {
-            portalApproved: false,
-            portalApprovalGen: 0,
-            updatedAt: serverTimestamp(),
-          });
-        }
-        await batch.commit();
-
-        const nextItem = {
-          woltId: cleanWolt,
-          fullName: cleanName,
-          phone: cleanPhone,
-          plainCode,
-          used: false,
-          usedByUid: '',
-          usedAt: null,
-          updatedAt: new Date(),
-        };
-        const idx = portalCodesList.findIndex((x) => x.woltId === cleanWolt);
-        if (idx >= 0) portalCodesList[idx] = nextItem;
-        else portalCodesList.unshift(nextItem);
-        portalCodesList = sortDocsDesc(portalCodesList, 'updatedAt');
-        portalCodesLoaded = true;
-        showLatestPortalCode(nextItem);
-        renderPortalCodesList();
-        return nextItem;
-      }
-
-      function renderPortalCodesList() {
-        const waitingCount = portalCodesList.filter((x) => !x.used).length;
-        if (portalCodesCountLabelEl) portalCodesCountLabelEl.textContent = String(portalCodesList.length);
         if (navPortalCodesCountEl) {
-          if (waitingCount > 0) {
-            navPortalCodesCountEl.textContent = String(waitingCount);
+          if (pendingCount > 0) {
+            navPortalCodesCountEl.textContent = String(pendingCount);
             navPortalCodesCountEl.style.display = 'inline-flex';
           } else {
             navPortalCodesCountEl.style.display = 'none';
           }
         }
-        if (!portalCodesTbody) return;
-        const q = portalCodesSearchInput ? String(portalCodesSearchInput.value || '').trim().toLowerCase() : '';
-        const filtered = portalCodesList.filter((item) => {
-          if (!q) return true;
-          return (
-            String(item.woltId || '').toLowerCase().includes(q) ||
-            String(item.fullName || '').toLowerCase().includes(q) ||
-            String(item.phone || '').toLowerCase().includes(q) ||
-            String(item.plainCode || '').toLowerCase().includes(q)
-          );
-        });
 
-        portalCodesTbody.innerHTML = '';
-        if (portalCodesLoading) {
-          portalCodesTbody.innerHTML = '<tr><td colspan="6" class="empty-row">Kodlar yüklənir...</td></tr>';
+        if (dashPortalAlertEl) {
+          if (pendingCount > 0) {
+            if (dashPortalAlertTextEl) {
+              dashPortalAlertTextEl.textContent =
+                pendingCount === 1
+                  ? '1 kuryer portal təsdiqi gözləyir'
+                  : `${pendingCount} kuryer portal təsdiqi gözləyir`;
+            }
+            dashPortalAlertEl.classList.add('is-visible');
+          } else {
+            dashPortalAlertEl.classList.remove('is-visible');
+          }
+        }
+      }
+
+      async function setCourierPortalDecision(item, decision) {
+        if (!db || !item || !item.uid) return;
+        const uid = String(item.uid);
+        portalActionBusyUid = uid;
+        renderPortalApprovalView();
+        try {
+          let payload;
+          let toastMsg;
+          if (decision === 'approved') {
+            payload = {
+              portalApproved: true,
+              portalApprovalGen: PORTAL_APPROVAL_GEN,
+              portalStatus: 'approved',
+              updatedAt: serverTimestamp(),
+            };
+            const cleanWolt = String(item.woltId || '').replace(/\D/g, '').slice(0, 12);
+            let autoFilledFields = [];
+            if (/^\d{4,12}$/.test(cleanWolt)) {
+              let dirEntry = courierDirectoryMap.get(cleanWolt) || null;
+              if (!dirEntry && !courierDirectoryLoaded) {
+                try {
+                  const dirSnap = await getDoc(doc(db, 'courier_directory', cleanWolt));
+                  if (dirSnap.exists()) {
+                    dirEntry = dirSnap.data() || null;
+                    if (dirEntry) courierDirectoryMap.set(cleanWolt, dirEntry);
+                  }
+                } catch (e) {}
+              }
+              if (dirEntry) {
+                if (!String(item.phone || '').trim() && String(dirEntry.phone || '').trim()) {
+                  payload.phone = String(dirEntry.phone).trim().slice(0, 24);
+                  autoFilledFields.push('Telefon');
+                }
+                if (!String(item.contactEmail || '').trim() && String(dirEntry.contactEmail || '').trim()) {
+                  payload.contactEmail = String(dirEntry.contactEmail).trim().toLowerCase().slice(0, 120);
+                  autoFilledFields.push('Gmail');
+                }
+                if (!String(item.transport || '').trim() && String(dirEntry.transport || '').trim()) {
+                  payload.transport = String(dirEntry.transport).trim().slice(0, 40);
+                  autoFilledFields.push('Nəqliyyat');
+                }
+              }
+            }
+            toastMsg =
+              autoFilledFields.length > 0
+                ? `✓ ID ${item.woltId || '-'} təsdiqləndi və Excel bazasından əlavə olundu: ${autoFilledFields.join(', ')}.`
+                : `✓ ID ${item.woltId || '-'} təsdiqləndi — portal kuryer üçün dərhal açıldı.`;
+          } else if (decision === 'rejected') {
+            payload = {
+              portalApproved: false,
+              portalApprovalGen: 0,
+              portalStatus: 'rejected',
+              updatedAt: serverTimestamp(),
+            };
+            toastMsg = `ID ${item.woltId || '-'} sorğusu rədd edildi.`;
+          } else {
+            payload = {
+              portalApproved: false,
+              portalApprovalGen: 0,
+              portalStatus: 'pending',
+              updatedAt: serverTimestamp(),
+            };
+            toastMsg = `ID ${item.woltId || '-'} portaldan çıxış etdirildi və təsdiq gözləyənlərə qaytarıldı.`;
+          }
+          await updateDoc(doc(db, 'couriers', uid), payload);
+          showToast(toastMsg, 'success');
+        } catch (error) {
+          showToast('Əməliyyat tamamlanmadı. Yenidən cəhd edin.', 'error');
+          logFirestoreErrorSafe(error, OperationType.WRITE, `couriers/${uid}`);
+        } finally {
+          portalActionBusyUid = null;
+          renderPortalApprovalView();
+        }
+      }
+
+      function renderPortalApprovalView() {
+        updatePortalApprovalBadges();
+        if (!portalCodesTbody) return;
+
+        if (!portalCouriersLoaded) {
+          portalCodesTbody.innerHTML = '<tr><td colspan="6" class="empty-row">Kuryer sorğuları yüklənir...</td></tr>';
           return;
         }
+
+        const q = portalCodesSearchInput ? String(portalCodesSearchInput.value || '').trim().toLowerCase() : '';
+        const statusOrder = { pending: 0, rejected: 1, approved: 2 };
+        const filtered = portalCouriersList
+          .filter((item) => {
+            const st = getCourierPortalStatus(item);
+            if (portalFilter !== 'all' && st !== portalFilter) return false;
+            if (!q) return true;
+            return (
+              String(item.woltId || '').toLowerCase().includes(q) ||
+              String(item.fullName || '').toLowerCase().includes(q) ||
+              String(item.phone || '').toLowerCase().includes(q)
+            );
+          })
+          .sort((a, b) => {
+            const oa = statusOrder[getCourierPortalStatus(a)] ?? 9;
+            const ob = statusOrder[getCourierPortalStatus(b)] ?? 9;
+            if (oa !== ob) return oa - ob;
+            const ta = getTimestampMs(a.updatedAt || a.createdAt);
+            const tb = getTimestampMs(b.updatedAt || b.createdAt);
+            return tb - ta;
+          });
+
+        portalCodesTbody.innerHTML = '';
         if (filtered.length === 0) {
-          portalCodesTbody.innerHTML = `<tr><td colspan="6" class="empty-row">${
-            portalCodesList.length === 0 ? 'Hələ aktivasiya kodu yaradılmayıb.' : 'Axtarışa uyğun kod tapılmadı.'
-          }</td></tr>`;
+          const emptyMsg =
+            portalFilter === 'pending'
+              ? 'Hazırda təsdiq gözləyən kuryer yoxdur.'
+              : portalCouriersList.length === 0
+              ? 'Hələ qeydiyyatdan keçmiş kuryer hesabı yoxdur.'
+              : 'Axtarışa uyğun kuryer tapılmadı.';
+          portalCodesTbody.innerHTML = `<tr><td colspan="6" class="empty-row">${emptyMsg}</td></tr>`;
           return;
         }
 
         filtered.forEach((item) => {
+          const st = getCourierPortalStatus(item);
+          const isBusy = portalActionBusyUid === item.uid;
           const tr = document.createElement('tr');
 
           const tdId = document.createElement('td');
           tdId.className = 'font-mono cell-nowrap';
           tdId.style.fontWeight = '700';
-          tdId.textContent = item.woltId;
+          tdId.textContent = item.woltId || '—';
 
-          const tdMeta = document.createElement('td');
-          const nameLine = document.createElement('div');
-          nameLine.style.fontWeight = '600';
-          nameLine.style.color = 'var(--navy)';
-          nameLine.textContent = item.fullName || '—';
-          tdMeta.appendChild(nameLine);
-          if (item.phone) {
-            const phLine = document.createElement('div');
-            phLine.className = 'font-mono';
-            phLine.style.fontSize = '12px';
-            phLine.style.color = 'var(--text-muted)';
-            phLine.textContent = item.phone;
-            tdMeta.appendChild(phLine);
+          const tdName = document.createElement('td');
+          const nameMain = document.createElement('div');
+          nameMain.style.fontWeight = '600';
+          nameMain.style.color = 'var(--navy)';
+          nameMain.textContent = item.fullName || '—';
+          tdName.appendChild(nameMain);
+          const missingFields = [];
+          if (!String(item.phone || '').trim()) missingFields.push('Telefon');
+          if (!String(item.contactEmail || '').trim()) missingFields.push('Gmail');
+          if (!String(item.transport || '').trim()) missingFields.push('Nəqliyyat');
+          const nameSub = document.createElement('div');
+          nameSub.style.fontSize = '11.5px';
+          nameSub.style.marginTop = '2px';
+          if (missingFields.length > 0) {
+            nameSub.style.color = '#b45309';
+            nameSub.textContent = `Boşdur: ${missingFields.join(', ')}`;
+          } else {
+            nameSub.style.color = 'var(--text-muted)';
+            nameSub.textContent = String(item.contactEmail || '').trim();
           }
+          tdName.appendChild(nameSub);
 
-          const tdCode = document.createElement('td');
-          tdCode.className = 'font-mono cell-nowrap';
-          tdCode.style.fontWeight = '800';
-          tdCode.style.letterSpacing = '0.12em';
-          tdCode.style.color = item.used ? 'var(--text-muted)' : '#0c4a6e';
-          tdCode.textContent = item.plainCode || '••••••';
+          const tdPhone = document.createElement('td');
+          tdPhone.className = 'font-mono cell-nowrap';
+          tdPhone.style.fontSize = '12.5px';
+          tdPhone.textContent = item.phone || '—';
 
           const tdStatus = document.createElement('td');
           tdStatus.className = 'cell-nowrap';
-          const badge = document.createElement('span');
-          badge.className = item.used ? 'badge badge-active' : 'badge badge-pending';
-          badge.textContent = item.used ? 'İstifadə olunub' : 'Gözləyir';
-          tdStatus.appendChild(badge);
+          const pill = document.createElement('span');
+          if (st === 'approved') {
+            pill.className = 'portal-status-pill is-approved';
+            pill.textContent = 'Təsdiqlənmiş';
+          } else if (st === 'rejected') {
+            pill.className = 'portal-status-pill is-rejected';
+            pill.textContent = 'Rədd edilmiş';
+          } else {
+            pill.className = 'portal-status-pill is-pending';
+            pill.textContent = 'Gözləyir';
+          }
+          tdStatus.appendChild(pill);
 
           const tdDate = document.createElement('td');
           tdDate.className = 'cell-nowrap';
           tdDate.style.fontSize = '12.5px';
-          tdDate.textContent = formatDateAz(item.used && item.usedAt ? item.usedAt : item.updatedAt);
+          tdDate.textContent = formatDateAz(item.updatedAt || item.createdAt);
 
           const tdAct = document.createElement('td');
           tdAct.className = 'cell-nowrap';
           const wrap = document.createElement('div');
           wrap.className = 'row-actions';
 
-          if (!item.used && item.plainCode) {
+          if (st !== 'approved') {
+            const approveBtn = document.createElement('button');
+            approveBtn.type = 'button';
+            approveBtn.className = 'btn btn-approve-solid btn-sm';
+            approveBtn.disabled = isBusy;
+            approveBtn.textContent = isBusy ? '...' : 'Təsdiqlə';
+            approveBtn.addEventListener('click', () => setCourierPortalDecision(item, 'approved'));
+            wrap.appendChild(approveBtn);
+          }
+
+          if (st === 'pending') {
+            const rejectBtn = document.createElement('button');
+            rejectBtn.type = 'button';
+            rejectBtn.className = 'btn btn-danger-outline btn-sm';
+            rejectBtn.disabled = isBusy;
+            rejectBtn.textContent = 'Rədd et';
+            rejectBtn.addEventListener('click', () => setCourierPortalDecision(item, 'rejected'));
+            wrap.appendChild(rejectBtn);
+          }
+
+          if (st === 'approved') {
+            const logoutBtn = document.createElement('button');
+            logoutBtn.type = 'button';
+            logoutBtn.className = 'btn btn-danger-outline btn-sm';
+            logoutBtn.disabled = isBusy;
+            logoutBtn.textContent = isBusy ? '...' : 'Çıxış etdir';
+            logoutBtn.title = 'Kuryeri portaldan çıxar və yenidən təsdiqə sal';
+            logoutBtn.addEventListener('click', () => setCourierPortalDecision(item, 'pending'));
+            wrap.appendChild(logoutBtn);
+          }
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.disabled = isBusy;
+          editBtn.textContent = 'Məlumatlar';
+          editBtn.title = 'Telefon, Gmail, Nəqliyyat və Nağd hesabı yenilə';
+          editBtn.addEventListener('click', () => openPortalEditModal(item));
+          wrap.appendChild(editBtn);
+
+          const waUrl = buildPortalWaUrl(item);
+          if (waUrl) {
             const waLink = document.createElement('a');
-            waLink.className = 'btn btn-approve btn-sm';
+            waLink.className = 'btn btn-sm';
             waLink.style.textDecoration = 'none';
-            waLink.href = buildPortalActivationWaUrl(item);
+            waLink.href = waUrl;
             waLink.target = '_blank';
             waLink.rel = 'noopener noreferrer';
             waLink.textContent = 'WhatsApp';
             wrap.appendChild(waLink);
-
-            const copyBtn = document.createElement('button');
-            copyBtn.type = 'button';
-            copyBtn.className = 'btn btn-sm';
-            copyBtn.textContent = 'Kopyala';
-            copyBtn.addEventListener('click', () => {
-              copyPortalCodeText(buildPortalActivationMessage(item), `ID ${item.woltId} kodu kopyalandı ✓`);
-            });
-            wrap.appendChild(copyBtn);
           }
-
-          const regenBtn = document.createElement('button');
-          regenBtn.type = 'button';
-          regenBtn.className = 'btn btn-sm';
-          regenBtn.textContent = item.used ? 'Yeni kod' : 'Yenilə';
-          regenBtn.addEventListener('click', async () => {
-            regenBtn.disabled = true;
-            try {
-              const res = await issuePortalActivationCode({
-                woltId: item.woltId,
-                fullName: item.fullName,
-                phone: item.phone,
-                forceLogoutUid: '',
-              });
-              showToast(`✓ ID ${res.woltId} üçün yeni kod yaradıldı: ${res.plainCode}`, 'success');
-            } catch (error) {
-              showToast('Yeni kod yaradıla bilmədi.', 'error');
-              logFirestoreErrorSafe(error, OperationType.WRITE, `portal_activation_codes/${item.woltId}`);
-              regenBtn.disabled = false;
-            }
-          });
-          wrap.appendChild(regenBtn);
-
-          if (item.usedByUid) {
-            const logoutBtn = document.createElement('button');
-            logoutBtn.type = 'button';
-            logoutBtn.className = 'btn btn-sm';
-            logoutBtn.style.color = '#b45309';
-            logoutBtn.textContent = 'Çıxış etdir';
-            logoutBtn.title = 'Kuryeri portaldan çıxar və yeni kod təyin et';
-            logoutBtn.addEventListener('click', async () => {
-              logoutBtn.disabled = true;
-              try {
-                const res = await issuePortalActivationCode({
-                  woltId: item.woltId,
-                  fullName: item.fullName,
-                  phone: item.phone,
-                  forceLogoutUid: item.usedByUid,
-                });
-                showToast(`✓ ID ${res.woltId} çıxış etdirildi. Yeni kod: ${res.plainCode}`, 'success');
-              } catch (error) {
-                showToast('Əməliyyat tamamlanmadı.', 'error');
-                logFirestoreErrorSafe(error, OperationType.WRITE, `couriers/${item.usedByUid}`);
-                logoutBtn.disabled = false;
-              }
-            });
-            wrap.appendChild(logoutBtn);
-          }
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          const isArmed = portalCodeDeleteArmedId === item.woltId;
-          delBtn.className = isArmed ? 'btn btn-danger btn-sm' : 'btn btn-danger-outline btn-sm';
-          delBtn.textContent = isArmed ? 'Təsdiq?' : 'Sil';
-          delBtn.addEventListener('click', async () => {
-            if (portalCodeDeleteArmedId !== item.woltId) {
-              portalCodeDeleteArmedId = item.woltId;
-              if (portalCodeDeleteTimer) window.clearTimeout(portalCodeDeleteTimer);
-              portalCodeDeleteTimer = window.setTimeout(() => {
-                portalCodeDeleteArmedId = null;
-                renderPortalCodesList();
-              }, 4000);
-              renderPortalCodesList();
-              return;
-            }
-            delBtn.disabled = true;
-            portalCodeDeleteArmedId = null;
-            if (portalCodeDeleteTimer) {
-              window.clearTimeout(portalCodeDeleteTimer);
-              portalCodeDeleteTimer = null;
-            }
-            try {
-              const batch = writeBatch(db);
-              batch.delete(doc(db, 'portal_activation_codes', item.woltId));
-              batch.delete(doc(db, 'admin_activation_codes', item.woltId));
-              await batch.commit();
-              portalCodesList = portalCodesList.filter((x) => x.woltId !== item.woltId);
-              if (portalCodeLatestItem && portalCodeLatestItem.woltId === item.woltId) {
-                showLatestPortalCode(null);
-              }
-              renderPortalCodesList();
-              showToast(`ID ${item.woltId} kodu silindi.`, 'success');
-            } catch (error) {
-              showToast('Kod silinə bilmədi.', 'error');
-              logFirestoreErrorSafe(error, OperationType.DELETE, `portal_activation_codes/${item.woltId}`);
-              delBtn.disabled = false;
-            }
-          });
-          wrap.appendChild(delBtn);
 
           tdAct.appendChild(wrap);
           tr.appendChild(tdId);
-          tr.appendChild(tdMeta);
-          tr.appendChild(tdCode);
+          tr.appendChild(tdName);
+          tr.appendChild(tdPhone);
           tr.appendChild(tdStatus);
           tr.appendChild(tdDate);
           tr.appendChild(tdAct);
@@ -7032,105 +7334,654 @@
         });
       }
 
-      async function loadPortalCodesList(force) {
-        if (!db || portalCodesLoading) return;
-        if (portalCodesLoaded && !force) {
-          renderPortalCodesList();
-          return;
+      function openPortalEditModal(item) {
+        if (!portalEditModal || !item || !item.uid) return;
+        portalEditTargetItem = item;
+        if (portalEditSubEl) portalEditSubEl.textContent = `Kuryer ID: ${item.woltId || '—'}`;
+        if (portalEditNameInput) portalEditNameInput.value = String(item.fullName || '').trim();
+        if (portalEditPhoneInput) portalEditPhoneInput.value = String(item.phone || '').trim();
+        if (portalEditEmailInput) portalEditEmailInput.value = String(item.contactEmail || '').trim();
+
+        if (portalEditTransportSelect) {
+          const curTrans = String(item.transport || '').trim();
+          const hasOpt = Array.from(portalEditTransportSelect.options).some((o) => o.value === curTrans);
+          if (curTrans && !hasOpt) {
+            const customOpt = document.createElement('option');
+            customOpt.value = curTrans;
+            customOpt.textContent = curTrans;
+            portalEditTransportSelect.appendChild(customOpt);
+          }
+          portalEditTransportSelect.value = curTrans;
         }
-        portalCodesLoading = true;
-        renderPortalCodesList();
-        try {
-          const [metaSnap, gateSnap] = await Promise.all([
-            getDocs(query(collection(db, 'admin_activation_codes'), limit(500))),
-            getDocs(query(collection(db, 'portal_activation_codes'), limit(500))),
-          ]);
-          const byId = new Map();
-          metaSnap.forEach((dSnap) => {
-            const d = dSnap.data() || {};
-            const wid = String(d.woltId || dSnap.id || '').replace(/\D/g, '');
-            if (!/^\d{4,12}$/.test(wid)) return;
-            byId.set(wid, {
-              woltId: wid,
-              fullName: String(d.fullName || ''),
-              phone: String(d.phone || ''),
-              plainCode: String(d.plainCode || ''),
-              used: false,
-              usedByUid: '',
-              usedAt: null,
-              updatedAt: d.updatedAt || null,
-            });
-          });
-          gateSnap.forEach((dSnap) => {
-            const d = dSnap.data() || {};
-            const wid = String(d.woltId || dSnap.id || '').replace(/\D/g, '');
-            if (!/^\d{4,12}$/.test(wid)) return;
-            const prev = byId.get(wid) || {
-              woltId: wid,
-              fullName: '',
-              phone: '',
-              plainCode: '',
-              updatedAt: d.updatedAt || null,
-            };
-            prev.used = Boolean(d.used);
-            prev.usedByUid = String(d.usedByUid || '');
-            prev.usedAt = d.usedAt || null;
-            prev.updatedAt = d.updatedAt || prev.updatedAt || null;
-            byId.set(wid, prev);
-          });
-          portalCodesList = sortDocsDesc(Array.from(byId.values()), 'updatedAt');
-          portalCodesLoaded = true;
-        } catch (error) {
-          showToast('Aktivasiya kodlarını oxumaq mümkün olmadı.', 'error');
-          logFirestoreErrorSafe(error, OperationType.LIST, 'portal_activation_codes');
-        } finally {
-          portalCodesLoading = false;
-          renderPortalCodesList();
+
+        if (portalEditCashSelect) {
+          if (item.cashAccountActive === true) portalEditCashSelect.value = 'active';
+          else if (item.cashAccountActive === false) portalEditCashSelect.value = 'inactive';
+          else portalEditCashSelect.value = 'unchanged';
+        }
+
+        portalEditModal.classList.add('is-open');
+        if (portalEditPhoneInput && !String(item.phone || '').trim()) {
+          portalEditPhoneInput.focus();
+        } else if (portalEditEmailInput && !String(item.contactEmail || '').trim()) {
+          portalEditEmailInput.focus();
+        } else if (portalEditNameInput) {
+          portalEditNameInput.focus();
         }
       }
 
-      if (portalCodesSearchInput) {
-        portalCodesSearchInput.addEventListener('input', renderPortalCodesList);
+      function closePortalEditModal() {
+        portalEditTargetItem = null;
+        if (portalEditModal) portalEditModal.classList.remove('is-open');
       }
 
-      if (portalCodesRefreshBtn) {
-        portalCodesRefreshBtn.addEventListener('click', () => loadPortalCodesList(true));
+      if (portalEditCloseBtn) portalEditCloseBtn.addEventListener('click', closePortalEditModal);
+      if (portalEditCancelBtn) portalEditCancelBtn.addEventListener('click', closePortalEditModal);
+      if (portalEditModal) {
+        portalEditModal.addEventListener('click', (e) => {
+          if (e.target === portalEditModal) closePortalEditModal();
+        });
       }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && portalEditModal && portalEditModal.classList.contains('is-open')) {
+          closePortalEditModal();
+        }
+      });
 
-      if (portalCodeForm) {
-        portalCodeForm.addEventListener('submit', async (e) => {
+      if (portalEditForm) {
+        portalEditForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          if (!db) return;
-          const cleanWolt = String((portalCodeWoltInput && portalCodeWoltInput.value) || '').replace(/\D/g, '').slice(0, 12);
-          if (!/^\d{4,12}$/.test(cleanWolt)) {
-            showToast('Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) yazın.', 'error');
-            if (portalCodeWoltInput) portalCodeWoltInput.focus();
+          if (!db || !portalEditTargetItem || !portalEditTargetItem.uid) return;
+          const uid = String(portalEditTargetItem.uid);
+          const woltId = String(portalEditTargetItem.woltId || '').replace(/\D/g, '').slice(0, 12);
+          const fullName = String((portalEditNameInput && portalEditNameInput.value) || '').trim().slice(0, 80);
+          const phone = String((portalEditPhoneInput && portalEditPhoneInput.value) || '').trim().slice(0, 24);
+          const contactEmail = String((portalEditEmailInput && portalEditEmailInput.value) || '').trim().toLowerCase().slice(0, 120);
+          const transport = String((portalEditTransportSelect && portalEditTransportSelect.value) || '').trim().slice(0, 40);
+          const cashChoice = portalEditCashSelect ? portalEditCashSelect.value : 'unchanged';
+
+          if (!fullName) {
+            showToast('Ad Soyad boş ola bilməz.', 'error');
+            if (portalEditNameInput) portalEditNameInput.focus();
             return;
           }
-          const fullName = portalCodeNameInput ? portalCodeNameInput.value : '';
-          const phone = portalCodePhoneInput ? portalCodePhoneInput.value : '';
-          if (portalCodeCreateBtn) {
-            portalCodeCreateBtn.disabled = true;
-            portalCodeCreateBtn.textContent = 'Yaradılır...';
+          if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+            showToast('Zəhmət olmasa düzgün e-poçt ünvanı yazın.', 'error');
+            if (portalEditEmailInput) portalEditEmailInput.focus();
+            return;
+          }
+
+          const payload = {
+            fullName,
+            phone,
+            contactEmail,
+            transport,
+            updatedAt: serverTimestamp(),
+          };
+          if (cashChoice === 'active') payload.cashAccountActive = true;
+          else if (cashChoice === 'inactive') payload.cashAccountActive = false;
+
+          if (portalEditSaveBtn) {
+            portalEditSaveBtn.disabled = true;
+            portalEditSaveBtn.textContent = 'Saxlanır...';
           }
           try {
-            const res = await issuePortalActivationCode({
-              woltId: cleanWolt,
+            await updateDoc(doc(db, 'couriers', uid), payload);
+            if ((cashChoice === 'active' || cashChoice === 'inactive') && /^\d{4,12}$/.test(woltId)) {
+              const isCashActive = cashChoice === 'active';
+              await setDoc(doc(db, 'cash_account_status', woltId), {
+                woltId,
+                active: isCashActive,
+                updatedAt: serverTimestamp(),
+              });
+              const idx = cashStatusList.findIndex((x) => x.woltId === woltId);
+              const nextEntry = { woltId, active: isCashActive, updatedAt: new Date() };
+              if (idx >= 0) cashStatusList[idx] = nextEntry;
+              else cashStatusList.unshift(nextEntry);
+              renderCashStatusList();
+            }
+            closePortalEditModal();
+            showToast(`✓ ID ${woltId || '-'} məlumatları yeniləndi — kuryerin portalında canlı görünəcək.`, 'success');
+          } catch (error) {
+            showToast('Məlumatları yadda saxlamaq mümkün olmadı.', 'error');
+            logFirestoreErrorSafe(error, OperationType.WRITE, `couriers/${uid}`);
+          } finally {
+            if (portalEditSaveBtn) {
+              portalEditSaveBtn.disabled = false;
+              portalEditSaveBtn.textContent = 'Yadda Saxla';
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('.portal-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          portalFilter = btn.getAttribute('data-portal-filter') || 'pending';
+          document.querySelectorAll('.portal-filter-btn').forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderPortalApprovalView();
+        });
+      });
+
+      if (portalCodesSearchInput) {
+        portalCodesSearchInput.addEventListener('input', renderPortalApprovalView);
+      }
+
+      // Excel -> Courier Directory & Live Portal Profile Sync
+      function setDirSyncBanner(msg, isError) {
+        if (!dirSyncBannerEl) return;
+        if (!msg) {
+          dirSyncBannerEl.className = 'status-banner';
+          dirSyncBannerEl.textContent = '';
+          return;
+        }
+        dirSyncBannerEl.className = isError ? 'status-banner is-err' : 'status-banner is-ok';
+        dirSyncBannerEl.textContent = msg;
+      }
+
+      function updateDirSavedBadge() {
+        if (dirSavedBadgeEl) {
+          dirSavedBadgeEl.textContent = String(courierDirectoryMap.size);
+        }
+      }
+
+      async function loadCourierDirectory(force) {
+        if (!db || courierDirectoryLoading) return;
+        if (courierDirectoryLoaded && !force) {
+          updateDirSavedBadge();
+          return;
+        }
+        courierDirectoryLoading = true;
+        try {
+          const snap = await getDocs(query(collection(db, 'courier_directory'), limit(1000)));
+          const nextMap = new Map();
+          snap.forEach((dSnap) => {
+            const d = dSnap.data() || {};
+            const wid = String(d.woltId || dSnap.id || '').replace(/\D/g, '').slice(0, 12);
+            if (!/^\d{4,12}$/.test(wid)) return;
+            nextMap.set(wid, {
+              woltId: wid,
+              fullName: String(d.fullName || '').trim().slice(0, 80),
+              phone: String(d.phone || '').trim().slice(0, 24),
+              contactEmail: String(d.contactEmail || '').trim().toLowerCase().slice(0, 120),
+              transport: String(d.transport || '').trim().slice(0, 40),
+            });
+          });
+          courierDirectoryMap = nextMap;
+          courierDirectoryLoaded = true;
+          updateDirSavedBadge();
+        } catch (error) {
+          console.warn('Courier directory load failed:', error);
+        } finally {
+          courierDirectoryLoading = false;
+        }
+      }
+
+      function loadSheetJsLib() {
+        if (window.XLSX && typeof window.XLSX.read === 'function') {
+          return Promise.resolve(window.XLSX);
+        }
+        if (sheetJsLoadPromise) return sheetJsLoadPromise;
+        sheetJsLoadPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+          s.async = true;
+          s.onload = () => {
+            if (window.XLSX && typeof window.XLSX.read === 'function') resolve(window.XLSX);
+            else reject(new Error('Excel oxuyucu yüklənmədi.'));
+          };
+          s.onerror = () => {
+            sheetJsLoadPromise = null;
+            reject(new Error('Excel oxuyucu kitabxanası yüklənə bilmədi. İnterneti yoxlayın və ya CSV faylı yükləyin.'));
+          };
+          document.head.appendChild(s);
+        });
+        return sheetJsLoadPromise;
+      }
+
+      function parseDelimitedMatrix(rawText) {
+        const text = String(rawText || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const firstLine = text.split('\n').find((ln) => ln.trim().length > 0) || '';
+        const countChar = (ch) => firstLine.split(ch).length - 1;
+        const delim = countChar('\t') > 0 ? '\t' : countChar(';') >= countChar(',') && countChar(';') > 0 ? ';' : ',';
+
+        const rows = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i += 1) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              cell += '"';
+              i += 1;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delim) {
+            row.push(cell.trim());
+            cell = '';
+          } else if (ch === '\n') {
+            row.push(cell.trim());
+            if (row.some((v) => v.length > 0)) rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+        row.push(cell.trim());
+        if (row.some((v) => v.length > 0)) rows.push(row);
+        return rows;
+      }
+
+      function normalizeHeaderToken(val) {
+        return String(val || '')
+          .trim()
+          .toLowerCase()
+          .replace(/ə/g, 'e')
+          .replace(/ğ/g, 'g')
+          .replace(/ı/g, 'i')
+          .replace(/ö/g, 'o')
+          .replace(/ü/g, 'u')
+          .replace(/ş/g, 's')
+          .replace(/ç/g, 'c')
+          .replace(/[^a-zа-я0-9]+/g, ' ')
+          .trim();
+      }
+
+      function detectDirHeaderMapping(rowCells) {
+        const map = { id: -1, fullName: -1, firstName: -1, lastName: -1, phone: -1, email: -1, transport: -1 };
+        let hits = 0;
+        rowCells.forEach((raw, idx) => {
+          const h = normalizeHeaderToken(raw);
+          if (!h) return;
+          if (map.id < 0 && /(kuryer id|wolt id|courier id|woltid|kuryerid|^id$|айди|^ид$)/.test(h)) {
+            map.id = idx;
+            hits += 1;
+          } else if (map.fullName < 0 && /(ad soyad|soyad ad|full name|fullname|kuryer adi|фио|^name$|^kuryer$)/.test(h)) {
+            map.fullName = idx;
+            hits += 1;
+          } else if (map.firstName < 0 && /(^ad$|^first name$|^firstname$|^имя$)/.test(h)) {
+            map.firstName = idx;
+            hits += 1;
+          } else if (map.lastName < 0 && /(^soyad$|^last name$|^lastname$|^фамилия$)/.test(h)) {
+            map.lastName = idx;
+            hits += 1;
+          } else if (map.phone < 0 && /(telefon|nomre|phone|whatsapp|^wp$|^tel$|mobil|mobile|number|телефон|номер)/.test(h)) {
+            map.phone = idx;
+            hits += 1;
+          } else if (map.email < 0 && /(gmail|email|e mail|e poct|epoct|^mail$|почта)/.test(h)) {
+            map.email = idx;
+            hits += 1;
+          } else if (map.transport < 0 && /(neqliyyat|transport|vehicle|vasite|транспорт)/.test(h)) {
+            map.transport = idx;
+            hits += 1;
+          }
+        });
+        return hits >= 2 ? map : null;
+      }
+
+      function normalizeDirEmail(raw) {
+        const e = String(raw || '').trim().toLowerCase().slice(0, 120);
+        if (!e) return '';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '';
+      }
+
+      function normalizeDirPhone(raw) {
+        const s = String(raw || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+        const digits = s.replace(/\D/g, '');
+        return digits.length >= 7 ? s : '';
+      }
+
+      function buildDirPreviewRows(matrix) {
+        if (!Array.isArray(matrix) || matrix.length === 0) return [];
+        const headerMap = detectDirHeaderMapping(matrix[0]);
+        const dataRows = headerMap ? matrix.slice(1) : matrix;
+
+        const byId = new Map();
+        const invalidRows = [];
+
+        dataRows.forEach((rawRow, i) => {
+          const cells = Array.isArray(rawRow) ? rawRow.map((c) => String(c == null ? '' : c).trim()) : [];
+          if (!cells.some((c) => c.length > 0)) return;
+
+          let woltId = '';
+          let fullName = '';
+          let phone = '';
+          let contactEmail = '';
+          let transport = '';
+
+          if (headerMap) {
+            if (headerMap.id >= 0) woltId = String(cells[headerMap.id] || '').replace(/\D/g, '').slice(0, 12);
+            if (headerMap.fullName >= 0) fullName = String(cells[headerMap.fullName] || '').trim();
+            else {
+              const fn = headerMap.firstName >= 0 ? String(cells[headerMap.firstName] || '').trim() : '';
+              const ln = headerMap.lastName >= 0 ? String(cells[headerMap.lastName] || '').trim() : '';
+              fullName = `${fn} ${ln}`.trim();
+            }
+            if (headerMap.phone >= 0) phone = normalizeDirPhone(cells[headerMap.phone]);
+            if (headerMap.email >= 0) contactEmail = normalizeDirEmail(cells[headerMap.email]);
+            if (headerMap.transport >= 0) transport = String(cells[headerMap.transport] || '').trim();
+          } else {
+            cells.forEach((val) => {
+              if (!val) return;
+              const digits = val.replace(/\D/g, '');
+              if (!contactEmail && val.includes('@')) {
+                contactEmail = normalizeDirEmail(val);
+              } else if (!phone && (val.startsWith('+') || /^(994|050|051|055|070|077|099|010)/.test(digits)) && digits.length >= 9 && digits.length <= 13) {
+                phone = normalizeDirPhone(val);
+              } else if (!woltId && /^\d{4,12}$/.test(digits) && digits === val.replace(/\s/g, '')) {
+                woltId = digits;
+              } else if (!fullName && /[a-zA-ZəğıöüçşƏĞİÖÜÇŞа-яА-Я]/.test(val)) {
+                fullName = val;
+              } else if (!transport && /[a-zA-ZəğıöüçşƏĞİÖÜÇŞа-яА-Я]/.test(val)) {
+                transport = val;
+              }
+            });
+          }
+
+          fullName = fullName.slice(0, 80);
+          transport = transport.slice(0, 40);
+
+          if (!/^\d{4,12}$/.test(woltId)) {
+            invalidRows.push({
+              woltId: woltId || `Sətir ${i + (headerMap ? 2 : 1)}`,
               fullName,
               phone,
-              forceLogoutUid: '',
+              contactEmail,
+              transport,
+              kind: 'error',
+              reason: 'Düzgün Kuryer ID yoxdur',
             });
-            if (portalCodeWoltInput) portalCodeWoltInput.value = '';
-            if (portalCodeNameInput) portalCodeNameInput.value = '';
-            if (portalCodePhoneInput) portalCodePhoneInput.value = '';
-            showToast(`✓ ID ${res.woltId} üçün kod yaradıldı: ${res.plainCode}`, 'success');
+            return;
+          }
+
+          const prev = byId.get(woltId) || { woltId, fullName: '', phone: '', contactEmail: '', transport: '' };
+          if (fullName) prev.fullName = fullName;
+          if (phone) prev.phone = phone;
+          if (contactEmail) prev.contactEmail = contactEmail;
+          if (transport) prev.transport = transport;
+          byId.set(woltId, prev);
+        });
+
+        const portalByWolt = new Map();
+        portalCouriersList.forEach((c) => {
+          const wid = String(c.woltId || '').replace(/\D/g, '');
+          if (/^\d{4,12}$/.test(wid)) portalByWolt.set(wid, c);
+        });
+
+        const result = [];
+        byId.forEach((row) => {
+          const portalCourier = portalByWolt.get(row.woltId) || null;
+          result.push({
+            ...row,
+            matchedUid: portalCourier ? portalCourier.uid : '',
+            existingCourier: portalCourier,
+            kind: portalCourier ? 'matched' : 'future',
+          });
+        });
+
+        return result.concat(invalidRows);
+      }
+
+      function renderDirPreview(rows) {
+        dirPendingPreviewRows = Array.isArray(rows) ? rows : [];
+        if (!dirPreviewWrapEl || !dirPreviewTbodyEl || !dirSummaryRowEl) return;
+
+        if (dirPendingPreviewRows.length === 0) {
+          dirSummaryRowEl.classList.remove('is-visible');
+          dirPreviewWrapEl.classList.remove('is-visible');
+          dirPreviewTbodyEl.innerHTML = '';
+          return;
+        }
+
+        const matchedCount = dirPendingPreviewRows.filter((r) => r.kind === 'matched').length;
+        const futureCount = dirPendingPreviewRows.filter((r) => r.kind === 'future').length;
+        const errorCount = dirPendingPreviewRows.filter((r) => r.kind === 'error').length;
+
+        if (dirStatMatchedEl) dirStatMatchedEl.textContent = `${matchedCount} portalda yenilənəcək`;
+        if (dirStatFutureEl) dirStatFutureEl.textContent = `${futureCount} ehtiyat bazaya yazılacaq`;
+        if (dirStatErrorEl) {
+          dirStatErrorEl.textContent = `${errorCount} xətalı sətir`;
+          dirStatErrorEl.style.display = errorCount > 0 ? 'inline-flex' : 'none';
+        }
+        if (dirSyncConfirmBtn) {
+          dirSyncConfirmBtn.disabled = matchedCount + futureCount === 0 || dirSyncBusy;
+          dirSyncConfirmBtn.textContent =
+            matchedCount + futureCount > 0
+              ? `Təsdiqlə və Sinxronlaşdır (${matchedCount + futureCount})`
+              : 'Təsdiqlə və Sinxronlaşdır';
+        }
+
+        dirPreviewTbodyEl.innerHTML = '';
+        dirPendingPreviewRows.forEach((row) => {
+          const tr = document.createElement('tr');
+
+          const tdId = document.createElement('td');
+          tdId.className = 'font-mono cell-nowrap';
+          tdId.style.fontWeight = '700';
+          tdId.textContent = row.woltId || '—';
+
+          const tdName = document.createElement('td');
+          tdName.textContent = row.fullName || '—';
+
+          const tdPhone = document.createElement('td');
+          tdPhone.className = 'font-mono cell-nowrap';
+          tdPhone.style.fontSize = '12.5px';
+          tdPhone.textContent = row.phone || '—';
+
+          const tdEmail = document.createElement('td');
+          tdEmail.style.fontSize = '12.5px';
+          tdEmail.style.wordBreak = 'break-all';
+          tdEmail.textContent = row.contactEmail || '—';
+
+          const tdTrans = document.createElement('td');
+          tdTrans.textContent = row.transport || '—';
+
+          const tdRes = document.createElement('td');
+          tdRes.className = 'cell-nowrap';
+          const pill = document.createElement('span');
+          if (row.kind === 'matched') {
+            pill.className = 'portal-status-pill is-approved';
+            pill.textContent = 'Portalda yenilənəcək';
+          } else if (row.kind === 'future') {
+            pill.className = 'portal-status-pill is-pending';
+            pill.textContent = 'Ehtiyat bazaya';
+          } else {
+            pill.className = 'portal-status-pill is-rejected';
+            pill.textContent = row.reason || 'Xətalı';
+          }
+          tdRes.appendChild(pill);
+
+          tr.appendChild(tdId);
+          tr.appendChild(tdName);
+          tr.appendChild(tdPhone);
+          tr.appendChild(tdEmail);
+          tr.appendChild(tdTrans);
+          tr.appendChild(tdRes);
+          dirPreviewTbodyEl.appendChild(tr);
+        });
+
+        dirSummaryRowEl.classList.add('is-visible');
+        dirPreviewWrapEl.classList.add('is-visible');
+      }
+
+      if (dirExcelBtn && dirExcelInput) {
+        dirExcelBtn.addEventListener('click', () => {
+          setDirSyncBanner('', false);
+          dirExcelInput.value = '';
+          dirExcelInput.click();
+        });
+
+        dirExcelInput.addEventListener('change', async () => {
+          const file = dirExcelInput.files && dirExcelInput.files[0];
+          if (!file) return;
+          dirExcelBtn.disabled = true;
+          dirExcelBtn.textContent = 'Oxunur...';
+          setDirSyncBanner('', false);
+          try {
+            const lowerName = String(file.name || '').toLowerCase();
+            let matrix = [];
+            if (lowerName.endsWith('.csv') || lowerName.endsWith('.tsv') || lowerName.endsWith('.txt')) {
+              const text = await file.text();
+              matrix = parseDelimitedMatrix(text);
+            } else {
+              const XLSX = await loadSheetJsLib();
+              const buf = await file.arrayBuffer();
+              const wb = XLSX.read(buf, { type: 'array' });
+              const firstSheet = wb.SheetNames && wb.SheetNames[0];
+              if (!firstSheet) throw new Error('Excel faylında vərəq tapılmadı.');
+              matrix = XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { header: 1, defval: '' });
+            }
+            const rows = buildDirPreviewRows(matrix);
+            if (rows.length === 0) {
+              setDirSyncBanner('Faylda uyğun sətir tapılmadı. Sütunları yoxlayın (Kuryer ID, Ad Soyad, Telefon, Gmail).', true);
+              renderDirPreview([]);
+            } else {
+              renderDirPreview(rows);
+              setDirSyncBanner(`"${file.name}" oxundu. Aşağıdakı uyğunluqları yoxlayıb «Təsdiqlə və Sinxronlaşdır» klikləyin.`, false);
+            }
           } catch (error) {
-            showToast((error && error.message) || 'Kod yaradıla bilmədi.', 'error');
-            logFirestoreErrorSafe(error, OperationType.WRITE, `portal_activation_codes/${cleanWolt}`);
+            renderDirPreview([]);
+            setDirSyncBanner((error && error.message) || 'Excel faylı oxunarkən xəta baş verdi.', true);
           } finally {
-            if (portalCodeCreateBtn) {
-              portalCodeCreateBtn.disabled = false;
-              portalCodeCreateBtn.textContent = '6 Rəqəmli Kod Yarat';
+            dirExcelBtn.disabled = false;
+            dirExcelBtn.textContent = 'Excel Faylı Seç';
+            dirExcelInput.value = '';
+          }
+        });
+      }
+
+      if (dirPasteParseBtn && dirPasteInput) {
+        dirPasteParseBtn.addEventListener('click', () => {
+          setDirSyncBanner('', false);
+          const raw = String(dirPasteInput.value || '').trim();
+          if (!raw) {
+            setDirSyncBanner('Əvvəlcə Excel-dən sətirləri yapışdırın.', true);
+            return;
+          }
+          const matrix = parseDelimitedMatrix(raw);
+          const rows = buildDirPreviewRows(matrix);
+          if (rows.length === 0) {
+            setDirSyncBanner('Uyğun sətir tapılmadı. Hər sətirdə ən azı Kuryer ID olmalıdır.', true);
+            renderDirPreview([]);
+          } else {
+            renderDirPreview(rows);
+          }
+        });
+      }
+
+      if (dirSampleBtn) {
+        dirSampleBtn.addEventListener('click', () => {
+          const sampleCsv =
+            '\uFEFFKuryer ID;Ad Soyad;Telefon;Gmail;Nəqliyyat\r\n' +
+            '7423684;Aghamir Eliyev;+994501234567;aghamir@gmail.com;Moped / Skuter\r\n' +
+            '8473921;Əli Məmmədov;+994557654321;ali.m@gmail.com;Velosiped\r\n';
+          const blob = new Blob([sampleCsv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'flashly_kuryer_numune.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      if (dirSyncClearBtn) {
+        dirSyncClearBtn.addEventListener('click', () => {
+          renderDirPreview([]);
+          setDirSyncBanner('', false);
+          if (dirPasteInput) dirPasteInput.value = '';
+        });
+      }
+
+      if (dirSyncConfirmBtn) {
+        dirSyncConfirmBtn.addEventListener('click', async () => {
+          if (!db || dirSyncBusy) return;
+          const validRows = dirPendingPreviewRows.filter((r) => r.kind === 'matched' || r.kind === 'future');
+          if (validRows.length === 0) return;
+          dirSyncBusy = true;
+          dirSyncConfirmBtn.disabled = true;
+          dirSyncConfirmBtn.textContent = 'Sinxronlaşdırılır...';
+          setDirSyncBanner('', false);
+
+          try {
+            if (!courierDirectoryLoaded) await loadCourierDirectory(false);
+            let updatedPortalCount = 0;
+            let savedDirCount = 0;
+            const CHUNK = 180;
+
+            for (let start = 0; start < validRows.length; start += CHUNK) {
+              const slice = validRows.slice(start, start + CHUNK);
+              const batch = writeBatch(db);
+              const localUpdates = [];
+
+              slice.forEach((row) => {
+                const prevDir = courierDirectoryMap.get(row.woltId) || {
+                  woltId: row.woltId,
+                  fullName: '',
+                  phone: '',
+                  contactEmail: '',
+                  transport: '',
+                };
+                const mergedDir = {
+                  woltId: row.woltId,
+                  fullName: String(row.fullName || prevDir.fullName || '').trim().slice(0, 80),
+                  phone: String(row.phone || prevDir.phone || '').trim().slice(0, 24),
+                  contactEmail: String(row.contactEmail || prevDir.contactEmail || '').trim().toLowerCase().slice(0, 120),
+                  transport: String(row.transport || prevDir.transport || '').trim().slice(0, 40),
+                };
+                batch.set(doc(db, 'courier_directory', row.woltId), {
+                  ...mergedDir,
+                  updatedAt: serverTimestamp(),
+                });
+                localUpdates.push(mergedDir);
+                savedDirCount += 1;
+
+                if (row.matchedUid && row.existingCourier) {
+                  const courierUpdate = {};
+                  if (row.phone) courierUpdate.phone = row.phone;
+                  if (row.contactEmail) courierUpdate.contactEmail = row.contactEmail;
+                  if (row.transport) courierUpdate.transport = row.transport;
+                  if (row.fullName && !String(row.existingCourier.fullName || '').trim()) {
+                    courierUpdate.fullName = row.fullName;
+                  }
+                  if (Object.keys(courierUpdate).length > 0) {
+                    courierUpdate.updatedAt = serverTimestamp();
+                    batch.update(doc(db, 'couriers', row.matchedUid), courierUpdate);
+                    updatedPortalCount += 1;
+                  }
+                }
+              });
+
+              await batch.commit();
+              localUpdates.forEach((d) => courierDirectoryMap.set(d.woltId, d));
+            }
+
+            courierDirectoryLoaded = true;
+            updateDirSavedBadge();
+            renderDirPreview([]);
+            if (dirPasteInput) dirPasteInput.value = '';
+            const msg = `✓ Sinxronizasiya tamamlandı: ${updatedPortalCount} portal profili canlı yeniləndi, ${savedDirCount} kuryer ehtiyat bazaya yazıldı.`;
+            setDirSyncBanner(msg, false);
+            showToast(msg, 'success');
+          } catch (error) {
+            setDirSyncBanner('Sinxronizasiya zamanı xəta baş verdi. Yenidən cəhd edin.', true);
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'courier_directory');
+          } finally {
+            dirSyncBusy = false;
+            if (dirSyncConfirmBtn) {
+              dirSyncConfirmBtn.disabled = false;
+              dirSyncConfirmBtn.textContent = 'Təsdiqlə və Sinxronlaşdır';
             }
           }
         });
@@ -9813,6 +10664,30 @@
             console.warn('Duplicate attempts listener failed:', error);
           }
         );
+
+        try {
+          unsubscribePortalCouriers = onSnapshot(
+            query(collection(db, 'couriers'), limit(500)),
+            (snap) => {
+              const items = [];
+              snap.forEach((docSnap) => {
+                const d = docSnap.data() || {};
+                items.push({ ...d, uid: d.uid || docSnap.id });
+              });
+              portalCouriersList = items;
+              portalCouriersLoaded = true;
+              renderPortalApprovalView();
+            },
+            (error) => {
+              portalCouriersLoaded = true;
+              console.warn('Portal couriers listener failed:', error);
+              renderPortalApprovalView();
+            }
+          );
+        } catch (error) {
+          portalCouriersLoaded = true;
+          console.warn('Portal couriers listener setup failed:', error);
+        }
       }
 
       function openAuthorizedPanel(user) {
@@ -9968,9 +10843,12 @@
               activeAdminUid = null;
               registrationsLoaded = false;
               registrationsLoadError = '';
-              portalCodesList = [];
-              portalCodesLoaded = false;
-              showLatestPortalCode(null);
+              portalCouriersList = [];
+              portalCouriersLoaded = false;
+              courierDirectoryMap = new Map();
+              courierDirectoryLoaded = false;
+              updateDirSavedBadge();
+              updatePortalApprovalBadges();
               stopWatchers();
               if (adminAppEl) adminAppEl.style.display = 'none';
               if (authGateEl) authGateEl.style.display = 'flex';
@@ -9994,9 +10872,12 @@
               activeAdminUid = null;
               registrationsLoaded = false;
               registrationsLoadError = '';
-              portalCodesList = [];
-              portalCodesLoaded = false;
-              showLatestPortalCode(null);
+              portalCouriersList = [];
+              portalCouriersLoaded = false;
+              courierDirectoryMap = new Map();
+              courierDirectoryLoaded = false;
+              updateDirSavedBadge();
+              updatePortalApprovalBadges();
               stopWatchers();
               candidates = [];
               allEarnings = [];

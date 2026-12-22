@@ -9275,7 +9275,7 @@
           <div id="ref-auth-view">
             <div class="cp-card">
               <p style="font-size: 13.5px; line-height: 1.5; color: #475569; font-weight: 600; margin-bottom: 12px;">
-                Kuryer ID, şifrə və WhatsApp-la göndərilən 6 rəqəmli təsdiq kodu ilə təhlükəsiz giriş edin.
+                Kuryer ID və şifrənizlə daxil olun. İlk qeydiyyat Fleet təsdiqindən sonra avtomatik açılır.
               </p>
 
               <!-- RETURNING REMEMBERED SESSION CARD -->
@@ -9325,24 +9325,6 @@
                   </div>
                 </div>
 
-                <div id="ref-login-code-wrap" style="display: none; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 11px 12px;">
-                  <div id="ref-login-code-notice" style="font-size: 12.5px; line-height: 1.45; font-weight: 600; color: #0c4a6e; margin-bottom: 8px;">
-                    Təhlükəsizlik yeniləməsi üçün hesabdan çıxış edildi. Yenidən daxil olmaq üçün WhatsApp-la admindən aldığınız 6 rəqəmli kodu daxil edin.
-                  </div>
-                  <label for="ref-login-code" class="cp-field-label">6 rəqəmli aktivasiya kodu (WhatsApp) <span class="reg-req">*</span></label>
-                  <input id="ref-login-code" type="text" inputmode="numeric" pattern="[0-9]*" class="cp-input font-mono" placeholder="Məs: 482915" maxlength="6" autocomplete="one-time-code" style="letter-spacing: 0.18em; font-weight: 700;" />
-                  <div style="margin-top: 6px; text-align: right;">
-                    <a
-                      href="https://wa.me/994604466404?text=Salam%2C%20Kuryer%20Portal%C4%B1na%20giri%C5%9F%20%C3%BC%C3%A7%C3%BCn%206%20r%C9%99q%C9%99mli%20aktivasiya%20kodu%20ist%C9%99yir%C9%99m."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style="font-size: 12px; font-weight: 700; color: #0369a1; text-decoration: underline;"
-                    >
-                      Kodunuz yoxdur? WhatsApp-la istəyin
-                    </a>
-                  </div>
-                </div>
-
                 <label class="ref-remember-row" for="ref-login-remember">
                   <input id="ref-login-remember" type="checkbox" checked />
                   <span>Məni xatırla (Avtomatik giriş)</span>
@@ -9352,14 +9334,7 @@
                   Daxil Ol
                 </button>
 
-                <div style="display: flex; flex-direction: column; gap: 6px; text-align: center; margin-top: 2px;">
-                  <button
-                    type="button"
-                    id="ref-login-code-toggle-btn"
-                    style="background: none; border: none; padding: 2px 0; font-size: 12.5px; font-weight: 700; color: #0369a1; text-decoration: underline; cursor: pointer;"
-                  >
-                    6 rəqəmli WhatsApp kodunuz var? Buradan daxil edin
-                  </button>
+                <div style="text-align: center; margin-top: 2px;">
                   <a
                     href="https://wa.me/994604466404?text=Salam%2C%20Kuryer%20Portal%C4%B1%20%C5%9Fifr%C9%99mi%20unutmu%C5%9Fam%2C%20s%C4%B1f%C4%B1rlama%C4%9Fa%20k%C3%B6m%C9%99k%20ed%C9%99%20bil%C9%99rsiniz%3F"
                     target="_blank"
@@ -9371,7 +9346,7 @@
                 </div>
               </form>
 
-              <!-- TAB 2: FIRST-TIME REGISTRATION (ID + 6-DIGIT WHATSAPP CODE + FULL NAME + PASSWORD) -->
+              <!-- TAB 2: FIRST-TIME REGISTRATION REQUEST (NO CODE — 1-CLICK FLEET APPROVAL) -->
               <form id="ref-register-form" novalidate style="display: none; margin-top: 14px; flex-direction: column; gap: 12px;">
                 <div>
                   <label for="ref-reg-wolt-id" class="cp-field-label">Kuryer ID nömrəsi <span class="reg-req">*</span></label>
@@ -9379,23 +9354,13 @@
                 </div>
 
                 <div>
-                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
-                    <label for="ref-reg-code" class="cp-field-label" style="margin-bottom: 0;">6 rəqəmli aktivasiya kodu (WhatsApp) <span class="reg-req">*</span></label>
-                    <a
-                      href="https://wa.me/994604466404?text=Salam%2C%20Kuryer%20Portal%C4%B1nda%20qeydiyyat%20%C3%BC%C3%A7%C3%BCn%206%20r%C9%99q%C9%99mli%20aktivasiya%20kodu%20ist%C9%99yir%C9%99m."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style="font-size: 12px; font-weight: 700; color: #007eb8; text-decoration: underline;"
-                    >
-                      Kod al
-                    </a>
-                  </div>
-                  <input id="ref-reg-code" type="text" inputmode="numeric" pattern="[0-9]*" class="cp-input font-mono" placeholder="Məs: 482915" maxlength="6" required autocomplete="one-time-code" style="margin-top: 5px; letter-spacing: 0.18em; font-weight: 700;" />
+                  <label for="ref-reg-fullname" class="cp-field-label">Ad Soyad <span class="reg-req">*</span></label>
+                  <input id="ref-reg-fullname" type="text" class="cp-input" placeholder="Məs: Əli Məmmədov" maxlength="80" required autocomplete="name" />
                 </div>
 
                 <div>
-                  <label for="ref-reg-fullname" class="cp-field-label">Ad Soyad <span class="reg-req">*</span></label>
-                  <input id="ref-reg-fullname" type="text" class="cp-input" placeholder="Məs: Əli Məmmədov" maxlength="80" required autocomplete="name" />
+                  <label for="ref-reg-phone" class="cp-field-label">WhatsApp / Telefon nömrəsi <span class="reg-req">*</span></label>
+                  <input id="ref-reg-phone" type="tel" class="cp-input font-mono" placeholder="Məs: 050 123 45 67" maxlength="24" required autocomplete="tel" />
                 </div>
 
                 <div>
@@ -9430,13 +9395,65 @@
                 </label>
 
                 <div class="ref-helper-note">
-                  İlk qeydiyyat yalnız admindən WhatsApp-la göndərilən birdəfəlik 6 rəqəmli kodla mümkündür. Sonrakı girişlərdə yalnız ID və şifrə kifayətdir.
+                  Qeydiyyat sorğunuz Fleet komandasına göndərilir. Admin 1 kliklə təsdiqlədikdən sonra portalınız avtomatik açılacaq (sonra da girsəniz hazır olacaq).
                 </div>
 
                 <button type="submit" id="ref-reg-submit-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 48px; font-size: 15px; margin-top: 2px;">
-                  Qeydiyyatı Tamamla
+                  Qeydiyyat Sorğusu Göndər
                 </button>
               </form>
+            </div>
+          </div>
+
+          <!-- VIEW 2: WAITING FOR FLEET APPROVAL -->
+          <div id="ref-pending-view" style="display: none;">
+            <div class="cp-card" style="text-align: center; padding: 22px 18px;">
+              <div id="ref-pending-badge" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; margin-bottom: 12px;">
+                Fleet təsdiqi gözlənilir
+              </div>
+              <h3 id="ref-pending-title" class="cp-title-font" style="font-size: 18px; font-weight: 800; color: #0a1f33; margin: 0 0 8px;">
+                Sorğunuz göndərildi
+              </h3>
+              <p id="ref-pending-desc" style="font-size: 13.5px; line-height: 1.55; color: #475569; font-weight: 600; margin: 0 0 16px;">
+                Fleet komandası məlumatlarınızı yoxlayıb təsdiqlədikdən sonra portalınız avtomatik açılacaq. Bu pəncərədə gözləyə və ya bir neçə saat sonra yenidən daxil ola bilərsiniz.
+              </p>
+
+              <div style="text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px;">
+                <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px;">
+                  <span style="color: #64748b; font-weight: 600;">Kuryer ID</span>
+                  <span id="ref-pending-wolt-id" class="font-mono" style="color: #0a1f33; font-weight: 800;">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px;">
+                  <span style="color: #64748b; font-weight: 600;">Ad Soyad</span>
+                  <span id="ref-pending-name" style="color: #0a1f33; font-weight: 700;">-</span>
+                </div>
+                <div id="ref-pending-phone-row" style="display: none; justify-content: space-between; gap: 10px; font-size: 13px;">
+                  <span style="color: #64748b; font-weight: 600;">Nömrə</span>
+                  <span id="ref-pending-phone" class="font-mono" style="color: #0a1f33; font-weight: 700;">-</span>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 9px;">
+                <button type="button" id="ref-pending-refresh-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 46px; font-size: 14.5px;">
+                  Statusu Yoxla
+                </button>
+                <button type="button" id="ref-pending-retry-btn" class="cp-btn cp-btn-navy" style="display: none; width: 100%; min-height: 46px; font-size: 14.5px;">
+                  Yenidən Sorğu Göndər
+                </button>
+                <a
+                  id="ref-pending-wa-link"
+                  href="https://wa.me/994604466404"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cp-btn"
+                  style="width: 100%; min-height: 42px; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; color: #047857; border-color: #a7f3d0; background: #ecfdf5;"
+                >
+                  WhatsApp-la Adminə Yaz
+                </a>
+                <button type="button" id="ref-pending-logout-btn" class="cp-btn" style="width: 100%; min-height: 40px; font-size: 13px; color: #b91c1c; border-color: #fecaca;">
+                  Çıxış
+                </button>
+              </div>
             </div>
           </div>
 
@@ -9677,15 +9694,15 @@
                   </div>
                   <div class="ref-portal-kv-row">
                     <span>Telefon</span>
-                    <strong id="ref-sup-phone" class="font-mono" style="color: #0a1f33;">-</strong>
+                    <strong id="ref-sup-phone" style="color: #64748b; font-size: 12.5px; font-weight: 600;">Qısa müddətdə yenilənəcək</strong>
                   </div>
                   <div class="ref-portal-kv-row">
                     <span>Gmail</span>
-                    <strong id="ref-sup-email" style="color: #0a1f33; word-break: break-all;">-</strong>
+                    <strong id="ref-sup-email" style="color: #64748b; font-size: 12.5px; font-weight: 600; word-break: break-all;">Qısa müddətdə yenilənəcək</strong>
                   </div>
                   <div class="ref-portal-kv-row">
                     <span>Nəqliyyat</span>
-                    <strong id="ref-sup-transport" style="color: #0a1f33;">-</strong>
+                    <strong id="ref-sup-transport" style="color: #64748b; font-size: 12.5px; font-weight: 600;">Qısa müddətdə yenilənəcək</strong>
                   </div>
                   <div class="ref-portal-kv-row">
                     <span>Nağd hesab</span>
@@ -9701,7 +9718,14 @@
                   </div>
                 </div>
 
-                <div class="ref-helper-note" style="margin-top: 12px;">
+                <div
+                  id="ref-profile-pending-note"
+                  style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e; font-size: 12.5px; font-weight: 600; line-height: 1.45;"
+                >
+                  Natamam məlumatlar Fleet tərəfindən yoxlanılaraq qısa müddətdə əlavə olunacaq.
+                </div>
+
+                <div class="ref-helper-note" style="margin-top: 10px;">
                   Məlumatlarınızda düzəliş və ya şifrə sıfırlamaq üçün <strong>Dəstək</strong> bölməsindən və ya WhatsApp ilə adminə müraciət edin.
                 </div>
               </div>
@@ -15508,24 +15532,31 @@
         var refLoginPassword = document.getElementById('ref-login-password');
         var refLoginPwToggle = document.getElementById('ref-login-pw-toggle');
         var refLoginRemember = document.getElementById('ref-login-remember');
-        var refLoginCodeWrap = document.getElementById('ref-login-code-wrap');
-        var refLoginCodeNotice = document.getElementById('ref-login-code-notice');
-        var refLoginCode = document.getElementById('ref-login-code');
-        var refLoginCodeToggleBtn = document.getElementById('ref-login-code-toggle-btn');
         var refLoginSubmitBtn = document.getElementById('ref-login-submit-btn');
         var refRegisterForm = document.getElementById('ref-register-form');
         var refRegWoltId = document.getElementById('ref-reg-wolt-id');
-        var refRegCode = document.getElementById('ref-reg-code');
         var refRegFullname = document.getElementById('ref-reg-fullname');
+        var refRegPhone = document.getElementById('ref-reg-phone');
         var refRegPassword = document.getElementById('ref-reg-password');
         var refRegPwToggle = document.getElementById('ref-reg-pw-toggle');
         var refRegPasswordConfirm = document.getElementById('ref-reg-password-confirm');
         var refRegPwConfirmToggle = document.getElementById('ref-reg-pw-confirm-toggle');
         var refRegRemember = document.getElementById('ref-reg-remember');
         var refRegSubmitBtn = document.getElementById('ref-reg-submit-btn');
+        var refPendingView = document.getElementById('ref-pending-view');
+        var refPendingBadge = document.getElementById('ref-pending-badge');
+        var refPendingTitle = document.getElementById('ref-pending-title');
+        var refPendingDesc = document.getElementById('ref-pending-desc');
+        var refPendingWoltId = document.getElementById('ref-pending-wolt-id');
+        var refPendingName = document.getElementById('ref-pending-name');
+        var refPendingPhoneRow = document.getElementById('ref-pending-phone-row');
+        var refPendingPhone = document.getElementById('ref-pending-phone');
+        var refPendingRefreshBtn = document.getElementById('ref-pending-refresh-btn');
+        var refPendingRetryBtn = document.getElementById('ref-pending-retry-btn');
+        var refPendingWaLink = document.getElementById('ref-pending-wa-link');
+        var refPendingLogoutBtn = document.getElementById('ref-pending-logout-btn');
         var PORTAL_APPROVAL_GEN = 2;
         var PORTAL_AUTH_GENERIC_ERROR = 'Kuryer ID və ya şifrə yanlışdır.';
-        var PORTAL_CODE_INVALID_ERROR = 'Aktivasiya kodu yanlışdır və ya artıq istifadə olunub. WhatsApp-la admindən yeni kod alın.';
         var refAuthError = document.getElementById('ref-auth-error');
         var refStepResult = document.getElementById('ref-step-result');
         var refResGreeting = document.getElementById('ref-res-greeting');
@@ -15571,6 +15602,7 @@
         var refSupCashStatus = document.getElementById('ref-sup-cash-status');
         var refSupStatus = document.getElementById('ref-sup-status');
         var refSupRef = document.getElementById('ref-sup-ref');
+        var refProfilePendingNote = document.getElementById('ref-profile-pending-note');
         var refKpiTotal = document.getElementById('ref-kpi-total');
         var refKpiPending = document.getElementById('ref-kpi-pending');
         var refKpiBonus = document.getElementById('ref-kpi-bonus');
@@ -15667,6 +15699,7 @@
 
         function setCabinetView(viewName) {
           if (refAuthView) refAuthView.style.display = viewName === 'auth' ? 'block' : 'none';
+          if (refPendingView) refPendingView.style.display = viewName === 'pending' ? 'block' : 'none';
           if (refStepResult) refStepResult.style.display = viewName === 'cabinet' ? 'block' : 'none';
           if (refBottomNav) refBottomNav.classList.toggle('is-visible', viewName === 'cabinet');
           if (viewName === 'auth') {
@@ -16282,9 +16315,30 @@
           }
           if (refSupName) refSupName.textContent = displayFullName;
           if (refSupWolt) refSupWolt.textContent = profile.woltId || '-';
-          if (refSupPhone) refSupPhone.textContent = profile.phone || '-';
-          if (refSupEmail) refSupEmail.textContent = profile.contactEmail || '-';
-          if (refSupTransport) refSupTransport.textContent = profile.transport || '-';
+          function applyProfileFieldValue(el, rawValue, useMono) {
+            if (!el) return false;
+            var cleaned = String(rawValue || '').trim();
+            if (cleaned) {
+              el.textContent = cleaned;
+              el.style.color = '#0a1f33';
+              el.style.fontSize = '';
+              el.style.fontWeight = '700';
+              if (useMono) el.classList.add('font-mono');
+              return true;
+            }
+            el.textContent = 'Qısa müddətdə yenilənəcək';
+            el.style.color = '#64748b';
+            el.style.fontSize = '12.5px';
+            el.style.fontWeight = '600';
+            if (useMono) el.classList.remove('font-mono');
+            return false;
+          }
+          var hasPhoneVal = applyProfileFieldValue(refSupPhone, profile.phone, true);
+          var hasEmailVal = applyProfileFieldValue(refSupEmail, profile.contactEmail, false);
+          var hasTransportVal = applyProfileFieldValue(refSupTransport, profile.transport, false);
+          if (refProfilePendingNote) {
+            refProfilePendingNote.style.display = hasPhoneVal && hasEmailVal && hasTransportVal ? 'none' : 'block';
+          }
           updateCashStatusDisplay(profile);
           if (refSupStatus) {
             var stInfo = formatPortalStatusAz(profile.status);
@@ -16350,41 +16404,98 @@
           );
         }
 
-        function revealLoginActivationCode(noticeText, woltIdToKeep) {
-          if (refLoginCodeWrap) refLoginCodeWrap.style.display = 'block';
-          if (refLoginCodeNotice && noticeText) refLoginCodeNotice.textContent = noticeText;
-          if (refLoginWoltId && woltIdToKeep) refLoginWoltId.value = String(woltIdToKeep).replace(/\D/g, '').slice(0, 12);
-          if (refLoginCodeToggleBtn) refLoginCodeToggleBtn.style.display = 'none';
-          setRefAuthTab('login');
-          setCabinetView('auth');
-          if (refLoginCode) {
-            try { refLoginCode.focus(); } catch (e) {}
+        function renderPendingApprovalView(profile) {
+          var isRejected = Boolean(profile && profile.portalStatus === 'rejected');
+          var wid = String((profile && profile.woltId) || '-');
+          var fname = String((profile && profile.fullName) || 'Kuryer');
+          var phone = String((profile && profile.phone) || '');
+          if (refPendingBadge) {
+            if (isRejected) {
+              refPendingBadge.textContent = 'Sorğu rədd edilib';
+              refPendingBadge.style.background = '#fee2e2';
+              refPendingBadge.style.color = '#b91c1c';
+              refPendingBadge.style.borderColor = '#fecaca';
+            } else {
+              refPendingBadge.textContent = 'Fleet təsdiqi gözlənilir';
+              refPendingBadge.style.background = '#fef3c7';
+              refPendingBadge.style.color = '#92400e';
+              refPendingBadge.style.borderColor = '#fde68a';
+            }
           }
+          if (refPendingTitle) {
+            refPendingTitle.textContent = isRejected
+              ? 'Giriş sorğunuz rədd edilib'
+              : 'Sorğunuz Fleet tərəfə göndərildi';
+          }
+          if (refPendingDesc) {
+            refPendingDesc.textContent = isRejected
+              ? 'Zəhmət olmasa məlumatlarınızı dəqiqləşdirmək üçün WhatsApp-la adminə yazın və ya yenidən sorğu göndərin.'
+              : 'Fleet komandası məlumatlarınızı yoxlayıb 1 kliklə təsdiqlədikdən sonra portalınız avtomatik açılacaq. İndi gözləyə və ya bir neçə saat sonra yenidən daxil ola bilərsiniz.';
+          }
+          if (refPendingWoltId) refPendingWoltId.textContent = wid;
+          if (refPendingName) refPendingName.textContent = fname;
+          if (refPendingPhoneRow && refPendingPhone) {
+            if (phone) {
+              refPendingPhone.textContent = phone;
+              refPendingPhoneRow.style.display = 'flex';
+            } else {
+              refPendingPhoneRow.style.display = 'none';
+            }
+          }
+          if (refPendingRefreshBtn) refPendingRefreshBtn.style.display = isRejected ? 'none' : 'inline-flex';
+          if (refPendingRetryBtn) refPendingRetryBtn.style.display = isRejected ? 'inline-flex' : 'none';
+          if (refPendingWaLink) {
+            var waMsg = 'Salam! FLASHLY Kuryer Portalında təsdiq gözləyirəm. ID: ' + wid + ', Ad: ' + fname;
+            refPendingWaLink.href = 'https://wa.me/994604466404?text=' + encodeURIComponent(waMsg);
+          }
+          setCabinetView('pending');
         }
 
-        async function enforceSignOutForCode(woltId, noticeText) {
-          stopMyProfileWatcher();
-          stopMyReferralsWatcher();
-          stopMySupportWatcher();
-          currentCourierProfile = null;
-          clearAutoLoginFlag();
-          var fb = window.FLASHLY_FB;
-          if (fb && fb.isReady() && fb.getUser()) {
-            try { await fb.signOutUser(); } catch (e) {}
-          }
-          if (refAutoLoginCard) refAutoLoginCard.style.display = 'none';
-          revealLoginActivationCode(
-            noticeText || 'Təhlükəsizlik yeniləməsi üçün hesabdan çıxış edildi. Yenidən daxil olmaq üçün şifrənizi və admindən WhatsApp-la aldığınız 6 rəqəmli kodu daxil edin.',
-            woltId
-          );
+        if (refPendingRefreshBtn) {
+          refPendingRefreshBtn.addEventListener('click', async function () {
+            refPendingRefreshBtn.disabled = true;
+            refPendingRefreshBtn.textContent = 'Yoxlanılır...';
+            try {
+              await syncReferralModalWithAuth(true);
+            } finally {
+              refPendingRefreshBtn.disabled = false;
+              refPendingRefreshBtn.textContent = 'Statusu Yoxla';
+            }
+          });
         }
 
-        if (refLoginCodeToggleBtn) {
-          refLoginCodeToggleBtn.addEventListener('click', function () {
-            revealLoginActivationCode(
-              'Admindən WhatsApp-la aldığınız 6 rəqəmli birdəfəlik aktivasiya kodunu ID və şifrə ilə birlikdə daxil edin.',
-              refLoginWoltId ? refLoginWoltId.value : ''
-            );
+        if (refPendingRetryBtn) {
+          refPendingRetryBtn.addEventListener('click', async function () {
+            var fb = window.FLASHLY_FB;
+            if (!fb || !fb.isReady() || !fb.getUser()) return;
+            refPendingRetryBtn.disabled = true;
+            refPendingRetryBtn.textContent = 'Göndərilir...';
+            try {
+              await fb.requestPortalApproval(fb.getUser().uid);
+              await syncReferralModalWithAuth(true);
+            } catch (err) {
+              // Keep rejected view on unexpected error
+            } finally {
+              refPendingRetryBtn.disabled = false;
+              refPendingRetryBtn.textContent = 'Yenidən Sorğu Göndər';
+            }
+          });
+        }
+
+        if (refPendingLogoutBtn) {
+          refPendingLogoutBtn.addEventListener('click', async function () {
+            stopMyProfileWatcher();
+            stopMyReferralsWatcher();
+            stopMySupportWatcher();
+            clearAutoLoginFlag();
+            autoLoginBypassOnce = false;
+            var fb = window.FLASHLY_FB;
+            if (fb && fb.isReady()) {
+              try { await fb.signOutUser(); } catch (e) {}
+            }
+            currentCourierProfile = null;
+            if (refAutoLoginCard) refAutoLoginCard.style.display = 'none';
+            setCabinetView('auth');
           });
         }
 
@@ -16422,16 +16533,28 @@
               currentCourierProfile = null;
               await fb.signOutUser();
               clearAutoLoginFlag();
-              showCabinetError(refAuthError, 'Bu hesabın Kuryer ID qeydiyyatı tamamlanmayıb. «İlk Dəfə Qeydiyyat» bölməsindən ID, 6 rəqəmli WhatsApp kodu və şifrə ilə hesab yaradın.');
+              showCabinetError(refAuthError, 'Bu hesabın Kuryer ID qeydiyyatı tamamlanmayıb. «İlk Dəfə Qeydiyyat» bölməsindən sorğu göndərin.');
               setCabinetView('auth');
               return;
             }
 
             if (!isProfilePortalApproved(profile)) {
-              await enforceSignOutForCode(
-                profile.woltId,
-                'Təhlükəsizlik yeniləməsi üçün hesabdan çıxış edildi. Yenidən daxil olmaq üçün şifrənizi və admindən WhatsApp-la aldığınız 6 rəqəmli kodu daxil edin.'
-              );
+              currentCourierProfile = null;
+              stopMyReferralsWatcher();
+              stopMySupportWatcher();
+              stopMyProfileWatcher();
+              renderPendingApprovalView(profile);
+              if (referralModal && referralModal.classList.contains('is-open')) {
+                unsubMyProfile = fb.watchMyProfile(user.uid, function (freshProfile) {
+                  if (!freshProfile || !freshProfile.woltId) return;
+                  if (isProfilePortalApproved(freshProfile)) {
+                    autoLoginBypassOnce = true;
+                    syncReferralModalWithAuth(true);
+                  } else {
+                    renderPendingApprovalView(freshProfile);
+                  }
+                });
+              }
               return;
             }
 
@@ -16468,10 +16591,10 @@
                 function (freshProfile) {
                   if (freshProfile && freshProfile.woltId) {
                     if (!isProfilePortalApproved(freshProfile)) {
-                      enforceSignOutForCode(
-                        freshProfile.woltId,
-                        'Təhlükəsizlik yeniləməsi üçün sessiyanız bitdi. Yenidən daxil olmaq üçün admindən WhatsApp-la yeni 6 rəqəmli kod alın.'
-                      );
+                      stopMyReferralsWatcher();
+                      stopMySupportWatcher();
+                      currentCourierProfile = null;
+                      renderPendingApprovalView(freshProfile);
                       return;
                     }
                     renderCourierCabinet(freshProfile);
@@ -16657,16 +16780,6 @@
             showCabinetError(refAuthError, 'Kuryer ID yalnız rəqəmlərdən ibarət olmalıdır.');
           });
         }
-        if (refLoginCode) {
-          attachNumericOnlyGuard(refLoginCode, function () {
-            showCabinetError(refAuthError, 'Aktivasiya kodu yalnız 6 rəqəmdən ibarət olmalıdır.');
-          });
-        }
-        if (refRegCode) {
-          attachNumericOnlyGuard(refRegCode, function () {
-            showCabinetError(refAuthError, 'Aktivasiya kodu yalnız 6 rəqəmdən ibarət olmalıdır.');
-          });
-        }
 
         if (refLoginForm) {
           refLoginForm.addEventListener('submit', async function (e) {
@@ -16679,16 +16792,10 @@
             }
             var woltIdVal = refLoginWoltId ? cleanWoltDigits(refLoginWoltId.value) : '';
             var passwordVal = refLoginPassword ? String(refLoginPassword.value || '') : '';
-            var activationCodeVal = refLoginCode ? String(refLoginCode.value || '').replace(/\D/g, '').slice(0, 6) : '';
             var rememberMe = Boolean(!refLoginRemember || refLoginRemember.checked);
 
             if (!isValidWoltIdFormat(woltIdVal) || passwordVal.length < 6) {
               showCabinetError(refAuthError, 'Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) və şifrə daxil edin.');
-              return;
-            }
-            if (activationCodeVal && !/^\d{6}$/.test(activationCodeVal)) {
-              showCabinetError(refAuthError, 'Aktivasiya kodu 6 rəqəm olmalıdır.');
-              if (refLoginCode) refLoginCode.focus();
               return;
             }
 
@@ -16700,32 +16807,15 @@
               await fb.signInWithCourierId({
                 woltId: woltIdVal,
                 password: passwordVal,
-                activationCode: activationCodeVal,
                 rememberMe: rememberMe,
               });
               saveRememberedSession(woltIdVal, rememberMe);
               autoLoginBypassOnce = true;
               if (refLoginPassword) refLoginPassword.value = '';
-              if (refLoginCode) refLoginCode.value = '';
-              if (refLoginCodeWrap) refLoginCodeWrap.style.display = 'none';
               await syncReferralModalWithAuth(true);
             } catch (err) {
               var code = err && err.code ? err.code : '';
-              if (code === 'activation-code-required') {
-                clearAutoLoginFlag();
-                revealLoginActivationCode(
-                  'Təhlükəsizlik yeniləməsi üçün hesabdan çıxış edildi. Yenidən daxil olmaq üçün şifrənizi və admindən WhatsApp-la aldığınız 6 rəqəmli kodu daxil edin.',
-                  woltIdVal
-                );
-                showCabinetError(refAuthError, 'Bu hesabın təsdiqi yenilənməlidir. WhatsApp-la aldığınız 6 rəqəmli kodu daxil edin.');
-              } else if (code === 'activation-code-invalid') {
-                clearAutoLoginFlag();
-                revealLoginActivationCode(
-                  'Aktivasiya kodu yanlışdır və ya artıq istifadə olunub. Yeni kod üçün WhatsApp-la adminə yazın.',
-                  woltIdVal
-                );
-                showCabinetError(refAuthError, PORTAL_CODE_INVALID_ERROR);
-              } else if (code === 'auth/too-many-requests') {
+              if (code === 'auth/too-many-requests') {
                 showCabinetError(refAuthError, 'Çox sayda cəhd edildi. Bir neçə dəqiqə gözləyib yenidən yoxlayın.');
               } else {
                 showCabinetError(refAuthError, PORTAL_AUTH_GENERIC_ERROR);
@@ -16749,8 +16839,9 @@
               return;
             }
             var woltIdVal = refRegWoltId ? cleanWoltDigits(refRegWoltId.value) : '';
-            var activationCodeVal = refRegCode ? String(refRegCode.value || '').replace(/\D/g, '').slice(0, 6) : '';
             var fullNameVal = refRegFullname ? String(refRegFullname.value || '').trim() : '';
+            var phoneVal = refRegPhone ? String(refRegPhone.value || '').trim() : '';
+            var phoneDigits = phoneVal.replace(/\D/g, '');
             var passwordVal = refRegPassword ? String(refRegPassword.value || '') : '';
             var passwordConfirmVal = refRegPasswordConfirm ? String(refRegPasswordConfirm.value || '') : '';
             var rememberMe = Boolean(!refRegRemember || refRegRemember.checked);
@@ -16760,14 +16851,14 @@
               if (refRegWoltId) refRegWoltId.focus();
               return;
             }
-            if (!/^\d{6}$/.test(activationCodeVal)) {
-              showCabinetError(refAuthError, 'Zəhmət olmasa admindən WhatsApp-la aldığınız 6 rəqəmli aktivasiya kodunu daxil edin.');
-              if (refRegCode) refRegCode.focus();
-              return;
-            }
             if (fullNameVal.length < 3) {
               showCabinetError(refAuthError, 'Zəhmət olmasa Ad və Soyadınızı yazın.');
               if (refRegFullname) refRegFullname.focus();
+              return;
+            }
+            if (phoneDigits.length < 9) {
+              showCabinetError(refAuthError, 'Zəhmət olmasa düzgün WhatsApp / telefon nömrəsi yazın.');
+              if (refRegPhone) refRegPhone.focus();
               return;
             }
             if (passwordVal.length < 6) {
@@ -16783,41 +16874,37 @@
 
             if (refRegSubmitBtn) {
               refRegSubmitBtn.disabled = true;
-              refRegSubmitBtn.textContent = 'Qeydiyyat edilir...';
+              refRegSubmitBtn.textContent = 'Sorğu göndərilir...';
             }
             try {
               var candidateCode = await generateServerUniqueRefCode(fb, fullNameVal, woltIdVal);
               await fb.signUpWithCourierId({
                 woltId: woltIdVal,
                 fullName: fullNameVal,
+                phone: phoneVal,
                 password: passwordVal,
                 refCode: candidateCode,
-                activationCode: activationCodeVal,
                 rememberMe: rememberMe,
               });
               saveRememberedSession(woltIdVal, rememberMe);
               autoLoginBypassOnce = true;
-              if (refRegCode) refRegCode.value = '';
               if (refRegPassword) refRegPassword.value = '';
               if (refRegPasswordConfirm) refRegPasswordConfirm.value = '';
               await syncReferralModalWithAuth(true);
             } catch (err) {
               var code = err && err.code ? err.code : '';
               var msg = err && err.message ? err.message : '';
-              if (code === 'activation-code-invalid' || msg === 'activation-code-invalid') {
-                showCabinetError(refAuthError, PORTAL_CODE_INVALID_ERROR);
-                if (refRegCode) refRegCode.focus();
-              } else if (code === 'wolt-id-already-exists' || code === 'auth/email-already-in-use' || msg === 'wolt-id-already-exists') {
+              if (code === 'wolt-id-already-exists' || code === 'auth/email-already-in-use' || msg === 'wolt-id-already-exists') {
                 showCabinetError(refAuthError, 'Bu Kuryer ID artıq qeydiyyatdan keçib. «ID ilə Daxil Ol» bölməsindən daxil olun.');
               } else if (code === 'auth/weak-password') {
                 showCabinetError(refAuthError, 'Şifrə daha güclü olmalıdır (ən azı 6 simvol).');
               } else {
-                showCabinetError(refAuthError, 'Qeydiyyat zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
+                showCabinetError(refAuthError, 'Qeydiyyat sorğusu zamanı xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
               }
             } finally {
               if (refRegSubmitBtn) {
                 refRegSubmitBtn.disabled = false;
-                refRegSubmitBtn.textContent = 'Qeydiyyatı Tamamla';
+                refRegSubmitBtn.textContent = 'Qeydiyyat Sorğusu Göndər';
               }
             }
           });
@@ -16915,13 +17002,17 @@
                 try {
                   var prof = await fb.getCourierProfile(user.uid);
                   if (!isProfilePortalApproved(prof)) {
+                    if (prof && (prof.portalStatus === 'pending' || prof.portalStatus === 'rejected')) {
+                      if (referralModal && referralModal.classList.contains('is-open')) {
+                        syncReferralModalWithAuth(true);
+                      }
+                      return;
+                    }
+                    // Legacy pre-update account: sign out so they re-enter once and enter Fleet approval queue
                     clearAutoLoginFlag();
                     try { await fb.signOutUser(); } catch (e) {}
                     if (referralModal && referralModal.classList.contains('is-open')) {
-                      revealLoginActivationCode(
-                        'Təhlükəsizlik yeniləməsi üçün hesabdan çıxış edildi. Yenidən daxil olmaq üçün şifrənizi və admindən WhatsApp-la aldığınız 6 rəqəmli kodu daxil edin.',
-                        prof && prof.woltId ? prof.woltId : ''
-                      );
+                      setCabinetView('auth');
                     }
                     return;
                   }
@@ -17281,17 +17372,6 @@
       const PORTAL_APPROVAL_GEN = 2;
       let portalAuthInFlight = false;
 
-      async function computeActivationCodeHash(woltId, code6) {
-        const cleanId = String(woltId || '').replace(/\D/g, '');
-        const cleanCode = String(code6 || '').replace(/\D/g, '');
-        if (!/^\d{4,12}$/.test(cleanId) || !/^\d{6}$/.test(cleanCode)) return '';
-        const input = `flashly-act-v1:${cleanId}:${cleanCode}`;
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-        return Array.from(new Uint8Array(buf))
-          .map((b) => b.toString(16).padStart(2, '0'))
-          .join('');
-      }
-
       async function getPortalIdGate(woltId) {
         if (!db) return null;
         const cleanWolt = String(woltId || '').replace(/\D/g, '');
@@ -17370,11 +17450,16 @@
         getPortalProfile,
         checkWoltIdClaimed: async (woltId) => checkWoltIdClaimed(woltId),
         isAuthInFlight: () => portalAuthInFlight,
-        computeActivationCodeHash,
-        signInWithCourierId: async ({ woltId, password, activationCode, rememberMe }) => {
+        requestPortalApproval: async (uid) => {
+          if (!db || !uid) throw new Error('Sistem hazır deyil');
+          await updateDoc(doc(db, 'couriers', uid), {
+            portalStatus: 'pending',
+            updatedAt: serverTimestamp(),
+          });
+        },
+        signInWithCourierId: async ({ woltId, password, rememberMe }) => {
           if (!auth || !db) throw new Error('Auth ready deyil');
           const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
-          const cleanCode6 = String(activationCode || '').replace(/\D/g, '').slice(0, 6);
           if (!/^\d{4,12}$/.test(cleanWolt)) {
             const misErr = new Error('portal-auth-mismatch');
             misErr.code = 'portal-auth-mismatch';
@@ -17395,71 +17480,40 @@
             const user = cred.user;
             currentUser = user;
 
-            const profSnap = await getDoc(doc(db, 'couriers', user.uid));
-            const prof = profSnap.exists() ? profSnap.data() : null;
-            const approved = Boolean(
-              prof &&
-              prof.portalApproved === true &&
-              Number(prof.portalApprovalGen) >= PORTAL_APPROVAL_GEN
-            );
-
-            if (!approved) {
-              if (!/^\d{6}$/.test(cleanCode6)) {
-                try { await signOut(auth); } catch (e) {}
-                currentUser = null;
-                const reqErr = new Error('activation-code-required');
-                reqErr.code = 'activation-code-required';
-                throw reqErr;
+            try {
+              const profSnap = await getDoc(doc(db, 'couriers', user.uid));
+              const prof = profSnap.exists() ? profSnap.data() : null;
+              const approved = Boolean(
+                prof &&
+                prof.portalApproved === true &&
+                Number(prof.portalApprovalGen) >= PORTAL_APPROVAL_GEN
+              );
+              if (prof && !approved && prof.portalStatus !== 'pending' && prof.portalStatus !== 'rejected') {
+                await updateDoc(doc(db, 'couriers', user.uid), {
+                  portalStatus: 'pending',
+                  updatedAt: serverTimestamp(),
+                });
               }
-              const targetWolt = String((prof && prof.woltId) || cleanWolt).replace(/\D/g, '').slice(0, 12);
-              const submittedHash = await computeActivationCodeHash(targetWolt, cleanCode6);
-              const batch = writeBatch(db);
-              batch.update(doc(db, 'portal_activation_codes', targetWolt), {
-                used: true,
-                usedByUid: user.uid,
-                usedAt: serverTimestamp(),
-                submittedHash,
-              });
-              batch.update(doc(db, 'couriers', user.uid), {
-                portalApproved: true,
-                portalApprovalGen: PORTAL_APPROVAL_GEN,
-                updatedAt: serverTimestamp(),
-              });
-              try {
-                await batch.commit();
-              } catch (batchErr) {
-                try { await signOut(auth); } catch (e) {}
-                currentUser = null;
-                const invErr = new Error('activation-code-invalid');
-                invErr.code = 'activation-code-invalid';
-                throw invErr;
-              }
-            }
+            } catch (e) {}
             return user;
           } finally {
             portalAuthInFlight = false;
           }
         },
-        signUpWithCourierId: async ({ woltId, fullName, password, refCode, activationCode, rememberMe }) => {
+        signUpWithCourierId: async ({ woltId, fullName, phone, password, refCode, rememberMe }) => {
           if (!db || !auth) throw new Error('Sistem hazır deyil');
           const cleanWolt = String(woltId || '').replace(/\D/g, '').slice(0, 12);
-          const cleanCode6 = String(activationCode || '').replace(/\D/g, '').slice(0, 6);
           const cleanFullName = String(fullName || '').trim().slice(0, 80);
+          const cleanPhone = String(phone || '').trim().slice(0, 24);
           if (!/^\d{4,12}$/.test(cleanWolt) || cleanFullName.length < 3) {
             const misErr = new Error('portal-auth-mismatch');
             misErr.code = 'portal-auth-mismatch';
             throw misErr;
           }
-          if (!/^\d{6}$/.test(cleanCode6)) {
-            const invErr = new Error('activation-code-invalid');
-            invErr.code = 'activation-code-invalid';
-            throw invErr;
-          }
           const cleanCode = String(refCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
 
           portalAuthInFlight = true;
           try {
-            // Enforce strictly 1 ID = 1 registration
             const existingClaim = await checkWoltIdClaimed(cleanWolt);
             if (existingClaim) {
               const dupErr = new Error('wolt-id-already-exists');
@@ -17477,19 +17531,12 @@
             const syntheticEmail = courierEmailFromWoltId(cleanWolt, authVersion);
             await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
 
-            const submittedHash = await computeActivationCodeHash(cleanWolt, cleanCode6);
             const cred = await createUserWithEmailAndPassword(auth, syntheticEmail, String(password || ''));
             const user = cred.user;
             currentUser = user;
 
             const firstWord = (cleanFullName.split(/\s+/)[0] || 'Kuryer').slice(0, 40);
             const batch = writeBatch(db);
-            batch.update(doc(db, 'portal_activation_codes', cleanWolt), {
-              used: true,
-              usedByUid: user.uid,
-              usedAt: serverTimestamp(),
-              submittedHash,
-            });
             batch.set(doc(db, 'ref_codes', cleanCode), {
               refCode: cleanCode,
               ownerUid: user.uid,
@@ -17504,12 +17551,13 @@
             batch.set(doc(db, 'couriers', user.uid), {
               uid: user.uid,
               fullName: cleanFullName,
-              phone: '',
+              phone: cleanPhone,
               email: syntheticEmail,
               woltId: cleanWolt,
               refCode: cleanCode,
-              portalApproved: true,
-              portalApprovalGen: PORTAL_APPROVAL_GEN,
+              portalApproved: false,
+              portalApprovalGen: 0,
+              portalStatus: 'pending',
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp(),
             });
@@ -17519,22 +17567,17 @@
               return {
                 uid: user.uid,
                 fullName: cleanFullName,
-                phone: '',
+                phone: cleanPhone,
                 email: syntheticEmail,
                 woltId: cleanWolt,
                 refCode: cleanCode,
-                portalApproved: true,
-                portalApprovalGen: PORTAL_APPROVAL_GEN,
+                portalApproved: false,
+                portalApprovalGen: 0,
+                portalStatus: 'pending',
               };
             } catch (error) {
               try { await deleteUser(user); } catch (cleanupErr) {}
               currentUser = null;
-              const errCode = String((error && error.code) || '');
-              if (errCode.includes('permission') || errCode.includes('not-found')) {
-                const invErr = new Error('activation-code-invalid');
-                invErr.code = 'activation-code-invalid';
-                throw invErr;
-              }
               handleFirestoreError(error, OperationType.WRITE, `couriers/${user.uid}`);
             }
           } finally {
