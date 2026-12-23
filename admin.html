@@ -1917,6 +1917,117 @@
         color: #334155;
       }
 
+      .dearn-day-status-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        font-size: 12.5px;
+        color: #334155;
+      }
+
+      .dearn-day-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dearn-day-pill.is-work {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #047857;
+      }
+
+      .dearn-day-pill.is-off {
+        background: #fef3c7;
+        border-color: #fcd34d;
+        color: #92400e;
+      }
+
+      .dearn-day-pill.is-pay {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+        color: #1d4ed8;
+      }
+
+      .dearn-missing-preview {
+        display: none;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #78350f;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      .dearn-missing-preview.is-visible {
+        display: block;
+      }
+
+      .dearn-missing-preview-list {
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+
+      .dearn-missing-chip {
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: #ffffff;
+        border: 1px solid #fcd34d;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #78350f;
+      }
+
+      .dearn-missing-panel {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+      }
+
+      .dearn-missing-panel summary {
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--navy);
+        list-style-position: inside;
+      }
+
+      .dearn-missing-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0;
+      }
+
+      .dearn-quick-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
       .dearn-toolbar {
         display: flex;
         flex-wrap: wrap;
@@ -3709,19 +3820,27 @@
                     value="20"
                   />
                 </div>
+                <label class="dearn-check-label" for="dearn-auto-missing-chk">
+                  <input type="checkbox" id="dearn-auto-missing-chk" checked />
+                  <span>Siyahıda olmayanları avtomatik «İşləməyib» kimi ayır</span>
+                </label>
+                <label class="dearn-check-label" for="dearn-save-missing-chk" title="İşarələməsəniz limitə qənaət edilir — işləməyənlər yenə paneldə və CSV-də görünür">
+                  <input type="checkbox" id="dearn-save-missing-chk" />
+                  <span>Bazaya da yaz (kuryer portalında görünsün)</span>
+                </label>
                 <label class="dearn-check-label" for="dearn-save-off-chk">
                   <input type="checkbox" id="dearn-save-off-chk" checked />
-                  <span>«-» / boş / 0 sətirlərini «İşləməyib» kimi saxla</span>
+                  <span>Fayldakı «-» / 0 sətirlərini «İşləməyib» say</span>
                 </label>
               </div>
 
               <div class="dir-upload-zone">
                 <div>
                   <div style="font-size: 13.5px; font-weight: 800; color: var(--navy)">
-                    Gündəlik Excel faylı (.xlsx, .xls, .csv)
+                    Gündəlik Excel faylı (.xlsx, .xls, .csv) — Yalnız işləyənləri yükləməyiniz kifayətdir
                   </div>
                   <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px">
-                    Həm <code>125,50</code>, həm <code>125.50</code>, həm də <code>125 AZN</code> formatı oxunur. Eyni tarix təkrar yüklənərsə dublikat yaranmır — həmin gün yenilənir.
+                    2 sütun (<code>ID | Qazanc</code>), 3 sütun (<code>Ad Soyad | ID | Qazanc</code>) və ya Wolt hesabatı avtomatik oxunur. <code>Cəmi/Total</code> sətirləri ötürülür. Siyahıda olmayanlar avtomatik «İşləməyib» ayrılır — heç nə silməyə ehtiyac yoxdur.
                   </div>
                 </div>
                 <div class="dir-upload-actions">
@@ -3732,22 +3851,54 @@
               </div>
 
               <details class="dearn-details-box">
-                <summary>Alternativ: Excel-dən birbaşa kopyalayıb yapışdır</summary>
+                <summary>Alternativ: Excel-dən birbaşa kopyalayıb yapışdır (yalnız işləyənlər)</summary>
                 <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 6px">
-                  Sütun sırası: <strong>Ad Soyad</strong>, <strong>Kuryer ID</strong>, <strong>Ümumi Qazanc</strong> (başlıq sətiri olsa da, olmasa da olar).
+                  İstər <strong>Ad Soyad, ID, Qazanc</strong>, istər <strong>ID, Qazanc</strong> formatında yapışdırın (başlıq sətiri olsa da, olmasa da olar).
                 </p>
                 <textarea
                   id="dearn-paste-input"
                   class="textarea"
                   rows="4"
-                  placeholder="Əli Məmmədov	123456	125,50&#10;Rəşad Əliyev	654321	-&#10;Kamran Həsənov	778899	40 AZN"
+                  placeholder="123456	125,50&#10;Əli Məmmədov	654321	84,00&#10;778899	40 AZN"
                 ></textarea>
                 <div style="display: flex; justify-content: flex-end; margin-top: 8px">
                   <button type="button" id="dearn-paste-parse-btn" class="btn btn-navy">Cədvələ Çevir və Yoxla</button>
                 </div>
               </details>
 
+              <details id="dearn-quick-details" class="dearn-details-box">
+                <summary>Alternativ: Tək 1 kuryerə qazanc əlavə et (Excelsiz)</summary>
+                <form id="dearn-quick-form" class="dearn-quick-form" autocomplete="off">
+                  <div class="dearn-field" style="width: 130px">
+                    <label for="dearn-quick-wolt-input">Kuryer ID *</label>
+                    <input type="text" id="dearn-quick-wolt-input" class="input font-mono" maxlength="12" placeholder="123456" required />
+                  </div>
+                  <div class="dearn-field" style="flex: 1 1 155px; min-width: 135px">
+                    <label for="dearn-quick-name-input">Ad Soyad</label>
+                    <input type="text" id="dearn-quick-name-input" class="input" maxlength="80" placeholder="Avtomatik tapılır" />
+                  </div>
+                  <div class="dearn-field" style="width: 120px">
+                    <label for="dearn-quick-gross-input">Ümumi (AZN) *</label>
+                    <input type="number" id="dearn-quick-gross-input" class="input" min="0" max="20000" step="0.01" placeholder="85.50" required />
+                  </div>
+                  <div class="dearn-field" style="width: 115px">
+                    <label for="dearn-quick-ded-input">Tutulma</label>
+                    <input type="number" id="dearn-quick-ded-input" class="input" min="0" max="20000" step="0.01" placeholder="0" />
+                  </div>
+                  <div class="dearn-field" style="flex: 1 1 150px; min-width: 130px">
+                    <label for="dearn-quick-note-input">Qeyd</label>
+                    <input type="text" id="dearn-quick-note-input" class="input" maxlength="240" placeholder="İstəyə bağlı" />
+                  </div>
+                  <button type="submit" id="dearn-quick-save-btn" class="btn btn-approve-solid">Birbaşa Saxla</button>
+                </form>
+              </details>
+
               <div id="dearn-summary-row" class="dir-summary-row"></div>
+
+              <div id="dearn-preview-missing-box" class="dearn-missing-preview" role="status" aria-live="polite">
+                <div id="dearn-preview-missing-title" style="font-weight: 800"></div>
+                <div id="dearn-preview-missing-list" class="dearn-missing-preview-list"></div>
+              </div>
 
               <div id="dearn-preview-wrap" class="dir-preview-wrap">
                 <div class="dir-preview-scroll" style="max-height: 440px">
@@ -3812,6 +3963,13 @@
                 <span id="dearn-count-badge" class="sheets-status-pill">0 sətir</span>
               </div>
 
+              <div id="dearn-day-status-strip" class="dearn-day-status-strip" aria-live="polite">
+                <span class="dearn-day-pill is-work" id="dearn-day-worked-pill">İşlədi: 0</span>
+                <span class="dearn-day-pill is-off" id="dearn-day-missing-pill">İşləməyib (avto): 0</span>
+                <span class="dearn-day-pill is-pay" id="dearn-day-pending-pill">Gözləyən: 0</span>
+                <span class="dearn-day-pill is-pay" id="dearn-day-net-pill">Ödəniləcək: 0 AZN</span>
+              </div>
+
               <div class="dearn-toolbar">
                 <select id="dearn-filter-mode" class="input" style="min-width: 145px">
                   <option value="day">Seçilmiş gün</option>
@@ -3836,6 +3994,7 @@
                 <button type="button" id="dearn-refresh-btn" class="btn">Yenilə</button>
                 <button type="button" id="dearn-bulk-paid-btn" class="btn btn-approve-solid">Günü «Ödənildi» et</button>
                 <button type="button" id="dearn-export-payable-csv-btn" class="btn" title="Yalnız işlənmiş və ödənilməmiş sətirləri m10 ilə CSV olaraq yüklə">Ödəniş CSV (m10)</button>
+                <button type="button" id="dearn-export-full-day-csv-btn" class="btn" title="Seçilmiş gün üçün həm işləyənləri, həm də siyahıda olmayan işləməyənləri tək CSV faylında yüklə">Tam Gün CSV (+İşləməyib)</button>
                 <button type="button" id="dearn-export-csv-btn" class="btn btn-navy">Excel / CSV İxrac</button>
                 <button type="button" id="dearn-backup-all-csv-btn" class="btn" title="Bütün qazanc tarixçəsini tam ehtiyat nüsxə CSV kimi yüklə">Tam Yedək CSV (Hamısı)</button>
               </div>
@@ -3863,6 +4022,38 @@
                   </tbody>
                 </table>
               </div>
+
+              <details id="dearn-missing-card" class="dearn-missing-panel">
+                <summary id="dearn-missing-summary">Bu gün işləməyənlər (avtomatik tapılır): 0 nəfər</summary>
+                <div class="dearn-missing-toolbar">
+                  <input
+                    type="search"
+                    id="dearn-missing-search"
+                    class="input"
+                    style="flex: 1 1 180px; min-width: 150px"
+                    placeholder="Ad və ya ID axtar..."
+                  />
+                  <button type="button" id="dearn-missing-export-btn" class="btn btn-sm">İşləməyənlər CSV</button>
+                  <button type="button" id="dearn-missing-save-btn" class="btn btn-sm" title="Yalnız lazım olanda istifadə edin: kuryer portalında bu gün üçün «İşləməyib» kimi görünsün">Bu günə «İşləməyib» yaz</button>
+                </div>
+                <div class="table-wrap" style="max-height: 280px; overflow-y: auto">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Kuryer ID</th>
+                        <th>Ad Soyad</th>
+                        <th>Status</th>
+                        <th>Əməliyyat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dearn-missing-tbody">
+                      <tr>
+                        <td colspan="4" class="empty-row">Seçilmiş gün üçün işləməyən tapılmadı.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </div>
 
             <div class="card">
@@ -8652,6 +8843,7 @@
           updateDirSavedBadge();
           if (typeof renderMpayDirectoryTable === 'function') renderMpayDirectoryTable();
           if (typeof renderDailyEarningsTable === 'function' && dailyEarningsLoaded) renderDailyEarningsTable();
+          if (typeof renderMissingCouriersPanel === 'function') renderMissingCouriersPanel();
           if (typeof renderDearnPreview === 'function' && dearnPendingRows.length) renderDearnPreview();
         } catch (error) {
           console.warn('Courier directory load failed:', error);
@@ -9154,12 +9346,25 @@
       const dearnDateBadge = document.getElementById('dearn-date-badge');
       const dearnPctInput = document.getElementById('dearn-pct-input');
       const dearnSaveOffChk = document.getElementById('dearn-save-off-chk');
+      const dearnAutoMissingChk = document.getElementById('dearn-auto-missing-chk');
+      const dearnSaveMissingChk = document.getElementById('dearn-save-missing-chk');
       const dearnExcelBtn = document.getElementById('dearn-excel-btn');
       const dearnExcelInput = document.getElementById('dearn-excel-input');
       const dearnSampleBtn = document.getElementById('dearn-sample-btn');
       const dearnPasteInput = document.getElementById('dearn-paste-input');
       const dearnPasteParseBtn = document.getElementById('dearn-paste-parse-btn');
+      const dearnQuickDetails = document.getElementById('dearn-quick-details');
+      const dearnQuickForm = document.getElementById('dearn-quick-form');
+      const dearnQuickWoltInput = document.getElementById('dearn-quick-wolt-input');
+      const dearnQuickNameInput = document.getElementById('dearn-quick-name-input');
+      const dearnQuickGrossInput = document.getElementById('dearn-quick-gross-input');
+      const dearnQuickDedInput = document.getElementById('dearn-quick-ded-input');
+      const dearnQuickNoteInput = document.getElementById('dearn-quick-note-input');
+      const dearnQuickSaveBtn = document.getElementById('dearn-quick-save-btn');
       const dearnSummaryRow = document.getElementById('dearn-summary-row');
+      const dearnPreviewMissingBox = document.getElementById('dearn-preview-missing-box');
+      const dearnPreviewMissingTitle = document.getElementById('dearn-preview-missing-title');
+      const dearnPreviewMissingList = document.getElementById('dearn-preview-missing-list');
       const dearnPreviewWrap = document.getElementById('dearn-preview-wrap');
       const dearnPreviewTbody = document.getElementById('dearn-preview-tbody');
       const dearnSyncClearBtn = document.getElementById('dearn-sync-clear-btn');
@@ -9170,6 +9375,10 @@
       const dearnKpiDeduct = document.getElementById('dearn-kpi-deduct');
       const dearnKpiNet = document.getElementById('dearn-kpi-net');
       const dearnCountBadge = document.getElementById('dearn-count-badge');
+      const dearnDayWorkedPill = document.getElementById('dearn-day-worked-pill');
+      const dearnDayMissingPill = document.getElementById('dearn-day-missing-pill');
+      const dearnDayPendingPill = document.getElementById('dearn-day-pending-pill');
+      const dearnDayNetPill = document.getElementById('dearn-day-net-pill');
       const dearnFilterMode = document.getElementById('dearn-filter-mode');
       const dearnFilterDate = document.getElementById('dearn-filter-date');
       const dearnFilterStatus = document.getElementById('dearn-filter-status');
@@ -9178,10 +9387,18 @@
       const dearnBulkPaidBtn = document.getElementById('dearn-bulk-paid-btn');
       const dearnFilterPayableBtn = document.getElementById('dearn-filter-payable-btn');
       const dearnExportPayableCsvBtn = document.getElementById('dearn-export-payable-csv-btn');
+      const dearnExportFullDayCsvBtn = document.getElementById('dearn-export-full-day-csv-btn');
       const dearnBackupAllCsvBtn = document.getElementById('dearn-backup-all-csv-btn');
       const dearnExportCsvBtn = document.getElementById('dearn-export-csv-btn');
       const dearnTbody = document.getElementById('dearn-tbody');
+      const dearnMissingSummary = document.getElementById('dearn-missing-summary');
+      const dearnMissingSearch = document.getElementById('dearn-missing-search');
+      const dearnMissingExportBtn = document.getElementById('dearn-missing-export-btn');
+      const dearnMissingSaveBtn = document.getElementById('dearn-missing-save-btn');
+      const dearnMissingTbody = document.getElementById('dearn-missing-tbody');
       let dearnPayableOnly = false;
+      let dearnPreviewDupCount = 0;
+      let dearnMissingSaveArmed = false;
 
       const debtCountBadge = document.getElementById('debt-count-badge');
       const debtForm = document.getElementById('debt-form');
@@ -9345,6 +9562,49 @@
         return row;
       }
 
+      function getKnownActiveCouriersList() {
+        const byId = new Map();
+        const addCourier = (rawId, rawName) => {
+          const id = String(rawId || '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(id)) return;
+          const prev = byId.get(id);
+          const cleanName = String(rawName || '').trim().slice(0, 80);
+          if (!prev) {
+            byId.set(id, { woltId: id, fullName: cleanName || lookupKnownCourierName(id) || `Kuryer ${id}` });
+          } else if (cleanName && (!prev.fullName || prev.fullName === `Kuryer ${id}`)) {
+            prev.fullName = cleanName;
+          }
+        };
+        courierDirectoryMap.forEach((d, wid) => addCourier(wid, d && d.fullName));
+        portalCouriersList.forEach((c) => {
+          if (c && c.status !== 'rejected' && c.woltId) addCourier(c.woltId, c.fullName);
+        });
+        cashStatusList.forEach((c) => {
+          if (c && c.woltId) addCourier(c.woltId, lookupKnownCourierName(c.woltId));
+        });
+        return Array.from(byId.values()).sort((a, b) => String(a.fullName || '').localeCompare(String(b.fullName || '')));
+      }
+
+      function getMissingCouriersForDate(workDate, extraWorkedIdSet) {
+        const targetDate = String(workDate || '').trim();
+        const accountedIds = new Set();
+        dailyEarningsList.forEach((item) => {
+          if (item && item.workDate === targetDate && item.woltId) {
+            accountedIds.add(String(item.woltId).replace(/\D/g, ''));
+          }
+        });
+        if (extraWorkedIdSet && typeof extraWorkedIdSet.forEach === 'function') {
+          extraWorkedIdSet.forEach((id) => accountedIds.add(String(id).replace(/\D/g, '')));
+        }
+        return getKnownActiveCouriersList().filter((c) => !accountedIds.has(c.woltId));
+      }
+
+      function isEarningsTotalRow(cols) {
+        const joined = cols.map((c) => String(c || '').trim().toLowerCase()).join(' ');
+        if (!joined) return true;
+        return /(^|\s)(cəmi|cem|cemi|yekun|total|grand total|subtotal|итого|всего)(\s|$|:)/.test(joined);
+      }
+
       function buildEarningsPreviewFromMatrix(matrix) {
         if (!Array.isArray(matrix) || matrix.length === 0) {
           setDearnBanner('Faylda oxunacaq məlumat tapılmadı.', true);
@@ -9354,16 +9614,39 @@
         if (dearnDateInput && !dearnDateInput.value) dearnDateInput.value = workDate;
         updateDearnDateBadge();
 
-        const firstRow = matrix[0].map((v) => String(v || '').trim());
-        const detected = detectEarningsHeaderMapping(firstRow);
-        const startIdx = detected.hasHeader ? 1 : 0;
+        // Scan first 5 non-empty rows to find header (handles Wolt exports with title rows)
+        let headerRowIdx = -1;
+        let detected = { map: { fullName: -1, firstName: -1, lastName: -1, id: -1, amount: -1 }, hasHeader: false };
+        const scanLimit = Math.min(matrix.length, 5);
+        for (let hIdx = 0; hIdx < scanLimit; hIdx += 1) {
+          const rowArr = Array.isArray(matrix[hIdx]) ? matrix[hIdx].map((v) => String(v || '').trim()) : [];
+          if (!rowArr.some(Boolean)) continue;
+          const tryDetect = detectEarningsHeaderMapping(rowArr);
+          if (tryDetect.hasHeader) {
+            headerRowIdx = hIdx;
+            detected = tryDetect;
+            break;
+          }
+        }
+
+        const startIdx = headerRowIdx >= 0 ? headerRowIdx + 1 : 0;
         let map = detected.map;
         if (!detected.hasHeader) {
-          const sample = firstRow;
-          const col1IsId = /^\d{4,12}$/.test(String(sample[1] || '').replace(/\D/g, ''));
-          const col0IsId = /^\d{4,12}$/.test(String(sample[0] || '').replace(/\D/g, ''));
-          if (col0IsId && !col1IsId) {
+          const firstDataRow = matrix.slice(startIdx).find((r) => Array.isArray(r) && r.some((c) => String(c || '').trim())) || [];
+          const nonEmptyCols = firstDataRow.map((v) => String(v || '').trim());
+          const col0 = nonEmptyCols[0] || '';
+          const col1 = nonEmptyCols[1] || '';
+          const col2 = nonEmptyCols[2] || '';
+          const col0IsId = /^\d{4,12}$/.test(col0.replace(/\D/g, '')) && !/[a-zəğıöşü]/i.test(col0);
+          const col1IsId = /^\d{4,12}$/.test(col1.replace(/\D/g, '')) && !/[a-zəğıöşü]/i.test(col1);
+          const col2IsId = /^\d{4,12}$/.test(col2.replace(/\D/g, '')) && !/[a-zəğıöşü]/i.test(col2);
+          if (nonEmptyCols.length === 2 || (!col2 && col0 && col1)) {
+            if (col0IsId) map = { id: 0, fullName: -1, firstName: -1, lastName: -1, amount: 1 };
+            else map = { id: 1, fullName: -1, firstName: -1, lastName: -1, amount: 0 };
+          } else if (col0IsId && !col1IsId) {
             map = { id: 0, fullName: 1, firstName: -1, lastName: -1, amount: 2 };
+          } else if (col2IsId && !col1IsId) {
+            map = { fullName: 0, amount: 1, id: 2, firstName: -1, lastName: -1 };
           } else {
             map = { fullName: 0, id: 1, firstName: -1, lastName: -1, amount: 2 };
           }
@@ -9371,9 +9654,11 @@
 
         const deduped = [];
         const seenIds = new Map();
+        dearnPreviewDupCount = 0;
         for (let r = startIdx; r < matrix.length; r += 1) {
           const cols = matrix[r];
           if (!Array.isArray(cols) || cols.every((c) => !String(c || '').trim())) continue;
+          if (isEarningsTotalRow(cols)) continue;
           const rawId = map.id >= 0 ? String(cols[map.id] || '') : '';
           const cleanId = rawId.replace(/\D/g, '').slice(0, 12);
           const validId = /^\d{4,12}$/.test(cleanId);
@@ -9408,6 +9693,7 @@
           });
           if (validId && seenIds.has(cleanId)) {
             deduped[seenIds.get(cleanId)] = rowObj;
+            dearnPreviewDupCount += 1;
           } else {
             if (validId) seenIds.set(cleanId, deduped.length);
             deduped.push(rowObj);
@@ -9415,7 +9701,7 @@
         }
 
         if (deduped.length === 0) {
-          setDearnBanner('Heç bir kuryer sətri tapılmadı. Sütunları yoxlayın: Ad Soyad | Kuryer ID | Ümumi Qazanc.', true);
+          setDearnBanner('Heç bir kuryer sətri tapılmadı. Sütunları yoxlayın: ID | Qazanc və ya Ad Soyad | ID | Qazanc.', true);
           return;
         }
         dearnPendingRows = deduped;
@@ -9428,24 +9714,32 @@
         if (!dearnPendingRows.length) {
           dearnSummaryRow.classList.remove('is-visible');
           dearnSummaryRow.innerHTML = '';
+          if (dearnPreviewMissingBox) dearnPreviewMissingBox.classList.remove('is-visible');
           return;
         }
         const saveOff = !dearnSaveOffChk || dearnSaveOffChk.checked;
+        const autoMissing = !dearnAutoMissingChk || dearnAutoMissingChk.checked;
+        const saveMissing = Boolean(dearnSaveMissingChk && dearnSaveMissingChk.checked);
+        const workDate = (dearnDateInput && dearnDateInput.value) || getTodayIsoDate();
         let ready = 0;
         let upd = 0;
         let off = 0;
         let err = 0;
         let totalNet = 0;
+        const workedIds = new Set();
         dearnPendingRows.forEach((row) => {
           if (!row.validId) err += 1;
           else if (row.didNotWork) {
             if (saveOff) off += 1;
+            workedIds.add(row.woltId);
           } else {
             if (row.isExisting) upd += 1;
             else ready += 1;
             totalNet += row.netAzn;
+            workedIds.add(row.woltId);
           }
         });
+        const missingList = autoMissing ? getMissingCouriersForDate(workDate, workedIds) : [];
         dearnSummaryRow.innerHTML = '';
         const makeChip = (cls, text) => {
           const sp = document.createElement('span');
@@ -9453,12 +9747,40 @@
           sp.textContent = text;
           dearnSummaryRow.appendChild(sp);
         };
-        makeChip('is-matched', `Hazır: ${ready}`);
+        makeChip('is-matched', `İşlədi / Hazır: ${ready}`);
         if (upd > 0) makeChip('is-future', `Yenilənəcək: ${upd}`);
-        makeChip('', `İşləməyib: ${off}${saveOff ? '' : ' (ötürüləcək)'}`);
+        if (off > 0) makeChip('', `Faylda İşləməyib: ${off}${saveOff ? '' : ' (ötürüləcək)'}`);
+        if (autoMissing && missingList.length > 0) {
+          makeChip('is-future', `Avto İşləməyib: ${missingList.length}${saveMissing ? ' (bazaya yazılacaq)' : ' (0 əlavə yazma)'}`);
+        }
+        if (dearnPreviewDupCount > 0) makeChip('', `Dublikat birləşdirildi: ${dearnPreviewDupCount}`);
         if (err > 0) makeChip('is-error', `Xətalı ID: ${err}`);
         makeChip('is-matched', `Cəmi Ödəniləcək: ${formatAznText(totalNet)}`);
         dearnSummaryRow.classList.add('is-visible');
+
+        if (dearnPreviewMissingBox && dearnPreviewMissingTitle && dearnPreviewMissingList) {
+          if (autoMissing && missingList.length > 0) {
+            dearnPreviewMissingTitle.textContent = saveMissing
+              ? `Bu gün siyahıda olmayan ${missingList.length} kuryer avtomatik «İşləməyib» kimi bazaya yazılacaq:`
+              : `Bu gün siyahıda olmayan ${missingList.length} kuryer avtomatik «İşləməyib» kimi ayrıldı (limitə qənaət üçün bazaya yazılmır, aşağıdakı hesabatda və CSV-də görünəcək):`;
+            dearnPreviewMissingList.innerHTML = '';
+            missingList.slice(0, 60).forEach((mc) => {
+              const chip = document.createElement('span');
+              chip.className = 'dearn-missing-chip';
+              chip.textContent = `${mc.fullName} (${mc.woltId})`;
+              dearnPreviewMissingList.appendChild(chip);
+            });
+            if (missingList.length > 60) {
+              const more = document.createElement('span');
+              more.className = 'dearn-missing-chip';
+              more.textContent = `+${missingList.length - 60} nəfər`;
+              dearnPreviewMissingList.appendChild(more);
+            }
+            dearnPreviewMissingBox.classList.add('is-visible');
+          } else {
+            dearnPreviewMissingBox.classList.remove('is-visible');
+          }
+        }
       }
 
       function renderDearnPreview() {
@@ -9856,6 +10178,7 @@
 
         if (!rows.length) {
           dearnTbody.innerHTML = '<tr><td colspan="10" class="empty-row">Bu filtrə uyğun qazanc qeydi tapılmadı.</td></tr>';
+          renderMissingCouriersPanel();
           return;
         }
 
@@ -9974,6 +10297,74 @@
           tdAct.appendChild(actWrap);
           tr.appendChild(tdAct);
           dearnTbody.appendChild(tr);
+        });
+        renderMissingCouriersPanel();
+      }
+
+      function renderMissingCouriersPanel() {
+        const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
+        const dayRows = dailyEarningsList.filter((it) => it.workDate === refDate);
+        const dayWorkedCount = dayRows.filter((it) => !it.didNotWork).length;
+        const dayPendingCount = dayRows.filter((it) => !it.didNotWork && it.payoutStatus !== 'paid').length;
+        const dayNetSum = dayRows.reduce((s, it) => (it.didNotWork ? s : s + it.netAzn + it.bonusAzn), 0);
+        const missingList = getMissingCouriersForDate(refDate);
+        const savedOffCount = dayRows.filter((it) => it.didNotWork).length;
+
+        if (dearnDayWorkedPill) dearnDayWorkedPill.textContent = `İşlədi (${formatIsoDateAzLabel(refDate)}): ${dayWorkedCount}`;
+        if (dearnDayMissingPill) dearnDayMissingPill.textContent = `İşləməyib: ${missingList.length + savedOffCount}`;
+        if (dearnDayPendingPill) dearnDayPendingPill.textContent = `Gözləyən ödəniş: ${dayPendingCount}`;
+        if (dearnDayNetPill) dearnDayNetPill.textContent = `Ödəniləcək: ${formatAznText(dayNetSum)}`;
+
+        if (dearnMissingSummary) {
+          dearnMissingSummary.textContent = `${formatIsoDateAzLabel(refDate)} — siyahıda olmayan / işləməyən kuryerlər: ${missingList.length} nəfər`;
+        }
+        if (!dearnMissingTbody) return;
+        const q = String(dearnMissingSearch ? dearnMissingSearch.value : '').trim().toLowerCase();
+        const filtered = missingList.filter((c) => {
+          if (!q) return true;
+          return `${c.woltId} ${c.fullName}`.toLowerCase().includes(q);
+        });
+        dearnMissingTbody.innerHTML = '';
+        if (!filtered.length) {
+          dearnMissingTbody.innerHTML = `<tr><td colspan="4" class="empty-row">${missingList.length ? 'Axtarışa uyğun kuryer tapılmadı.' : 'Bütün qeydiyyatlı kuryerlər bu gün üçün qeyd edilib.'}</td></tr>`;
+          return;
+        }
+        filtered.forEach((c) => {
+          const tr = document.createElement('tr');
+          const tdId = document.createElement('td');
+          tdId.className = 'dearn-num';
+          tdId.textContent = c.woltId;
+          const tdName = document.createElement('td');
+          tdName.style.fontWeight = '700';
+          tdName.textContent = c.fullName;
+          const tdSt = document.createElement('td');
+          const pill = document.createElement('span');
+          pill.className = 'dearn-pill';
+          pill.textContent = 'İşləməyib (avto)';
+          tdSt.appendChild(pill);
+          const tdAct = document.createElement('td');
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn btn-sm';
+          addBtn.textContent = '+ Qazanc yaz';
+          addBtn.addEventListener('click', () => {
+            if (dearnDateInput) dearnDateInput.value = refDate;
+            updateDearnDateBadge();
+            if (dearnQuickDetails) dearnQuickDetails.open = true;
+            if (dearnQuickWoltInput) dearnQuickWoltInput.value = c.woltId;
+            if (dearnQuickNameInput) dearnQuickNameInput.value = c.fullName;
+            if (dearnQuickGrossInput) {
+              dearnQuickGrossInput.value = '';
+              dearnQuickGrossInput.focus();
+            }
+            if (dearnQuickDetails) dearnQuickDetails.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          tdAct.appendChild(addBtn);
+          tr.appendChild(tdId);
+          tr.appendChild(tdName);
+          tr.appendChild(tdSt);
+          tr.appendChild(tdAct);
+          dearnMissingTbody.appendChild(tr);
         });
       }
 
@@ -10213,6 +10604,7 @@
             renderDailyEarningsTable();
           }
           remapDearnPreviewDateAndMath();
+          renderDearnPreviewSummary();
         });
       }
       if (dearnPctInput) dearnPctInput.addEventListener('input', () => renderDearnPreview());
@@ -10284,12 +10676,71 @@
         });
       }
 
+      function upsertLocalEarningItem(docId, payload) {
+        const entry = {
+          id: docId,
+          woltId: payload.woltId,
+          courierName: payload.courierName,
+          workDate: payload.workDate,
+          ordersCount: Number(payload.ordersCount) || 0,
+          grossAzn: round2Money(payload.grossAzn),
+          commissionPct: typeof payload.commissionPct === 'number' ? round2Money(payload.commissionPct) : 20,
+          commissionAzn: round2Money(payload.commissionAzn),
+          deductionAzn: round2Money(payload.deductionAzn),
+          netAzn: round2Money(payload.netAzn),
+          bonusAzn: round2Money(payload.bonusAzn),
+          didNotWork: Boolean(payload.didNotWork),
+          payoutStatus: payload.payoutStatus === 'paid' ? 'paid' : 'pending',
+          note: String(payload.note || '').trim().slice(0, 240),
+          updatedAtMs: Date.now(),
+        };
+        const idx = dailyEarningsList.findIndex((x) => x.id === docId);
+        if (idx >= 0) dailyEarningsList[idx] = entry;
+        else dailyEarningsList.unshift(entry);
+      }
+
+      function sortDailyEarningsInMemory() {
+        dailyEarningsList.sort((a, b) => {
+          const cmp = String(b.workDate || '').localeCompare(String(a.workDate || ''));
+          if (cmp !== 0) return cmp;
+          return String(a.courierName || '').localeCompare(String(b.courierName || ''));
+        });
+      }
+
       if (dearnSyncConfirmBtn) {
         dearnSyncConfirmBtn.addEventListener('click', async () => {
           if (!db || dearnSaveBusy || !dearnPendingRows.length) return;
           const saveOff = !dearnSaveOffChk || dearnSaveOffChk.checked;
+          const autoMissing = !dearnAutoMissingChk || dearnAutoMissingChk.checked;
+          const saveMissing = Boolean(dearnSaveMissingChk && dearnSaveMissingChk.checked);
           const workDate = (dearnDateInput && dearnDateInput.value) || getTodayIsoDate();
           const toSave = dearnPendingRows.filter((row) => row.validId && (!row.didNotWork || saveOff));
+
+          const workedIdSet = new Set();
+          dearnPendingRows.forEach((row) => {
+            if (row.validId) workedIdSet.add(row.woltId);
+          });
+          const missingToSave = autoMissing && saveMissing ? getMissingCouriersForDate(workDate, workedIdSet) : [];
+          missingToSave.forEach((mc) => {
+            toSave.push({
+              woltId: mc.woltId,
+              validId: true,
+              courierName: mc.fullName,
+              workDate,
+              grossAzn: 0,
+              netAzn: 0,
+              commissionPct: 0,
+              commissionAzn: 0,
+              deductionAzn: 0,
+              debtAppliedAzn: 0,
+              didNotWork: true,
+              existingOrdersCount: 0,
+              existingBonusAzn: 0,
+              existingStatus: 'pending',
+              note: 'Siyahıda yoxdur (avto)',
+            });
+          });
+
           if (!toSave.length) {
             setDearnBanner('Saxlanılacaq düzgün sətir yoxdur.', true);
             return;
@@ -10307,6 +10758,7 @@
               const slice = toSave.slice(i, i + CHUNK);
               const batch = writeBatch(db);
               const localDebtUpdates = [];
+              const localEarningUpdates = [];
 
               slice.forEach((row) => {
                 computeDearnRowMath(row);
@@ -10329,6 +10781,7 @@
                   updatedAt: serverTimestamp(),
                 };
                 batch.set(doc(db, 'earnings', docId), payload);
+                localEarningUpdates.push({ docId, payload });
                 savedCount += 1;
 
                 if (!row.didNotWork && row.debtAppliedAzn > 0 && courierDebtsMap.has(row.woltId)) {
@@ -10351,17 +10804,28 @@
 
               await batch.commit();
               localDebtUpdates.forEach((d) => courierDebtsMap.set(d.woltId, d));
+              localEarningUpdates.forEach(({ docId, payload }) => upsertLocalEarningItem(docId, payload));
             }
+
+            // Update UI in-memory (saves full Firestore collection re-read quota!)
+            sortDailyEarningsInMemory();
+            dailyEarningsLoaded = true;
+            liveSnapshotCollections.add('earnings');
+            scheduleSaveAdminSnapshot();
 
             dearnPendingRows = [];
             renderDearnPreview();
             if (dearnPasteInput) dearnPasteInput.value = '';
             if (dearnFilterDate) dearnFilterDate.value = workDate;
-            await loadDailyEarnings(true);
+            renderDailyEarningsTable();
             renderCourierDebtsTable();
-            const msg = debtUpdatedCount > 0
-              ? `✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı, ${debtUpdatedCount} kuryerin borc balansı yeniləndi.`
-              : `✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı.`;
+            const missingAfter = getMissingCouriersForDate(workDate).length;
+            const parts = [`✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı`];
+            if (debtUpdatedCount > 0) parts.push(`${debtUpdatedCount} borc yeniləndi`);
+            if (autoMissing && !saveMissing && missingAfter > 0) {
+              parts.push(`siyahıda olmayan ${missingAfter} kuryer avtomatik «İşləməyib» ayrıldı`);
+            }
+            const msg = parts.join(', ') + '.';
             setDearnBanner(msg, false);
             showToast(msg, 'success');
           } catch (error) {
@@ -10372,6 +10836,234 @@
             dearnSyncConfirmBtn.disabled = false;
             dearnSyncConfirmBtn.textContent = 'Təsdiqlə və Saxla';
           }
+        });
+      }
+
+      if (dearnAutoMissingChk) dearnAutoMissingChk.addEventListener('change', renderDearnPreviewSummary);
+      if (dearnSaveMissingChk) dearnSaveMissingChk.addEventListener('change', renderDearnPreviewSummary);
+      if (dearnMissingSearch) dearnMissingSearch.addEventListener('input', renderMissingCouriersPanel);
+
+      if (dearnQuickWoltInput) {
+        dearnQuickWoltInput.addEventListener('blur', () => {
+          const clean = String(dearnQuickWoltInput.value || '').replace(/\D/g, '').slice(0, 12);
+          if (clean && dearnQuickNameInput && !dearnQuickNameInput.value.trim()) {
+            const found = lookupKnownCourierName(clean);
+            if (found) dearnQuickNameInput.value = found;
+          }
+        });
+      }
+
+      if (dearnQuickForm) {
+        dearnQuickForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!db) return;
+          const cleanWolt = String(dearnQuickWoltInput ? dearnQuickWoltInput.value : '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(cleanWolt)) {
+            showToast('Düzgün Kuryer ID (4–12 rəqəm) yazın.', 'error');
+            return;
+          }
+          const workDate = (dearnDateInput && dearnDateInput.value) || getTodayIsoDate();
+          const gross = round2Money(Number(String(dearnQuickGrossInput ? dearnQuickGrossInput.value : '0').replace(',', '.')));
+          if (!Number.isFinite(gross) || gross <= 0 || gross > 20000) {
+            showToast('Düzgün ümumi qazanc məbləği yazın.', 'error');
+            return;
+          }
+          const dedRaw = round2Money(Number(String(dearnQuickDedInput ? dearnQuickDedInput.value : '0').replace(',', '.')));
+          const ded = Number.isFinite(dedRaw) && dedRaw >= 0 ? Math.min(20000, dedRaw) : 0;
+          const pct = getDearnPct();
+          const comm = round2Money(gross * (pct / 100));
+          const net = round2Money(gross - comm - ded);
+          const cleanName = String((dearnQuickNameInput && dearnQuickNameInput.value) || lookupKnownCourierName(cleanWolt) || `Kuryer ${cleanWolt}`).trim().slice(0, 80);
+          const note = String((dearnQuickNoteInput && dearnQuickNoteInput.value) || '').trim().slice(0, 240);
+          const docId = `${cleanWolt}_${workDate}`;
+          const existing = dailyEarningsList.find((x) => x.id === docId);
+          const payload = {
+            woltId: cleanWolt,
+            courierName: cleanName,
+            workDate,
+            ordersCount: existing ? Number(existing.ordersCount) || 0 : 0,
+            grossAzn: gross,
+            netAzn: Math.max(-5000, Math.min(20000, net)),
+            bonusAzn: existing ? round2Money(existing.bonusAzn) : 0,
+            commissionPct: pct,
+            commissionAzn: comm,
+            deductionAzn: ded,
+            didNotWork: false,
+            payoutStatus: existing && existing.payoutStatus === 'paid' ? 'paid' : 'pending',
+            note,
+            updatedAt: serverTimestamp(),
+          };
+          if (dearnQuickSaveBtn) dearnQuickSaveBtn.disabled = true;
+          try {
+            await setDoc(doc(db, 'earnings', docId), payload);
+            upsertLocalEarningItem(docId, payload);
+            sortDailyEarningsInMemory();
+            dailyEarningsLoaded = true;
+            liveSnapshotCollections.add('earnings');
+            scheduleSaveAdminSnapshot();
+            if (dearnFilterDate) dearnFilterDate.value = workDate;
+            renderDailyEarningsTable();
+            dearnQuickForm.reset();
+            showToast(`✓ ${cleanName} (${formatIsoDateAzLabel(workDate)}) əlavə edildi: ${formatAznText(net)}.`, 'success');
+          } catch (error) {
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'earnings/' + docId);
+            showToast('Qazanc əlavə edilə bilmədi.', 'error');
+          } finally {
+            if (dearnQuickSaveBtn) dearnQuickSaveBtn.disabled = false;
+          }
+        });
+      }
+
+      if (dearnMissingExportBtn) {
+        dearnMissingExportBtn.addEventListener('click', () => {
+          const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
+          const missing = getMissingCouriersForDate(refDate);
+          if (!missing.length) {
+            showToast('Bu gün üçün işləməyən kuryer yoxdur.', 'info');
+            return;
+          }
+          const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const lines = [['Tarix', 'Kuryer ID', 'Ad Soyad', 'Status'].map(csvEsc).join(';')];
+          missing.forEach((c) => {
+            lines.push([formatIsoDateAzLabel(refDate), c.woltId, c.fullName, 'İşləməyib'].map(csvEsc).join(';'));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `islemeyenler_${refDate}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      if (dearnMissingSaveBtn) {
+        dearnMissingSaveBtn.addEventListener('click', async () => {
+          if (!db) return;
+          const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
+          const missing = getMissingCouriersForDate(refDate);
+          if (!missing.length) {
+            showToast('Bu gün üçün yazılacaq işləməyən yoxdur.', 'info');
+            return;
+          }
+          if (!dearnMissingSaveArmed) {
+            dearnMissingSaveArmed = true;
+            dearnMissingSaveBtn.textContent = `Əminsən? (${missing.length} nəfər)`;
+            setTimeout(() => {
+              dearnMissingSaveArmed = false;
+              if (dearnMissingSaveBtn) dearnMissingSaveBtn.textContent = 'Bu günə «İşləməyib» yaz';
+            }, 4500);
+            return;
+          }
+          dearnMissingSaveArmed = false;
+          dearnMissingSaveBtn.disabled = true;
+          dearnMissingSaveBtn.textContent = 'Yazılır...';
+          try {
+            const CHUNK = 180;
+            for (let i = 0; i < missing.length; i += CHUNK) {
+              const slice = missing.slice(i, i + CHUNK);
+              const batch = writeBatch(db);
+              const localItems = [];
+              slice.forEach((mc) => {
+                const docId = `${mc.woltId}_${refDate}`;
+                const payload = {
+                  woltId: mc.woltId,
+                  courierName: mc.fullName,
+                  workDate: refDate,
+                  ordersCount: 0,
+                  grossAzn: 0,
+                  netAzn: 0,
+                  bonusAzn: 0,
+                  commissionPct: 0,
+                  commissionAzn: 0,
+                  deductionAzn: 0,
+                  didNotWork: true,
+                  payoutStatus: 'pending',
+                  note: 'Siyahıda yoxdur (avto)',
+                  updatedAt: serverTimestamp(),
+                };
+                batch.set(doc(db, 'earnings', docId), payload);
+                localItems.push({ docId, payload });
+              });
+              await batch.commit();
+              localItems.forEach(({ docId, payload }) => upsertLocalEarningItem(docId, payload));
+            }
+            sortDailyEarningsInMemory();
+            scheduleSaveAdminSnapshot();
+            renderDailyEarningsTable();
+            showToast(`✓ ${missing.length} kuryer ${formatIsoDateAzLabel(refDate)} tarixinə «İşləməyib» kimi yazıldı.`, 'success');
+          } catch (error) {
+            logFirestoreErrorSafe(error, OperationType.WRITE, 'earnings');
+            showToast('İşləməyənləri yazmaq mümkün olmadı.', 'error');
+          } finally {
+            dearnMissingSaveBtn.disabled = false;
+            dearnMissingSaveBtn.textContent = 'Bu günə «İşləməyib» yaz';
+          }
+        });
+      }
+
+      if (dearnExportFullDayCsvBtn) {
+        dearnExportFullDayCsvBtn.addEventListener('click', () => {
+          const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
+          const dayRows = dailyEarningsList.filter((it) => it.workDate === refDate);
+          const missing = getMissingCouriersForDate(refDate);
+          if (!dayRows.length && !missing.length) {
+            showToast('Bu gün üçün ixrac ediləcək sətir yoxdur.', 'info');
+            return;
+          }
+          const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'm10', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Təmiz', 'Tutulma (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+          const lines = [header.map(csvEsc).join(';')];
+          dayRows.forEach((it) => {
+            const clean = round2Money(it.grossAzn - it.commissionAzn);
+            const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
+            const payInfo = getCourierPaymentInfo(it.woltId);
+            lines.push([
+              formatIsoDateAzLabel(it.workDate),
+              it.woltId,
+              it.courierName,
+              payInfo.m10 || '',
+              it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
+              it.didNotWork ? '0' : String(it.commissionPct),
+              it.didNotWork ? '0' : formatAznCompact(it.commissionAzn),
+              it.didNotWork ? '-' : formatAznCompact(clean),
+              it.didNotWork ? '0' : formatAznCompact(it.deductionAzn),
+              it.didNotWork ? '0' : formatAznCompact(it.bonusAzn),
+              it.didNotWork ? '-' : formatAznCompact(it.netAzn + it.bonusAzn),
+              stText,
+              it.note,
+            ].map(csvEsc).join(';'));
+          });
+          missing.forEach((mc) => {
+            const payInfo = getCourierPaymentInfo(mc.woltId);
+            lines.push([
+              formatIsoDateAzLabel(refDate),
+              mc.woltId,
+              mc.fullName,
+              payInfo.m10 || '',
+              '-',
+              '0',
+              '0',
+              '-',
+              '0',
+              '0',
+              '-',
+              'İşləməyib',
+              'Siyahıda yoxdur',
+            ].map(csvEsc).join(';'));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `tam_gun_${refDate}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`✓ ${dayRows.length} qeyd + ${missing.length} işləməyən CSV olaraq endirildi.`, 'success');
         });
       }
 
