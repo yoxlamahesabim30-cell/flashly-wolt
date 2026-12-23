@@ -536,6 +536,30 @@
         border-color: #fcd34d;
       }
 
+      .admin-snapshot-banner {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border-radius: var(--radius);
+        background: #fffbeb;
+        border: 1px solid #f59e0b;
+        color: #78350f;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+
+      .admin-snapshot-banner.is-visible {
+        display: flex;
+      }
+
+      .admin-snapshot-banner strong {
+        color: #92400e;
+      }
+
       .portal-kpi-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1872,6 +1896,27 @@
         color: #b45309;
       }
 
+      .btn-payable-toggle.is-active {
+        background: #0369a1;
+        border-color: #0369a1;
+        color: #ffffff;
+      }
+
+      .backup-quota-strip {
+        margin-top: 14px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+        color: #334155;
+      }
+
       .dearn-toolbar {
         display: flex;
         flex-wrap: wrap;
@@ -2535,6 +2580,13 @@
 
         <!-- MAIN WORKSPACE VIEWPORT -->
         <main class="main-content">
+          <div id="admin-snapshot-banner" class="admin-snapshot-banner" role="status" aria-live="polite">
+            <div>
+              <strong>Ehtiyat rejim:</strong>
+              <span id="admin-snapshot-banner-text">Hazırda son saxlanılan məlumat göstərilir.</span>
+            </div>
+            <button type="button" id="admin-snapshot-retry-btn" class="btn btn-navy">Yenidən yoxla</button>
+          </div>
           <!-- VIEW 1: DASHBOARD -->
           <section id="view-dashboard" class="view-section is-active" aria-label="İdarə Paneli">
             <div id="dash-support-alert" class="dash-support-alert" role="status" aria-live="polite">
@@ -3156,13 +3208,41 @@
                     maxlength="12"
                     placeholder="Kuryer ID (məs: 7423684)"
                     aria-label="Kuryer ID"
-                    style="width: 210px; max-width: 100%"
+                    style="width: 170px; max-width: 100%"
                     required
                   />
-                  <select id="cash-status-select" class="select" aria-label="Nağd hesab statusu" style="width: 150px">
+                  <select id="cash-status-select" class="select" aria-label="Nağd hesab statusu" style="width: 145px">
+                    <option value="neutral">Qeyd edilməyib</option>
                     <option value="active">Aktiv</option>
                     <option value="inactive">Deaktiv</option>
                   </select>
+                  <input
+                    type="number"
+                    id="cash-status-deposit-input"
+                    class="input"
+                    min="0"
+                    max="5000"
+                    step="0.01"
+                    placeholder="Depozit (AZN)"
+                    aria-label="Depozit məbləği"
+                    style="width: 130px; max-width: 100%"
+                  />
+                  <input
+                    type="date"
+                    id="cash-status-date-input"
+                    class="input"
+                    aria-label="Depozit verilmə tarixi"
+                    style="width: 150px; max-width: 100%"
+                  />
+                  <input
+                    type="text"
+                    id="cash-status-note-input"
+                    class="input"
+                    maxlength="160"
+                    placeholder="Qeyd (istəyə bağlı)"
+                    aria-label="Depozit qeydi"
+                    style="flex: 1 1 160px; min-width: 140px"
+                  />
                   <button type="submit" id="cash-status-save-btn" class="btn btn-navy">Yadda Saxla</button>
                   <input
                     type="search"
@@ -3170,7 +3250,7 @@
                     class="input"
                     placeholder="Siyahıda ID axtar..."
                     aria-label="Nağd hesab ID axtarışı"
-                    style="width: 190px; max-width: 100%; margin-left: auto"
+                    style="width: 175px; max-width: 100%; margin-left: auto"
                   />
                 </form>
                 <div class="table-wrap" style="margin-top: 12px">
@@ -3179,13 +3259,17 @@
                       <tr>
                         <th>Kuryer ID</th>
                         <th>Nağd Hesab</th>
+                        <th>Depozit</th>
+                        <th>Verilmə tarixi</th>
+                        <th>m10</th>
+                        <th>Qeyd</th>
                         <th>Yenilənib</th>
                         <th>Əməliyyat</th>
                       </tr>
                     </thead>
                     <tbody id="cash-status-tbody">
                       <tr>
-                        <td colspan="4" class="empty-row">Hələ heç bir ID üçün status qeyd edilməyib.</td>
+                        <td colspan="8" class="empty-row">Hələ heç bir ID üçün status qeyd edilməyib.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -3215,6 +3299,7 @@
                   <select id="support-topic-filter" class="select" aria-label="Sorğu mövzu filtri" style="margin-top: 8px">
                     <option value="all">Bütün mövzular</option>
                     <option value="Nağd hesab">Nağd hesab</option>
+                    <option value="m10 dəyişikliyi">m10 dəyişikliyi</option>
                     <option value="Nömrə dəyişikliyi">Nömrə dəyişikliyi</option>
                     <option value="Gmail dəyişikliyi">Gmail dəyişikliyi</option>
                     <option value="Ödəniş">Ödəniş</option>
@@ -3747,9 +3832,12 @@
                   style="flex: 1 1 180px; min-width: 160px"
                   placeholder="Ad, Kuryer ID və ya qeyd axtar..."
                 />
+                <button type="button" id="dearn-filter-payable-btn" class="btn btn-payable-toggle">Yalnız ödəniləcəklər</button>
                 <button type="button" id="dearn-refresh-btn" class="btn">Yenilə</button>
                 <button type="button" id="dearn-bulk-paid-btn" class="btn btn-approve-solid">Günü «Ödənildi» et</button>
+                <button type="button" id="dearn-export-payable-csv-btn" class="btn" title="Yalnız işlənmiş və ödənilməmiş sətirləri m10 ilə CSV olaraq yüklə">Ödəniş CSV (m10)</button>
                 <button type="button" id="dearn-export-csv-btn" class="btn btn-navy">Excel / CSV İxrac</button>
+                <button type="button" id="dearn-backup-all-csv-btn" class="btn" title="Bütün qazanc tarixçəsini tam ehtiyat nüsxə CSV kimi yüklə">Tam Yedək CSV (Hamısı)</button>
               </div>
 
               <div class="table-wrap">
@@ -3831,6 +3919,58 @@
             <div class="card">
               <div class="card-head">
                 <div>
+                  <h2 class="card-title">Nağd Depozit &amp; Verilmə Tarixi (Kuryer Portalında Görünür)</h2>
+                  <p class="card-sub">
+                    Burada qeyd etdiyiniz depozit məbləği, verilmə tarixi, nağd status və qeyd birbaşa kuryerin şəxsi portalında canlı görünür. <strong>Bank kartı məlumatları heç vaxt kuryerə göstərilmir.</strong>
+                  </p>
+                </div>
+              </div>
+              <form id="dearn-deposit-form" class="dearn-debt-form" autocomplete="off">
+                <div class="dearn-field" style="width: 140px">
+                  <label for="dearn-dep-wolt-input">Kuryer ID *</label>
+                  <input type="text" id="dearn-dep-wolt-input" class="input font-mono" maxlength="12" placeholder="123456" required />
+                </div>
+                <div class="dearn-field" style="width: 125px">
+                  <label for="dearn-dep-amount-input">Depozit (AZN)</label>
+                  <input type="number" id="dearn-dep-amount-input" class="input" min="0" max="5000" step="0.01" placeholder="120" />
+                </div>
+                <div class="dearn-field" style="width: 155px">
+                  <label for="dearn-dep-date-input">Verilmə tarixi</label>
+                  <input type="date" id="dearn-dep-date-input" class="input" />
+                </div>
+                <div class="dearn-field" style="width: 145px">
+                  <label for="dearn-dep-status-select">Nağd status</label>
+                  <select id="dearn-dep-status-select" class="select">
+                    <option value="keep">Dəyişmə</option>
+                    <option value="active">Aktiv</option>
+                    <option value="inactive">Deaktiv</option>
+                    <option value="neutral">Qeyd edilməyib</option>
+                  </select>
+                </div>
+                <div class="dearn-field" style="flex: 1 1 180px; min-width: 150px">
+                  <label for="dearn-dep-note-input">Qeyd</label>
+                  <input type="text" id="dearn-dep-note-input" class="input" maxlength="160" placeholder="Məs: Ofisdə ödənildi" />
+                </div>
+                <button type="submit" id="dearn-dep-save-btn" class="btn btn-navy">Yadda Saxla</button>
+              </form>
+
+              <div class="backup-quota-strip">
+                <div>
+                  <strong>Həftəlik Ehtiyat Nüsxə &amp; Limit Nəzarəti:</strong>
+                  <span id="admin-last-backup-label">Son tam yedək: hələ yüklənməyib</span>
+                </div>
+                <a
+                  href="https://console.firebase.google.com/project/gen-lang-client-0964882937/firestore/databases/ai-studio-kuryeristwoltqey-cfe4a237-d633-45e3-9165-fea4d8dc379a/data?openUpgradeDialog=true"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm"
+                >Firebase Limit / Planı Aç</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
                   <h2 class="card-title">m10 &amp; Bank Ödəniş Məlumatları (Yalnız Admin)</h2>
                   <p class="card-sub">
                     <strong>Kuryer ID</strong>, <strong>Ad Soyad</strong> və <strong>m10 nömrəsi</strong> olan Excel/CSV faylını yükləyin və ya birbaşa yapışdırın — sistem hər kuryerə uyğun m10-u özü tapıb yuxarıdakı qazanc cədvəlində hazır göstərəcək. Bu bölmə <strong>yalnız sizə</strong> görünür.
@@ -3852,6 +3992,7 @@
                   <input type="file" id="mpay-excel-input" accept=".xlsx,.xls,.csv,text/csv" style="display: none" />
                   <button type="button" id="mpay-excel-btn" class="btn btn-navy">Excel / CSV Yüklə</button>
                   <button type="button" id="mpay-from-regs-btn" class="btn">Qeydiyyatlardan m10 gətir</button>
+                  <button type="button" id="mpay-export-csv-btn" class="btn">m10 Yedək CSV</button>
                   <button type="button" id="mpay-sample-btn" class="btn">Nümunə CSV</button>
                 </div>
               </div>
@@ -4224,16 +4365,31 @@
       const cashStatusForm = document.getElementById('cash-status-form');
       const cashStatusWoltInput = document.getElementById('cash-status-wolt-input');
       const cashStatusSelect = document.getElementById('cash-status-select');
+      const cashStatusDepositInput = document.getElementById('cash-status-deposit-input');
+      const cashStatusDateInput = document.getElementById('cash-status-date-input');
+      const cashStatusNoteInput = document.getElementById('cash-status-note-input');
       const cashStatusSaveBtn = document.getElementById('cash-status-save-btn');
       const cashStatusSearchInput = document.getElementById('cash-status-search-input');
       const cashStatusCountLabelEl = document.getElementById('cash-status-count-label');
       const cashStatusTbody = document.getElementById('cash-status-tbody');
+      const dearnDepositForm = document.getElementById('dearn-deposit-form');
+      const dearnDepWoltInput = document.getElementById('dearn-dep-wolt-input');
+      const dearnDepAmountInput = document.getElementById('dearn-dep-amount-input');
+      const dearnDepDateInput = document.getElementById('dearn-dep-date-input');
+      const dearnDepStatusSelect = document.getElementById('dearn-dep-status-select');
+      const dearnDepNoteInput = document.getElementById('dearn-dep-note-input');
+      const dearnDepSaveBtn = document.getElementById('dearn-dep-save-btn');
+      const adminLastBackupLabel = document.getElementById('admin-last-backup-label');
+      const LAST_BACKUP_STORAGE_KEY = 'flashly_last_manual_backup_iso';
 
       const dashSupportAlertEl = document.getElementById('dash-support-alert');
       const dashSupportAlertTextEl = document.getElementById('dash-support-alert-text');
       const dashToSupportBtn = document.getElementById('dash-to-support-btn');
       const dashPortalAlertEl = document.getElementById('dash-portal-alert');
       const dashPortalAlertTextEl = document.getElementById('dash-portal-alert-text');
+      const adminSnapshotBannerEl = document.getElementById('admin-snapshot-banner');
+      const adminSnapshotBannerTextEl = document.getElementById('admin-snapshot-banner-text');
+      const adminSnapshotRetryBtn = document.getElementById('admin-snapshot-retry-btn');
       const dashToPortalBtn = document.getElementById('dash-to-portal-btn');
       const dashSheetsCleanupBarEl = document.getElementById('dash-sheets-cleanup-bar');
       const dashSheetsCleanupTextEl = document.getElementById('dash-sheets-cleanup-text');
@@ -4446,6 +4602,11 @@
       let activeAdminUid = null;
       let registrationsLoaded = false;
       let registrationsLoadError = '';
+      const ADMIN_SNAPSHOT_PREFIX = 'flashly_admin_snap_v1_';
+      let adminSnapshotTimer = null;
+      let adminSnapshotSavedAtMs = 0;
+      let isShowingSnapshotFallback = false;
+      const liveSnapshotCollections = new Set();
       let statusFilter = 'all';
       let supportFilter = 'all';
       let referralsFilter = 'all';
@@ -4689,6 +4850,7 @@
         if (adminLoginForm) adminLoginForm.style.display = 'flex';
         if (adminVerifyWrap) adminVerifyWrap.style.display = 'none';
         setAuthAlert(reason || 'Bu bölməyə yalnız admin daxil ola bilər.', 'error');
+        clearAllAdminSnapshots();
         if (auth && auth.currentUser) {
           try {
             await signOut(auth);
@@ -7374,6 +7536,9 @@
           if (ticket.requestAction === 'activate') return 'Tələb: Nağd hesabı AKTİV ET';
           if (ticket.requestAction === 'deactivate') return 'Tələb: Nağd hesabı DEAKTİV ET';
         }
+        if (ticket.topic === 'm10 dəyişikliyi' && ticket.requestedValue) {
+          return `Yeni m10 nömrəsi: ${ticket.requestedValue}`;
+        }
         if (ticket.topic === 'Nömrə dəyişikliyi' && ticket.requestedValue) {
           return `Yeni telefon nömrəsi: ${ticket.requestedValue}`;
         }
@@ -7388,6 +7553,7 @@
         if (ticket.topic === 'Nağd hesab' && (ticket.requestAction === 'activate' || ticket.requestAction === 'deactivate')) {
           return true;
         }
+        if (ticket.topic === 'm10 dəyişikliyi' && ticket.requestedValue) return true;
         if (ticket.topic === 'Nömrə dəyişikliyi' && ticket.requestedValue) return true;
         if (ticket.topic === 'Gmail dəyişikliyi' && ticket.requestedValue) return true;
         return false;
@@ -7636,9 +7802,14 @@
             cashStatusList.length === 0
               ? 'Hələ heç bir ID üçün status qeyd edilməyib. Yuxarıdan ID yazıb əlavə edə bilərsiniz.'
               : 'Bu ID tapılmadı.';
-          cashStatusTbody.innerHTML = `<tr><td colspan="4" class="empty-row">${msg}</td></tr>`;
+          cashStatusTbody.innerHTML = `<tr><td colspan="8" class="empty-row">${msg}</td></tr>`;
           return;
         }
+
+        const formatDepDate = (iso) => {
+          const m = String(iso || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          return m ? `${m[3]}.${m[2]}.${m[1]}` : '—';
+        };
 
         filtered.forEach((item) => {
           const tr = document.createElement('tr');
@@ -7652,9 +7823,40 @@
           tdSt.className = 'cell-nowrap';
           const stSpan = document.createElement('span');
           stSpan.className = 'status-text';
-          stSpan.setAttribute('data-status', item.active ? 'active' : 'rejected');
-          stSpan.textContent = item.active ? 'Aktiv' : 'Deaktiv';
+          if (item.active === true) {
+            stSpan.setAttribute('data-status', 'active');
+            stSpan.textContent = 'Aktiv';
+          } else if (item.active === false) {
+            stSpan.setAttribute('data-status', 'rejected');
+            stSpan.textContent = 'Deaktiv';
+          } else {
+            stSpan.style.color = '#64748b';
+            stSpan.textContent = 'Qeyd edilməyib';
+          }
           tdSt.appendChild(stSpan);
+
+          const tdDep = document.createElement('td');
+          tdDep.className = 'font-mono cell-nowrap';
+          tdDep.style.fontSize = '12.5px';
+          tdDep.textContent =
+            typeof item.depositAzn === 'number' && Number.isFinite(item.depositAzn)
+              ? `${Number.isInteger(item.depositAzn) ? item.depositAzn : item.depositAzn.toFixed(2)} AZN`
+              : '—';
+
+          const tdDepDate = document.createElement('td');
+          tdDepDate.className = 'font-mono cell-nowrap';
+          tdDepDate.style.fontSize = '12.5px';
+          tdDepDate.textContent = formatDepDate(item.depositDate);
+
+          const tdM10 = document.createElement('td');
+          tdM10.className = 'font-mono cell-nowrap';
+          tdM10.style.fontSize = '12.5px';
+          tdM10.textContent = item.m10Number || '—';
+
+          const tdNote = document.createElement('td');
+          tdNote.style.fontSize = '12px';
+          tdNote.style.maxWidth = '180px';
+          tdNote.textContent = item.depositNote || '—';
 
           const tdDate = document.createElement('td');
           tdDate.className = 'font-mono cell-nowrap';
@@ -7666,20 +7868,42 @@
           const wrap = document.createElement('div');
           wrap.className = 'row-actions';
 
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.textContent = 'Düzəliş';
+          editBtn.addEventListener('click', () => {
+            if (cashStatusWoltInput) cashStatusWoltInput.value = item.woltId;
+            if (cashStatusSelect) {
+              cashStatusSelect.value = item.active === true ? 'active' : item.active === false ? 'inactive' : 'neutral';
+            }
+            if (cashStatusDepositInput) {
+              cashStatusDepositInput.value =
+                typeof item.depositAzn === 'number' && Number.isFinite(item.depositAzn) ? String(item.depositAzn) : '';
+            }
+            if (cashStatusDateInput) cashStatusDateInput.value = item.depositDate || '';
+            if (cashStatusNoteInput) cashStatusNoteInput.value = item.depositNote || '';
+            if (cashStatusDepositInput) cashStatusDepositInput.focus();
+          });
+
           const toggleBtn = document.createElement('button');
           toggleBtn.type = 'button';
-          toggleBtn.className = item.active ? 'btn btn-sm' : 'btn btn-approve btn-sm';
-          toggleBtn.textContent = item.active ? 'Deaktiv et' : 'Aktiv et';
+          toggleBtn.className = item.active === true ? 'btn btn-sm' : 'btn btn-approve btn-sm';
+          toggleBtn.textContent = item.active === true ? 'Deaktiv et' : 'Aktiv et';
           toggleBtn.addEventListener('click', async () => {
             if (!db) return;
             toggleBtn.disabled = true;
             try {
-              const nextActive = !item.active;
-              await setDoc(doc(db, 'cash_account_status', item.woltId), {
-                woltId: item.woltId,
-                active: nextActive,
-                updatedAt: serverTimestamp(),
-              });
+              const nextActive = item.active !== true;
+              await setDoc(
+                doc(db, 'cash_account_status', item.woltId),
+                {
+                  woltId: item.woltId,
+                  active: nextActive,
+                  updatedAt: serverTimestamp(),
+                },
+                { merge: true }
+              );
               item.active = nextActive;
               item.updatedAt = new Date();
               renderCashStatusList();
@@ -7711,16 +7935,63 @@
             }
           });
 
+          wrap.appendChild(editBtn);
           wrap.appendChild(toggleBtn);
           wrap.appendChild(removeBtn);
           tdAct.appendChild(wrap);
 
           tr.appendChild(tdId);
           tr.appendChild(tdSt);
+          tr.appendChild(tdDep);
+          tr.appendChild(tdDepDate);
+          tr.appendChild(tdM10);
+          tr.appendChild(tdNote);
           tr.appendChild(tdDate);
           tr.appendChild(tdAct);
           cashStatusTbody.appendChild(tr);
         });
+      }
+
+      async function upsertCashAccountFields(cleanWolt, fields) {
+        if (!db || !/^\d{4,12}$/.test(cleanWolt)) throw new Error('Düzgün Kuryer ID lazımdır');
+        const existingIdx = cashStatusList.findIndex((x) => x.woltId === cleanWolt);
+        const existing = existingIdx >= 0 ? cashStatusList[existingIdx] : null;
+        const payload = {
+          woltId: cleanWolt,
+          active: existing ? (typeof existing.active === 'boolean' ? existing.active : null) : null,
+          updatedAt: serverTimestamp(),
+        };
+        if (fields && 'active' in fields && (typeof fields.active === 'boolean' || fields.active === null)) {
+          payload.active = fields.active;
+        }
+        if (fields && 'depositAzn' in fields && typeof fields.depositAzn === 'number' && Number.isFinite(fields.depositAzn) && fields.depositAzn >= 0 && fields.depositAzn <= 5000) {
+          payload.depositAzn = Math.round(fields.depositAzn * 100) / 100;
+        }
+        if (fields && 'depositDate' in fields && typeof fields.depositDate === 'string') {
+          payload.depositDate = /^(\d{4}-\d{2}-\d{2})?$/.test(fields.depositDate.trim()) ? fields.depositDate.trim() : '';
+        }
+        if (fields && 'depositNote' in fields && typeof fields.depositNote === 'string') {
+          payload.depositNote = fields.depositNote.trim().slice(0, 160);
+        }
+        if (fields && 'm10Number' in fields && typeof fields.m10Number === 'string') {
+          payload.m10Number = fields.m10Number.trim().slice(0, 40);
+        }
+        await setDoc(doc(db, 'cash_account_status', cleanWolt), payload, { merge: true });
+        const nextItem = {
+          woltId: cleanWolt,
+          active: payload.active,
+          depositAzn: 'depositAzn' in payload ? payload.depositAzn : (existing ? existing.depositAzn : null),
+          depositDate: 'depositDate' in payload ? payload.depositDate : (existing ? (existing.depositDate || '') : ''),
+          depositNote: 'depositNote' in payload ? payload.depositNote : (existing ? (existing.depositNote || '') : ''),
+          m10Number: 'm10Number' in payload ? payload.m10Number : (existing ? (existing.m10Number || '') : ''),
+          updatedAt: new Date(),
+        };
+        if (existingIdx >= 0) cashStatusList[existingIdx] = nextItem;
+        else cashStatusList.unshift(nextItem);
+        cashStatusList = sortDocsDesc(cashStatusList, 'updatedAt');
+        cashStatusLoaded = true;
+        renderCashStatusList();
+        return nextItem;
       }
 
       async function loadCashStatusList(force) {
@@ -7740,7 +8011,11 @@
             if (!/^\d{4,12}$/.test(wid)) return;
             items.push({
               woltId: wid,
-              active: Boolean(d.active),
+              active: typeof d.active === 'boolean' ? d.active : null,
+              depositAzn: typeof d.depositAzn === 'number' && Number.isFinite(d.depositAzn) ? d.depositAzn : null,
+              depositDate: typeof d.depositDate === 'string' ? d.depositDate : '',
+              depositNote: typeof d.depositNote === 'string' ? d.depositNote : '',
+              m10Number: typeof d.m10Number === 'string' ? d.m10Number : '',
               updatedAt: d.updatedAt || null,
             });
           });
@@ -7768,26 +8043,35 @@
             showToast('Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) yazın.', 'error');
             return;
           }
-          const isActive = (cashStatusSelect ? cashStatusSelect.value : 'active') === 'active';
+          const selVal = cashStatusSelect ? cashStatusSelect.value : 'neutral';
+          const fields = {
+            active: selVal === 'active' ? true : selVal === 'inactive' ? false : null,
+          };
+          const rawDep = String((cashStatusDepositInput && cashStatusDepositInput.value) || '').trim();
+          if (rawDep !== '') {
+            const numDep = parseFloat(rawDep.replace(',', '.'));
+            if (!Number.isFinite(numDep) || numDep < 0 || numDep > 5000) {
+              showToast('Depozit məbləği 0 – 5000 AZN arası olmalıdır.', 'error');
+              return;
+            }
+            fields.depositAzn = numDep;
+          }
+          const rawDate = String((cashStatusDateInput && cashStatusDateInput.value) || '').trim();
+          if (rawDate) fields.depositDate = rawDate;
+          const rawNote = String((cashStatusNoteInput && cashStatusNoteInput.value) || '').trim();
+          if (rawNote) fields.depositNote = rawNote;
+
           if (cashStatusSaveBtn) {
             cashStatusSaveBtn.disabled = true;
             cashStatusSaveBtn.textContent = 'Saxlanır...';
           }
           try {
-            await setDoc(doc(db, 'cash_account_status', cleanWolt), {
-              woltId: cleanWolt,
-              active: isActive,
-              updatedAt: serverTimestamp(),
-            });
-            const existingIdx = cashStatusList.findIndex((x) => x.woltId === cleanWolt);
-            const nextItem = { woltId: cleanWolt, active: isActive, updatedAt: new Date() };
-            if (existingIdx >= 0) cashStatusList[existingIdx] = nextItem;
-            else cashStatusList.unshift(nextItem);
-            cashStatusList = sortDocsDesc(cashStatusList, 'updatedAt');
-            cashStatusLoaded = true;
-            renderCashStatusList();
+            await upsertCashAccountFields(cleanWolt, fields);
             if (cashStatusWoltInput) cashStatusWoltInput.value = '';
-            showToast(`✓ ID ${cleanWolt}: ${isActive ? 'Aktiv' : 'Deaktiv'} olaraq saxlandı.`, 'success');
+            if (cashStatusDepositInput) cashStatusDepositInput.value = '';
+            if (cashStatusDateInput) cashStatusDateInput.value = '';
+            if (cashStatusNoteInput) cashStatusNoteInput.value = '';
+            showToast(`✓ ID ${cleanWolt} məlumatları saxlandı — kuryer portalında canlı görünür.`, 'success');
           } catch (error) {
             showToast('Status yadda saxlanıla bilmədi.', 'error');
             logFirestoreErrorSafe(error, OperationType.WRITE, `cash_account_status/${cleanWolt}`);
@@ -8284,16 +8568,7 @@
             }
             if ((cashChoice === 'active' || cashChoice === 'inactive') && /^\d{4,12}$/.test(woltId)) {
               const isCashActive = cashChoice === 'active';
-              await setDoc(doc(db, 'cash_account_status', woltId), {
-                woltId,
-                active: isCashActive,
-                updatedAt: serverTimestamp(),
-              });
-              const idx = cashStatusList.findIndex((x) => x.woltId === woltId);
-              const nextEntry = { woltId, active: isCashActive, updatedAt: new Date() };
-              if (idx >= 0) cashStatusList[idx] = nextEntry;
-              else cashStatusList.unshift(nextEntry);
-              renderCashStatusList();
+              await upsertCashAccountFields(woltId, { active: isCashActive });
             }
             closePortalEditModal();
             showToast(
@@ -8372,12 +8647,17 @@
           });
           courierDirectoryMap = nextMap;
           courierDirectoryLoaded = true;
+          liveSnapshotCollections.add('courier_directory');
+          scheduleSaveAdminSnapshot();
           updateDirSavedBadge();
           if (typeof renderMpayDirectoryTable === 'function') renderMpayDirectoryTable();
           if (typeof renderDailyEarningsTable === 'function' && dailyEarningsLoaded) renderDailyEarningsTable();
           if (typeof renderDearnPreview === 'function' && dearnPendingRows.length) renderDearnPreview();
         } catch (error) {
           console.warn('Courier directory load failed:', error);
+          if (isQuotaError(error) && courierDirectoryMap.size > 0) {
+            showSnapshotBanner(adminSnapshotSavedAtMs, 'Firebase gündəlik limiti dolub (resource-exhausted).');
+          }
         } finally {
           courierDirectoryLoading = false;
         }
@@ -8896,8 +9176,12 @@
       const dearnSearchInput = document.getElementById('dearn-search-input');
       const dearnRefreshBtn = document.getElementById('dearn-refresh-btn');
       const dearnBulkPaidBtn = document.getElementById('dearn-bulk-paid-btn');
+      const dearnFilterPayableBtn = document.getElementById('dearn-filter-payable-btn');
+      const dearnExportPayableCsvBtn = document.getElementById('dearn-export-payable-csv-btn');
+      const dearnBackupAllCsvBtn = document.getElementById('dearn-backup-all-csv-btn');
       const dearnExportCsvBtn = document.getElementById('dearn-export-csv-btn');
       const dearnTbody = document.getElementById('dearn-tbody');
+      let dearnPayableOnly = false;
 
       const debtCountBadge = document.getElementById('debt-count-badge');
       const debtForm = document.getElementById('debt-form');
@@ -9458,10 +9742,18 @@
           });
           dailyEarningsList = items;
           dailyEarningsLoaded = true;
+          liveSnapshotCollections.add('earnings');
+          scheduleSaveAdminSnapshot();
           renderDailyEarningsTable();
         } catch (error) {
           logFirestoreErrorSafe(error, OperationType.LIST, 'earnings');
-          if (dearnTbody) {
+          if (dailyEarningsList.length > 0) {
+            dailyEarningsLoaded = true;
+            renderDailyEarningsTable();
+            if (isQuotaError(error)) {
+              showSnapshotBanner(adminSnapshotSavedAtMs, 'Firebase gündəlik limiti dolub (resource-exhausted).');
+            }
+          } else if (dearnTbody) {
             dearnTbody.innerHTML = '<tr><td colspan="10" class="empty-row">Qazanc məlumatlarını yükləmək mümkün olmadı.</td></tr>';
           }
         } finally {
@@ -9492,10 +9784,17 @@
           });
           courierDebtsMap = nextMap;
           courierDebtsLoaded = true;
+          liveSnapshotCollections.add('courier_debts');
+          scheduleSaveAdminSnapshot();
           renderCourierDebtsTable();
           if (dearnPendingRows.length) renderDearnPreview();
         } catch (error) {
           logFirestoreErrorSafe(error, OperationType.LIST, 'courier_debts');
+          if (isQuotaError(error) && courierDebtsMap.size > 0) {
+            courierDebtsLoaded = true;
+            renderCourierDebtsTable();
+            showSnapshotBanner(adminSnapshotSavedAtMs, 'Firebase gündəlik limiti dolub (resource-exhausted).');
+          }
         } finally {
           courierDebtsLoading = false;
         }
@@ -9522,6 +9821,7 @@
         return dailyEarningsList.filter((item) => {
           if (mode === 'day' && item.workDate !== refDate) return false;
           if (mode === 'month' && String(item.workDate || '').slice(0, 7) !== refMonth) return false;
+          if (dearnPayableOnly && (item.didNotWork || item.payoutStatus === 'paid')) return false;
           if (st === 'off' && !item.didNotWork) return false;
           if (st === 'paid' && (item.didNotWork || item.payoutStatus !== 'paid')) return false;
           if (st === 'pending' && (item.didNotWork || item.payoutStatus === 'paid')) return false;
@@ -10162,6 +10462,189 @@
         });
       }
 
+      function renderLastBackupLabel() {
+        if (!adminLastBackupLabel) return;
+        try {
+          const iso = localStorage.getItem(LAST_BACKUP_STORAGE_KEY);
+          if (!iso) {
+            adminLastBackupLabel.textContent = 'Son tam yedək: hələ yüklənməyib';
+            return;
+          }
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) {
+            adminLastBackupLabel.textContent = 'Son tam yedək: hələ yüklənməyib';
+            return;
+          }
+          const pad = (n) => String(n).padStart(2, '0');
+          adminLastBackupLabel.textContent = `Son tam yedək: ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        } catch (e) {}
+      }
+      function recordManualBackupTimestamp() {
+        try {
+          localStorage.setItem(LAST_BACKUP_STORAGE_KEY, new Date().toISOString());
+        } catch (e) {}
+        renderLastBackupLabel();
+      }
+      renderLastBackupLabel();
+
+      if (dearnFilterPayableBtn) {
+        dearnFilterPayableBtn.addEventListener('click', () => {
+          dearnPayableOnly = !dearnPayableOnly;
+          dearnFilterPayableBtn.classList.toggle('is-active', dearnPayableOnly);
+          if (dearnPayableOnly && dearnFilterStatus) dearnFilterStatus.value = 'pending';
+          else if (!dearnPayableOnly && dearnFilterStatus && dearnFilterStatus.value === 'pending') dearnFilterStatus.value = 'all';
+          renderDailyEarningsTable();
+        });
+      }
+
+      if (dearnExportPayableCsvBtn) {
+        dearnExportPayableCsvBtn.addEventListener('click', () => {
+          const payable = getFilteredDailyEarnings().filter((it) => !it.didNotWork && it.payoutStatus !== 'paid');
+          if (!payable.length) {
+            showToast('Ödəniləcək (gözləyən) sətir yoxdur.', 'info');
+            return;
+          }
+          const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const header = ['Kuryer ID', 'Ad Soyad', 'Tarix', 'm10', 'Ödəniləcək (AZN)', 'Qeyd'];
+          const lines = [header.map(csvEsc).join(';')];
+          payable.forEach((it) => {
+            const payInfo = getCourierPaymentInfo(it.woltId);
+            lines.push([
+              it.woltId,
+              it.courierName || '',
+              formatIsoDateAzLabel(it.workDate),
+              payInfo.m10 || '',
+              formatAznCompact(it.netAzn + it.bonusAzn),
+              it.note || '',
+            ].map(csvEsc).join(';'));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `odenis_m10_${(dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate()}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`✓ ${payable.length} ödəniləcək sətir m10 CSV olaraq endirildi.`, 'success');
+        });
+      }
+
+      if (dearnBackupAllCsvBtn) {
+        dearnBackupAllCsvBtn.addEventListener('click', async () => {
+          if (!dailyEarningsLoaded && db) {
+            await loadDailyEarnings(false);
+          }
+          if (!dailyEarningsList.length) {
+            showToast('Yedəklənəcək qazanc qeydi tapılmadı.', 'info');
+            return;
+          }
+          const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'm10', 'Bank / Son 4', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Təmiz', 'Tutulma (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+          const lines = [header.map(csvEsc).join(';')];
+          dailyEarningsList.forEach((it) => {
+            const clean = round2Money(it.grossAzn - it.commissionAzn);
+            const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
+            const payInfo = getCourierPaymentInfo(it.woltId);
+            lines.push([
+              formatIsoDateAzLabel(it.workDate),
+              it.woltId,
+              it.courierName || '',
+              payInfo.m10 || '',
+              payInfo.bankInfo || '',
+              it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
+              it.didNotWork ? '0' : String(it.commissionPct),
+              it.didNotWork ? '0' : formatAznCompact(it.commissionAzn),
+              it.didNotWork ? '-' : formatAznCompact(clean),
+              it.didNotWork ? '0' : formatAznCompact(it.deductionAzn),
+              it.didNotWork ? '0' : formatAznCompact(it.bonusAzn),
+              it.didNotWork ? '-' : formatAznCompact(it.netAzn + it.bonusAzn),
+              stText,
+              it.note || '',
+            ].map(csvEsc).join(';'));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `flashly_tam_yedek_qazanc_${getTodayIsoDate()}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          recordManualBackupTimestamp();
+          showToast(`✓ ${dailyEarningsList.length} sətirlik Tam Yedək CSV yükləndi.`, 'success');
+        });
+      }
+
+      if (dearnDepWoltInput) {
+        dearnDepWoltInput.addEventListener('blur', () => {
+          const clean = String(dearnDepWoltInput.value || '').replace(/\D/g, '').slice(0, 12);
+          const existing = cashStatusList.find((x) => x.woltId === clean);
+          if (existing) {
+            if (dearnDepAmountInput && !dearnDepAmountInput.value && typeof existing.depositAzn === 'number') {
+              dearnDepAmountInput.value = String(existing.depositAzn);
+            }
+            if (dearnDepDateInput && !dearnDepDateInput.value && existing.depositDate) {
+              dearnDepDateInput.value = existing.depositDate;
+            }
+            if (dearnDepNoteInput && !dearnDepNoteInput.value && existing.depositNote) {
+              dearnDepNoteInput.value = existing.depositNote;
+            }
+          }
+        });
+      }
+
+      if (dearnDepositForm) {
+        dearnDepositForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!db) return;
+          const cleanWolt = String((dearnDepWoltInput && dearnDepWoltInput.value) || '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(cleanWolt)) {
+            showToast('Zəhmət olmasa düzgün Kuryer ID (4–12 rəqəm) yazın.', 'error');
+            return;
+          }
+          const fields = {};
+          const rawDep = String((dearnDepAmountInput && dearnDepAmountInput.value) || '').trim();
+          if (rawDep !== '') {
+            const numDep = parseFloat(rawDep.replace(',', '.'));
+            if (!Number.isFinite(numDep) || numDep < 0 || numDep > 5000) {
+              showToast('Depozit məbləği 0 – 5000 AZN arası olmalıdır.', 'error');
+              return;
+            }
+            fields.depositAzn = numDep;
+          }
+          const rawDate = String((dearnDepDateInput && dearnDepDateInput.value) || '').trim();
+          if (rawDate) fields.depositDate = rawDate;
+          const selSt = dearnDepStatusSelect ? dearnDepStatusSelect.value : 'keep';
+          if (selSt === 'active') fields.active = true;
+          else if (selSt === 'inactive') fields.active = false;
+          else if (selSt === 'neutral') fields.active = null;
+          const rawNote = String((dearnDepNoteInput && dearnDepNoteInput.value) || '').trim();
+          if (rawNote) fields.depositNote = rawNote;
+
+          if (dearnDepSaveBtn) {
+            dearnDepSaveBtn.disabled = true;
+            dearnDepSaveBtn.textContent = 'Saxlanır...';
+          }
+          try {
+            if (!cashStatusLoaded) await loadCashStatusList(false);
+            await upsertCashAccountFields(cleanWolt, fields);
+            dearnDepositForm.reset();
+            showToast(`✓ ID ${cleanWolt} depozit & nağd məlumatı saxlandı — kuryer portalında görünür.`, 'success');
+          } catch (error) {
+            showToast('Depozit məlumatı saxlanıla bilmədi.', 'error');
+            logFirestoreErrorSafe(error, OperationType.WRITE, `cash_account_status/${cleanWolt}`);
+          } finally {
+            if (dearnDepSaveBtn) {
+              dearnDepSaveBtn.disabled = false;
+              dearnDepSaveBtn.textContent = 'Yadda Saxla';
+            }
+          }
+        });
+      }
+
       if (debtWoltInput) {
         debtWoltInput.addEventListener('blur', () => {
           const clean = debtWoltInput.value.replace(/\D/g, '');
@@ -10285,6 +10768,7 @@
       const mpayExcelInput = document.getElementById('mpay-excel-input');
       const mpayExcelBtn = document.getElementById('mpay-excel-btn');
       const mpayFromRegsBtn = document.getElementById('mpay-from-regs-btn');
+      const mpayExportCsvBtn = document.getElementById('mpay-export-csv-btn');
       const mpaySampleBtn = document.getElementById('mpay-sample-btn');
       const mpayPasteInput = document.getElementById('mpay-paste-input');
       const mpayPasteParseBtn = document.getElementById('mpay-paste-parse-btn');
@@ -10536,12 +11020,14 @@
       async function saveCourierPaymentMetaBatch(rows) {
         if (!db || !rows.length) return 0;
         if (!courierDirectoryLoaded) await loadCourierDirectory(false);
+        if (!cashStatusLoaded) await loadCashStatusList(false);
         let saved = 0;
-        const CHUNK = 180;
+        const CHUNK = 120;
         for (let i = 0; i < rows.length; i += CHUNK) {
           const slice = rows.slice(i, i + CHUNK);
           const batch = writeBatch(db);
           const localUpdates = [];
+          const localCashUpdates = [];
           slice.forEach((row) => {
             const prev = courierDirectoryMap.get(row.woltId) || {
               woltId: row.woltId,
@@ -10566,11 +11052,45 @@
               updatedAt: serverTimestamp(),
             });
             localUpdates.push(merged);
+            // Sync ONLY m10Number (NEVER bankInfo!) to cash_account_status so courier sees their own confirmed m10
+            if (merged.m10) {
+              const existingCash = cashStatusList.find((x) => x.woltId === row.woltId);
+              const nextActive = existingCash ? (typeof existingCash.active === 'boolean' ? existingCash.active : null) : null;
+              batch.set(
+                doc(db, 'cash_account_status', row.woltId),
+                {
+                  woltId: row.woltId,
+                  active: nextActive,
+                  m10Number: merged.m10,
+                  updatedAt: serverTimestamp(),
+                },
+                { merge: true }
+              );
+              localCashUpdates.push({ woltId: row.woltId, active: nextActive, m10Number: merged.m10 });
+            }
             saved += 1;
           });
           await batch.commit();
           localUpdates.forEach((d) => courierDirectoryMap.set(d.woltId, d));
+          localCashUpdates.forEach((c) => {
+            const idx = cashStatusList.findIndex((x) => x.woltId === c.woltId);
+            if (idx >= 0) {
+              cashStatusList[idx].m10Number = c.m10Number;
+              cashStatusList[idx].updatedAt = new Date();
+            } else {
+              cashStatusList.unshift({
+                woltId: c.woltId,
+                active: c.active,
+                depositAzn: null,
+                depositDate: '',
+                depositNote: '',
+                m10Number: c.m10Number,
+                updatedAt: new Date(),
+              });
+            }
+          });
         }
+        renderCashStatusList();
         renderMpayDirectoryTable();
         if (dailyEarningsLoaded) renderDailyEarningsTable();
         if (dearnPendingRows.length) renderDearnPreview();
@@ -10680,6 +11200,33 @@
           } catch (error) {
             setMpayBanner((error && error.message) || 'Excel faylını oxumaq mümkün olmadı.', true);
           }
+        });
+      }
+
+      if (mpayExportCsvBtn) {
+        mpayExportCsvBtn.addEventListener('click', () => {
+          const list = Array.from(courierDirectoryMap.values()).filter((d) => d.m10 || d.bankInfo);
+          if (!list.length) {
+            showToast('Yedəklənəcək m10 / bank qeydi yoxdur.', 'info');
+            return;
+          }
+          const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const header = ['Kuryer ID', 'Ad Soyad', 'm10', 'Bank / Son 4'];
+          const lines = [header.map(csvEsc).join(';')];
+          list.forEach((d) => {
+            lines.push([d.woltId, d.fullName || '', d.m10 || '', d.bankInfo || ''].map(csvEsc).join(';'));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `flashly_m10_yedek_${getTodayIsoDate()}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          recordManualBackupTimestamp();
+          showToast(`✓ ${list.length} kuryerin m10 / bank ehtiyat CSV faylı yükləndi.`, 'success');
         });
       }
 
@@ -10826,20 +11373,18 @@
               courierUpdate.cashAccountActive = activate;
               const ticketWolt = String(ticket.woltId || '').replace(/\D/g, '').slice(0, 12);
               if (/^\d{4,12}$/.test(ticketWolt)) {
-                await setDoc(doc(db, 'cash_account_status', ticketWolt), {
-                  woltId: ticketWolt,
-                  active: activate,
-                  updatedAt: serverTimestamp(),
-                });
-                const idx = cashStatusList.findIndex((x) => x.woltId === ticketWolt);
-                const nextEntry = { woltId: ticketWolt, active: activate, updatedAt: new Date() };
-                if (idx >= 0) cashStatusList[idx] = nextEntry;
-                else cashStatusList.unshift(nextEntry);
-                renderCashStatusList();
+                await upsertCashAccountFields(ticketWolt, { active: activate });
               }
               autoReply = activate
                 ? 'Təsdiqləndi. Nağd hesabınız aktiv edildi.'
                 : 'Təsdiqləndi. Nağd hesabınız deaktiv edildi.';
+            } else if (ticket.topic === 'm10 dəyişikliyi' && ticket.requestedValue) {
+              const newM10 = String(ticket.requestedValue).trim().slice(0, 40);
+              const ticketWolt = String(ticket.woltId || '').replace(/\D/g, '').slice(0, 12);
+              if (/^\d{4,12}$/.test(ticketWolt)) {
+                await saveCourierPaymentMetaBatch([{ woltId: ticketWolt, fullName: ticket.courierName || '', m10: newM10 }]);
+              }
+              autoReply = `Təsdiqləndi. m10 nömrəniz ${newM10} olaraq yeniləndi.`;
             } else if (ticket.topic === 'Nömrə dəyişikliyi' && ticket.requestedValue) {
               courierUpdate.phone = String(ticket.requestedValue).trim().slice(0, 24);
               autoReply = `Təsdiqləndi. Telefon nömrəniz ${courierUpdate.phone} olaraq yeniləndi.`;
@@ -13297,11 +13842,285 @@
         return code === 'failed-precondition' || code === 'invalid-argument';
       }
 
+      function isQuotaError(error) {
+        const code = error && error.code ? String(error.code) : '';
+        const msg = error && error.message ? String(error.message) : '';
+        return code === 'resource-exhausted' || /quota/i.test(msg);
+      }
+
+      function sanitizeSnapshotValue(val, depth) {
+        if (depth > 4) return null;
+        if (val === null || val === undefined) return null;
+        if (typeof val === 'boolean' || typeof val === 'number') return isFinite(val) ? val : 0;
+        if (typeof val === 'string') {
+          if (val.startsWith('data:image/')) return '';
+          return val.length > 2000 ? val.slice(0, 2000) : val;
+        }
+        if (typeof val === 'object') {
+          if (typeof val.toMillis === 'function') return val.toMillis();
+          if (typeof val.toDate === 'function') {
+            const d = val.toDate();
+            return d && !isNaN(d.getTime()) ? d.getTime() : 0;
+          }
+          if (Array.isArray(val)) {
+            return val.slice(0, 60).map((item) => sanitizeSnapshotValue(item, depth + 1));
+          }
+          const out = {};
+          const keys = Object.keys(val).slice(0, 60);
+          for (const k of keys) {
+            if (k === 'dataUrl' || k === 'imageBase64' || k === 'password') continue;
+            const cleaned = sanitizeSnapshotValue(val[k], depth + 1);
+            if (cleaned !== undefined) out[k] = cleaned;
+          }
+          return out;
+        }
+        return null;
+      }
+
+      function sanitizeSnapshotList(list, maxItems) {
+        if (!Array.isArray(list)) return [];
+        return list.slice(0, maxItems).map((item) => sanitizeSnapshotValue(item, 0)).filter(Boolean);
+      }
+
+      function formatSnapshotTimestamp(ms) {
+        if (!ms || !isFinite(ms)) return 'tarix məlum deyil';
+        try {
+          const d = new Date(ms);
+          const pad = (n) => String(n).padStart(2, '0');
+          return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        } catch (e) {
+          return 'tarix məlum deyil';
+        }
+      }
+
+      function getAdminSnapshotKey(uid) {
+        const clean = String(uid || activeAdminUid || '').trim();
+        return clean ? ADMIN_SNAPSHOT_PREFIX + clean : '';
+      }
+
+      function readAdminSnapshot(uid) {
+        const key = getAdminSnapshotKey(uid);
+        if (!key) return null;
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return null;
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clearAllAdminSnapshots() {
+        if (adminSnapshotTimer) {
+          clearTimeout(adminSnapshotTimer);
+          adminSnapshotTimer = null;
+        }
+        adminSnapshotSavedAtMs = 0;
+        isShowingSnapshotFallback = false;
+        liveSnapshotCollections.clear();
+        hideSnapshotBanner();
+        try {
+          const toRemove = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(ADMIN_SNAPSHOT_PREFIX)) toRemove.push(k);
+          }
+          toRemove.forEach((k) => localStorage.removeItem(k));
+        } catch (e) {}
+      }
+
+      function showSnapshotBanner(savedAtMs, reasonText) {
+        isShowingSnapshotFallback = true;
+        if (!adminSnapshotBannerEl || !adminSnapshotBannerTextEl) return;
+        const when = savedAtMs ? formatSnapshotTimestamp(savedAtMs) : 'əvvəlki sessiya';
+        const prefix = reasonText ? reasonText + ' ' : '';
+        adminSnapshotBannerTextEl.textContent =
+          prefix +
+          'Hazırda son saxlanılan məlumat göstərilir (son yenilənmə: ' +
+          when +
+          '). Baxmaq, axtarmaq və m10 kopyalamaq aktivdir; yeni dəyişikliklər limit yenilənəndən sonra yazılacaq.';
+        adminSnapshotBannerEl.classList.add('is-visible');
+      }
+
+      function hideSnapshotBanner() {
+        isShowingSnapshotFallback = false;
+        if (adminSnapshotBannerEl) {
+          adminSnapshotBannerEl.classList.remove('is-visible');
+        }
+      }
+
+      function saveAdminSnapshotNow() {
+        if (!activeAdminUid || liveSnapshotCollections.size === 0) return;
+        const key = getAdminSnapshotKey(activeAdminUid);
+        if (!key) return;
+        const prev = readAdminSnapshot(activeAdminUid) || {};
+        const payload = {
+          savedAt: Date.now(),
+          candidates: liveSnapshotCollections.has('registrations')
+            ? sanitizeSnapshotList(candidates, 1000)
+            : (Array.isArray(prev.candidates) ? prev.candidates : []),
+          allEarnings: liveSnapshotCollections.has('courier_earnings')
+            ? sanitizeSnapshotList(allEarnings, 1500)
+            : (Array.isArray(prev.allEarnings) ? prev.allEarnings : []),
+          supportTickets: liveSnapshotCollections.has('support_tickets')
+            ? sanitizeSnapshotList(supportTickets, 250)
+            : (Array.isArray(prev.supportTickets) ? prev.supportTickets : []),
+          allReferrals: liveSnapshotCollections.has('referrals')
+            ? sanitizeSnapshotList(allReferrals, 300)
+            : (Array.isArray(prev.allReferrals) ? prev.allReferrals : []),
+          sheetsReviews: liveSnapshotCollections.has('sheets_reviews')
+            ? sanitizeSnapshotList(sheetsReviews, 200)
+            : (Array.isArray(prev.sheetsReviews) ? prev.sheetsReviews : []),
+          duplicateAttempts: liveSnapshotCollections.has('duplicate_attempts')
+            ? sanitizeSnapshotList(duplicateAttempts, 200)
+            : (Array.isArray(prev.duplicateAttempts) ? prev.duplicateAttempts : []),
+          portalCouriersList: liveSnapshotCollections.has('couriers')
+            ? sanitizeSnapshotList(portalCouriersList, 500)
+            : (Array.isArray(prev.portalCouriersList) ? prev.portalCouriersList : []),
+          courierDirectory: liveSnapshotCollections.has('courier_directory')
+            ? sanitizeSnapshotList(Array.from(courierDirectoryMap.values()), 1000)
+            : (Array.isArray(prev.courierDirectory) ? prev.courierDirectory : []),
+          dailyEarningsList: liveSnapshotCollections.has('earnings')
+            ? sanitizeSnapshotList(dailyEarningsList, 1500)
+            : (Array.isArray(prev.dailyEarningsList) ? prev.dailyEarningsList : []),
+          courierDebts: liveSnapshotCollections.has('courier_debts')
+            ? sanitizeSnapshotList(Array.from(courierDebtsMap.values()), 1000)
+            : (Array.isArray(prev.courierDebts) ? prev.courierDebts : []),
+        };
+        try {
+          localStorage.setItem(key, JSON.stringify(payload));
+          adminSnapshotSavedAtMs = payload.savedAt;
+        } catch (err) {
+          // If localStorage is full, retry with compact core operational sets only
+          try {
+            const compact = {
+              savedAt: payload.savedAt,
+              candidates: payload.candidates.slice(0, 600),
+              courierDirectory: payload.courierDirectory.slice(0, 1000),
+              dailyEarningsList: payload.dailyEarningsList.slice(0, 600),
+              courierDebts: payload.courierDebts.slice(0, 1000),
+              portalCouriersList: payload.portalCouriersList.slice(0, 400),
+              allEarnings: [],
+              supportTickets: [],
+              allReferrals: [],
+              sheetsReviews: [],
+              duplicateAttempts: [],
+            };
+            localStorage.setItem(key, JSON.stringify(compact));
+            adminSnapshotSavedAtMs = compact.savedAt;
+          } catch (e2) {
+            console.warn('Admin snapshot cache skipped:', e2);
+          }
+        }
+      }
+
+      function scheduleSaveAdminSnapshot() {
+        if (!activeAdminUid) return;
+        if (adminSnapshotTimer) clearTimeout(adminSnapshotTimer);
+        adminSnapshotTimer = setTimeout(() => {
+          adminSnapshotTimer = null;
+          saveAdminSnapshotNow();
+        }, 1200);
+      }
+
+      function applyAdminSnapshotIfPresent(uid) {
+        const snap = readAdminSnapshot(uid);
+        if (!snap) return false;
+        adminSnapshotSavedAtMs = Number(snap.savedAt) || 0;
+        let restoredAny = false;
+        if (!liveSnapshotCollections.has('registrations') && Array.isArray(snap.candidates) && snap.candidates.length > 0) {
+          candidates = snap.candidates;
+          registrationsLoaded = true;
+          registrationsLoadError = '';
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('courier_earnings') && Array.isArray(snap.allEarnings) && snap.allEarnings.length > 0) {
+          allEarnings = snap.allEarnings;
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('support_tickets') && Array.isArray(snap.supportTickets) && snap.supportTickets.length > 0) {
+          supportTickets = snap.supportTickets;
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('referrals') && Array.isArray(snap.allReferrals) && snap.allReferrals.length > 0) {
+          allReferrals = snap.allReferrals;
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('sheets_reviews') && Array.isArray(snap.sheetsReviews) && snap.sheetsReviews.length > 0) {
+          sheetsReviews = snap.sheetsReviews;
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('duplicate_attempts') && Array.isArray(snap.duplicateAttempts) && snap.duplicateAttempts.length > 0) {
+          duplicateAttempts = snap.duplicateAttempts;
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('couriers') && Array.isArray(snap.portalCouriersList) && snap.portalCouriersList.length > 0) {
+          portalCouriersList = snap.portalCouriersList;
+          portalCouriersLoaded = true;
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('courier_directory') && Array.isArray(snap.courierDirectory) && snap.courierDirectory.length > 0) {
+          const nextMap = new Map();
+          snap.courierDirectory.forEach((row) => {
+            const wid = String((row && row.woltId) || '').replace(/\D/g, '').slice(0, 12);
+            if (/^\d{4,12}$/.test(wid)) nextMap.set(wid, row);
+          });
+          if (nextMap.size > 0) {
+            courierDirectoryMap = nextMap;
+            restoredAny = true;
+          }
+        }
+        if (!liveSnapshotCollections.has('earnings') && Array.isArray(snap.dailyEarningsList) && snap.dailyEarningsList.length > 0) {
+          dailyEarningsList = snap.dailyEarningsList;
+          restoredAny = true;
+        }
+        if (!liveSnapshotCollections.has('courier_debts') && Array.isArray(snap.courierDebts) && snap.courierDebts.length > 0) {
+          const nextDebtMap = new Map();
+          snap.courierDebts.forEach((row) => {
+            const wid = String((row && row.woltId) || '').replace(/\D/g, '').slice(0, 12);
+            if (/^\d{4,12}$/.test(wid)) nextDebtMap.set(wid, row);
+          });
+          if (nextDebtMap.size > 0) {
+            courierDebtsMap = nextDebtMap;
+            restoredAny = true;
+          }
+        }
+        if (restoredAny) {
+          try { renderDashboard(); } catch (e) {}
+          try { renderCourierList(); } catch (e) {}
+          try { renderActiveCouriersView(); } catch (e) {}
+          try { renderReferralsView(); } catch (e) {}
+          try { renderDuplicateAttempts(); } catch (e) {}
+          try { renderSupportBadge(); renderSupportList(); } catch (e) {}
+          try { renderYoxlaQueue(); } catch (e) {}
+          try { renderPortalApprovalView(); } catch (e) {}
+          try { updateDirSavedBadge(); } catch (e) {}
+          try { if (typeof renderMpayDirectoryTable === 'function') renderMpayDirectoryTable(); } catch (e) {}
+          try { if (typeof renderDailyEarningsTable === 'function') renderDailyEarningsTable(); } catch (e) {}
+          try { if (typeof renderCourierDebtsTable === 'function') renderCourierDebtsTable(); } catch (e) {}
+        }
+        return restoredAny;
+      }
+
+      if (adminSnapshotRetryBtn) {
+        adminSnapshotRetryBtn.addEventListener('click', () => {
+          hideSnapshotBanner();
+          startRealtimeWatchers();
+          if (typeof loadCourierDirectory === 'function') loadCourierDirectory(true);
+          if (typeof loadDailyEarnings === 'function') loadDailyEarnings(true);
+          if (typeof loadCourierDebts === 'function') loadCourierDebts(true);
+        });
+      }
+
       function startRealtimeWatchers() {
         stopWatchers();
         if (!db) return;
 
-        registrationsLoaded = false;
+        if (candidates.length === 0) {
+          registrationsLoaded = false;
+        }
         registrationsLoadError = '';
         renderDashboard();
         renderCourierList();
@@ -13351,6 +14170,9 @@
             candidates = items;
             registrationsLoaded = true;
             registrationsLoadError = '';
+            liveSnapshotCollections.add('registrations');
+            hideSnapshotBanner();
+            scheduleSaveAdminSnapshot();
             try {
               renderDashboard();
             } catch (err) {
@@ -13385,6 +14207,18 @@
             }
           },
           (error) => {
+            if (candidates.length > 0 || applyAdminSnapshotIfPresent(activeAdminUid)) {
+              registrationsLoaded = true;
+              registrationsLoadError = '';
+              renderDashboard();
+              renderCourierList();
+              renderActiveCouriersView();
+              const reasonText = isQuotaError(error)
+                ? 'Firebase gündəlik limiti dolub (resource-exhausted).'
+                : 'Bazaya qoşulmaq alınmadı.';
+              showSnapshotBanner(adminSnapshotSavedAtMs, reasonText);
+              return;
+            }
             registrationsLoaded = false;
             registrationsLoadError = formatRegistrationsErrorMessage(error);
             renderDashboard();
@@ -13403,6 +14237,8 @@
           },
           (items) => {
             allEarnings = items;
+            liveSnapshotCollections.add('courier_earnings');
+            scheduleSaveAdminSnapshot();
             renderDashboard();
             renderActiveCouriersView();
             const current = getSelectedCourier();
@@ -13412,6 +14248,9 @@
           },
           (error) => {
             console.warn('Earnings listener failed:', error);
+            if (isQuotaError(error) && allEarnings.length > 0) {
+              showSnapshotBanner(adminSnapshotSavedAtMs, 'Firebase gündəlik limiti dolub (resource-exhausted).');
+            }
           }
         );
 
@@ -13424,6 +14263,8 @@
           },
           (items) => {
             supportTickets = items;
+            liveSnapshotCollections.add('support_tickets');
+            scheduleSaveAdminSnapshot();
             renderSupportBadge();
             renderSupportList();
             const currentTicket = getSelectedSupportTicket();
@@ -13448,6 +14289,8 @@
           },
           (items) => {
             allReferrals = items;
+            liveSnapshotCollections.add('referrals');
+            scheduleSaveAdminSnapshot();
             renderReferralsView();
           },
           (error) => {
@@ -13464,6 +14307,8 @@
           },
           (items) => {
             sheetsReviews = items;
+            liveSnapshotCollections.add('sheets_reviews');
+            scheduleSaveAdminSnapshot();
             renderYoxlaQueue();
           },
           (error) => {
@@ -13480,6 +14325,8 @@
           },
           (items) => {
             duplicateAttempts = items;
+            liveSnapshotCollections.add('duplicate_attempts');
+            scheduleSaveAdminSnapshot();
             renderDuplicateAttempts();
           },
           (error) => {
@@ -13498,6 +14345,8 @@
               });
               portalCouriersList = items;
               portalCouriersLoaded = true;
+              liveSnapshotCollections.add('couriers');
+              scheduleSaveAdminSnapshot();
               renderPortalApprovalView();
             },
             (error) => {
@@ -13527,6 +14376,9 @@
           return;
         }
         activeAdminUid = uid || null;
+        if (activeAdminUid) {
+          applyAdminSnapshotIfPresent(activeAdminUid);
+        }
         loadEmailJsSettings();
         loadSheetsSettings();
         startRealtimeWatchers();
@@ -13552,6 +14404,7 @@
           registrationsLoaded = false;
           registrationsLoadError = '';
           stopWatchers();
+          clearAllAdminSnapshots();
           if (auth) {
             try {
               await signOut(auth);

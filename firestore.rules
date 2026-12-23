@@ -599,11 +599,15 @@ service cloud.firestore {
 
     function isValidCashAccountStatusDoc(data, woltIdPath) {
       return data.keys().hasAll(['woltId', 'active', 'updatedAt'])
-        && data.keys().hasOnly(['woltId', 'active', 'updatedAt'])
+        && data.keys().hasOnly(['woltId', 'active', 'updatedAt', 'depositAzn', 'depositDate', 'depositNote', 'm10Number'])
         && data.woltId is string
         && data.woltId == woltIdPath
         && isValidWoltId(data.woltId)
-        && data.active is bool
+        && (data.active is bool || data.active == null)
+        && (!('depositAzn' in data) || ((data.depositAzn is int || data.depositAzn is float) && data.depositAzn >= 0 && data.depositAzn <= 5000))
+        && (!('depositDate' in data) || (data.depositDate is string && data.depositDate.size() <= 10 && data.depositDate.matches('^(\\d{4}-\\d{2}-\\d{2})?$')))
+        && (!('depositNote' in data) || (data.depositNote is string && data.depositNote.size() <= 160))
+        && (!('m10Number' in data) || (data.m10Number is string && data.m10Number.size() <= 40))
         && data.updatedAt is timestamp;
     }
 
@@ -814,7 +818,7 @@ service cloud.firestore {
         && data.courierPhone is string
         && data.courierPhone.size() <= 24
         && data.topic is string
-        && data.topic in ['Nağd hesab', 'Nömrə dəyişikliyi', 'Gmail dəyişikliyi', 'Ödəniş', 'Qazanc', 'Hesab', 'Digər']
+        && data.topic in ['Nağd hesab', 'Nömrə dəyişikliyi', 'Gmail dəyişikliyi', 'm10 dəyişikliyi', 'Ödəniş', 'Qazanc', 'Hesab', 'Digər']
         && (!('requestAction' in data) || (data.requestAction is string && data.requestAction in ['', 'activate', 'deactivate']))
         && (!('requestedValue' in data) || (data.requestedValue is string && data.requestedValue.size() <= 120))
         && data.message is string

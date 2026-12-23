@@ -696,7 +696,7 @@
         },
         "topic": {
           "type": "string",
-          "enum": ["Nağd hesab", "Nömrə dəyişikliyi", "Gmail dəyişikliyi", "Ödəniş", "Qazanc", "Hesab", "Digər"]
+          "enum": ["Nağd hesab", "Nömrə dəyişikliyi", "Gmail dəyişikliyi", "m10 dəyişikliyi", "Ödəniş", "Qazanc", "Hesab", "Digər"]
         },
         "requestAction": {
           "type": "string",
@@ -1129,7 +1129,7 @@
     },
     "CashAccountStatus": {
       "title": "CashAccountStatus",
-      "description": "PII-free cash account active/inactive status keyed by courier Wolt ID, managed strictly by Admin and readable only by the matching courier UID.",
+      "description": "Cash account status, deposit balance/date/note, and courier-visible m10 number (never bankInfo) keyed by courier Wolt ID, managed strictly by Admin and readable only by the matching courier UID.",
       "type": "object",
       "properties": {
         "woltId": {
@@ -1139,7 +1139,25 @@
           "pattern": "^\\d{4,12}$"
         },
         "active": {
-          "type": "boolean"
+          "type": ["boolean", "null"]
+        },
+        "depositAzn": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "depositDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "depositNote": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "m10Number": {
+          "type": "string",
+          "maxLength": 40
         },
         "updatedAt": {
           "type": "string",
