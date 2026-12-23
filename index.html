@@ -16995,16 +16995,37 @@
             card.appendChild(head);
 
             if (!isOff) {
-              var hasBreakdown = Number(it.grossAzn) > 0;
+              var dedVal = Number(it.deductionAzn) || 0;
+              var grossNum = Number(it.grossAzn) || 0;
+              var hasBreakdown = grossNum > 0;
               if (hasBreakdown) {
                 var grossLine = document.createElement('div');
                 grossLine.className = 'cp-earn-line';
                 grossLine.innerHTML = '<span>Ümumi işlədiyi</span><strong></strong>';
-                grossLine.querySelector('strong').textContent = formatAznFixed(it.grossAzn);
+                grossLine.querySelector('strong').textContent = formatAznFixed(grossNum);
                 card.appendChild(grossLine);
+              }
+
+              if (dedVal > 0) {
+                var dedLine = document.createElement('div');
+                dedLine.className = 'cp-earn-line is-minus';
+                dedLine.innerHTML = '<span>Tutulma / Depozit</span><strong></strong>';
+                dedLine.querySelector('strong').textContent = '−' + formatAznFixed(dedVal);
+                card.appendChild(dedLine);
+              }
+
+              if (hasBreakdown) {
+                var baseVal = Math.max(0, Math.round((grossNum - dedVal) * 100) / 100);
+                if (dedVal > 0) {
+                  var baseLine = document.createElement('div');
+                  baseLine.className = 'cp-earn-line';
+                  baseLine.innerHTML = '<span>Qalan baza</span><strong></strong>';
+                  baseLine.querySelector('strong').textContent = formatAznFixed(baseVal);
+                  card.appendChild(baseLine);
+                }
 
                 var pct = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
-                var commVal = typeof it.commissionAzn === 'number' ? it.commissionAzn : Math.round(Number(it.grossAzn) * (pct / 100) * 100) / 100;
+                var commVal = typeof it.commissionAzn === 'number' ? it.commissionAzn : Math.round(baseVal * (pct / 100) * 100) / 100;
                 if (commVal > 0) {
                   var commLine = document.createElement('div');
                   commLine.className = 'cp-earn-line is-minus';
@@ -17013,15 +17034,6 @@
                   commLine.querySelector('strong').textContent = '−' + formatAznFixed(commVal);
                   card.appendChild(commLine);
                 }
-              }
-
-              var dedVal = Number(it.deductionAzn) || 0;
-              if (dedVal > 0) {
-                var dedLine = document.createElement('div');
-                dedLine.className = 'cp-earn-line is-minus';
-                dedLine.innerHTML = '<span>Tutulma / Depozit</span><strong></strong>';
-                dedLine.querySelector('strong').textContent = '−' + formatAznFixed(dedVal);
-                card.appendChild(dedLine);
               }
 
               var bonusVal = Number(it.bonusAzn) || 0;
