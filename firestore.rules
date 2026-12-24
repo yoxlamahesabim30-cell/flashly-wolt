@@ -646,7 +646,7 @@ service cloud.firestore {
 
     function isValidCourierDirectoryDoc(data, woltIdPath) {
       return data.keys().hasAll(['woltId', 'fullName', 'phone', 'contactEmail', 'transport', 'updatedAt'])
-        && data.keys().hasOnly(['woltId', 'fullName', 'phone', 'contactEmail', 'transport', 'm10', 'bankInfo', 'updatedAt'])
+        && data.keys().hasOnly(['woltId', 'fullName', 'phone', 'contactEmail', 'transport', 'm10', 'bankInfo', 'groupName', 'updatedAt'])
         && data.woltId is string
         && data.woltId == woltIdPath
         && isValidWoltId(data.woltId)
@@ -660,6 +660,7 @@ service cloud.firestore {
         && data.transport.size() <= 40
         && (!('m10' in data) || (data.m10 is string && data.m10.size() <= 40))
         && (!('bankInfo' in data) || (data.bankInfo is string && data.bankInfo.size() <= 80))
+        && (!('groupName' in data) || (data.groupName is string && data.groupName.size() <= 40))
         && data.updatedAt is timestamp;
     }
 

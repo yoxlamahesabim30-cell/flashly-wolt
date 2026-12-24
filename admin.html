@@ -2599,6 +2599,381 @@
         }
       }
 
+      /* === FLEET GROUPS & UNIFIED COURIER PROFILE MODAL === */
+      .fleet-tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+      }
+
+      .fleet-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+      }
+
+      .fleet-tab-btn:hover {
+        background: #f1f5f9;
+        color: var(--navy);
+      }
+
+      .fleet-tab-btn.is-active {
+        background: var(--navy);
+        color: #ffffff;
+        border-color: var(--navy);
+      }
+
+      .fleet-tab-count {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.08);
+        color: inherit;
+      }
+
+      .fleet-tab-btn.is-active .fleet-tab-count {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .fleet-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .fleet-kpi-card {
+        text-align: left;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        cursor: pointer;
+        transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      }
+
+      .fleet-kpi-card:hover {
+        border-color: #94a3b8;
+        background: #f8fafc;
+      }
+
+      .fleet-kpi-card.is-active {
+        border-color: var(--navy);
+        background: #f0f9ff;
+        box-shadow: 0 0 0 2px rgba(0, 126, 184, 0.16);
+      }
+
+      .fleet-kpi-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #64748b;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .fleet-kpi-val {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--navy);
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .fleet-kpi-pct {
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+        margin-left: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .fleet-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .fleet-group-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .fleet-grp-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 32px;
+        padding: 0 11px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.14s;
+      }
+
+      .fleet-grp-pill:hover {
+        border-color: #64748b;
+        background: #f8fafc;
+      }
+
+      .fleet-grp-pill.is-active {
+        background: #007eb8;
+        border-color: #007eb8;
+        color: #ffffff;
+      }
+
+      .fleet-grp-pill .grp-cnt {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        opacity: 0.85;
+      }
+
+      .group-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+
+      .group-badge.is-flashly {
+        background: #e0f2fe;
+        color: #0369a1;
+        border-color: #bae6fd;
+      }
+
+      .group-badge.is-motofly {
+        background: #fef3c7;
+        color: #b45309;
+        border-color: #fde68a;
+      }
+
+      .group-badge.is-custom {
+        background: #ede9fe;
+        color: #6d28d9;
+        border-color: #ddd6fe;
+      }
+
+      .group-badge.is-none {
+        background: #f1f5f9;
+        color: #64748b;
+        border-color: #e2e8f0;
+        font-weight: 600;
+      }
+
+      .fleet-group-hint {
+        display: none;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        border-radius: 9px;
+        border: 1px solid #bae6fd;
+        background: #f0f9ff;
+        color: #0c4a6e;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      .fleet-group-hint.is-visible {
+        display: flex;
+      }
+
+      .fleet-hint-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 6px;
+        border: 1px solid #0284c7;
+        background: #ffffff;
+        color: #0369a1;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .fleet-hint-btn:hover {
+        background: #0284c7;
+        color: #ffffff;
+      }
+
+      .fleet-bulk-bar {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        background: #0f172a;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .fleet-bulk-bar.is-visible {
+        display: flex;
+      }
+
+      .fleet-bulk-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .fleet-bulk-controls select {
+        height: 34px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: #1e293b;
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+
+      .fleet-inline-grp-select {
+        height: 30px;
+        padding: 0 7px;
+        border-radius: 7px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: var(--navy);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .fleet-row-check {
+        width: 16px;
+        height: 16px;
+        accent-color: #007eb8;
+        cursor: pointer;
+      }
+
+      .courier-link-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--navy);
+        font: inherit;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .courier-link-btn:hover {
+        color: #007eb8;
+        text-decoration: underline;
+      }
+
+      .cp-modal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+      }
+
+      .cp-info-box {
+        padding: 10px 12px;
+        border-radius: 9px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+      }
+
+      .cp-info-box span {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        margin-bottom: 3px;
+        text-transform: uppercase;
+      }
+
+      .cp-info-box strong {
+        font-size: 13.5px;
+        color: var(--navy);
+        word-break: break-word;
+      }
+
+      .cp-group-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 11px 12px;
+        border-radius: 10px;
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+      }
+
+      .cp-earnings-mini {
+        max-height: 220px;
+        overflow-y: auto;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+      }
+
+      .cp-earnings-mini table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+
+      .cp-earnings-mini th,
+      .cp-earnings-mini td {
+        padding: 7px 10px;
+        border-bottom: 1px solid #f1f5f9;
+        text-align: left;
+      }
+
+      .cp-earnings-mini th {
+        position: sticky;
+        top: 0;
+        background: #f8fafc;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #64748b;
+      }
+
+      .dearn-courier-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
       .backup-quota-strip {
         margin-top: 14px;
         padding: 12px 16px;
@@ -3856,46 +4231,142 @@
             </div>
           </section>
 
-          <!-- VIEW 2B: ACTIVE COURIERS -->
-          <section id="view-active" class="view-section" aria-label="Aktiv Kuryerlər">
+          <!-- VIEW 2B: ACTIVE COURIERS & WOLT-STYLE FLEET DIRECTORY -->
+          <section id="view-active" class="view-section" aria-label="Kuryerlər və Qruplar">
             <div class="card">
-              <div class="card-head">
+              <div class="card-head" style="margin-bottom: 12px">
                 <div>
-                  <h2 class="card-title">Aktiv Kuryerlər</h2>
-                  <p class="card-sub">«Qeydiyyat olundu» edilmiş bütün kuryerlər — ətraflı məlumat və sənədlər üçün sətrə klikləyin</p>
+                  <h2 class="card-title">Kuryerlər və Qruplar</h2>
+                  <p class="card-sub">Bütün kuryerlər, qrup filtri (FLASHLY / MOTOFLY) və ağıllı axtarış — kuryer kartı üçün sətrə klikləyin</p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                  <button type="button" id="fleet-add-group-btn" class="btn btn-sm">+ Yeni qrup</button>
+                  <button type="button" id="fleet-export-csv-btn" class="btn btn-sm btn-navy">CSV ixrac</button>
+                </div>
+              </div>
+
+              <div class="fleet-tabs" role="tablist" aria-label="Kuryer siyahısı növləri">
+                <button type="button" id="fleet-tab-all-btn" class="fleet-tab-btn is-active" data-fleet-tab="fleet" role="tab" aria-selected="true">
+                  <span>Bütün Kuryerlər (Fleet)</span>
+                  <span id="fleet-tab-all-count" class="fleet-tab-count">0</span>
+                </button>
+                <button type="button" id="fleet-tab-reg-btn" class="fleet-tab-btn" data-fleet-tab="registered" role="tab" aria-selected="false">
+                  <span>Qeydiyyatdan Keçənlər</span>
+                  <span id="fleet-tab-reg-count" class="fleet-tab-count">0</span>
+                </button>
+              </div>
+
+              <!-- TAB 1: FULL FLEET DIRECTORY (Wolt Delivery OS style) -->
+              <div id="fleet-panel-all">
+                <div id="fleet-kpi-grid" class="fleet-kpi-grid" aria-label="Qrup üzrə saylar"></div>
+
+                <div class="fleet-toolbar">
+                  <div style="display: flex; flex-direction: column; gap: 4px">
+                    <label for="fleet-group-select" style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase">Qrup</label>
+                    <select id="fleet-group-select" class="input" style="min-width: 190px; height: 38px">
+                      <option value="__all__">Hamısı</option>
+                    </select>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px">
+                    <label for="fleet-search-input" style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase">Axtarış</label>
+                    <input
+                      type="search"
+                      id="fleet-search-input"
+                      class="input"
+                      style="height: 38px; width: 100%"
+                      placeholder="Ad Soyad, Wolt ID, telefon, Gmail və ya m10 axtar..."
+                      aria-label="Fleet kuryer axtarışı"
+                    />
+                  </div>
+                </div>
+
+                <div id="fleet-group-pills" class="fleet-group-pills" aria-label="Qrup düymələri"></div>
+
+                <div id="fleet-group-hint" class="fleet-group-hint" role="status" aria-live="polite"></div>
+
+                <div id="fleet-bulk-bar" class="fleet-bulk-bar" aria-live="polite">
+                  <span id="fleet-bulk-count">0 kuryer seçildi</span>
+                  <div class="fleet-bulk-controls">
+                    <select id="fleet-bulk-group-select" aria-label="Təyin ediləcək qrup"></select>
+                    <button type="button" id="fleet-bulk-apply-btn" class="btn btn-sm btn-approve-solid">Qrupa təyin et</button>
+                    <button type="button" id="fleet-bulk-clear-btn" class="btn btn-sm" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.3)">Təmizlə</button>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width: 36px; text-align: center">
+                          <input type="checkbox" id="fleet-select-all" class="fleet-row-check" aria-label="Səhifədə hamısını seç" />
+                        </th>
+                        <th>Kuryer</th>
+                        <th>Wolt ID</th>
+                        <th>Qrup</th>
+                        <th>Əlaqə</th>
+                        <th>Nəqliyyat</th>
+                        <th>Seçilmiş Qazanc</th>
+                        <th>Əməliyyat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fleet-couriers-tbody">
+                      <tr>
+                        <td colspan="8" class="empty-row">Məlumatlar yüklənir...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div id="fleet-pagination-bar" class="dearn-pagination" style="display: none">
+                  <span id="fleet-page-info">0 kuryer</span>
+                  <div class="dearn-page-controls">
+                    <label for="fleet-page-size" style="font-size: 12px; font-weight: 600">Səhifədə:</label>
+                    <select id="fleet-page-size">
+                      <option value="25">25</option>
+                      <option value="50" selected>50</option>
+                      <option value="100">100</option>
+                      <option value="all">Hamısı</option>
+                    </select>
+                    <button type="button" id="fleet-page-prev" class="btn btn-sm">← Əvvəlki</button>
+                    <button type="button" id="fleet-page-next" class="btn btn-sm">Növbəti →</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: WEB-REGISTERED ACTIVE COURIERS (Existing view preserved) -->
+              <div id="fleet-panel-registered" style="display: none">
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-bottom: 12px">
                   <input
                     type="search"
                     id="active-search-input"
                     class="input"
-                    style="width: 240px; max-width: 100%"
-                    placeholder="Ad, nömrə və ya ID axtar..."
+                    style="width: 260px; max-width: 100%"
+                    placeholder="Ad, nömrə, Gmail və ya ID axtar..."
                     aria-label="Aktiv kuryer axtarışı"
                   />
                 </div>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Ad Soyad</th>
-                      <th>Nömrə</th>
-                      <th>ID</th>
-                      <th>Tarix</th>
-                      <th>Status</th>
-                      <th>Nəqliyyat</th>
-                      <th>Qazanc</th>
-                      <th>Ödəniş</th>
-                      <th>Əməliyyat</th>
-                    </tr>
-                  </thead>
-                  <tbody id="active-couriers-tbody">
-                    <tr>
-                      <td colspan="9" class="empty-row">Hələ aktiv kuryer yoxdur.</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Ad Soyad</th>
+                        <th>Nömrə</th>
+                        <th>ID</th>
+                        <th>Tarix</th>
+                        <th>Status</th>
+                        <th>Nəqliyyat</th>
+                        <th>Qazanc</th>
+                        <th>Ödəniş</th>
+                        <th>Əməliyyat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="active-couriers-tbody">
+                      <tr>
+                        <td colspan="9" class="empty-row">Hələ aktiv kuryer yoxdur.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </section>
@@ -4357,6 +4828,7 @@
                         <th>Telefon</th>
                         <th>Gmail</th>
                         <th>Nəqliyyat</th>
+                        <th>Qrup</th>
                         <th>Nəticə</th>
                       </tr>
                     </thead>
@@ -4704,6 +5176,12 @@
                     </div>
                   </div>
                   <div class="dearn-range-field">
+                    <label for="dearn-filter-group">Qrup</label>
+                    <select id="dearn-filter-group" class="input" style="min-width: 155px; height: 38px">
+                      <option value="__all__">Hamısı</option>
+                    </select>
+                  </div>
+                  <div class="dearn-range-field">
                     <label for="dearn-filter-status">Status</label>
                     <select id="dearn-filter-status" class="input" style="min-width: 140px; height: 38px">
                       <option value="all">Bütün statuslar</option>
@@ -4740,7 +5218,7 @@
                   id="dearn-search-input"
                   class="input"
                   style="flex: 1 1 200px; min-width: 170px; height: 38px"
-                  placeholder="Ad, Kuryer ID və ya qeyd axtar..."
+                  placeholder="Ad, Wolt ID, telefon, Gmail və ya qeyd axtar..."
                 />
                 <button type="button" id="dearn-filter-payable-btn" class="btn btn-payable-toggle">Yalnız ödəniləcəklər</button>
                 <button type="button" id="dearn-expand-all-btn" class="btn" title="Bütün günlük papkaları aç">Hamısını aç</button>
@@ -4771,6 +5249,8 @@
                   </div>
                 </div>
               </div>
+
+              <div id="dearn-group-hint" class="fleet-group-hint" role="status" aria-live="polite"></div>
 
               <div id="dearn-folders-wrap" class="dearn-folders-wrap" aria-live="polite">
                 <div class="empty-row" style="padding: 18px; text-align: center; border: 1px dashed var(--border); border-radius: 12px;">
@@ -5173,6 +5653,107 @@
           <div class="portal-edit-actions">
             <button type="button" id="dearn-edit-cancel" class="btn">Ləğv et</button>
             <button type="submit" id="dearn-edit-save" class="btn btn-navy">Yadda Saxla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- UNIFIED COURIER PROFILE MODAL (Wolt-style quick inspector) -->
+    <div id="courier-profile-modal" class="portal-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-modal-title">
+      <div class="portal-edit-dialog" style="max-width: 680px; max-height: 90vh; overflow-y: auto">
+        <div class="portal-edit-head">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+              <h3 id="cp-modal-title" class="portal-edit-title">Kuryer Profili</h3>
+              <span id="cp-modal-group-badge" class="group-badge is-none">Qrupsuz</span>
+            </div>
+            <p id="cp-modal-sub" class="portal-edit-sub">ID: —</p>
+          </div>
+          <button type="button" id="cp-modal-close" class="btn btn-sm" aria-label="Bağla">Bağla ×</button>
+        </div>
+        <div class="portal-edit-body" style="gap: 14px">
+          <div class="cp-group-row">
+            <label for="cp-modal-group-select" style="font-size: 12.5px; font-weight: 800; color: #0c4a6e">Qrup təyini:</label>
+            <select id="cp-modal-group-select" class="input" style="height: 36px; min-width: 170px; flex: 0 1 200px"></select>
+            <button type="button" id="cp-modal-group-save" class="btn btn-sm btn-navy">Qrupu Yadda Saxla</button>
+          </div>
+
+          <div class="cp-modal-grid">
+            <div class="cp-info-box"><span>Telefon</span><strong id="cp-info-phone">—</strong></div>
+            <div class="cp-info-box"><span>Gmail</span><strong id="cp-info-email">—</strong></div>
+            <div class="cp-info-box"><span>Nəqliyyat</span><strong id="cp-info-transport">—</strong></div>
+            <div class="cp-info-box"><span>m10 / Bank</span><strong id="cp-info-pay">—</strong></div>
+            <div class="cp-info-box"><span>Çanta depoziti</span><strong id="cp-info-deposit">—</strong></div>
+            <div class="cp-info-box"><span>Seçilmiş aralıq</span><strong id="cp-info-range">—</strong></div>
+          </div>
+
+          <div class="dearn-calc-preview">
+            <div>
+              <span>İşlədiyi gün</span>
+              <strong id="cp-earn-days">0 gün</strong>
+            </div>
+            <div>
+              <span>Ümumi (100%)</span>
+              <strong id="cp-earn-gross">0.00 AZN</strong>
+            </div>
+            <div>
+              <span>Ödəniləcək (80%)</span>
+              <strong id="cp-earn-net" style="color: #15803d">0.00 AZN</strong>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap">
+              <strong style="font-size: 12.5px; color: var(--navy)">Qazanc tarixçəsi (seçilmiş aralıq)</strong>
+              <span id="cp-earn-status-text" style="font-size: 12px; color: #64748b; font-weight: 700">—</span>
+            </div>
+            <div class="cp-earnings-mini">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tarix</th>
+                    <th>Ümumi</th>
+                    <th>Komissiya</th>
+                    <th>Ödəniləcək</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="cp-earnings-tbody">
+                  <tr><td colspan="5" class="empty-row">Qazanc qeydi yoxdur.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="portal-edit-actions" style="justify-content: space-between; flex-wrap: wrap">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button type="button" id="cp-jump-earnings-btn" class="btn btn-sm btn-navy">Qazanc cədvəlində aç</button>
+              <button type="button" id="cp-jump-reg-btn" class="btn btn-sm" style="display: none">Qeydiyyat sənədləri</button>
+            </div>
+            <button type="button" id="cp-modal-done" class="btn btn-sm">Bağla</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD NEW FLEET GROUP MODAL -->
+    <div id="fleet-group-add-modal" class="portal-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="fleet-group-add-title">
+      <div class="portal-edit-dialog" style="max-width: 400px">
+        <div class="portal-edit-head">
+          <div>
+            <h3 id="fleet-group-add-title" class="portal-edit-title">Yeni Qrup Əlavə Et</h3>
+            <p class="portal-edit-sub">Məsələn: Buta Fleet, Group 1, Gəncə</p>
+          </div>
+          <button type="button" id="fleet-group-add-close" class="btn btn-sm" aria-label="Bağla">Bağla ×</button>
+        </div>
+        <form id="fleet-group-add-form" class="portal-edit-body" autocomplete="off">
+          <div class="portal-edit-field">
+            <label for="fleet-group-add-input">Qrup adı</label>
+            <input type="text" id="fleet-group-add-input" class="input" maxlength="40" placeholder="Məs: Buta Fleet" required />
+          </div>
+          <div class="portal-edit-actions">
+            <button type="button" id="fleet-group-add-cancel" class="btn">Ləğv et</button>
+            <button type="submit" class="btn btn-navy">Əlavə et</button>
           </div>
         </form>
       </div>
@@ -6152,7 +6733,7 @@
       const VIEW_TITLES = {
         dashboard: 'İdarə Paneli',
         couriers: 'Qeydiyyatlar',
-        active: 'Aktiv Kuryerlər',
+        active: 'Kuryerlər və Qruplar',
         earnings: 'Gündəlik Qazanc',
         'portal-codes': 'Portal Giriş',
         archive: 'Sənəd Arxivi',
@@ -6359,7 +6940,11 @@
           topbarSectionLabel.textContent = VIEW_TITLES[activeView];
         }
         if (activeView === 'active') {
+          if (db && !courierDirectoryLoaded && !courierDirectoryLoading) loadCourierDirectory(false);
+          if (db && !dailyEarningsLoaded && !dailyEarningsLoading) loadDailyEarnings(false);
+          if (db && !cashStatusLoaded && !cashStatusLoading) loadCashStatusList(false);
           renderActiveCouriersView();
+          if (typeof renderFleetDirectoryView === 'function') renderFleetDirectoryView();
         } else if (activeView === 'portal-codes') {
           renderPortalApprovalView();
         } else if (activeView === 'archive' && !archiveLoaded && !archiveLoading && db) {
@@ -8077,6 +8662,1033 @@
         activeSearchInput.addEventListener('input', renderActiveCouriersView);
       }
 
+      // ================================================================
+      // WOLT-STYLE FLEET GROUPS (FLASHLY / MOTOFLY + CUSTOM) & PROFILE MODAL
+      // ================================================================
+      const DEFAULT_FLEET_GROUPS = ['FLASHLY', 'MOTOFLY'];
+      const FLEET_CUSTOM_GROUPS_KEY = 'flashly_fleet_groups_v1';
+      let fleetCustomGroups = (() => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(FLEET_CUSTOM_GROUPS_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed.map((g) => String(g || '').trim().slice(0, 40)).filter(Boolean) : [];
+        } catch (e) {
+          return [];
+        }
+      })();
+      let fleetActiveTab = 'fleet';
+      let fleetSelectedGroup = '__all__';
+      let fleetPage = 1;
+      let fleetPageSize = 50;
+      let fleetSelectedIds = new Set();
+      let cpActiveWoltId = '';
+      let fleetGroupSaving = false;
+
+      const fleetTabAllBtn = document.getElementById('fleet-tab-all-btn');
+      const fleetTabRegBtn = document.getElementById('fleet-tab-reg-btn');
+      const fleetTabAllCount = document.getElementById('fleet-tab-all-count');
+      const fleetTabRegCount = document.getElementById('fleet-tab-reg-count');
+      const fleetPanelAll = document.getElementById('fleet-panel-all');
+      const fleetPanelRegistered = document.getElementById('fleet-panel-registered');
+      const fleetKpiGrid = document.getElementById('fleet-kpi-grid');
+      const fleetGroupSelect = document.getElementById('fleet-group-select');
+      const fleetGroupPills = document.getElementById('fleet-group-pills');
+      const fleetSearchInput = document.getElementById('fleet-search-input');
+      const fleetGroupHint = document.getElementById('fleet-group-hint');
+      const fleetBulkBar = document.getElementById('fleet-bulk-bar');
+      const fleetBulkCount = document.getElementById('fleet-bulk-count');
+      const fleetBulkGroupSelect = document.getElementById('fleet-bulk-group-select');
+      const fleetBulkApplyBtn = document.getElementById('fleet-bulk-apply-btn');
+      const fleetBulkClearBtn = document.getElementById('fleet-bulk-clear-btn');
+      const fleetSelectAll = document.getElementById('fleet-select-all');
+      const fleetCouriersTbody = document.getElementById('fleet-couriers-tbody');
+      const fleetPaginationBar = document.getElementById('fleet-pagination-bar');
+      const fleetPageInfo = document.getElementById('fleet-page-info');
+      const fleetPageSizeSelect = document.getElementById('fleet-page-size');
+      const fleetPagePrevBtn = document.getElementById('fleet-page-prev');
+      const fleetPageNextBtn = document.getElementById('fleet-page-next');
+      const fleetAddGroupBtn = document.getElementById('fleet-add-group-btn');
+      const fleetExportCsvBtn = document.getElementById('fleet-export-csv-btn');
+
+      const fleetGroupAddModal = document.getElementById('fleet-group-add-modal');
+      const fleetGroupAddForm = document.getElementById('fleet-group-add-form');
+      const fleetGroupAddInput = document.getElementById('fleet-group-add-input');
+      const fleetGroupAddClose = document.getElementById('fleet-group-add-close');
+      const fleetGroupAddCancel = document.getElementById('fleet-group-add-cancel');
+
+      const cpModal = document.getElementById('courier-profile-modal');
+      const cpModalTitle = document.getElementById('cp-modal-title');
+      const cpModalGroupBadge = document.getElementById('cp-modal-group-badge');
+      const cpModalSub = document.getElementById('cp-modal-sub');
+      const cpModalClose = document.getElementById('cp-modal-close');
+      const cpModalDone = document.getElementById('cp-modal-done');
+      const cpModalGroupSelect = document.getElementById('cp-modal-group-select');
+      const cpModalGroupSave = document.getElementById('cp-modal-group-save');
+      const cpInfoPhone = document.getElementById('cp-info-phone');
+      const cpInfoEmail = document.getElementById('cp-info-email');
+      const cpInfoTransport = document.getElementById('cp-info-transport');
+      const cpInfoPay = document.getElementById('cp-info-pay');
+      const cpInfoDeposit = document.getElementById('cp-info-deposit');
+      const cpInfoRange = document.getElementById('cp-info-range');
+      const cpEarnDays = document.getElementById('cp-earn-days');
+      const cpEarnGross = document.getElementById('cp-earn-gross');
+      const cpEarnNet = document.getElementById('cp-earn-net');
+      const cpEarnStatusText = document.getElementById('cp-earn-status-text');
+      const cpEarningsTbody = document.getElementById('cp-earnings-tbody');
+      const cpJumpEarningsBtn = document.getElementById('cp-jump-earnings-btn');
+      const cpJumpRegBtn = document.getElementById('cp-jump-reg-btn');
+
+      function normalizeGroupKey(raw) {
+        return String(raw || '').trim().toLowerCase();
+      }
+
+      function normalizeGroupDisplayName(raw) {
+        const clean = String(raw || '').trim().slice(0, 40);
+        if (!clean) return '';
+        const key = clean.toLowerCase();
+        if (key === 'flashly' || key === 'flashly fleet') return 'FLASHLY';
+        if (key === 'motofly' || key === 'motofly fleet') return 'MOTOFLY';
+        return clean;
+      }
+
+      function getAllFleetGroups() {
+        const seen = new Map();
+        const push = (g) => {
+          const disp = normalizeGroupDisplayName(g);
+          if (!disp) return;
+          const k = normalizeGroupKey(disp);
+          if (!seen.has(k)) seen.set(k, disp);
+        };
+        DEFAULT_FLEET_GROUPS.forEach(push);
+        fleetCustomGroups.forEach(push);
+        if (typeof courierDirectoryMap !== 'undefined' && courierDirectoryMap) {
+          courierDirectoryMap.forEach((d) => {
+            if (d && d.groupName) push(d.groupName);
+          });
+        }
+        return Array.from(seen.values());
+      }
+
+      function getCourierGroupName(woltId) {
+        const wid = String(woltId || '').replace(/\D/g, '').slice(0, 12);
+        if (!wid || typeof courierDirectoryMap === 'undefined' || !courierDirectoryMap) return '';
+        const dir = courierDirectoryMap.get(wid);
+        return dir && dir.groupName ? normalizeGroupDisplayName(dir.groupName) : '';
+      }
+
+      function matchesGroupFilter(woltId, filterVal) {
+        const f = String(filterVal || '__all__');
+        if (f === '__all__') return true;
+        const g = getCourierGroupName(woltId);
+        if (f === '__none__') return !g;
+        return normalizeGroupKey(g) === normalizeGroupKey(f);
+      }
+
+      function createGroupBadgeEl(groupName) {
+        const disp = normalizeGroupDisplayName(groupName);
+        const span = document.createElement('span');
+        const key = normalizeGroupKey(disp);
+        if (!disp) {
+          span.className = 'group-badge is-none';
+          span.textContent = 'Qrupsuz';
+        } else if (key === 'flashly') {
+          span.className = 'group-badge is-flashly';
+          span.textContent = disp;
+        } else if (key === 'motofly') {
+          span.className = 'group-badge is-motofly';
+          span.textContent = disp;
+        } else {
+          span.className = 'group-badge is-custom';
+          span.textContent = disp;
+        }
+        return span;
+      }
+
+      function buildUnifiedFleetList() {
+        const byId = new Map();
+        const ensure = (rawId) => {
+          const wid = String(rawId || '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(wid)) return null;
+          if (!byId.has(wid)) {
+            byId.set(wid, {
+              woltId: wid,
+              fullName: '',
+              phone: '',
+              contactEmail: '',
+              transport: '',
+              m10: '',
+              bankInfo: '',
+              groupName: '',
+              regId: '',
+              portalUid: '',
+            });
+          }
+          return byId.get(wid);
+        };
+
+        if (typeof courierDirectoryMap !== 'undefined' && courierDirectoryMap) {
+          courierDirectoryMap.forEach((d, k) => {
+            const rec = ensure(d.woltId || k);
+            if (!rec) return;
+            if (d.fullName) rec.fullName = String(d.fullName).trim();
+            if (d.phone) rec.phone = String(d.phone).trim();
+            if (d.contactEmail) rec.contactEmail = String(d.contactEmail).trim().toLowerCase();
+            if (d.transport) rec.transport = String(d.transport).trim();
+            if (d.m10) rec.m10 = String(d.m10).trim();
+            if (d.bankInfo) rec.bankInfo = String(d.bankInfo).trim();
+            if (d.groupName) rec.groupName = normalizeGroupDisplayName(d.groupName);
+          });
+        }
+
+        if (Array.isArray(portalCouriersList)) {
+          portalCouriersList.forEach((c) => {
+            if (!c || c.status === 'rejected') return;
+            const rec = ensure(c.woltId);
+            if (!rec) return;
+            rec.portalUid = c.uid || rec.portalUid;
+            if (!rec.fullName && c.fullName) rec.fullName = String(c.fullName).trim();
+            if (!rec.phone && c.phone) rec.phone = String(c.phone).trim();
+            if (!rec.contactEmail && (c.contactEmail || c.email)) {
+              rec.contactEmail = String(c.contactEmail || c.email).trim().toLowerCase();
+            }
+            if (!rec.transport && c.transport) rec.transport = String(c.transport).trim();
+          });
+        }
+
+        if (Array.isArray(candidates)) {
+          candidates.forEach((cand) => {
+            if (!cand) return;
+            const rec = ensure(cand.woltId);
+            if (!rec) return;
+            rec.regId = cand.id || rec.regId;
+            if (!rec.fullName) rec.fullName = getCandidateDisplayName(cand);
+            if (!rec.phone && (cand.phone || cand.whatsapp)) rec.phone = String(cand.phone || cand.whatsapp).trim();
+            if (!rec.contactEmail && cand.email) rec.contactEmail = String(cand.email).trim().toLowerCase();
+            if (!rec.transport && cand.transport) rec.transport = String(cand.transport).trim();
+          });
+        }
+
+        if (Array.isArray(dailyEarningsList)) {
+          dailyEarningsList.forEach((it) => {
+            if (!it || !it.woltId) return;
+            const rec = ensure(it.woltId);
+            if (!rec) return;
+            if (!rec.fullName && it.courierName) rec.fullName = String(it.courierName).trim();
+          });
+        }
+
+        return Array.from(byId.values()).sort((a, b) =>
+          String(a.fullName || a.woltId).localeCompare(String(b.fullName || b.woltId), 'az')
+        );
+      }
+
+      function getCourierRangeEarnings(woltId) {
+        const wid = String(woltId || '').replace(/\D/g, '').slice(0, 12);
+        const list = Array.isArray(dailyEarningsList) ? dailyEarningsList : [];
+        const hasRange = typeof dearnRangePreset !== 'undefined' && dearnRangePreset !== 'all';
+        const rows = list.filter((it) => {
+          if (!it || String(it.woltId || '').replace(/\D/g, '').slice(0, 12) !== wid) return false;
+          if (hasRange) {
+            const wd = String(it.workDate || '').trim();
+            if (dearnRangeStart && wd < dearnRangeStart) return false;
+            if (dearnRangeEnd && wd > dearnRangeEnd) return false;
+          }
+          return true;
+        });
+        rows.sort((a, b) => String(b.workDate || '').localeCompare(String(a.workDate || '')));
+        let gross = 0;
+        let net = 0;
+        let days = 0;
+        let paid = 0;
+        let pending = 0;
+        rows.forEach((it) => {
+          if (it.didNotWork) return;
+          days += 1;
+          gross += Number(it.grossAzn || 0);
+          net += Number(it.netAzn || 0) + Number(it.bonusAzn || 0);
+          if (it.payoutStatus === 'paid') paid += 1;
+          else pending += 1;
+        });
+        return {
+          rows,
+          days,
+          gross: Math.round(gross * 100) / 100,
+          net: Math.round(net * 100) / 100,
+          paid,
+          pending,
+        };
+      }
+
+      function matchesCourierSearch(rec, q) {
+        if (!q) return true;
+        const hay = `${rec.fullName || ''} ${rec.woltId || ''} ${rec.phone || ''} ${rec.contactEmail || ''} ${rec.m10 || ''} ${rec.transport || ''} ${rec.groupName || ''}`.toLowerCase();
+        return hay.includes(q);
+      }
+
+      function buildGroupHintBanner(containerEl, matchedItems, activeGroupVal, q, onSelectGroup) {
+        if (!containerEl) return;
+        if (!q || activeGroupVal === '__all__') {
+          containerEl.classList.remove('is-visible');
+          containerEl.innerHTML = '';
+          return;
+        }
+        const otherCounts = new Map();
+        matchedItems.forEach((item) => {
+          const g = normalizeGroupDisplayName(item.groupName || '');
+          const key = g ? g : '__none__';
+          if (activeGroupVal === '__none__' && !g) return;
+          if (activeGroupVal !== '__none__' && normalizeGroupKey(g) === normalizeGroupKey(activeGroupVal)) return;
+          otherCounts.set(key, (otherCounts.get(key) || 0) + 1);
+        });
+        if (otherCounts.size === 0) {
+          containerEl.classList.remove('is-visible');
+          containerEl.innerHTML = '';
+          return;
+        }
+        containerEl.innerHTML = '';
+        const txt = document.createElement('span');
+        txt.textContent = `«${q}» digər qruplarda da tapıldı:`;
+        containerEl.appendChild(txt);
+        otherCounts.forEach((cnt, key) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'fleet-hint-btn';
+          btn.textContent = `${key === '__none__' ? 'Qrupsuz' : key} (${cnt})`;
+          btn.addEventListener('click', () => onSelectGroup(key));
+          containerEl.appendChild(btn);
+        });
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'fleet-hint-btn';
+        allBtn.textContent = `Hamısında göstər (${matchedItems.length})`;
+        allBtn.addEventListener('click', () => onSelectGroup('__all__'));
+        containerEl.appendChild(allBtn);
+        containerEl.classList.add('is-visible');
+      }
+
+      function populateGroupSelectOptions(selectEl, currentVal, options) {
+        if (!selectEl) return;
+        const opts = options || {};
+        const groups = getAllFleetGroups();
+        const counts = opts.counts || null;
+        const prev = currentVal !== undefined ? currentVal : selectEl.value;
+        selectEl.innerHTML = '';
+
+        if (opts.includeAll) {
+          const o = document.createElement('option');
+          o.value = '__all__';
+          o.textContent = counts ? `Hamısı (${counts.total})` : 'Hamısı';
+          selectEl.appendChild(o);
+        }
+        groups.forEach((g) => {
+          const o = document.createElement('option');
+          o.value = g;
+          const k = normalizeGroupKey(g);
+          const c = counts ? (counts.byGroup.get(k) || 0) : null;
+          o.textContent = c !== null ? `${g} (${c})` : g;
+          selectEl.appendChild(o);
+        });
+        const oNone = document.createElement('option');
+        oNone.value = opts.noneValue !== undefined ? opts.noneValue : '__none__';
+        oNone.textContent = counts ? `Qrupsuz (${counts.none})` : 'Qrupsuz (qrupu sil)';
+        selectEl.appendChild(oNone);
+
+        const hasMatch = Array.from(selectEl.options).some((opt) => normalizeGroupKey(opt.value) === normalizeGroupKey(prev));
+        if (hasMatch) {
+          const found = Array.from(selectEl.options).find((opt) => normalizeGroupKey(opt.value) === normalizeGroupKey(prev));
+          if (found) selectEl.value = found.value;
+        } else if (opts.includeAll) {
+          selectEl.value = '__all__';
+        }
+      }
+
+      function syncDearnGroupFilterOptions() {
+        const selectEl = document.getElementById('dearn-filter-group');
+        if (!selectEl) return;
+        const list = buildUnifiedFleetList();
+        const byGroup = new Map();
+        let none = 0;
+        list.forEach((rec) => {
+          const g = normalizeGroupDisplayName(rec.groupName);
+          if (!g) {
+            none += 1;
+          } else {
+            const k = normalizeGroupKey(g);
+            byGroup.set(k, (byGroup.get(k) || 0) + 1);
+          }
+        });
+        populateGroupSelectOptions(selectEl, selectEl.value || '__all__', {
+          includeAll: true,
+          noneValue: '__none__',
+          counts: { total: list.length, byGroup, none },
+        });
+      }
+
+      async function setCouriersGroupBatch(woltIds, rawGroupName) {
+        if (!db || fleetGroupSaving) return 0;
+        const cleanGroup = normalizeGroupDisplayName(rawGroupName === '__none__' ? '' : rawGroupName);
+        const uniqueIds = Array.from(new Set(
+          (woltIds || []).map((id) => String(id || '').replace(/\D/g, '').slice(0, 12)).filter((id) => /^\d{4,12}$/.test(id))
+        ));
+        if (!uniqueIds.length) return 0;
+
+        const fleetLookup = new Map();
+        buildUnifiedFleetList().forEach((r) => fleetLookup.set(r.woltId, r));
+
+        // Skip no-op writes to preserve Firestore daily write quota
+        const toWrite = uniqueIds.filter((wid) => {
+          const cur = getCourierGroupName(wid);
+          return normalizeGroupKey(cur) !== normalizeGroupKey(cleanGroup);
+        });
+        if (!toWrite.length) {
+          showToast('Seçilmiş kuryerlər artıq bu qrupdadır.', 'info');
+          return 0;
+        }
+
+        fleetGroupSaving = true;
+        try {
+          const CHUNK = 200;
+          for (let i = 0; i < toWrite.length; i += CHUNK) {
+            const slice = toWrite.slice(i, i + CHUNK);
+            const batch = writeBatch(db);
+            const localUpdates = [];
+            slice.forEach((wid) => {
+              const prevDir = courierDirectoryMap.get(wid) || {};
+              const fallback = fleetLookup.get(wid) || {};
+              const merged = {
+                woltId: wid,
+                fullName: String(prevDir.fullName || fallback.fullName || '').trim().slice(0, 80),
+                phone: String(prevDir.phone || fallback.phone || '').trim().slice(0, 24),
+                contactEmail: String(prevDir.contactEmail || fallback.contactEmail || '').trim().toLowerCase().slice(0, 120),
+                transport: String(prevDir.transport || fallback.transport || '').trim().slice(0, 40),
+                m10: String(prevDir.m10 || fallback.m10 || '').trim().slice(0, 40),
+                bankInfo: String(prevDir.bankInfo || fallback.bankInfo || '').trim().slice(0, 80),
+                groupName: cleanGroup,
+              };
+              batch.set(doc(db, 'courier_directory', wid), {
+                ...merged,
+                updatedAt: serverTimestamp(),
+              });
+              localUpdates.push(merged);
+            });
+            await batch.commit();
+            localUpdates.forEach((d) => courierDirectoryMap.set(d.woltId, d));
+          }
+
+          liveSnapshotCollections.add('courier_directory');
+          scheduleSaveAdminSnapshot();
+          updateDirSavedBadge();
+          syncDearnGroupFilterOptions();
+          renderFleetDirectoryView();
+          if (typeof renderDailyEarningsTable === 'function' && dailyEarningsLoaded) renderDailyEarningsTable();
+          showToast(`✓ ${toWrite.length} kuryer → ${cleanGroup || 'Qrupsuz'}`, 'success');
+          return toWrite.length;
+        } catch (error) {
+          logFirestoreErrorSafe(error, OperationType.WRITE, 'courier_directory');
+          showToast('Qrup yadda saxlanılmadı. Yenidən cəhd edin.', 'error');
+          return 0;
+        } finally {
+          fleetGroupSaving = false;
+        }
+      }
+
+      function renderFleetBulkBar() {
+        if (!fleetBulkBar || !fleetBulkCount) return;
+        const n = fleetSelectedIds.size;
+        fleetBulkCount.textContent = `${n} kuryer seçildi`;
+        fleetBulkBar.classList.toggle('is-visible', n > 0);
+        if (n > 0 && fleetBulkGroupSelect) {
+          populateGroupSelectOptions(fleetBulkGroupSelect, fleetBulkGroupSelect.value || 'FLASHLY', {
+            includeAll: false,
+            noneValue: '__none__',
+          });
+        }
+      }
+
+      function setFleetTab(tab) {
+        fleetActiveTab = tab === 'registered' ? 'registered' : 'fleet';
+        if (fleetTabAllBtn) {
+          fleetTabAllBtn.classList.toggle('is-active', fleetActiveTab === 'fleet');
+          fleetTabAllBtn.setAttribute('aria-selected', String(fleetActiveTab === 'fleet'));
+        }
+        if (fleetTabRegBtn) {
+          fleetTabRegBtn.classList.toggle('is-active', fleetActiveTab === 'registered');
+          fleetTabRegBtn.setAttribute('aria-selected', String(fleetActiveTab === 'registered'));
+        }
+        if (fleetPanelAll) fleetPanelAll.style.display = fleetActiveTab === 'fleet' ? '' : 'none';
+        if (fleetPanelRegistered) fleetPanelRegistered.style.display = fleetActiveTab === 'registered' ? '' : 'none';
+        if (fleetActiveTab === 'fleet') renderFleetDirectoryView();
+        else renderActiveCouriersView();
+      }
+
+      function renderFleetDirectoryView() {
+        const allList = buildUnifiedFleetList();
+        const groups = getAllFleetGroups();
+        const regActiveCount = Array.isArray(candidates)
+          ? candidates.filter((c) => normalizeCourierStatus(c.status) === 'active').length
+          : 0;
+
+        if (fleetTabAllCount) fleetTabAllCount.textContent = String(allList.length);
+        if (fleetTabRegCount) fleetTabRegCount.textContent = String(regActiveCount);
+
+        const byGroup = new Map();
+        let noneCount = 0;
+        allList.forEach((rec) => {
+          const g = normalizeGroupDisplayName(rec.groupName);
+          if (!g) noneCount += 1;
+          else {
+            const k = normalizeGroupKey(g);
+            byGroup.set(k, (byGroup.get(k) || 0) + 1);
+          }
+        });
+        const counts = { total: allList.length, byGroup, none: noneCount };
+
+        populateGroupSelectOptions(fleetGroupSelect, fleetSelectedGroup, {
+          includeAll: true,
+          noneValue: '__none__',
+          counts,
+        });
+        syncDearnGroupFilterOptions();
+
+        // KPI Cards (Wolt Delivery OS style)
+        if (fleetKpiGrid) {
+          fleetKpiGrid.innerHTML = '';
+          const totalSafe = allList.length || 1;
+          const cardDefs = [{ key: '__all__', label: 'Ümumi', count: allList.length, pct: 100 }];
+          groups.forEach((g) => {
+            const c = byGroup.get(normalizeGroupKey(g)) || 0;
+            cardDefs.push({ key: g, label: g, count: c, pct: allList.length ? Math.round((c / totalSafe) * 100) : 0 });
+          });
+          cardDefs.push({
+            key: '__none__',
+            label: 'Qrupsuz',
+            count: noneCount,
+            pct: allList.length ? Math.round((noneCount / totalSafe) * 100) : 0,
+          });
+          cardDefs.forEach((cd) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'fleet-kpi-card' + (normalizeGroupKey(fleetSelectedGroup) === normalizeGroupKey(cd.key) ? ' is-active' : '');
+            const lbl = document.createElement('div');
+            lbl.className = 'fleet-kpi-label';
+            lbl.textContent = cd.label;
+            const val = document.createElement('div');
+            val.className = 'fleet-kpi-val';
+            val.textContent = String(cd.count);
+            if (cd.key !== '__all__') {
+              const p = document.createElement('span');
+              p.className = 'fleet-kpi-pct';
+              p.textContent = `${cd.pct}%`;
+              val.appendChild(p);
+            }
+            btn.appendChild(lbl);
+            btn.appendChild(val);
+            btn.addEventListener('click', () => {
+              fleetSelectedGroup = cd.key;
+              fleetPage = 1;
+              renderFleetDirectoryView();
+            });
+            fleetKpiGrid.appendChild(btn);
+          });
+        }
+
+        // Quick group pills
+        if (fleetGroupPills) {
+          fleetGroupPills.innerHTML = '';
+          const pills = [{ key: '__all__', label: 'Hamısı', cnt: allList.length }];
+          groups.forEach((g) => pills.push({ key: g, label: g, cnt: byGroup.get(normalizeGroupKey(g)) || 0 }));
+          pills.push({ key: '__none__', label: 'Qrupsuz', cnt: noneCount });
+          pills.forEach((pd) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'fleet-grp-pill' + (normalizeGroupKey(fleetSelectedGroup) === normalizeGroupKey(pd.key) ? ' is-active' : '');
+            b.textContent = `${pd.label} `;
+            const cSpan = document.createElement('span');
+            cSpan.className = 'grp-cnt';
+            cSpan.textContent = `(${pd.cnt})`;
+            b.appendChild(cSpan);
+            b.addEventListener('click', () => {
+              fleetSelectedGroup = pd.key;
+              fleetPage = 1;
+              renderFleetDirectoryView();
+            });
+            fleetGroupPills.appendChild(b);
+          });
+        }
+
+        const q = String(fleetSearchInput ? fleetSearchInput.value : '').trim().toLowerCase();
+        const searchMatchedAll = q ? allList.filter((r) => matchesCourierSearch(r, q)) : allList;
+        const filtered = searchMatchedAll.filter((r) => matchesGroupFilter(r.woltId, fleetSelectedGroup));
+
+        buildGroupHintBanner(fleetGroupHint, searchMatchedAll, fleetSelectedGroup, q, (nextGrp) => {
+          fleetSelectedGroup = nextGrp;
+          fleetPage = 1;
+          renderFleetDirectoryView();
+        });
+
+        renderFleetBulkBar();
+
+        if (!fleetCouriersTbody) return;
+        fleetCouriersTbody.innerHTML = '';
+
+        if (!filtered.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 8;
+          td.className = 'empty-row';
+          if (allList.length === 0 && !courierDirectoryLoaded) {
+            td.textContent = 'Məlumatlar yüklənir...';
+          } else if (q && fleetSelectedGroup !== '__all__') {
+            td.textContent = `«${fleetSelectedGroup === '__none__' ? 'Qrupsuz' : fleetSelectedGroup}» qrupunda «${q}» tapılmadı.`;
+          } else {
+            td.textContent = q ? 'Axtarışa uyğun kuryer tapılmadı.' : 'Bu qrupda hələ kuryer yoxdur.';
+          }
+          tr.appendChild(td);
+          fleetCouriersTbody.appendChild(tr);
+          if (fleetPaginationBar) fleetPaginationBar.style.display = 'none';
+          if (fleetSelectAll) fleetSelectAll.checked = false;
+          return;
+        }
+
+        const perPage = fleetPageSize > 0 ? fleetPageSize : filtered.length;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+        fleetPage = Math.min(totalPages, Math.max(1, fleetPage));
+        const startIdx = (fleetPage - 1) * perPage;
+        const paged = fleetPageSize > 0 ? filtered.slice(startIdx, startIdx + perPage) : filtered;
+
+        if (fleetSelectAll) {
+          fleetSelectAll.checked = paged.length > 0 && paged.every((r) => fleetSelectedIds.has(r.woltId));
+        }
+
+        paged.forEach((rec) => {
+          const tr = document.createElement('tr');
+          tr.className = 'is-clickable';
+          tr.addEventListener('click', () => openCourierProfileModal(rec.woltId, rec.fullName));
+
+          const tdChk = document.createElement('td');
+          tdChk.style.textAlign = 'center';
+          tdChk.addEventListener('click', (e) => e.stopPropagation());
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.className = 'fleet-row-check';
+          chk.checked = fleetSelectedIds.has(rec.woltId);
+          chk.setAttribute('aria-label', `${rec.fullName || rec.woltId} seç`);
+          chk.addEventListener('change', () => {
+            if (chk.checked) fleetSelectedIds.add(rec.woltId);
+            else fleetSelectedIds.delete(rec.woltId);
+            renderFleetBulkBar();
+            if (fleetSelectAll) {
+              fleetSelectAll.checked = paged.length > 0 && paged.every((r) => fleetSelectedIds.has(r.woltId));
+            }
+          });
+          tdChk.appendChild(chk);
+
+          const tdName = document.createElement('td');
+          const nameBtn = document.createElement('button');
+          nameBtn.type = 'button';
+          nameBtn.className = 'courier-link-btn';
+          nameBtn.textContent = rec.fullName || `Kuryer ${rec.woltId}`;
+          nameBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openCourierProfileModal(rec.woltId, rec.fullName);
+          });
+          tdName.appendChild(nameBtn);
+          if (rec.m10) {
+            const sub = document.createElement('div');
+            sub.className = 'dearn-courier-subline';
+            sub.textContent = `m10: ${rec.m10}`;
+            tdName.appendChild(sub);
+          }
+
+          const tdId = document.createElement('td');
+          tdId.className = 'font-mono cell-nowrap';
+          tdId.style.fontWeight = '700';
+          tdId.textContent = rec.woltId;
+
+          const tdGroup = document.createElement('td');
+          tdGroup.className = 'cell-nowrap';
+          tdGroup.addEventListener('click', (e) => e.stopPropagation());
+          const grpSel = document.createElement('select');
+          grpSel.className = 'fleet-inline-grp-select';
+          populateGroupSelectOptions(grpSel, rec.groupName || '__none__', {
+            includeAll: false,
+            noneValue: '__none__',
+          });
+          grpSel.value = rec.groupName ? getAllFleetGroups().find((g) => normalizeGroupKey(g) === normalizeGroupKey(rec.groupName)) || '__none__' : '__none__';
+          grpSel.addEventListener('change', async () => {
+            const nextVal = grpSel.value === '__none__' ? '' : grpSel.value;
+            grpSel.disabled = true;
+            await setCouriersGroupBatch([rec.woltId], nextVal);
+            grpSel.disabled = false;
+          });
+          tdGroup.appendChild(grpSel);
+
+          const tdContact = document.createElement('td');
+          tdContact.style.fontSize = '12.5px';
+          const phDiv = document.createElement('div');
+          phDiv.className = 'font-mono';
+          phDiv.textContent = rec.phone || '—';
+          const emDiv = document.createElement('div');
+          emDiv.style.fontSize = '11.5px';
+          emDiv.style.color = 'var(--text-muted)';
+          emDiv.textContent = rec.contactEmail || '';
+          tdContact.appendChild(phDiv);
+          if (rec.contactEmail) tdContact.appendChild(emDiv);
+
+          const tdTrans = document.createElement('td');
+          tdTrans.className = 'cell-nowrap';
+          tdTrans.textContent = rec.transport || '—';
+          if (!rec.transport) tdTrans.style.color = 'var(--text-muted)';
+
+          const eStats = getCourierRangeEarnings(rec.woltId);
+          const tdEarn = document.createElement('td');
+          tdEarn.className = 'font-mono cell-nowrap';
+          if (eStats.days > 0) {
+            const valDiv = document.createElement('div');
+            valDiv.style.fontWeight = '700';
+            valDiv.style.color = '#15803d';
+            valDiv.textContent = `${eStats.net.toFixed(2)} AZN`;
+            const daysDiv = document.createElement('div');
+            daysDiv.style.fontSize = '11px';
+            daysDiv.style.color = 'var(--text-muted)';
+            daysDiv.textContent = `${eStats.days} gün`;
+            tdEarn.appendChild(valDiv);
+            tdEarn.appendChild(daysDiv);
+          } else {
+            tdEarn.style.color = 'var(--text-muted)';
+            tdEarn.textContent = '—';
+          }
+
+          const tdAct = document.createElement('td');
+          tdAct.className = 'cell-nowrap';
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'btn btn-sm btn-navy';
+          openBtn.textContent = 'Profil';
+          openBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openCourierProfileModal(rec.woltId, rec.fullName);
+          });
+          tdAct.appendChild(openBtn);
+
+          tr.appendChild(tdChk);
+          tr.appendChild(tdName);
+          tr.appendChild(tdId);
+          tr.appendChild(tdGroup);
+          tr.appendChild(tdContact);
+          tr.appendChild(tdTrans);
+          tr.appendChild(tdEarn);
+          tr.appendChild(tdAct);
+          fleetCouriersTbody.appendChild(tr);
+        });
+
+        if (fleetPaginationBar && fleetPageInfo) {
+          fleetPaginationBar.style.display = 'flex';
+          const endIdx = Math.min(filtered.length, startIdx + paged.length);
+          fleetPageInfo.textContent = `${startIdx + 1}–${endIdx} / ${filtered.length} kuryer (səhifə ${fleetPage}/${totalPages})`;
+          if (fleetPagePrevBtn) fleetPagePrevBtn.disabled = fleetPage <= 1;
+          if (fleetPageNextBtn) fleetPageNextBtn.disabled = fleetPage >= totalPages;
+        }
+      }
+
+      function openCourierProfileModal(woltId, fallbackName) {
+        const wid = String(woltId || '').replace(/\D/g, '').slice(0, 12);
+        if (!wid || !cpModal) return;
+        cpActiveWoltId = wid;
+        const fleet = buildUnifiedFleetList();
+        const rec = fleet.find((x) => x.woltId === wid) || {
+          woltId: wid,
+          fullName: fallbackName || `Kuryer ${wid}`,
+          phone: '',
+          contactEmail: '',
+          transport: '',
+          m10: '',
+          bankInfo: '',
+          groupName: getCourierGroupName(wid),
+          regId: '',
+        };
+        const displayName = rec.fullName || fallbackName || `Kuryer ${wid}`;
+        if (cpModalTitle) cpModalTitle.textContent = displayName;
+        if (cpModalSub) cpModalSub.textContent = `Wolt ID: ${wid}`;
+        if (cpModalGroupBadge) {
+          const nextBadge = createGroupBadgeEl(rec.groupName);
+          cpModalGroupBadge.className = nextBadge.className;
+          cpModalGroupBadge.textContent = nextBadge.textContent;
+        }
+        if (cpModalGroupSelect) {
+          populateGroupSelectOptions(cpModalGroupSelect, rec.groupName || '__none__', {
+            includeAll: false,
+            noneValue: '__none__',
+          });
+          cpModalGroupSelect.value = rec.groupName
+            ? getAllFleetGroups().find((g) => normalizeGroupKey(g) === normalizeGroupKey(rec.groupName)) || '__none__'
+            : '__none__';
+        }
+        if (cpInfoPhone) cpInfoPhone.textContent = rec.phone || '—';
+        if (cpInfoEmail) cpInfoEmail.textContent = rec.contactEmail || '—';
+        if (cpInfoTransport) cpInfoTransport.textContent = rec.transport || '—';
+        const payParts = [];
+        if (rec.m10) payParts.push(`m10: ${rec.m10}`);
+        if (rec.bankInfo) payParts.push(rec.bankInfo);
+        if (cpInfoPay) cpInfoPay.textContent = payParts.length ? payParts.join(' · ') : '—';
+
+        const cashRow = Array.isArray(cashStatusList) ? cashStatusList.find((x) => x.woltId === wid) : null;
+        if (cpInfoDeposit) {
+          if (cashRow && Number(cashRow.depositAzn || 0) >= 40) {
+            cpInfoDeposit.textContent = `✓ Ödənilib (${cashRow.depositAzn} AZN)`;
+            cpInfoDeposit.style.color = '#15803d';
+          } else if (cashRow && Number(cashRow.depositAzn || 0) > 0) {
+            cpInfoDeposit.textContent = `Qismən (${cashRow.depositAzn} AZN)`;
+            cpInfoDeposit.style.color = '#b45309';
+          } else {
+            cpInfoDeposit.textContent = 'Gözləyir / Qeyd yoxdur';
+            cpInfoDeposit.style.color = '#64748b';
+          }
+        }
+        const rangeTextEl = document.getElementById('dearn-range-label');
+        if (cpInfoRange) {
+          cpInfoRange.textContent = (typeof dearnRangePreset !== 'undefined' && dearnRangePreset === 'all')
+            ? 'Bütün tarixçə'
+            : (rangeTextEl ? rangeTextEl.textContent : 'Bu ay');
+        }
+
+        const stats = getCourierRangeEarnings(wid);
+        if (cpEarnDays) cpEarnDays.textContent = `${stats.days} gün`;
+        if (cpEarnGross) cpEarnGross.textContent = `${stats.gross.toFixed(2)} AZN`;
+        if (cpEarnNet) cpEarnNet.textContent = `${stats.net.toFixed(2)} AZN`;
+        if (cpEarnStatusText) {
+          cpEarnStatusText.textContent = stats.days > 0
+            ? `Ödənildi: ${stats.paid} · Gözləyir: ${stats.pending}`
+            : 'Bu aralıqda qazanc yoxdur';
+        }
+        if (cpEarningsTbody) {
+          cpEarningsTbody.innerHTML = '';
+          if (!stats.rows.length) {
+            cpEarningsTbody.innerHTML = '<tr><td colspan="5" class="empty-row">Seçilmiş tarix aralığında qazanc qeydi yoxdur.</td></tr>';
+          } else {
+            stats.rows.forEach((it) => {
+              const tr = document.createElement('tr');
+              const tdD = document.createElement('td');
+              tdD.className = 'font-mono';
+              tdD.textContent = formatIsoDateAzLabel(it.workDate);
+              const tdG = document.createElement('td');
+              tdG.className = 'font-mono';
+              tdG.textContent = it.didNotWork ? '—' : `${Number(it.grossAzn || 0).toFixed(2)}`;
+              const tdC = document.createElement('td');
+              tdC.className = 'font-mono';
+              tdC.style.color = '#b91c1c';
+              tdC.textContent = it.didNotWork ? '—' : `−${Number(it.commissionAzn || 0).toFixed(2)}`;
+              const tdN = document.createElement('td');
+              tdN.className = 'font-mono';
+              tdN.style.fontWeight = '700';
+              tdN.style.color = '#15803d';
+              tdN.textContent = it.didNotWork ? '—' : `${(Number(it.netAzn || 0) + Number(it.bonusAzn || 0)).toFixed(2)}`;
+              const tdS = document.createElement('td');
+              tdS.textContent = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
+              tdS.style.color = it.didNotWork ? '#64748b' : (it.payoutStatus === 'paid' ? '#15803d' : '#b45309');
+              tdS.style.fontWeight = '700';
+              tr.appendChild(tdD);
+              tr.appendChild(tdG);
+              tr.appendChild(tdC);
+              tr.appendChild(tdN);
+              tr.appendChild(tdS);
+              cpEarningsTbody.appendChild(tr);
+            });
+          }
+        }
+        if (cpJumpRegBtn) {
+          if (rec.regId) {
+            cpJumpRegBtn.style.display = '';
+            cpJumpRegBtn.onclick = () => {
+              closeCourierProfileModal();
+              switchView('couriers');
+              selectCourier(rec.regId, true);
+            };
+          } else {
+            cpJumpRegBtn.style.display = 'none';
+          }
+        }
+        cpModal.classList.add('is-open');
+      }
+
+      function closeCourierProfileModal() {
+        if (cpModal) cpModal.classList.remove('is-open');
+        cpActiveWoltId = '';
+      }
+
+      // Wire Fleet & Group events
+      document.querySelectorAll('[data-fleet-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => setFleetTab(btn.getAttribute('data-fleet-tab') || 'fleet'));
+      });
+      if (fleetGroupSelect) {
+        fleetGroupSelect.addEventListener('change', () => {
+          fleetSelectedGroup = fleetGroupSelect.value || '__all__';
+          fleetPage = 1;
+          renderFleetDirectoryView();
+        });
+      }
+      if (fleetSearchInput) {
+        fleetSearchInput.addEventListener('input', () => {
+          fleetPage = 1;
+          renderFleetDirectoryView();
+        });
+      }
+      if (fleetSelectAll) {
+        fleetSelectAll.addEventListener('change', () => {
+          const allList = buildUnifiedFleetList();
+          const q = String(fleetSearchInput ? fleetSearchInput.value : '').trim().toLowerCase();
+          const filtered = (q ? allList.filter((r) => matchesCourierSearch(r, q)) : allList)
+            .filter((r) => matchesGroupFilter(r.woltId, fleetSelectedGroup));
+          const perPage = fleetPageSize > 0 ? fleetPageSize : filtered.length;
+          const startIdx = (fleetPage - 1) * perPage;
+          const paged = fleetPageSize > 0 ? filtered.slice(startIdx, startIdx + perPage) : filtered;
+          paged.forEach((r) => {
+            if (fleetSelectAll.checked) fleetSelectedIds.add(r.woltId);
+            else fleetSelectedIds.delete(r.woltId);
+          });
+          renderFleetDirectoryView();
+        });
+      }
+      if (fleetBulkClearBtn) {
+        fleetBulkClearBtn.addEventListener('click', () => {
+          fleetSelectedIds.clear();
+          renderFleetDirectoryView();
+        });
+      }
+      if (fleetBulkApplyBtn) {
+        fleetBulkApplyBtn.addEventListener('click', async () => {
+          const target = fleetBulkGroupSelect ? fleetBulkGroupSelect.value : 'FLASHLY';
+          const ids = Array.from(fleetSelectedIds);
+          if (!ids.length) return;
+          fleetBulkApplyBtn.disabled = true;
+          fleetBulkApplyBtn.textContent = 'Yazılır...';
+          const saved = await setCouriersGroupBatch(ids, target);
+          fleetBulkApplyBtn.disabled = false;
+          fleetBulkApplyBtn.textContent = 'Qrupa təyin et';
+          if (saved >= 0) {
+            fleetSelectedIds.clear();
+            renderFleetDirectoryView();
+          }
+        });
+      }
+      if (fleetPageSizeSelect) {
+        fleetPageSizeSelect.addEventListener('change', () => {
+          fleetPageSize = fleetPageSizeSelect.value === 'all' ? 0 : Math.max(10, Number(fleetPageSizeSelect.value) || 50);
+          fleetPage = 1;
+          renderFleetDirectoryView();
+        });
+      }
+      if (fleetPagePrevBtn) {
+        fleetPagePrevBtn.addEventListener('click', () => {
+          fleetPage = Math.max(1, fleetPage - 1);
+          renderFleetDirectoryView();
+        });
+      }
+      if (fleetPageNextBtn) {
+        fleetPageNextBtn.addEventListener('click', () => {
+          fleetPage += 1;
+          renderFleetDirectoryView();
+        });
+      }
+      if (fleetExportCsvBtn) {
+        fleetExportCsvBtn.addEventListener('click', () => {
+          const q = String(fleetSearchInput ? fleetSearchInput.value : '').trim().toLowerCase();
+          const list = buildUnifiedFleetList()
+            .filter((r) => matchesCourierSearch(r, q))
+            .filter((r) => matchesGroupFilter(r.woltId, fleetSelectedGroup));
+          if (!list.length) {
+            showToast('İxrac ediləcək kuryer yoxdur.', 'info');
+            return;
+          }
+          const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const header = ['Wolt ID', 'Ad Soyad', 'Qrup', 'Telefon', 'Gmail', 'Nəqliyyat', 'm10', 'Bank'];
+          const lines = [header.map(csvEsc).join(';')];
+          list.forEach((r) => {
+            lines.push([r.woltId, r.fullName, r.groupName || 'Qrupsuz', r.phone, r.contactEmail, r.transport, r.m10, r.bankInfo].map(csvEsc).join(';'));
+          });
+          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          const slug = fleetSelectedGroup === '__all__' ? 'hamisi' : (fleetSelectedGroup === '__none__' ? 'qrupsuz' : fleetSelectedGroup.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+          a.download = `kuryerler_${slug}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`✓ ${list.length} kuryer CSV olaraq endirildi.`, 'success');
+        });
+      }
+
+      // Add custom group modal
+      if (fleetAddGroupBtn && fleetGroupAddModal) {
+        fleetAddGroupBtn.addEventListener('click', () => {
+          if (fleetGroupAddInput) fleetGroupAddInput.value = '';
+          fleetGroupAddModal.classList.add('is-open');
+          setTimeout(() => { if (fleetGroupAddInput) fleetGroupAddInput.focus(); }, 60);
+        });
+      }
+      const closeAddGroupModal = () => { if (fleetGroupAddModal) fleetGroupAddModal.classList.remove('is-open'); };
+      if (fleetGroupAddClose) fleetGroupAddClose.addEventListener('click', closeAddGroupModal);
+      if (fleetGroupAddCancel) fleetGroupAddCancel.addEventListener('click', closeAddGroupModal);
+      if (fleetGroupAddModal) {
+        fleetGroupAddModal.addEventListener('click', (e) => {
+          if (e.target === fleetGroupAddModal) closeAddGroupModal();
+        });
+      }
+      if (fleetGroupAddForm) {
+        fleetGroupAddForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = normalizeGroupDisplayName(fleetGroupAddInput ? fleetGroupAddInput.value : '');
+          if (!name) return;
+          const exists = getAllFleetGroups().some((g) => normalizeGroupKey(g) === normalizeGroupKey(name));
+          if (!exists) {
+            fleetCustomGroups.push(name);
+            try { localStorage.setItem(FLEET_CUSTOM_GROUPS_KEY, JSON.stringify(fleetCustomGroups)); } catch (err) {}
+          }
+          fleetSelectedGroup = name;
+          closeAddGroupModal();
+          renderFleetDirectoryView();
+          showToast(`✓ «${name}» qrupu əlavə edildi.`, 'success');
+        });
+      }
+
+      // Profile modal wiring
+      if (cpModalClose) cpModalClose.addEventListener('click', closeCourierProfileModal);
+      if (cpModalDone) cpModalDone.addEventListener('click', closeCourierProfileModal);
+      if (cpModal) {
+        cpModal.addEventListener('click', (e) => {
+          if (e.target === cpModal) closeCourierProfileModal();
+        });
+      }
+      if (cpModalGroupSave) {
+        cpModalGroupSave.addEventListener('click', async () => {
+          if (!cpActiveWoltId || !cpModalGroupSelect) return;
+          const nextGrp = cpModalGroupSelect.value === '__none__' ? '' : cpModalGroupSelect.value;
+          cpModalGroupSave.disabled = true;
+          cpModalGroupSave.textContent = 'Saxlanır...';
+          await setCouriersGroupBatch([cpActiveWoltId], nextGrp);
+          cpModalGroupSave.disabled = false;
+          cpModalGroupSave.textContent = 'Qrupu Yadda Saxla';
+          if (cpModalGroupBadge) {
+            const nb = createGroupBadgeEl(nextGrp);
+            cpModalGroupBadge.className = nb.className;
+            cpModalGroupBadge.textContent = nb.textContent;
+          }
+        });
+      }
+      if (cpJumpEarningsBtn) {
+        cpJumpEarningsBtn.addEventListener('click', () => {
+          const wid = cpActiveWoltId;
+          closeCourierProfileModal();
+          switchView('earnings');
+          if (typeof setDearnActiveTab === 'function') setDearnActiveTab('reports');
+          const grpEl = document.getElementById('dearn-filter-group');
+          if (grpEl) grpEl.value = '__all__';
+          if (dearnSearchInput) dearnSearchInput.value = wid;
+          if (typeof renderDailyEarningsTable === 'function') renderDailyEarningsTable();
+        });
+      }
+
       // Permanent Document Archive View
       function setArchiveStatusLine(text, isError) {
         if (!archiveStatusLineEl) return;
@@ -9596,6 +11208,7 @@
               transport: String(d.transport || '').trim().slice(0, 40),
               m10: String(d.m10 || '').trim().slice(0, 40),
               bankInfo: String(d.bankInfo || '').trim().slice(0, 80),
+              groupName: normalizeGroupDisplayName(d.groupName || ''),
             });
           });
           courierDirectoryMap = nextMap;
@@ -9603,6 +11216,8 @@
           liveSnapshotCollections.add('courier_directory');
           scheduleSaveAdminSnapshot();
           updateDirSavedBadge();
+          if (typeof syncDearnGroupFilterOptions === 'function') syncDearnGroupFilterOptions();
+          if (typeof renderFleetDirectoryView === 'function') renderFleetDirectoryView();
           if (typeof renderMpayDirectoryTable === 'function') renderMpayDirectoryTable();
           if (typeof renderDailyEarningsTable === 'function' && dailyEarningsLoaded) renderDailyEarningsTable();
           if (typeof renderMissingCouriersPanel === 'function') renderMissingCouriersPanel();
@@ -9696,7 +11311,7 @@
       }
 
       function detectDirHeaderMapping(rowCells) {
-        const map = { id: -1, fullName: -1, firstName: -1, lastName: -1, phone: -1, email: -1, transport: -1 };
+        const map = { id: -1, fullName: -1, firstName: -1, lastName: -1, phone: -1, email: -1, transport: -1, group: -1 };
         let hits = 0;
         rowCells.forEach((raw, idx) => {
           const h = normalizeHeaderToken(raw);
@@ -9721,6 +11336,9 @@
             hits += 1;
           } else if (map.transport < 0 && /(neqliyyat|transport|vehicle|vasite|транспорт)/.test(h)) {
             map.transport = idx;
+            hits += 1;
+          } else if (map.group < 0 && /(qrup|group|fleet|komanda|filial|team|группа)/.test(h)) {
+            map.group = idx;
             hits += 1;
           }
         });
@@ -9756,6 +11374,7 @@
           let phone = '';
           let contactEmail = '';
           let transport = '';
+          let groupName = '';
 
           if (headerMap) {
             if (headerMap.id >= 0) woltId = String(cells[headerMap.id] || '').replace(/\D/g, '').slice(0, 12);
@@ -9768,6 +11387,7 @@
             if (headerMap.phone >= 0) phone = normalizeDirPhone(cells[headerMap.phone]);
             if (headerMap.email >= 0) contactEmail = normalizeDirEmail(cells[headerMap.email]);
             if (headerMap.transport >= 0) transport = String(cells[headerMap.transport] || '').trim();
+            if (headerMap.group >= 0) groupName = normalizeGroupDisplayName(cells[headerMap.group]);
           } else {
             cells.forEach((val) => {
               if (!val) return;
@@ -9796,17 +11416,19 @@
               phone,
               contactEmail,
               transport,
+              groupName,
               kind: 'error',
               reason: 'Düzgün Kuryer ID yoxdur',
             });
             return;
           }
 
-          const prev = byId.get(woltId) || { woltId, fullName: '', phone: '', contactEmail: '', transport: '' };
+          const prev = byId.get(woltId) || { woltId, fullName: '', phone: '', contactEmail: '', transport: '', groupName: '' };
           if (fullName) prev.fullName = fullName;
           if (phone) prev.phone = phone;
           if (contactEmail) prev.contactEmail = contactEmail;
           if (transport) prev.transport = transport;
+          if (groupName) prev.groupName = groupName;
           byId.set(woltId, prev);
         });
 
@@ -9892,6 +11514,10 @@
           const tdTrans = document.createElement('td');
           tdTrans.textContent = row.transport || '—';
 
+          const tdGrp = document.createElement('td');
+          tdGrp.className = 'cell-nowrap';
+          tdGrp.appendChild(createGroupBadgeEl(row.groupName || ''));
+
           const tdRes = document.createElement('td');
           tdRes.className = 'cell-nowrap';
           const pill = document.createElement('span');
@@ -9915,6 +11541,7 @@
           tr.appendChild(tdPhone);
           tr.appendChild(tdEmail);
           tr.appendChild(tdTrans);
+          tr.appendChild(tdGrp);
           tr.appendChild(tdRes);
           dirPreviewTbodyEl.appendChild(tr);
         });
@@ -10044,6 +11671,7 @@
                   transport: '',
                   m10: '',
                   bankInfo: '',
+                  groupName: '',
                 };
                 const mergedDir = {
                   woltId: row.woltId,
@@ -10053,6 +11681,7 @@
                   transport: String(row.transport || prevDir.transport || '').trim().slice(0, 40),
                   m10: String(prevDir.m10 || '').trim().slice(0, 40),
                   bankInfo: String(prevDir.bankInfo || '').trim().slice(0, 80),
+                  groupName: normalizeGroupDisplayName(row.groupName || prevDir.groupName || ''),
                 };
                 batch.set(doc(db, 'courier_directory', row.woltId), {
                   ...mergedDir,
@@ -10142,6 +11771,8 @@
       const dearnDayNetPill = document.getElementById('dearn-day-net-pill');
       const dearnFilterMode = document.getElementById('dearn-filter-mode');
       const dearnFilterDate = document.getElementById('dearn-filter-date');
+      const dearnFilterGroup = document.getElementById('dearn-filter-group');
+      const dearnGroupHint = document.getElementById('dearn-group-hint');
       const dearnFilterStatus = document.getElementById('dearn-filter-status');
       const dearnSearchInput = document.getElementById('dearn-search-input');
       const dearnRefreshBtn = document.getElementById('dearn-refresh-btn');
@@ -10513,13 +12144,14 @@
           return;
         }
         const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const header = ['Kuryer ID', 'Ad Soyad', 'm10', 'İşlədiyi gün', 'Ümumi (100%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Ödənildi', 'Gözləyir'];
+        const header = ['Kuryer ID', 'Ad Soyad', 'Qrup', 'm10', 'İşlədiyi gün', 'Ümumi (100%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Ödənildi', 'Gözləyir'];
         const lines = [header.map(csvEsc).join(';')];
         list.forEach((a) => {
           const payInfo = getCourierPaymentInfo(a.woltId);
           lines.push([
             a.woltId,
             a.courierName,
+            getCourierGroupName(a.woltId) || 'Qrupsuz',
             payInfo.m10 || '',
             String(a.daysCount),
             formatAznCompact(a.grossAzn),
@@ -10867,8 +12499,31 @@
           setDearnBanner('Heç bir kuryer sətri tapılmadı. Sütunları yoxlayın: ID | Qazanc və ya Ad Soyad | ID | Qazanc.', true);
           return;
         }
-        dearnPendingRows = deduped;
-        setDearnBanner('', false);
+        const sameDateExisting = dearnPendingRows.filter((r) => r.workDate === workDate);
+        if (sameDateExisting.length > 0) {
+          const merged = [...sameDateExisting];
+          const mergedIdxById = new Map();
+          merged.forEach((r, idx) => {
+            if (r.validId && r.woltId) mergedIdxById.set(r.woltId, idx);
+          });
+          let addedNew = 0;
+          let updatedInPreview = 0;
+          deduped.forEach((r) => {
+            if (r.validId && mergedIdxById.has(r.woltId)) {
+              merged[mergedIdxById.get(r.woltId)] = r;
+              updatedInPreview += 1;
+            } else {
+              if (r.validId) mergedIdxById.set(r.woltId, merged.length);
+              merged.push(r);
+              addedNew += 1;
+            }
+          });
+          dearnPendingRows = merged;
+          setDearnBanner(`Mövcud ön-baxış siyahısı saxlanıldı: +${addedNew} yeni kuryer əlavə edildi${updatedInPreview ? `, ${updatedInPreview} sətir yeniləndi` : ''} (ön-baxışda cəmi: ${merged.length}).`, false);
+        } else {
+          dearnPendingRows = deduped;
+          setDearnBanner('', false);
+        }
         renderDearnPreview();
       }
 
@@ -11129,6 +12784,7 @@
           liveSnapshotCollections.add('earnings');
           scheduleSaveAdminSnapshot();
           renderDailyEarningsTable();
+          if (typeof renderFleetDirectoryView === 'function' && activeView === 'active') renderFleetDirectoryView();
         } catch (error) {
           logFirestoreErrorSafe(error, OperationType.LIST, 'earnings');
           if (dailyEarningsList.length > 0) {
@@ -11199,9 +12855,10 @@
         loadDailyEarnings(false);
       }
 
-      function getFilteredDailyEarnings() {
+      function getFilteredDailyEarnings(ignoreGroup) {
         initDearnRangeIfEmpty();
         const st = dearnFilterStatus ? dearnFilterStatus.value : 'all';
+        const grp = dearnFilterGroup ? dearnFilterGroup.value : '__all__';
         const q = String(dearnSearchInput ? dearnSearchInput.value : '').trim().toLowerCase();
 
         return dailyEarningsList.filter((item) => {
@@ -11210,12 +12867,14 @@
             if (dearnRangeStart && wd < dearnRangeStart) return false;
             if (dearnRangeEnd && wd > dearnRangeEnd) return false;
           }
+          if (!ignoreGroup && !matchesGroupFilter(item.woltId, grp)) return false;
           if (dearnPayableOnly && (item.didNotWork || item.payoutStatus === 'paid')) return false;
           if (st === 'off' && !item.didNotWork) return false;
           if (st === 'paid' && (item.didNotWork || item.payoutStatus !== 'paid')) return false;
           if (st === 'pending' && (item.didNotWork || item.payoutStatus === 'paid')) return false;
           if (q) {
-            const hay = `${item.woltId} ${item.courierName} ${item.note} ${item.workDate}`.toLowerCase();
+            const dir = courierDirectoryMap.get(String(item.woltId || '').replace(/\D/g, '').slice(0, 12)) || {};
+            const hay = `${item.woltId} ${item.courierName} ${item.note} ${item.workDate} ${dir.phone || ''} ${dir.contactEmail || ''} ${dir.m10 || ''} ${dir.groupName || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -11228,7 +12887,7 @@
           return;
         }
         const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'm10', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+        const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'Qrup', 'm10', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
         const lines = [header.map(csvEsc).join(';')];
         dayItems.forEach((it) => {
           const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
@@ -11237,6 +12896,7 @@
             formatIsoDateAzLabel(it.workDate),
             it.woltId,
             it.courierName || '',
+            getCourierGroupName(it.woltId) || 'Qrupsuz',
             payInfo.m10 || '',
             it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
             it.didNotWork ? '0' : String(it.commissionPct),
@@ -11452,13 +13112,20 @@
             if (it.didNotWork) tr.classList.add('dearn-row-off');
 
             const tdCourier = document.createElement('td');
-            const nameDiv = document.createElement('div');
-            nameDiv.style.fontWeight = '700';
-            nameDiv.textContent = it.courierName || '—';
+            const nameTop = document.createElement('div');
+            nameTop.className = 'dearn-courier-top';
+            const nameBtn = document.createElement('button');
+            nameBtn.type = 'button';
+            nameBtn.className = 'courier-link-btn';
+            nameBtn.textContent = it.courierName || '—';
+            nameBtn.addEventListener('click', () => openCourierProfileModal(it.woltId, it.courierName));
+            nameTop.appendChild(nameBtn);
+            const gName = getCourierGroupName(it.woltId);
+            if (gName) nameTop.appendChild(createGroupBadgeEl(gName));
             const idDiv = document.createElement('div');
             idDiv.className = 'dearn-courier-subline';
             idDiv.textContent = `ID: ${it.woltId}`;
-            tdCourier.appendChild(nameDiv);
+            tdCourier.appendChild(nameTop);
             tdCourier.appendChild(idDiv);
             if (!it.didNotWork) {
               const pMeta = buildPayMetaElement(it.woltId, it.courierName);
@@ -11595,7 +13262,19 @@
       function renderDailyEarningsTable() {
         initDearnRangeIfEmpty();
         applyDearnColClasses();
+        syncDearnGroupFilterOptions();
         const rows = getFilteredDailyEarnings();
+        const grpVal = dearnFilterGroup ? dearnFilterGroup.value : '__all__';
+        const qVal = String(dearnSearchInput ? dearnSearchInput.value : '').trim().toLowerCase();
+        const allSearchRows = (qVal && grpVal !== '__all__')
+          ? getFilteredDailyEarnings(true).map((it) => ({ ...it, groupName: getCourierGroupName(it.woltId) }))
+          : [];
+        buildGroupHintBanner(dearnGroupHint, allSearchRows, grpVal, qVal, (nextGrp) => {
+          if (dearnFilterGroup) dearnFilterGroup.value = nextGrp;
+          dearnSummaryPage = 1;
+          dearnFolderPages.clear();
+          renderDailyEarningsTable();
+        });
         let sumGross = 0;
         let sumComm = 0;
         let sumDed = 0;
@@ -11688,13 +13367,20 @@
           paged.forEach((agg) => {
             const tr = document.createElement('tr');
             const tdCourier = document.createElement('td');
-            const nameDiv = document.createElement('div');
-            nameDiv.style.fontWeight = '700';
-            nameDiv.textContent = agg.courierName;
+            const nameTop = document.createElement('div');
+            nameTop.className = 'dearn-courier-top';
+            const nameBtn = document.createElement('button');
+            nameBtn.type = 'button';
+            nameBtn.className = 'courier-link-btn';
+            nameBtn.textContent = agg.courierName;
+            nameBtn.addEventListener('click', () => openCourierProfileModal(agg.woltId, agg.courierName));
+            nameTop.appendChild(nameBtn);
+            const gName = getCourierGroupName(agg.woltId);
+            if (gName) nameTop.appendChild(createGroupBadgeEl(gName));
             const idDiv = document.createElement('div');
             idDiv.className = 'dearn-courier-subline';
             idDiv.textContent = `ID: ${agg.woltId}`;
-            tdCourier.appendChild(nameDiv);
+            tdCourier.appendChild(nameTop);
             tdCourier.appendChild(idDiv);
             if (agg.workedCount > 0) {
               const pMeta = buildPayMetaElement(agg.woltId, agg.courierName);
@@ -11905,11 +13591,12 @@
 
       function renderMissingCouriersPanel() {
         const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
-        const dayRows = dailyEarningsList.filter((it) => it.workDate === refDate);
+        const grp = dearnFilterGroup ? dearnFilterGroup.value : '__all__';
+        const dayRows = dailyEarningsList.filter((it) => it.workDate === refDate && matchesGroupFilter(it.woltId, grp));
         const dayWorkedCount = dayRows.filter((it) => !it.didNotWork).length;
         const dayPendingCount = dayRows.filter((it) => !it.didNotWork && it.payoutStatus !== 'paid').length;
         const dayNetSum = dayRows.reduce((s, it) => (it.didNotWork ? s : s + it.netAzn + it.bonusAzn), 0);
-        const missingList = getMissingCouriersForDate(refDate);
+        const missingList = getMissingCouriersForDate(refDate).filter((c) => matchesGroupFilter(c.woltId, grp));
         const savedOffCount = dayRows.filter((it) => it.didNotWork).length;
 
         if (dearnDayWorkedPill) dearnDayWorkedPill.textContent = `İşlədi (${formatIsoDateAzLabel(refDate)}): ${dayWorkedCount}`;
@@ -11980,6 +13667,7 @@
             updatedAt: serverTimestamp(),
           });
           item.payoutStatus = nextStatus;
+          scheduleSaveAdminSnapshot();
           renderDailyEarningsTable();
           showToast(nextStatus === 'paid' ? 'Ödənildi olaraq işarələndi.' : 'Gözləyir statusuna qaytarıldı.', 'success');
         } catch (error) {
@@ -12005,6 +13693,7 @@
         try {
           await deleteDoc(doc(db, 'earnings', item.id));
           dailyEarningsList = dailyEarningsList.filter((x) => x.id !== item.id);
+          scheduleSaveAdminSnapshot();
           renderDailyEarningsTable();
           showToast('Qazanc qeydi silindi.', 'success');
         } catch (error) {
@@ -12347,6 +14036,7 @@
           dearnSyncConfirmBtn.textContent = 'Saxlanılır...';
 
           try {
+            if (!dailyEarningsLoaded) await loadDailyEarnings(false);
             if (!cashStatusLoaded) await loadCashStatusList(false);
             let savedCount = 0;
             let depositMarkedCount = 0;
@@ -12361,21 +14051,26 @@
               slice.forEach((row) => {
                 computeDearnRowMath(row);
                 const docId = `${row.woltId}_${workDate}`;
-                const cleanName = String(row.courierName || lookupKnownCourierName(row.woltId) || `Kuryer ${row.woltId}`).trim().slice(0, 80);
+                const liveExisting = dailyEarningsList.find((x) => x.id === docId);
+                const cleanName = String(row.courierName || (liveExisting && liveExisting.courierName) || lookupKnownCourierName(row.woltId) || `Kuryer ${row.woltId}`).trim().slice(0, 80);
+                const keepPaid = Boolean((liveExisting && liveExisting.payoutStatus === 'paid') || row.existingStatus === 'paid');
+                const keepOrders = liveExisting ? (Number(liveExisting.ordersCount) || 0) : (Number(row.existingOrdersCount) || 0);
+                const keepBonus = liveExisting ? round2Money(liveExisting.bonusAzn) : round2Money(row.existingBonusAzn);
+                const finalNote = String(row.note || (liveExisting && liveExisting.note) || '').trim().slice(0, 240);
                 const payload = {
                   woltId: row.woltId,
                   courierName: cleanName,
                   workDate,
-                  ordersCount: Math.max(0, Math.min(2000, Number(row.existingOrdersCount) || 0)),
+                  ordersCount: Math.max(0, Math.min(2000, keepOrders)),
                   grossAzn: row.didNotWork ? 0 : Math.min(20000, round2Money(row.grossAzn)),
                   netAzn: row.didNotWork ? 0 : Math.max(0, Math.min(20000, round2Money(row.netAzn))),
-                  bonusAzn: row.didNotWork ? 0 : Math.max(0, Math.min(5000, round2Money(row.existingBonusAzn))),
+                  bonusAzn: row.didNotWork ? 0 : Math.max(0, Math.min(5000, keepBonus)),
                   commissionPct: row.didNotWork ? 0 : row.commissionPct,
                   commissionAzn: row.didNotWork ? 0 : row.commissionAzn,
                   deductionAzn: 0,
                   didNotWork: Boolean(row.didNotWork),
-                  payoutStatus: row.existingStatus === 'paid' ? 'paid' : 'pending',
-                  note: String(row.note || '').trim().slice(0, 240),
+                  payoutStatus: keepPaid ? 'paid' : 'pending',
+                  note: finalNote,
                   updatedAt: serverTimestamp(),
                 };
                 batch.set(doc(db, 'earnings', docId), payload);
@@ -12433,11 +14128,12 @@
               }
             }
 
-            // Update UI in-memory (saves full Firestore collection re-read quota!)
+            // Update UI in-memory (keeps existing rows + newly saved rows together)
             sortDailyEarningsInMemory();
-            dailyEarningsLoaded = true;
-            liveSnapshotCollections.add('earnings');
-            scheduleSaveAdminSnapshot();
+            if (dailyEarningsLoaded) {
+              liveSnapshotCollections.add('earnings');
+              scheduleSaveAdminSnapshot();
+            }
 
             dearnPendingRows = [];
             renderDearnPreview();
@@ -12450,9 +14146,14 @@
               if (dearnRangePresetSelect) dearnRangePresetSelect.value = 'custom';
               updateDearnRangeLabel();
             }
+            dearnOpenDays.add(workDate);
+            dearnDayStatusTab.set(workDate, 'all');
+            if (/^\d{4}-\d{2}/.test(workDate)) dearnOpenMonths.add(workDate.slice(0, 7));
+            setDearnActiveTab('reports');
             renderDailyEarningsTable();
+            const dayTotalAfter = dailyEarningsList.filter((x) => x.workDate === workDate && !x.didNotWork).length;
             const missingAfter = getMissingCouriersForDate(workDate).length;
-            const parts = [`✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı`];
+            const parts = [`✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı (bu gündə cəmi: ${dayTotalAfter} kuryer)`];
             if (depositMarkedCount > 0) parts.push(`${depositMarkedCount} kuryerdə depozit 40 AZN ödənilib kimi işarələndi`);
             if (autoMissing && !saveMissing && missingAfter > 0) {
               parts.push(`siyahıda olmayan ${missingAfter} kuryer avtomatik «İşləməyib» ayrıldı`);
@@ -12500,11 +14201,12 @@
             showToast('Düzgün ümumi qazanc məbləği yazın.', 'error');
             return;
           }
+          if (!dailyEarningsLoaded) await loadDailyEarnings(false);
           const existing = dailyEarningsList.find((x) => x.id === `${cleanWolt}_${workDate}`);
           if (!cashStatusLoaded) await loadCashStatusList(false);
-          const cleanName = String((dearnQuickNameInput && dearnQuickNameInput.value) || lookupKnownCourierName(cleanWolt) || `Kuryer ${cleanWolt}`).trim().slice(0, 80);
+          const cleanName = String((dearnQuickNameInput && dearnQuickNameInput.value) || (existing && existing.courierName) || lookupKnownCourierName(cleanWolt) || `Kuryer ${cleanWolt}`).trim().slice(0, 80);
           const markDeposit = needsAutoDepositMark(cleanWolt);
-          const note = String((dearnQuickNoteInput && dearnQuickNoteInput.value) || (markDeposit && !existing ? 'Çanta depoziti ödənilib (40 AZN)' : '')).trim().slice(0, 240);
+          const note = String((dearnQuickNoteInput && dearnQuickNoteInput.value) || (existing && existing.note) || (markDeposit && !existing ? 'Çanta depoziti ödənilib (40 AZN)' : '')).trim().slice(0, 240);
           const pct = getDearnPct();
           const comm = round2Money(gross * (pct / 100));
           const net = round2Money(gross - comm);
@@ -12571,9 +14273,10 @@
             }
             upsertLocalEarningItem(docId, payload);
             sortDailyEarningsInMemory();
-            dailyEarningsLoaded = true;
-            liveSnapshotCollections.add('earnings');
-            scheduleSaveAdminSnapshot();
+            if (dailyEarningsLoaded) {
+              liveSnapshotCollections.add('earnings');
+              scheduleSaveAdminSnapshot();
+            }
             if (dearnFilterDate) dearnFilterDate.value = workDate;
             if (dearnRangePreset !== 'all' && ((dearnRangeStart && workDate < dearnRangeStart) || (dearnRangeEnd && workDate > dearnRangeEnd))) {
               dearnRangePreset = 'custom';
@@ -12582,6 +14285,9 @@
               if (dearnRangePresetSelect) dearnRangePresetSelect.value = 'custom';
               updateDearnRangeLabel();
             }
+            dearnOpenDays.add(workDate);
+            dearnDayStatusTab.set(workDate, 'all');
+            if (/^\d{4}-\d{2}/.test(workDate)) dearnOpenMonths.add(workDate.slice(0, 7));
             renderDailyEarningsTable();
             dearnQuickForm.reset();
             const depMsg = markDeposit ? ' (depozit 40 AZN ödənilib kimi işarələndi)' : '';
@@ -12688,14 +14394,15 @@
       if (dearnExportFullDayCsvBtn) {
         dearnExportFullDayCsvBtn.addEventListener('click', () => {
           const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
-          const dayRows = dailyEarningsList.filter((it) => it.workDate === refDate);
-          const missing = getMissingCouriersForDate(refDate);
+          const grp = dearnFilterGroup ? dearnFilterGroup.value : '__all__';
+          const dayRows = dailyEarningsList.filter((it) => it.workDate === refDate && matchesGroupFilter(it.woltId, grp));
+          const missing = getMissingCouriersForDate(refDate).filter((c) => matchesGroupFilter(c.woltId, grp));
           if (!dayRows.length && !missing.length) {
             showToast('Bu gün üçün ixrac ediləcək sətir yoxdur.', 'info');
             return;
           }
           const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'm10', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'Qrup', 'm10', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
           const lines = [header.map(csvEsc).join(';')];
           dayRows.forEach((it) => {
             const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
@@ -12704,6 +14411,7 @@
               formatIsoDateAzLabel(it.workDate),
               it.woltId,
               it.courierName,
+              getCourierGroupName(it.woltId) || 'Qrupsuz',
               payInfo.m10 || '',
               it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
               it.didNotWork ? '0' : String(it.commissionPct),
@@ -12720,6 +14428,7 @@
               formatIsoDateAzLabel(refDate),
               mc.woltId,
               mc.fullName,
+              getCourierGroupName(mc.woltId) || 'Qrupsuz',
               payInfo.m10 || '',
               '-',
               '0',
@@ -12743,7 +14452,7 @@
         });
       }
 
-      [dearnFilterMode, dearnFilterDate, dearnFilterStatus].forEach((el) => {
+      [dearnFilterMode, dearnFilterDate, dearnFilterStatus, dearnFilterGroup].forEach((el) => {
         if (el) el.addEventListener('change', () => {
           dearnSummaryPage = 1;
           dearnFolderPages.clear();
@@ -12947,6 +14656,7 @@
               await batch.commit();
             }
             targets.forEach((it) => { it.payoutStatus = 'paid'; });
+            scheduleSaveAdminSnapshot();
             renderDailyEarningsTable();
             showToast(`${targets.length} qeyd «Ödənildi» olaraq yeniləndi.`, 'success');
           } catch (error) {
@@ -12966,7 +14676,7 @@
             return;
           }
           const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'm10', 'Bank / Son 4', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+          const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'Qrup', 'm10', 'Bank / Son 4', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
           const lines = [header.map(csvEsc).join(';')];
           rows.forEach((it) => {
             const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
@@ -12975,6 +14685,7 @@
               formatIsoDateAzLabel(it.workDate),
               it.woltId,
               it.courierName,
+              getCourierGroupName(it.woltId) || 'Qrupsuz',
               payInfo.m10 || '',
               payInfo.bankInfo || '',
               it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
@@ -13041,13 +14752,14 @@
             return;
           }
           const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-          const header = ['Kuryer ID', 'Ad Soyad', 'Tarix', 'm10', 'Ödəniləcək (AZN)', 'Qeyd'];
+          const header = ['Kuryer ID', 'Ad Soyad', 'Qrup', 'Tarix', 'm10', 'Ödəniləcək (AZN)', 'Qeyd'];
           const lines = [header.map(csvEsc).join(';')];
           payable.forEach((it) => {
             const payInfo = getCourierPaymentInfo(it.woltId);
             lines.push([
               it.woltId,
               it.courierName || '',
+              getCourierGroupName(it.woltId) || 'Qrupsuz',
               formatIsoDateAzLabel(it.workDate),
               payInfo.m10 || '',
               formatAznCompact(it.netAzn + it.bonusAzn),
@@ -13266,6 +14978,7 @@
               payoutStatus: status,
               note,
             });
+            scheduleSaveAdminSnapshot();
             renderDailyEarningsTable();
             closeDearnEditModal();
             showToast('Qazanc qeydi yeniləndi.', 'success');
@@ -13578,6 +15291,7 @@
               transport: '',
               m10: '',
               bankInfo: '',
+              groupName: '',
             };
             const merged = {
               woltId: row.woltId,
@@ -13587,6 +15301,7 @@
               transport: String(prev.transport || '').trim().slice(0, 40),
               m10: String(row.m10 !== undefined && row.m10 !== '' ? row.m10 : (prev.m10 || '')).trim().slice(0, 40),
               bankInfo: sanitizeBankInfo(row.bankInfo !== undefined && row.bankInfo !== '' ? row.bankInfo : (prev.bankInfo || '')),
+              groupName: normalizeGroupDisplayName(prev.groupName || ''),
             };
             batch.set(doc(db, 'courier_directory', row.woltId), {
               ...merged,
@@ -16632,6 +18347,7 @@
           try { renderDashboard(); } catch (e) {}
           try { renderCourierList(); } catch (e) {}
           try { renderActiveCouriersView(); } catch (e) {}
+          try { if (typeof renderFleetDirectoryView === 'function') renderFleetDirectoryView(); } catch (e) {}
           try { renderReferralsView(); } catch (e) {}
           try { renderDuplicateAttempts(); } catch (e) {}
           try { renderSupportBadge(); renderSupportList(); } catch (e) {}
