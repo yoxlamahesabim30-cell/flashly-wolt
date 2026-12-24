@@ -1902,6 +1902,703 @@
         color: #ffffff;
       }
 
+      .dearn-folders-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .dearn-month-group {
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        background: #f8fafc;
+        overflow: hidden;
+      }
+
+      .dearn-month-head {
+        width: 100%;
+        border: 0;
+        background: #eef2f6;
+        padding: 11px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        cursor: pointer;
+        text-align: left;
+        font-family: inherit;
+        color: var(--navy);
+      }
+
+      .dearn-month-head:hover {
+        background: #e2e8f0;
+      }
+
+      .dearn-month-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14.5px;
+        font-weight: 800;
+      }
+
+      .dearn-month-body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .dearn-day-folder {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #ffffff;
+        overflow: hidden;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .dearn-day-folder.is-open {
+        border-color: #93c5fd;
+        box-shadow: 0 4px 14px rgba(10, 31, 51, 0.06);
+      }
+
+      .dearn-day-folder-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 11px 14px;
+        background: #ffffff;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .dearn-day-folder-head:hover {
+        background: #f8fafc;
+      }
+
+      .dearn-day-folder.is-open .dearn-day-folder-head {
+        background: #f0f9ff;
+        border-bottom: 1px solid #dbeafe;
+      }
+
+      .dearn-folder-left {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .dearn-folder-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: var(--navy);
+        font-size: 12px;
+        font-weight: 800;
+        transition: transform 0.15s ease;
+        flex-shrink: 0;
+      }
+
+      .dearn-day-folder.is-open .dearn-folder-arrow,
+      .dearn-month-group.is-open .dearn-month-head .dearn-folder-arrow {
+        transform: rotate(90deg);
+        background: #dbeafe;
+        color: #0369a1;
+      }
+
+      .dearn-folder-date {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--navy);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dearn-folder-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        background: #f1f5f9;
+        color: #334155;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .dearn-folder-chip.is-pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .dearn-folder-chip.is-paid {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .dearn-folder-chip.is-net {
+        background: #e0f2fe;
+        color: #075985;
+        font-weight: 800;
+      }
+
+      .dearn-folder-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .dearn-folder-body {
+        background: #ffffff;
+      }
+
+      .dearn-folder-tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 9px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        background: #fafcff;
+      }
+
+      .dearn-mini-tab {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .dearn-mini-tab.is-active {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: #ffffff;
+      }
+
+      .dearn-folder-table-wrap {
+        overflow-x: auto;
+      }
+
+      .dearn-folder-table-wrap .data-table {
+        margin: 0;
+      }
+
+      .dearn-folder-table-wrap .data-table th {
+        background: #f8fafc;
+        font-size: 11.5px;
+      }
+
+      .dearn-courier-subline {
+        font-size: 11.5px;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 2px;
+      }
+
+      /* === Top Tabs, Smart Date Range Calendar, View Switch, Menus & Pagination === */
+      .dearn-top-tabs {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        padding: 10px 12px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+
+      .dearn-top-tabs-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .dearn-top-tab {
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        border-radius: 9px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .dearn-top-tab:hover {
+        background: #e2e8f0;
+        color: var(--navy);
+      }
+
+      .dearn-top-tab.is-active {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: #ffffff;
+      }
+
+      .dearn-pane.is-hidden {
+        display: none !important;
+      }
+
+      .dearn-range-bar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eef2f6;
+      }
+
+      .dearn-range-left {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .dearn-range-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .dearn-range-field label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+      }
+
+      .dearn-range-picker-wrap {
+        position: relative;
+      }
+
+      .dearn-range-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 0 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        background: #ffffff;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 700;
+        font-family: inherit;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .dearn-range-btn:hover,
+      .dearn-range-btn.is-open {
+        border-color: var(--navy);
+        box-shadow: 0 0 0 3px rgba(10, 31, 51, 0.08);
+      }
+
+      .dearn-cal-popover {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        z-index: 900;
+        width: 310px;
+        max-width: calc(100vw - 32px);
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+        padding: 14px;
+        display: none;
+      }
+
+      .dearn-cal-popover.is-open {
+        display: block;
+      }
+
+      .dearn-cal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .dearn-cal-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+
+      .dearn-cal-nav {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--navy);
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dearn-cal-nav:hover {
+        background: #f1f5f9;
+      }
+
+      .dearn-cal-dow {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
+        margin-bottom: 4px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+      }
+
+      .dearn-cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+      }
+
+      .dearn-cal-day {
+        position: relative;
+        height: 34px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: #0f172a;
+        font-size: 12.5px;
+        font-weight: 600;
+        font-family: inherit;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.12s ease, border-color 0.12s ease;
+      }
+
+      .dearn-cal-day:hover {
+        border-color: #94a3b8;
+        background: #f1f5f9;
+      }
+
+      .dearn-cal-day.is-outside {
+        opacity: 0.42;
+      }
+
+      .dearn-cal-day.is-day-paid {
+        background: #dcfce7;
+        color: #166534;
+        border-color: #bbf7d0;
+      }
+
+      .dearn-cal-day.is-day-pending {
+        background: #fef3c7;
+        color: #92400e;
+        border-color: #fde68a;
+      }
+
+      .dearn-cal-day.is-day-missing {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #fecaca;
+      }
+
+      .dearn-cal-day.is-in-range {
+        background: #e0f2fe !important;
+        color: #0c4a6e !important;
+        border-color: #bae6fd !important;
+      }
+
+      .dearn-cal-day.is-range-start,
+      .dearn-cal-day.is-range-end {
+        background: var(--navy) !important;
+        color: #ffffff !important;
+        border-color: var(--navy) !important;
+        font-weight: 800;
+      }
+
+      .dearn-cal-day.is-today:not(.is-range-start):not(.is-range-end) {
+        box-shadow: inset 0 0 0 1.5px #0284c7;
+      }
+
+      .dearn-cal-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #f1f5f9;
+        font-size: 11px;
+        font-weight: 600;
+        color: #475569;
+      }
+
+      .dearn-cal-leg-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .dearn-cal-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        border: 1px solid transparent;
+        flex-shrink: 0;
+      }
+
+      .dearn-cal-swatch.is-paid { background: #dcfce7; border-color: #86efac; }
+      .dearn-cal-swatch.is-pending { background: #fef3c7; border-color: #fcd34d; }
+      .dearn-cal-swatch.is-missing { background: #fee2e2; border-color: #fca5a5; }
+
+      .dearn-cal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .dearn-view-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        gap: 2px;
+      }
+
+      .dearn-view-btn {
+        border: 0;
+        background: transparent;
+        color: #475569;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-family: inherit;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .dearn-view-btn.is-active {
+        background: #ffffff;
+        color: var(--navy);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      }
+
+      .dearn-menu-wrap {
+        position: relative;
+        display: inline-block;
+      }
+
+      .dearn-menu-panel {
+        position: absolute;
+        top: calc(100% + 5px);
+        right: 0;
+        z-index: 880;
+        min-width: 230px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+        padding: 6px;
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .dearn-menu-panel.is-open {
+        display: flex;
+      }
+
+      .dearn-menu-item {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: #0f172a;
+        text-align: left;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .dearn-menu-item:hover {
+        background: #f1f5f9;
+        color: var(--navy);
+      }
+
+      .dearn-menu-item.is-primary {
+        font-weight: 800;
+        color: #0369a1;
+      }
+
+      .dearn-menu-sep {
+        height: 1px;
+        background: #eef2f6;
+        margin: 4px 6px;
+      }
+
+      .dearn-col-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #0f172a;
+        cursor: pointer;
+      }
+
+      .dearn-col-check:hover {
+        background: #f1f5f9;
+      }
+
+      .dearn-col-check input {
+        width: 15px;
+        height: 15px;
+        accent-color: var(--navy);
+      }
+
+      .dearn-hide-gross .col-dearn-gross,
+      .dearn-hide-comm .col-dearn-comm,
+      .dearn-hide-note .col-dearn-note,
+      .dearn-hide-status .col-dearn-status,
+      .dearn-hide-pay .pay-meta-wrap {
+        display: none !important;
+      }
+
+      .dearn-sort-th {
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+      }
+
+      .dearn-sort-th:hover {
+        background: #e2e8f0 !important;
+      }
+
+      .dearn-sort-ind {
+        margin-left: 4px;
+        font-size: 10px;
+        color: #64748b;
+      }
+
+      .dearn-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #eef2f6;
+        font-size: 12.5px;
+        color: #475569;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dearn-page-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .dearn-page-controls select {
+        height: 32px;
+        padding: 0 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .dearn-summary-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #ffffff;
+      }
+
+      .dearn-summary-wrap .data-table {
+        margin: 0;
+      }
+
+      .dearn-summary-wrap .data-table th {
+        background: #f8fafc;
+        font-size: 11.5px;
+      }
+
+      .dearn-folder-page-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 8px 14px;
+        border-top: 1px solid #f1f5f9;
+        background: #fafcff;
+        font-size: 12px;
+        color: #475569;
+        font-variant-numeric: tabular-nums;
+      }
+
+      @media (max-width: 720px) {
+        .dearn-cal-popover {
+          left: auto;
+          right: 0;
+        }
+        .dearn-range-bar {
+          align-items: stretch;
+        }
+      }
+
       .backup-quota-strip {
         margin-top: 14px;
         padding: 12px 16px;
@@ -3790,7 +4487,16 @@
 
           <!-- VIEW: DAILY EARNINGS (GÜNDƏLİK QAZANC) -->
           <section id="view-earnings" class="view-section" aria-label="Gündəlik Qazanc">
-            <div class="card">
+            <div class="dearn-top-tabs" role="tablist" aria-label="Gündəlik Qazanc bölmələri">
+              <div class="dearn-top-tabs-group">
+                <button type="button" class="dearn-top-tab is-active" role="tab" aria-selected="true" data-dearn-tab="reports">Qovluqlar və Hesabat</button>
+                <button type="button" class="dearn-top-tab" role="tab" aria-selected="false" data-dearn-tab="upload">Data Yüklə (Excel / CSV)</button>
+                <button type="button" class="dearn-top-tab" role="tab" aria-selected="false" data-dearn-tab="finance">Depozit və m10</button>
+              </div>
+              <button type="button" id="dearn-jump-upload-btn" class="btn btn-navy btn-sm">+ Excel yüklə</button>
+            </div>
+
+            <div class="card dearn-pane is-hidden" data-dearn-pane="upload">
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Gündəlik Qazanc Yüklə (Excel / CSV)</h2>
@@ -3927,7 +4633,7 @@
               <div id="dearn-sync-banner" class="status-banner" role="status" aria-live="polite" style="margin-top: 10px"></div>
             </div>
 
-            <div class="dearn-kpi-grid">
+            <div class="dearn-kpi-grid dearn-pane" data-dearn-pane="reports">
               <div class="dearn-kpi-card">
                 <span class="dearn-kpi-label">Ümumi İşlənən (100%)</span>
                 <span id="dearn-kpi-gross" class="dearn-kpi-val">0.00 AZN</span>
@@ -3942,7 +4648,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card dearn-pane" data-dearn-pane="reports">
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Saxlanılmış Gündəlik Qazanc Cədvəli</h2>
@@ -3953,6 +4659,74 @@
                 <span id="dearn-count-badge" class="sheets-status-pill">0 sətir</span>
               </div>
 
+              <div class="dearn-range-bar">
+                <div class="dearn-range-left">
+                  <div class="dearn-range-field">
+                    <label for="dearn-range-preset">Tarix aralığı</label>
+                    <select id="dearn-range-preset" class="input" style="min-width: 210px; height: 38px">
+                      <option value="today">Bu gün</option>
+                      <option value="yesterday">Dünən</option>
+                      <option value="this_week">Bu həftə (Bazar ertəsindən)</option>
+                      <option value="last_30">Son 30 gün</option>
+                      <option value="this_month" selected>Bu ay (1-dən)</option>
+                      <option value="month_first_half">Bu ayın birinci hissəsi (1–15)</option>
+                      <option value="month_second_half">Bu ayın ikinci hissəsi (16–son)</option>
+                      <option value="prev_month">Əvvəlki ay</option>
+                      <option value="all">Hamısı (bütün tarixçə)</option>
+                      <option value="custom">Xüsusi (təqvim)</option>
+                    </select>
+                  </div>
+                  <div class="dearn-range-field dearn-range-picker-wrap">
+                    <label>Seçilmiş aralıq</label>
+                    <button type="button" id="dearn-range-btn" class="dearn-range-btn" aria-expanded="false" aria-haspopup="dialog">
+                      <span id="dearn-range-label">—</span>
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                    <div id="dearn-cal-popover" class="dearn-cal-popover" role="dialog" aria-label="Tarix aralığı təqvimi">
+                      <div class="dearn-cal-head">
+                        <button type="button" id="dearn-cal-prev" class="dearn-cal-nav" aria-label="Əvvəlki ay">‹</button>
+                        <span id="dearn-cal-title" class="dearn-cal-title">—</span>
+                        <button type="button" id="dearn-cal-next" class="dearn-cal-nav" aria-label="Növbəti ay">›</button>
+                      </div>
+                      <div class="dearn-cal-dow">
+                        <span>B.e</span><span>Ç.a</span><span>Ç</span><span>C.a</span><span>C</span><span>Ş</span><span>B</span>
+                      </div>
+                      <div id="dearn-cal-grid" class="dearn-cal-grid"></div>
+                      <div class="dearn-cal-legend">
+                        <span class="dearn-cal-leg-item"><span class="dearn-cal-swatch is-paid"></span>Ödənilib</span>
+                        <span class="dearn-cal-leg-item"><span class="dearn-cal-swatch is-pending"></span>Gözləyən var</span>
+                        <span class="dearn-cal-leg-item"><span class="dearn-cal-swatch is-missing"></span>Data yoxdur</span>
+                      </div>
+                      <div class="dearn-cal-footer">
+                        <button type="button" id="dearn-cal-cancel" class="btn btn-sm">Ləğv et</button>
+                        <button type="button" id="dearn-cal-apply" class="btn btn-sm btn-navy">Tətbiq et</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="dearn-range-field">
+                    <label for="dearn-filter-status">Status</label>
+                    <select id="dearn-filter-status" class="input" style="min-width: 140px; height: 38px">
+                      <option value="all">Bütün statuslar</option>
+                      <option value="pending">Gözləyir</option>
+                      <option value="paid">Ödənildi</option>
+                      <option value="off">İşləməyib</option>
+                    </select>
+                  </div>
+                  <!-- Hidden legacy synced inputs for existing handlers -->
+                  <select id="dearn-filter-mode" style="display:none" aria-hidden="true" tabindex="-1">
+                    <option value="day">day</option>
+                    <option value="month" selected>month</option>
+                    <option value="all">all</option>
+                  </select>
+                  <input type="date" id="dearn-filter-date" style="display:none" aria-hidden="true" tabindex="-1" />
+                </div>
+
+                <div class="dearn-view-switch" role="group" aria-label="Görünüş rejimi">
+                  <button type="button" id="dearn-view-folders-btn" class="dearn-view-btn is-active" data-dearn-view="folders">Qovluqlar</button>
+                  <button type="button" id="dearn-view-summary-btn" class="dearn-view-btn" data-dearn-view="summary">Kuryer cəmi</button>
+                </div>
+              </div>
+
               <div id="dearn-day-status-strip" class="dearn-day-status-strip" aria-live="polite">
                 <span class="dearn-day-pill is-work" id="dearn-day-worked-pill">İşlədi: 0</span>
                 <span class="dearn-day-pill is-off" id="dearn-day-missing-pill">İşləməyib (avto): 0</span>
@@ -3961,54 +4735,61 @@
               </div>
 
               <div class="dearn-toolbar">
-                <select id="dearn-filter-mode" class="input" style="min-width: 145px">
-                  <option value="day">Seçilmiş gün</option>
-                  <option value="month" selected>Seçilmiş ay</option>
-                  <option value="all">Hamısı</option>
-                </select>
-                <input type="date" id="dearn-filter-date" class="input" style="min-width: 160px" />
-                <select id="dearn-filter-status" class="input" style="min-width: 145px">
-                  <option value="all">Bütün statuslar</option>
-                  <option value="pending">Gözləyir</option>
-                  <option value="paid">Ödənildi</option>
-                  <option value="off">İşləməyib</option>
-                </select>
                 <input
                   type="search"
                   id="dearn-search-input"
                   class="input"
-                  style="flex: 1 1 180px; min-width: 160px"
+                  style="flex: 1 1 200px; min-width: 170px; height: 38px"
                   placeholder="Ad, Kuryer ID və ya qeyd axtar..."
                 />
                 <button type="button" id="dearn-filter-payable-btn" class="btn btn-payable-toggle">Yalnız ödəniləcəklər</button>
+                <button type="button" id="dearn-expand-all-btn" class="btn" title="Bütün günlük papkaları aç">Hamısını aç</button>
+                <button type="button" id="dearn-collapse-all-btn" class="btn" title="Bütün günlük papkaları bağla">Hamısını bağla</button>
                 <button type="button" id="dearn-refresh-btn" class="btn">Yenilə</button>
-                <button type="button" id="dearn-bulk-paid-btn" class="btn btn-approve-solid">Günü «Ödənildi» et</button>
-                <button type="button" id="dearn-export-payable-csv-btn" class="btn" title="Yalnız işlənmiş və ödənilməmiş sətirləri m10 ilə CSV olaraq yüklə">Ödəniş CSV (m10)</button>
-                <button type="button" id="dearn-export-full-day-csv-btn" class="btn" title="Seçilmiş gün üçün həm işləyənləri, həm də siyahıda olmayan işləməyənləri tək CSV faylında yüklə">Tam Gün CSV (+İşləməyib)</button>
-                <button type="button" id="dearn-export-csv-btn" class="btn btn-navy">Excel / CSV İxrac</button>
-                <button type="button" id="dearn-backup-all-csv-btn" class="btn" title="Bütün qazanc tarixçəsini tam ehtiyat nüsxə CSV kimi yüklə">Tam Yedək CSV (Hamısı)</button>
+                <button type="button" id="dearn-bulk-paid-btn" class="btn btn-approve-solid">Aralığı «Ödənildi» et</button>
+
+                <div class="dearn-menu-wrap">
+                  <button type="button" id="dearn-cols-menu-btn" class="btn" aria-expanded="false">Sütunlar ▾</button>
+                  <div id="dearn-cols-menu-panel" class="dearn-menu-panel" role="menu">
+                    <label class="dearn-col-check"><input type="checkbox" data-dearn-col="gross" checked /><span>Ümumi (100%)</span></label>
+                    <label class="dearn-col-check"><input type="checkbox" data-dearn-col="comm" checked /><span>Komissiya (20%)</span></label>
+                    <label class="dearn-col-check"><input type="checkbox" data-dearn-col="note" checked /><span>Qeyd</span></label>
+                    <label class="dearn-col-check"><input type="checkbox" data-dearn-col="pay" checked /><span>m10 / Bank</span></label>
+                    <label class="dearn-col-check"><input type="checkbox" data-dearn-col="status" checked /><span>Status</span></label>
+                  </div>
+                </div>
+
+                <div class="dearn-menu-wrap">
+                  <button type="button" id="dearn-export-menu-btn" class="btn btn-navy" aria-expanded="false">İxrac ▾</button>
+                  <div id="dearn-export-menu-panel" class="dearn-menu-panel" role="menu">
+                    <button type="button" id="dearn-export-payable-csv-btn" class="dearn-menu-item is-primary">Ödəniş CSV (m10)</button>
+                    <button type="button" id="dearn-export-csv-btn" class="dearn-menu-item">Seçilmiş aralıq CSV</button>
+                    <button type="button" id="dearn-export-summary-csv-btn" class="dearn-menu-item">Kuryer cəmi CSV</button>
+                    <button type="button" id="dearn-export-full-day-csv-btn" class="dearn-menu-item">Tam Gün CSV (+İşləməyib)</button>
+                    <div class="dearn-menu-sep"></div>
+                    <button type="button" id="dearn-backup-all-csv-btn" class="dearn-menu-item">Tam Yedək CSV (Hamısı)</button>
+                  </div>
+                </div>
               </div>
 
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Tarix</th>
-                      <th>Kuryer</th>
-                      <th>Ümumi (100%)</th>
-                      <th>Komissiya</th>
-                      <th>Ödəniləcək</th>
-                      <th>Qeyd</th>
-                      <th>Status</th>
-                      <th>Əməliyyat</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dearn-tbody">
-                    <tr>
-                      <td colspan="8" class="empty-row">Qazanc məlumatları yüklənir...</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div id="dearn-folders-wrap" class="dearn-folders-wrap" aria-live="polite">
+                <div class="empty-row" style="padding: 18px; text-align: center; border: 1px dashed var(--border); border-radius: 12px;">
+                  Qazanc məlumatları yüklənir...
+                </div>
+              </div>
+
+              <div id="dearn-pagination-bar" class="dearn-pagination" style="display:none">
+                <span id="dearn-page-info">0 sətir</span>
+                <div class="dearn-page-controls">
+                  <select id="dearn-page-size-select" aria-label="Səhifədə sətir sayı">
+                    <option value="25">25</option>
+                    <option value="50" selected>50</option>
+                    <option value="100">100</option>
+                    <option value="all">Hamısı</option>
+                  </select>
+                  <button type="button" id="dearn-page-prev-btn" class="btn btn-sm">← Əvvəlki</button>
+                  <button type="button" id="dearn-page-next-btn" class="btn btn-sm">Növbəti →</button>
+                </div>
               </div>
 
               <details id="dearn-missing-card" class="dearn-missing-panel">
@@ -4044,7 +4825,7 @@
               </details>
             </div>
 
-            <div class="card">
+            <div class="card dearn-pane is-hidden" data-dearn-pane="finance">
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Depozit / Borc Balansları</h2>
@@ -4095,7 +4876,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card dearn-pane is-hidden" data-dearn-pane="finance">
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Nağd Depozit &amp; Verilmə Tarixi (Kuryer Portalında Görünür)</h2>
@@ -4147,7 +4928,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card dearn-pane is-hidden" data-dearn-pane="finance">
               <div class="card-head">
                 <div>
                   <h2 class="card-title">m10 &amp; Bank Ödəniş Məlumatları (Yalnız Admin)</h2>
@@ -9366,11 +10147,13 @@
       const dearnRefreshBtn = document.getElementById('dearn-refresh-btn');
       const dearnBulkPaidBtn = document.getElementById('dearn-bulk-paid-btn');
       const dearnFilterPayableBtn = document.getElementById('dearn-filter-payable-btn');
+      const dearnExpandAllBtn = document.getElementById('dearn-expand-all-btn');
+      const dearnCollapseAllBtn = document.getElementById('dearn-collapse-all-btn');
       const dearnExportPayableCsvBtn = document.getElementById('dearn-export-payable-csv-btn');
       const dearnExportFullDayCsvBtn = document.getElementById('dearn-export-full-day-csv-btn');
       const dearnBackupAllCsvBtn = document.getElementById('dearn-backup-all-csv-btn');
       const dearnExportCsvBtn = document.getElementById('dearn-export-csv-btn');
-      const dearnTbody = document.getElementById('dearn-tbody');
+      const dearnFoldersWrap = document.getElementById('dearn-folders-wrap');
       const dearnMissingSummary = document.getElementById('dearn-missing-summary');
       const dearnMissingSearch = document.getElementById('dearn-missing-search');
       const dearnMissingExportBtn = document.getElementById('dearn-missing-export-btn');
@@ -9379,6 +10162,386 @@
       let dearnPayableOnly = false;
       let dearnPreviewDupCount = 0;
       let dearnMissingSaveArmed = false;
+      const dearnOpenDays = new Set();
+      const dearnOpenMonths = new Set();
+      const dearnDayStatusTab = new Map();
+      let dearnDayBulkArmedDate = '';
+      let dearnDayBulkArmTimer = null;
+      const AZ_MONTH_NAMES = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'İyun', 'İyul', 'Avqust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+      function formatMonthKeyAzLabel(ym) {
+        const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+        if (!m) return ym || 'Digər';
+        const idx = parseInt(m[2], 10) - 1;
+        return `${AZ_MONTH_NAMES[idx] || m[2]} ${m[1]}`;
+      }
+
+      // === MotoFly-style Controls: Top Tabs, Date Range Calendar, View Switch, Menus, Pagination ===
+      const dearnRangePresetSelect = document.getElementById('dearn-range-preset');
+      const dearnRangeBtn = document.getElementById('dearn-range-btn');
+      const dearnRangeLabel = document.getElementById('dearn-range-label');
+      const dearnCalPopover = document.getElementById('dearn-cal-popover');
+      const dearnCalPrev = document.getElementById('dearn-cal-prev');
+      const dearnCalNext = document.getElementById('dearn-cal-next');
+      const dearnCalTitle = document.getElementById('dearn-cal-title');
+      const dearnCalGrid = document.getElementById('dearn-cal-grid');
+      const dearnCalCancel = document.getElementById('dearn-cal-cancel');
+      const dearnCalApply = document.getElementById('dearn-cal-apply');
+      const dearnJumpUploadBtn = document.getElementById('dearn-jump-upload-btn');
+      const dearnViewFoldersBtn = document.getElementById('dearn-view-folders-btn');
+      const dearnViewSummaryBtn = document.getElementById('dearn-view-summary-btn');
+      const dearnColsMenuBtn = document.getElementById('dearn-cols-menu-btn');
+      const dearnColsMenuPanel = document.getElementById('dearn-cols-menu-panel');
+      const dearnExportMenuBtn = document.getElementById('dearn-export-menu-btn');
+      const dearnExportMenuPanel = document.getElementById('dearn-export-menu-panel');
+      const dearnExportSummaryCsvBtn = document.getElementById('dearn-export-summary-csv-btn');
+      const dearnPaginationBar = document.getElementById('dearn-pagination-bar');
+      const dearnPageInfo = document.getElementById('dearn-page-info');
+      const dearnPageSizeSelect = document.getElementById('dearn-page-size-select');
+      const dearnPagePrevBtn = document.getElementById('dearn-page-prev-btn');
+      const dearnPageNextBtn = document.getElementById('dearn-page-next-btn');
+
+      let dearnActiveTab = 'reports';
+      let dearnViewMode = 'folders';
+      let dearnRangePreset = 'this_month';
+      let dearnRangeStart = '';
+      let dearnRangeEnd = '';
+      let dearnCalMonthYear = { year: new Date().getFullYear(), month: new Date().getMonth() };
+      let dearnCalDraftStart = '';
+      let dearnCalDraftEnd = '';
+      let dearnSummarySortKey = 'net';
+      let dearnSummarySortDir = 'desc';
+      let dearnSummaryPage = 1;
+      let dearnPageSize = 50;
+      const dearnFolderPages = new Map();
+      const DEARN_COLS_KEY = 'flashly_dearn_cols_v1';
+      let dearnColPrefs = { gross: true, comm: true, note: true, pay: true, status: true };
+      try {
+        const savedCols = JSON.parse(localStorage.getItem(DEARN_COLS_KEY) || 'null');
+        if (savedCols && typeof savedCols === 'object') {
+          ['gross', 'comm', 'note', 'pay', 'status'].forEach((k) => {
+            if (typeof savedCols[k] === 'boolean') dearnColPrefs[k] = savedCols[k];
+          });
+        }
+      } catch (e) {}
+
+      function isoFromDateObj(d) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function computePresetRange(preset, refIso) {
+        const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(refIso || '') ? refIso : getTodayIsoDate();
+        const [y, m, day] = baseStr.split('-').map((n) => parseInt(n, 10));
+        const ref = new Date(y, m - 1, day);
+        const lastDayOfMonth = (yr, mo0) => new Date(yr, mo0 + 1, 0).getDate();
+        if (preset === 'today') return { start: baseStr, end: baseStr };
+        if (preset === 'yesterday') {
+          const d = new Date(ref); d.setDate(d.getDate() - 1);
+          const iso = isoFromDateObj(d);
+          return { start: iso, end: iso };
+        }
+        if (preset === 'this_week') {
+          const dow = ref.getDay(); // 0=Sun..6=Sat
+          const diffToMon = dow === 0 ? -6 : 1 - dow;
+          const mon = new Date(ref); mon.setDate(ref.getDate() + diffToMon);
+          return { start: isoFromDateObj(mon), end: baseStr };
+        }
+        if (preset === 'last_30') {
+          const d = new Date(ref); d.setDate(d.getDate() - 29);
+          return { start: isoFromDateObj(d), end: baseStr };
+        }
+        if (preset === 'month_first_half') {
+          const s = new Date(y, m - 1, 1);
+          const e = new Date(y, m - 1, 15);
+          return { start: isoFromDateObj(s), end: isoFromDateObj(e) };
+        }
+        if (preset === 'month_second_half') {
+          const s = new Date(y, m - 1, 16);
+          const e = new Date(y, m - 1, lastDayOfMonth(y, m - 1));
+          return { start: isoFromDateObj(s), end: isoFromDateObj(e) };
+        }
+        if (preset === 'prev_month') {
+          const pm = new Date(y, m - 2, 1);
+          const pe = new Date(pm.getFullYear(), pm.getMonth(), lastDayOfMonth(pm.getFullYear(), pm.getMonth()));
+          return { start: isoFromDateObj(pm), end: isoFromDateObj(pe) };
+        }
+        if (preset === 'all') return { start: '', end: '' };
+        // default: this_month
+        const s = new Date(y, m - 1, 1);
+        const e = new Date(y, m - 1, lastDayOfMonth(y, m - 1));
+        return { start: isoFromDateObj(s), end: isoFromDateObj(e) };
+      }
+
+      function initDearnRangeIfEmpty() {
+        if (dearnRangePreset !== 'all' && (!dearnRangeStart || !dearnRangeEnd)) {
+          const r = computePresetRange(dearnRangePreset, getTodayIsoDate());
+          dearnRangeStart = r.start;
+          dearnRangeEnd = r.end;
+        }
+        syncLegacyFilterInputs();
+        updateDearnRangeLabel();
+      }
+
+      function syncLegacyFilterInputs() {
+        if (dearnFilterMode) {
+          if (dearnRangePreset === 'all') dearnFilterMode.value = 'all';
+          else if (dearnRangeStart && dearnRangeEnd && dearnRangeStart === dearnRangeEnd) dearnFilterMode.value = 'day';
+          else dearnFilterMode.value = 'month';
+        }
+        if (dearnFilterDate) {
+          const today = getTodayIsoDate();
+          if (dearnRangeStart && dearnRangeEnd && dearnRangeStart === dearnRangeEnd) {
+            dearnFilterDate.value = dearnRangeStart;
+          } else if (dearnRangeEnd && dearnRangeEnd <= today) {
+            dearnFilterDate.value = dearnRangeEnd;
+          } else if (dearnRangeStart && dearnRangeStart <= today && (!dearnRangeEnd || dearnRangeEnd >= today)) {
+            dearnFilterDate.value = today;
+          } else {
+            dearnFilterDate.value = dearnRangeEnd || dearnRangeStart || today;
+          }
+        }
+      }
+
+      function updateDearnRangeLabel() {
+        if (!dearnRangeLabel) return;
+        if (dearnRangePreset === 'all' || (!dearnRangeStart && !dearnRangeEnd)) {
+          dearnRangeLabel.textContent = 'Bütün tarixçə';
+          return;
+        }
+        if (dearnRangeStart === dearnRangeEnd) {
+          dearnRangeLabel.textContent = formatIsoDateAzLabel(dearnRangeStart);
+          return;
+        }
+        dearnRangeLabel.textContent = `${formatIsoDateAzLabel(dearnRangeStart)} — ${formatIsoDateAzLabel(dearnRangeEnd)}`;
+      }
+
+      function applyDearnColClasses() {
+        if (!dearnFoldersWrap) return;
+        dearnFoldersWrap.classList.toggle('dearn-hide-gross', !dearnColPrefs.gross);
+        dearnFoldersWrap.classList.toggle('dearn-hide-comm', !dearnColPrefs.comm);
+        dearnFoldersWrap.classList.toggle('dearn-hide-note', !dearnColPrefs.note);
+        dearnFoldersWrap.classList.toggle('dearn-hide-pay', !dearnColPrefs.pay);
+        dearnFoldersWrap.classList.toggle('dearn-hide-status', !dearnColPrefs.status);
+        document.querySelectorAll('[data-dearn-col]').forEach((chk) => {
+          const key = chk.getAttribute('data-dearn-col');
+          if (key && key in dearnColPrefs) chk.checked = Boolean(dearnColPrefs[key]);
+        });
+      }
+
+      function setDearnActiveTab(tab) {
+        dearnActiveTab = tab || 'reports';
+        document.querySelectorAll('[data-dearn-tab]').forEach((btn) => {
+          const active = btn.getAttribute('data-dearn-tab') === dearnActiveTab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('[data-dearn-pane]').forEach((el) => {
+          const show = el.getAttribute('data-dearn-pane') === dearnActiveTab;
+          el.classList.toggle('is-hidden', !show);
+        });
+        if (dearnJumpUploadBtn) {
+          dearnJumpUploadBtn.style.display = dearnActiveTab === 'upload' ? 'none' : '';
+        }
+      }
+
+      function setDearnViewMode(mode) {
+        dearnViewMode = mode === 'summary' ? 'summary' : 'folders';
+        if (dearnViewFoldersBtn) dearnViewFoldersBtn.classList.toggle('is-active', dearnViewMode === 'folders');
+        if (dearnViewSummaryBtn) dearnViewSummaryBtn.classList.toggle('is-active', dearnViewMode === 'summary');
+        if (dearnExpandAllBtn) dearnExpandAllBtn.style.display = dearnViewMode === 'folders' ? '' : 'none';
+        if (dearnCollapseAllBtn) dearnCollapseAllBtn.style.display = dearnViewMode === 'folders' ? '' : 'none';
+        dearnSummaryPage = 1;
+        renderDailyEarningsTable();
+      }
+
+      function getDateStatusMap() {
+        const map = new Map();
+        dailyEarningsList.forEach((it) => {
+          const dk = String(it.workDate || '').trim();
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+          if (!map.has(dk)) map.set(dk, { worked: 0, pending: 0, off: 0 });
+          const st = map.get(dk);
+          if (it.didNotWork) st.off++;
+          else {
+            st.worked++;
+            if (it.payoutStatus !== 'paid') st.pending++;
+          }
+        });
+        return map;
+      }
+
+      function renderDearnCalendar() {
+        if (!dearnCalGrid || !dearnCalTitle) return;
+        const { year, month } = dearnCalMonthYear;
+        dearnCalTitle.textContent = `${AZ_MONTH_NAMES[month]} ${year}`;
+        dearnCalGrid.innerHTML = '';
+
+        const statusMap = getDateStatusMap();
+        const todayIso = getTodayIsoDate();
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0..Sun=6
+        const gridStart = new Date(year, month, 1 - startOffset);
+
+        const sDraft = dearnCalDraftStart && dearnCalDraftEnd && dearnCalDraftStart > dearnCalDraftEnd ? dearnCalDraftEnd : dearnCalDraftStart;
+        const eDraft = dearnCalDraftStart && dearnCalDraftEnd && dearnCalDraftStart > dearnCalDraftEnd ? dearnCalDraftStart : dearnCalDraftEnd;
+
+        for (let i = 0; i < 42; i++) {
+          const cur = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+          const iso = isoFromDateObj(cur);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dearn-cal-day';
+          btn.textContent = String(cur.getDate());
+          if (cur.getMonth() !== month) btn.classList.add('is-outside');
+          if (iso === todayIso) btn.classList.add('is-today');
+
+          const info = statusMap.get(iso);
+          if (info && info.worked > 0) {
+            if (info.pending > 0) {
+              btn.classList.add('is-day-pending');
+              btn.title = `${formatIsoDateAzLabel(iso)} · ${info.worked} kuryer · Gözləyən: ${info.pending}`;
+            } else {
+              btn.classList.add('is-day-paid');
+              btn.title = `${formatIsoDateAzLabel(iso)} · ${info.worked} kuryer · Hamısı ödənilib`;
+            }
+          } else if (iso <= todayIso) {
+            btn.classList.add('is-day-missing');
+            btn.title = `${formatIsoDateAzLabel(iso)} · Data yüklənməyib`;
+          }
+
+          if (sDraft && eDraft) {
+            if (iso === sDraft) btn.classList.add('is-range-start');
+            else if (iso === eDraft) btn.classList.add('is-range-end');
+            else if (iso > sDraft && iso < eDraft) btn.classList.add('is-in-range');
+          } else if (sDraft && iso === sDraft) {
+            btn.classList.add('is-range-start', 'is-range-end');
+          }
+
+          btn.addEventListener('click', () => {
+            if (!dearnCalDraftStart || (dearnCalDraftStart && dearnCalDraftEnd)) {
+              dearnCalDraftStart = iso;
+              dearnCalDraftEnd = '';
+            } else {
+              dearnCalDraftEnd = iso;
+            }
+            renderDearnCalendar();
+          });
+          dearnCalGrid.appendChild(btn);
+        }
+      }
+
+      function closeAllDearnPopovers() {
+        if (dearnCalPopover) dearnCalPopover.classList.remove('is-open');
+        if (dearnRangeBtn) { dearnRangeBtn.classList.remove('is-open'); dearnRangeBtn.setAttribute('aria-expanded', 'false'); }
+        if (dearnColsMenuPanel) dearnColsMenuPanel.classList.remove('is-open');
+        if (dearnColsMenuBtn) dearnColsMenuBtn.setAttribute('aria-expanded', 'false');
+        if (dearnExportMenuPanel) dearnExportMenuPanel.classList.remove('is-open');
+        if (dearnExportMenuBtn) dearnExportMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function getRangeSpanDays() {
+        if (dearnRangePreset === 'all' || !dearnRangeStart || !dearnRangeEnd) return 9999;
+        const d1 = new Date(dearnRangeStart + 'T00:00:00');
+        const d2 = new Date(dearnRangeEnd + 'T00:00:00');
+        if (Number.isNaN(d1.getTime()) || Number.isNaN(d2.getTime())) return 0;
+        return Math.round(Math.abs(d2 - d1) / 86400000) + 1;
+      }
+
+      function buildAggregatedCourierSummary(rows) {
+        const map = new Map();
+        rows.forEach((it) => {
+          const id = String(it.woltId || '').trim();
+          if (!id) return;
+          if (!map.has(id)) {
+            map.set(id, {
+              woltId: id,
+              courierName: it.courierName || `Kuryer ${id}`,
+              daysSet: new Set(),
+              grossAzn: 0,
+              commAzn: 0,
+              bonusAzn: 0,
+              netAzn: 0,
+              paidCount: 0,
+              pendingCount: 0,
+              workedCount: 0,
+              offCount: 0,
+              items: [],
+            });
+          }
+          const agg = map.get(id);
+          agg.items.push(it);
+          if (it.courierName && (!agg.courierName || agg.courierName.startsWith('Kuryer '))) {
+            agg.courierName = it.courierName;
+          }
+          if (it.didNotWork) {
+            agg.offCount++;
+          } else {
+            agg.workedCount++;
+            agg.daysSet.add(it.workDate);
+            agg.grossAzn += it.grossAzn;
+            agg.commAzn += it.commissionAzn;
+            agg.bonusAzn += it.bonusAzn;
+            agg.netAzn += it.netAzn + it.bonusAzn;
+            if (it.payoutStatus === 'paid') agg.paidCount++;
+            else agg.pendingCount++;
+          }
+        });
+        const list = Array.from(map.values()).map((a) => ({
+          ...a,
+          daysCount: a.daysSet.size,
+          grossAzn: round2Money(a.grossAzn),
+          commAzn: round2Money(a.commAzn),
+          bonusAzn: round2Money(a.bonusAzn),
+          netAzn: round2Money(a.netAzn),
+        }));
+        const dir = dearnSummarySortDir === 'asc' ? 1 : -1;
+        list.sort((a, b) => {
+          if (dearnSummarySortKey === 'name') return a.courierName.localeCompare(b.courierName, 'az') * dir;
+          if (dearnSummarySortKey === 'days') return (a.daysCount - b.daysCount) * dir;
+          if (dearnSummarySortKey === 'gross') return (a.grossAzn - b.grossAzn) * dir;
+          if (dearnSummarySortKey === 'comm') return (a.commAzn - b.commAzn) * dir;
+          return (a.netAzn - b.netAzn) * dir;
+        });
+        return list;
+      }
+
+      function exportCourierSummaryCsv() {
+        const rows = getFilteredDailyEarnings().filter((it) => !it.didNotWork);
+        const list = buildAggregatedCourierSummary(rows);
+        if (!list.length) {
+          showToast('İxrac ediləcək kuryer cəmi tapılmadı.', 'info');
+          return;
+        }
+        const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const header = ['Kuryer ID', 'Ad Soyad', 'm10', 'İşlədiyi gün', 'Ümumi (100%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Ödənildi', 'Gözləyir'];
+        const lines = [header.map(csvEsc).join(';')];
+        list.forEach((a) => {
+          const payInfo = getCourierPaymentInfo(a.woltId);
+          lines.push([
+            a.woltId,
+            a.courierName,
+            payInfo.m10 || '',
+            String(a.daysCount),
+            formatAznCompact(a.grossAzn),
+            formatAznCompact(a.commAzn),
+            formatAznCompact(a.bonusAzn),
+            formatAznCompact(a.netAzn),
+            String(a.paidCount),
+            String(a.pendingCount),
+          ].map(csvEsc).join(';'));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const suffix = dearnRangePreset === 'all' ? 'hamisi' : `${dearnRangeStart || 'x'}_${dearnRangeEnd || 'x'}`;
+        a.download = `kuryer_cemi_${suffix}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`✓ ${list.length} kuryerlik aralıq cəmi CSV endirildi.`, 'success');
+      }
 
       const debtCountBadge = document.getElementById('debt-count-badge');
       const debtForm = document.getElementById('debt-form');
@@ -9814,7 +10977,7 @@
           nameWrap.textContent = row.courierName || '—';
           tdName.appendChild(nameWrap);
           if (row.validId && !row.didNotWork) {
-            const pMeta = buildPayMetaElement(row.woltId);
+            const pMeta = buildPayMetaElement(row.woltId, row.courierName);
             if (pMeta) tdName.appendChild(pMeta);
             if (row.grossAzn > 0 && needsAutoDepositMark(row.woltId)) {
               const depHint = document.createElement('div');
@@ -9974,8 +11137,8 @@
             if (isQuotaError(error)) {
               showSnapshotBanner(adminSnapshotSavedAtMs, 'Firebase gündəlik limiti dolub (resource-exhausted).');
             }
-          } else if (dearnTbody) {
-            dearnTbody.innerHTML = '<tr><td colspan="8" class="empty-row">Qazanc məlumatlarını yükləmək mümkün olmadı.</td></tr>';
+          } else if (dearnFoldersWrap) {
+            dearnFoldersWrap.innerHTML = '<div class="empty-row" style="padding:18px;text-align:center;border:1px dashed var(--border);border-radius:12px;">Qazanc məlumatlarını yükləmək mümkün olmadı.</div>';
           }
         } finally {
           dailyEarningsLoading = false;
@@ -10037,15 +11200,16 @@
       }
 
       function getFilteredDailyEarnings() {
-        const mode = dearnFilterMode ? dearnFilterMode.value : 'month';
-        const refDate = (dearnFilterDate && dearnFilterDate.value) || getTodayIsoDate();
-        const refMonth = refDate.slice(0, 7);
+        initDearnRangeIfEmpty();
         const st = dearnFilterStatus ? dearnFilterStatus.value : 'all';
         const q = String(dearnSearchInput ? dearnSearchInput.value : '').trim().toLowerCase();
 
         return dailyEarningsList.filter((item) => {
-          if (mode === 'day' && item.workDate !== refDate) return false;
-          if (mode === 'month' && String(item.workDate || '').slice(0, 7) !== refMonth) return false;
+          const wd = String(item.workDate || '').trim();
+          if (dearnRangePreset !== 'all') {
+            if (dearnRangeStart && wd < dearnRangeStart) return false;
+            if (dearnRangeEnd && wd > dearnRangeEnd) return false;
+          }
           if (dearnPayableOnly && (item.didNotWork || item.payoutStatus === 'paid')) return false;
           if (st === 'off' && !item.didNotWork) return false;
           if (st === 'paid' && (item.didNotWork || item.payoutStatus !== 'paid')) return false;
@@ -10058,7 +11222,379 @@
         });
       }
 
+      function exportSingleDayEarningsCsv(workDate, dayItems) {
+        if (!Array.isArray(dayItems) || !dayItems.length) {
+          showToast('Bu gün üçün ixrac ediləcək sətir yoxdur.', 'info');
+          return;
+        }
+        const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const header = ['Tarix', 'Kuryer ID', 'Ad Soyad', 'm10', 'Ümumi (100%)', 'Komissiya (%)', 'Komissiya (AZN)', 'Bonus (AZN)', 'Ödəniləcək (AZN)', 'Status', 'Qeyd'];
+        const lines = [header.map(csvEsc).join(';')];
+        dayItems.forEach((it) => {
+          const stText = it.didNotWork ? 'İşləməyib' : (it.payoutStatus === 'paid' ? 'Ödənildi' : 'Gözləyir');
+          const payInfo = getCourierPaymentInfo(it.woltId);
+          lines.push([
+            formatIsoDateAzLabel(it.workDate),
+            it.woltId,
+            it.courierName || '',
+            payInfo.m10 || '',
+            it.didNotWork ? '-' : formatAznCompact(it.grossAzn),
+            it.didNotWork ? '0' : String(it.commissionPct),
+            it.didNotWork ? '0' : formatAznCompact(it.commissionAzn),
+            it.didNotWork ? '0' : formatAznCompact(it.bonusAzn),
+            it.didNotWork ? '-' : formatAznCompact(it.netAzn + it.bonusAzn),
+            stText,
+            it.note || '',
+          ].map(csvEsc).join(';'));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `qazanc_${workDate}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`✓ ${formatIsoDateAzLabel(workDate)} (${dayItems.length} sətir) CSV endirildi.`, 'success');
+      }
+
+      async function markSingleDayEarningsPaid(workDate, dayItems, btnEl) {
+        if (!db) return;
+        const targets = dayItems.filter((it) => !it.didNotWork && it.payoutStatus !== 'paid');
+        if (!targets.length) {
+          showToast('Bu gündə gözləyən ödəniş yoxdur.', 'info');
+          return;
+        }
+        if (dearnDayBulkArmedDate !== workDate) {
+          dearnDayBulkArmedDate = workDate;
+          clearTimeout(dearnDayBulkArmTimer);
+          dearnDayBulkArmTimer = setTimeout(() => {
+            if (dearnDayBulkArmedDate === workDate) {
+              dearnDayBulkArmedDate = '';
+              renderDailyEarningsTable();
+            }
+          }, 4500);
+          if (btnEl) btnEl.textContent = `Əminsən? (${targets.length})`;
+          return;
+        }
+        dearnDayBulkArmedDate = '';
+        clearTimeout(dearnDayBulkArmTimer);
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = 'Yenilənir...';
+        }
+        try {
+          const CHUNK = 300;
+          for (let i = 0; i < targets.length; i += CHUNK) {
+            const batch = writeBatch(db);
+            targets.slice(i, i + CHUNK).forEach((it) => {
+              batch.update(doc(db, 'earnings', it.id), {
+                payoutStatus: 'paid',
+                updatedAt: serverTimestamp(),
+              });
+            });
+            await batch.commit();
+          }
+          targets.forEach((it) => { it.payoutStatus = 'paid'; });
+          scheduleSaveAdminSnapshot();
+          renderDailyEarningsTable();
+          showToast(`✓ ${formatIsoDateAzLabel(workDate)}: ${targets.length} qeyd «Ödənildi» edildi.`, 'success');
+        } catch (error) {
+          logFirestoreErrorSafe(error, OperationType.WRITE, 'earnings');
+          showToast('Günü yeniləmək alınmadı.', 'error');
+          renderDailyEarningsTable();
+        }
+      }
+
+      function buildDearnDayFolderElement(workDate, dayItems, forceOpen) {
+        const workedItems = dayItems.filter((it) => !it.didNotWork);
+        const pendingCount = workedItems.filter((it) => it.payoutStatus !== 'paid').length;
+        const netTotal = workedItems.reduce((s, it) => s + it.netAzn + it.bonusAzn, 0);
+        const isOpen = Boolean(forceOpen || dearnOpenDays.has(workDate));
+
+        const card = document.createElement('div');
+        card.className = 'dearn-day-folder' + (isOpen ? ' is-open' : '');
+
+        const head = document.createElement('div');
+        head.className = 'dearn-day-folder-head';
+        head.setAttribute('role', 'button');
+        head.setAttribute('tabindex', '0');
+        head.setAttribute('aria-expanded', String(isOpen));
+        const toggleFolder = () => {
+          if (dearnOpenDays.has(workDate)) dearnOpenDays.delete(workDate);
+          else dearnOpenDays.add(workDate);
+          renderDailyEarningsTable();
+        };
+        head.addEventListener('click', toggleFolder);
+        head.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFolder();
+          }
+        });
+
+        const left = document.createElement('div');
+        left.className = 'dearn-folder-left';
+        const arrow = document.createElement('span');
+        arrow.className = 'dearn-folder-arrow';
+        arrow.textContent = '▸';
+        const dateTitle = document.createElement('span');
+        dateTitle.className = 'dearn-folder-date';
+        dateTitle.textContent = formatIsoDateAzLabel(workDate);
+        const countChip = document.createElement('span');
+        countChip.className = 'dearn-folder-chip';
+        countChip.textContent = `${workedItems.length} kuryer`;
+        left.appendChild(arrow);
+        left.appendChild(dateTitle);
+        left.appendChild(countChip);
+
+        const stChip = document.createElement('span');
+        if (workedItems.length === 0) {
+          stChip.className = 'dearn-folder-chip';
+          stChip.textContent = `İşləməyib: ${dayItems.length}`;
+        } else if (pendingCount > 0) {
+          stChip.className = 'dearn-folder-chip is-pending';
+          stChip.textContent = `Gözləyən: ${pendingCount}`;
+        } else {
+          stChip.className = 'dearn-folder-chip is-paid';
+          stChip.textContent = '✓ Hamısı ödənilib';
+        }
+        left.appendChild(stChip);
+
+        const netChip = document.createElement('span');
+        netChip.className = 'dearn-folder-chip is-net';
+        netChip.textContent = `Ödəniləcək: ${formatAznText(netTotal)}`;
+        left.appendChild(netChip);
+
+        const actions = document.createElement('div');
+        actions.className = 'dearn-folder-actions';
+        if (pendingCount > 0) {
+          const payDayBtn = document.createElement('button');
+          payDayBtn.type = 'button';
+          payDayBtn.className = 'btn btn-sm btn-approve-solid';
+          payDayBtn.textContent = dearnDayBulkArmedDate === workDate ? `Əminsən? (${pendingCount})` : 'Ödənildi et';
+          payDayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            markSingleDayEarningsPaid(workDate, dayItems, payDayBtn);
+          });
+          actions.appendChild(payDayBtn);
+        }
+        const csvDayBtn = document.createElement('button');
+        csvDayBtn.type = 'button';
+        csvDayBtn.className = 'btn btn-sm';
+        csvDayBtn.textContent = 'CSV';
+        csvDayBtn.title = `${formatIsoDateAzLabel(workDate)} gününü CSV olaraq yüklə`;
+        csvDayBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          exportSingleDayEarningsCsv(workDate, dayItems);
+        });
+        actions.appendChild(csvDayBtn);
+
+        head.appendChild(left);
+        head.appendChild(actions);
+        card.appendChild(head);
+
+        if (!isOpen) return card;
+
+        const body = document.createElement('div');
+        body.className = 'dearn-folder-body';
+
+        const activeTab = dearnDayStatusTab.get(workDate) || 'all';
+        const tabsBar = document.createElement('div');
+        tabsBar.className = 'dearn-folder-tabs';
+        const paidCount = workedItems.filter((it) => it.payoutStatus === 'paid').length;
+        const tabDefs = [
+          { key: 'all', label: `Hamısı (${dayItems.length})` },
+          { key: 'pending', label: `Gözləyir (${pendingCount})` },
+          { key: 'paid', label: `Ödənildi (${paidCount})` },
+        ];
+        tabDefs.forEach((td) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dearn-mini-tab' + (activeTab === td.key ? ' is-active' : '');
+          b.textContent = td.label;
+          b.addEventListener('click', () => {
+            dearnDayStatusTab.set(workDate, td.key);
+            renderDailyEarningsTable();
+          });
+          tabsBar.appendChild(b);
+        });
+        body.appendChild(tabsBar);
+
+        const visibleDayItems = dayItems.filter((it) => {
+          if (activeTab === 'pending') return !it.didNotWork && it.payoutStatus !== 'paid';
+          if (activeTab === 'paid') return !it.didNotWork && it.payoutStatus === 'paid';
+          return true;
+        });
+
+        const tWrap = document.createElement('div');
+        tWrap.className = 'dearn-folder-table-wrap';
+        const tbl = document.createElement('table');
+        tbl.className = 'data-table';
+        tbl.innerHTML = '<thead><tr><th>Kuryer</th><th class="col-dearn-gross">Ümumi (100%)</th><th class="col-dearn-comm">Komissiya</th><th>Ödəniləcək</th><th class="col-dearn-note">Qeyd</th><th class="col-dearn-status">Status</th><th>Əməliyyat</th></tr></thead>';
+        const tbody = document.createElement('tbody');
+
+        const perPage = dearnPageSize > 0 ? dearnPageSize : visibleDayItems.length || 1;
+        const totalPages = Math.max(1, Math.ceil(visibleDayItems.length / perPage));
+        const curPage = Math.min(totalPages, Math.max(1, dearnFolderPages.get(workDate) || 1));
+        dearnFolderPages.set(workDate, curPage);
+        const startIdx = (curPage - 1) * perPage;
+        const pagedDayItems = dearnPageSize > 0 ? visibleDayItems.slice(startIdx, startIdx + perPage) : visibleDayItems;
+
+        if (!pagedDayItems.length) {
+          const emptyTr = document.createElement('tr');
+          emptyTr.innerHTML = '<td colspan="7" class="empty-row">Bu bölmədə sətir yoxdur.</td>';
+          tbody.appendChild(emptyTr);
+        } else {
+          pagedDayItems.forEach((it) => {
+            const tr = document.createElement('tr');
+            if (it.didNotWork) tr.classList.add('dearn-row-off');
+
+            const tdCourier = document.createElement('td');
+            const nameDiv = document.createElement('div');
+            nameDiv.style.fontWeight = '700';
+            nameDiv.textContent = it.courierName || '—';
+            const idDiv = document.createElement('div');
+            idDiv.className = 'dearn-courier-subline';
+            idDiv.textContent = `ID: ${it.woltId}`;
+            tdCourier.appendChild(nameDiv);
+            tdCourier.appendChild(idDiv);
+            if (!it.didNotWork) {
+              const pMeta = buildPayMetaElement(it.woltId, it.courierName);
+              if (pMeta) tdCourier.appendChild(pMeta);
+            }
+            tr.appendChild(tdCourier);
+
+            const tdGross = document.createElement('td');
+            tdGross.className = 'dearn-num col-dearn-gross';
+            tdGross.textContent = it.didNotWork ? '—' : formatAznText(it.grossAzn);
+            tr.appendChild(tdGross);
+
+            const tdComm = document.createElement('td');
+            tdComm.className = 'dearn-minus-val col-dearn-comm';
+            tdComm.textContent = it.didNotWork ? '—' : (it.commissionAzn > 0 ? `−${formatAznCompact(it.commissionAzn)} (${it.commissionPct}%)` : `0 (${it.commissionPct}%)`);
+            tr.appendChild(tdComm);
+
+            const tdNet = document.createElement('td');
+            tdNet.className = 'dearn-net-val';
+            if (it.didNotWork) {
+              tdNet.textContent = '—';
+            } else {
+              const finalPay = round2Money(it.netAzn + it.bonusAzn);
+              const netCell = document.createElement('span');
+              netCell.className = 'pay-net-cell';
+              const netVal = document.createElement('span');
+              netVal.textContent = formatAznText(finalPay);
+              netCell.appendChild(netVal);
+              netCell.appendChild(createPayCopyButton(() => formatAznCompact(finalPay), 'Kopyala'));
+              tdNet.appendChild(netCell);
+            }
+            tr.appendChild(tdNet);
+
+            const tdNote = document.createElement('td');
+            tdNote.className = 'col-dearn-note';
+            tdNote.style.maxWidth = '210px';
+            tdNote.style.fontSize = '12px';
+            tdNote.textContent = it.note || '—';
+            tr.appendChild(tdNote);
+
+            const tdSt = document.createElement('td');
+            tdSt.className = 'col-dearn-status';
+            const pill = document.createElement('span');
+            if (it.didNotWork) {
+              pill.className = 'dearn-pill is-off';
+              pill.textContent = 'İşləməyib';
+            } else if (it.payoutStatus === 'paid') {
+              pill.className = 'dearn-pill is-paid';
+              pill.textContent = 'Ödənildi';
+            } else {
+              pill.className = 'dearn-pill is-pending';
+              pill.textContent = 'Gözləyir';
+            }
+            tdSt.appendChild(pill);
+            tr.appendChild(tdSt);
+
+            const tdAct = document.createElement('td');
+            const actWrap = document.createElement('div');
+            actWrap.style.display = 'flex';
+            actWrap.style.flexWrap = 'wrap';
+            actWrap.style.gap = '4px';
+
+            if (!it.didNotWork) {
+              const togBtn = document.createElement('button');
+              togBtn.type = 'button';
+              togBtn.className = 'btn btn-sm';
+              togBtn.textContent = it.payoutStatus === 'paid' ? 'Gözləyir' : 'Ödənildi';
+              togBtn.addEventListener('click', () => toggleEarningPayoutStatus(it));
+              actWrap.appendChild(togBtn);
+            }
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn btn-sm';
+            editBtn.textContent = 'Düzəliş';
+            editBtn.addEventListener('click', () => openDearnEditModal(it));
+            actWrap.appendChild(editBtn);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-sm btn-danger';
+            delBtn.textContent = dearnDeleteArmedId === it.id ? 'Əminsən?' : 'Sil';
+            delBtn.addEventListener('click', () => handleDeleteEarningRow(it));
+            actWrap.appendChild(delBtn);
+
+            tdAct.appendChild(actWrap);
+            tr.appendChild(tdAct);
+            tbody.appendChild(tr);
+          });
+        }
+
+        tbl.appendChild(tbody);
+        tWrap.appendChild(tbl);
+        body.appendChild(tWrap);
+
+        if (dearnPageSize > 0 && visibleDayItems.length > dearnPageSize) {
+          const pBar = document.createElement('div');
+          pBar.className = 'dearn-folder-page-bar';
+          const info = document.createElement('span');
+          const endIdx = Math.min(visibleDayItems.length, startIdx + pagedDayItems.length);
+          info.textContent = `${startIdx + 1}–${endIdx} / ${visibleDayItems.length} sətir (səhifə ${curPage}/${totalPages})`;
+          const ctrls = document.createElement('div');
+          ctrls.style.display = 'flex';
+          ctrls.style.gap = '6px';
+          const prevB = document.createElement('button');
+          prevB.type = 'button';
+          prevB.className = 'btn btn-sm';
+          prevB.textContent = '← Əvvəlki';
+          prevB.disabled = curPage <= 1;
+          prevB.addEventListener('click', () => {
+            dearnFolderPages.set(workDate, Math.max(1, curPage - 1));
+            renderDailyEarningsTable();
+          });
+          const nextB = document.createElement('button');
+          nextB.type = 'button';
+          nextB.className = 'btn btn-sm';
+          nextB.textContent = 'Növbəti →';
+          nextB.disabled = curPage >= totalPages;
+          nextB.addEventListener('click', () => {
+            dearnFolderPages.set(workDate, Math.min(totalPages, curPage + 1));
+            renderDailyEarningsTable();
+          });
+          ctrls.appendChild(prevB);
+          ctrls.appendChild(nextB);
+          pBar.appendChild(info);
+          pBar.appendChild(ctrls);
+          body.appendChild(pBar);
+        }
+
+        card.appendChild(body);
+        return card;
+      }
+
       function renderDailyEarningsTable() {
+        initDearnRangeIfEmpty();
+        applyDearnColClasses();
         const rows = getFilteredDailyEarnings();
         let sumGross = 0;
         let sumComm = 0;
@@ -10075,121 +11611,295 @@
         if (dearnKpiComm) dearnKpiComm.textContent = formatAznText(sumComm);
         if (dearnKpiDeduct) dearnKpiDeduct.textContent = formatAznText(sumDed);
         if (dearnKpiNet) dearnKpiNet.textContent = formatAznText(sumNet);
-        if (dearnCountBadge) dearnCountBadge.textContent = `${rows.length} sətir`;
-        if (!dearnTbody) return;
-        dearnTbody.innerHTML = '';
+
+        const dayMap = new Map();
+        rows.forEach((it) => {
+          const dk = String(it.workDate || '').trim() || '—';
+          if (!dayMap.has(dk)) dayMap.set(dk, []);
+          dayMap.get(dk).push(it);
+        });
+        const sortedDays = Array.from(dayMap.keys()).sort((a, b) => b.localeCompare(a));
+
+        if (!dearnFoldersWrap) return;
+        dearnFoldersWrap.innerHTML = '';
 
         if (!rows.length) {
-          dearnTbody.innerHTML = '<tr><td colspan="8" class="empty-row">Bu filtrə uyğun qazanc qeydi tapılmadı.</td></tr>';
+          if (dearnCountBadge) dearnCountBadge.textContent = '0 sətir';
+          if (dearnPaginationBar) dearnPaginationBar.style.display = 'none';
+          dearnFoldersWrap.innerHTML = '<div class="empty-row" style="padding:18px;text-align:center;border:1px dashed var(--border);border-radius:12px;">Seçilmiş tarix aralığında qazanc qeydi tapılmadı.</div>';
           renderMissingCouriersPanel();
           return;
         }
 
-        rows.forEach((it) => {
-          const tr = document.createElement('tr');
-          if (it.didNotWork) tr.classList.add('dearn-row-off');
+        // === COURIER SUMMARY VIEW (aggregated per courier for selected range) ===
+        if (dearnViewMode === 'summary') {
+          const summaryList = buildAggregatedCourierSummary(rows);
+          if (dearnCountBadge) dearnCountBadge.textContent = `${summaryList.length} kuryer · ${sortedDays.length} gün`;
+          const perPage = dearnPageSize > 0 ? dearnPageSize : summaryList.length || 1;
+          const totalPages = Math.max(1, Math.ceil(summaryList.length / perPage));
+          dearnSummaryPage = Math.min(totalPages, Math.max(1, dearnSummaryPage));
+          const startIdx = (dearnSummaryPage - 1) * perPage;
+          const paged = dearnPageSize > 0 ? summaryList.slice(startIdx, startIdx + perPage) : summaryList;
 
-          const tdDate = document.createElement('td');
-          tdDate.className = 'dearn-num';
-          tdDate.textContent = formatIsoDateAzLabel(it.workDate);
-          tr.appendChild(tdDate);
+          const sWrap = document.createElement('div');
+          sWrap.className = 'dearn-summary-wrap';
+          const tbl = document.createElement('table');
+          tbl.className = 'data-table';
+          const thead = document.createElement('thead');
+          const headTr = document.createElement('tr');
+          const arrowFor = (key) => dearnSummarySortKey === key ? (dearnSummarySortDir === 'asc' ? '↑' : '↓') : '';
+          const cols = [
+            { label: 'Kuryer', sortKey: 'name', cls: '' },
+            { label: 'İşlədiyi gün', sortKey: 'days', cls: '' },
+            { label: 'Ümumi (100%)', sortKey: 'gross', cls: 'col-dearn-gross' },
+            { label: 'Komissiya', sortKey: 'comm', cls: 'col-dearn-comm' },
+            { label: 'Ödəniləcək', sortKey: 'net', cls: '' },
+            { label: 'Status', sortKey: '', cls: 'col-dearn-status' },
+            { label: 'Əməliyyat', sortKey: '', cls: '' },
+          ];
+          cols.forEach((c) => {
+            const th = document.createElement('th');
+            if (c.cls) th.className = c.cls;
+            if (c.sortKey) {
+              th.classList.add('dearn-sort-th');
+              th.textContent = c.label;
+              const ind = document.createElement('span');
+              ind.className = 'dearn-sort-ind';
+              ind.textContent = arrowFor(c.sortKey);
+              th.appendChild(ind);
+              th.addEventListener('click', () => {
+                if (dearnSummarySortKey === c.sortKey) {
+                  dearnSummarySortDir = dearnSummarySortDir === 'asc' ? 'desc' : 'asc';
+                } else {
+                  dearnSummarySortKey = c.sortKey;
+                  dearnSummarySortDir = c.sortKey === 'name' ? 'asc' : 'desc';
+                }
+                renderDailyEarningsTable();
+              });
+            } else {
+              th.textContent = c.label;
+            }
+            headTr.appendChild(th);
+          });
+          thead.appendChild(headTr);
+          tbl.appendChild(thead);
 
-          const tdCourier = document.createElement('td');
-          const nameDiv = document.createElement('div');
-          nameDiv.style.fontWeight = '700';
-          nameDiv.textContent = it.courierName || '—';
-          const idDiv = document.createElement('div');
-          idDiv.style.fontSize = '11.5px';
-          idDiv.style.color = '#64748b';
-          idDiv.textContent = `ID: ${it.woltId}`;
-          tdCourier.appendChild(nameDiv);
-          tdCourier.appendChild(idDiv);
-          if (!it.didNotWork) {
-            const pMeta = buildPayMetaElement(it.woltId);
-            if (pMeta) tdCourier.appendChild(pMeta);
+          const tbody = document.createElement('tbody');
+          paged.forEach((agg) => {
+            const tr = document.createElement('tr');
+            const tdCourier = document.createElement('td');
+            const nameDiv = document.createElement('div');
+            nameDiv.style.fontWeight = '700';
+            nameDiv.textContent = agg.courierName;
+            const idDiv = document.createElement('div');
+            idDiv.className = 'dearn-courier-subline';
+            idDiv.textContent = `ID: ${agg.woltId}`;
+            tdCourier.appendChild(nameDiv);
+            tdCourier.appendChild(idDiv);
+            if (agg.workedCount > 0) {
+              const pMeta = buildPayMetaElement(agg.woltId, agg.courierName);
+              if (pMeta) tdCourier.appendChild(pMeta);
+            }
+            tr.appendChild(tdCourier);
+
+            const tdDays = document.createElement('td');
+            tdDays.className = 'dearn-num';
+            tdDays.textContent = agg.workedCount > 0 ? `${agg.daysCount} gün` : '0 gün';
+            tr.appendChild(tdDays);
+
+            const tdGross = document.createElement('td');
+            tdGross.className = 'dearn-num col-dearn-gross';
+            tdGross.textContent = agg.workedCount > 0 ? formatAznText(agg.grossAzn) : '—';
+            tr.appendChild(tdGross);
+
+            const tdComm = document.createElement('td');
+            tdComm.className = 'dearn-minus-val col-dearn-comm';
+            tdComm.textContent = agg.workedCount > 0 ? `−${formatAznCompact(agg.commAzn)}` : '—';
+            tr.appendChild(tdComm);
+
+            const tdNet = document.createElement('td');
+            tdNet.className = 'dearn-net-val';
+            if (agg.workedCount > 0) {
+              const netCell = document.createElement('span');
+              netCell.className = 'pay-net-cell';
+              const nv = document.createElement('span');
+              nv.textContent = formatAznText(agg.netAzn);
+              netCell.appendChild(nv);
+              netCell.appendChild(createPayCopyButton(() => formatAznCompact(agg.netAzn), 'Kopyala'));
+              tdNet.appendChild(netCell);
+            } else {
+              tdNet.textContent = '—';
+            }
+            tr.appendChild(tdNet);
+
+            const tdSt = document.createElement('td');
+            tdSt.className = 'col-dearn-status';
+            const pill = document.createElement('span');
+            if (agg.workedCount === 0) {
+              pill.className = 'dearn-pill is-off';
+              pill.textContent = 'İşləməyib';
+            } else if (agg.pendingCount === 0) {
+              pill.className = 'dearn-pill is-paid';
+              pill.textContent = `✓ ${agg.paidCount}/${agg.workedCount} ödənilib`;
+            } else {
+              pill.className = 'dearn-pill is-pending';
+              pill.textContent = `Gözləyən: ${agg.pendingCount}/${agg.workedCount}`;
+            }
+            tdSt.appendChild(pill);
+            tr.appendChild(tdSt);
+
+            const tdAct = document.createElement('td');
+            const actWrap = document.createElement('div');
+            actWrap.style.display = 'flex';
+            actWrap.style.gap = '5px';
+            actWrap.style.flexWrap = 'wrap';
+
+            const detBtn = document.createElement('button');
+            detBtn.type = 'button';
+            detBtn.className = 'btn btn-sm';
+            detBtn.textContent = 'Günlər';
+            detBtn.addEventListener('click', () => {
+              if (dearnSearchInput) dearnSearchInput.value = agg.woltId;
+              setDearnViewMode('folders');
+            });
+            actWrap.appendChild(detBtn);
+
+            if (agg.pendingCount > 0) {
+              const payBtn = document.createElement('button');
+              payBtn.type = 'button';
+              payBtn.className = 'btn btn-sm btn-approve-solid';
+              payBtn.textContent = 'Ödənildi et';
+              payBtn.addEventListener('click', async () => {
+                if (!db) return;
+                const targets = agg.items.filter((x) => !x.didNotWork && x.payoutStatus !== 'paid');
+                if (!targets.length) return;
+                payBtn.disabled = true;
+                payBtn.textContent = '...';
+                try {
+                  const batch = writeBatch(db);
+                  targets.forEach((x) => batch.update(doc(db, 'earnings', x.id), { payoutStatus: 'paid', updatedAt: serverTimestamp() }));
+                  await batch.commit();
+                  targets.forEach((x) => { x.payoutStatus = 'paid'; });
+                  scheduleSaveAdminSnapshot();
+                  renderDailyEarningsTable();
+                  showToast(`✓ ${agg.courierName}: ${targets.length} qeyd «Ödənildi» edildi.`, 'success');
+                } catch (err) {
+                  logFirestoreErrorSafe(err, OperationType.WRITE, 'earnings');
+                  showToast('Yeniləmə alınmadı.', 'error');
+                  payBtn.disabled = false;
+                  payBtn.textContent = 'Ödənildi et';
+                }
+              });
+              actWrap.appendChild(payBtn);
+            }
+
+            tdAct.appendChild(actWrap);
+            tr.appendChild(tdAct);
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          sWrap.appendChild(tbl);
+          dearnFoldersWrap.appendChild(sWrap);
+
+          if (dearnPaginationBar && dearnPageInfo) {
+            dearnPaginationBar.style.display = 'flex';
+            const endIdx = Math.min(summaryList.length, startIdx + paged.length);
+            dearnPageInfo.textContent = `${startIdx + 1}–${endIdx} / ${summaryList.length} kuryer`;
+            if (dearnPagePrevBtn) { dearnPagePrevBtn.style.display = ''; dearnPagePrevBtn.disabled = dearnSummaryPage <= 1; }
+            if (dearnPageNextBtn) { dearnPageNextBtn.style.display = ''; dearnPageNextBtn.disabled = dearnSummaryPage >= totalPages; }
+            if (dearnPageSizeSelect) dearnPageSizeSelect.value = dearnPageSize > 0 ? String(dearnPageSize) : 'all';
           }
-          tr.appendChild(tdCourier);
+          renderMissingCouriersPanel();
+          return;
+        }
 
-          const tdGross = document.createElement('td');
-          tdGross.className = 'dearn-num';
-          tdGross.textContent = it.didNotWork ? '—' : formatAznText(it.grossAzn);
-          tr.appendChild(tdGross);
+        // === FOLDERS VIEW (Ay → Gün) ===
+        if (dearnCountBadge) dearnCountBadge.textContent = `${sortedDays.length} gün · ${rows.length} sətir`;
+        const q = String(dearnSearchInput ? dearnSearchInput.value : '').trim();
+        const spanDays = getRangeSpanDays();
+        const autoOpenDay = spanDays === 1 || Boolean(q) || sortedDays.length === 1;
+        const groupByMonth = dearnRangePreset === 'all' || spanDays > 35;
 
-          const tdComm = document.createElement('td');
-          tdComm.className = 'dearn-minus-val';
-          tdComm.textContent = it.didNotWork ? '—' : (it.commissionAzn > 0 ? `−${formatAznCompact(it.commissionAzn)} (${it.commissionPct}%)` : `0 (${it.commissionPct}%)`);
-          tr.appendChild(tdComm);
-
-          const tdNet = document.createElement('td');
-          tdNet.className = 'dearn-net-val';
-          if (it.didNotWork) {
-            tdNet.textContent = '—';
-          } else {
-            const finalPay = round2Money(it.netAzn + it.bonusAzn);
-            const netCell = document.createElement('span');
-            netCell.className = 'pay-net-cell';
-            const netVal = document.createElement('span');
-            netVal.textContent = formatAznText(finalPay);
-            netCell.appendChild(netVal);
-            netCell.appendChild(createPayCopyButton(() => formatAznCompact(finalPay), 'Kopyala'));
-            tdNet.appendChild(netCell);
+        if (groupByMonth) {
+          const monthMap = new Map();
+          sortedDays.forEach((dk) => {
+            const mk = /^\d{4}-\d{2}/.test(dk) ? dk.slice(0, 7) : 'other';
+            if (!monthMap.has(mk)) monthMap.set(mk, []);
+            monthMap.get(mk).push(dk);
+          });
+          const sortedMonths = Array.from(monthMap.keys()).sort((a, b) => b.localeCompare(a));
+          if (sortedMonths.length && dearnOpenMonths.size === 0 && !autoOpenDay) {
+            dearnOpenMonths.add(sortedMonths[0]);
           }
-          tr.appendChild(tdNet);
+          sortedMonths.forEach((mk) => {
+            const mDays = monthMap.get(mk) || [];
+            const mItems = [];
+            mDays.forEach((dk) => mItems.push(...(dayMap.get(dk) || [])));
+            const mWorked = mItems.filter((it) => !it.didNotWork);
+            const mNet = mWorked.reduce((s, it) => s + it.netAzn + it.bonusAzn, 0);
+            const isMOpen = autoOpenDay || dearnOpenMonths.has(mk);
 
-          const tdNote = document.createElement('td');
-          tdNote.style.maxWidth = '210px';
-          tdNote.style.fontSize = '12px';
-          tdNote.textContent = it.note || '—';
-          tr.appendChild(tdNote);
+            const mGroup = document.createElement('div');
+            mGroup.className = 'dearn-month-group' + (isMOpen ? ' is-open' : '');
+            const mHead = document.createElement('button');
+            mHead.type = 'button';
+            mHead.className = 'dearn-month-head';
+            mHead.addEventListener('click', () => {
+              if (dearnOpenMonths.has(mk)) dearnOpenMonths.delete(mk);
+              else dearnOpenMonths.add(mk);
+              renderDailyEarningsTable();
+            });
+            const mTitle = document.createElement('span');
+            mTitle.className = 'dearn-month-title';
+            const mArrow = document.createElement('span');
+            mArrow.className = 'dearn-folder-arrow';
+            mArrow.textContent = '▸';
+            const mTxt = document.createElement('span');
+            mTxt.textContent = formatMonthKeyAzLabel(mk);
+            mTitle.appendChild(mArrow);
+            mTitle.appendChild(mTxt);
 
-          const tdSt = document.createElement('td');
-          const pill = document.createElement('span');
-          if (it.didNotWork) {
-            pill.className = 'dearn-pill is-off';
-            pill.textContent = 'İşləməyib';
-          } else if (it.payoutStatus === 'paid') {
-            pill.className = 'dearn-pill is-paid';
-            pill.textContent = 'Ödənildi';
-          } else {
-            pill.className = 'dearn-pill is-pending';
-            pill.textContent = 'Gözləyir';
-          }
-          tdSt.appendChild(pill);
-          tr.appendChild(tdSt);
+            const mMeta = document.createElement('div');
+            mMeta.style.display = 'flex';
+            mMeta.style.gap = '6px';
+            mMeta.style.flexWrap = 'wrap';
+            const dChip = document.createElement('span');
+            dChip.className = 'dearn-folder-chip';
+            dChip.textContent = `${mDays.length} gün · ${mWorked.length} qeyd`;
+            const nChip = document.createElement('span');
+            nChip.className = 'dearn-folder-chip is-net';
+            nChip.textContent = formatAznText(mNet);
+            mMeta.appendChild(dChip);
+            mMeta.appendChild(nChip);
 
-          const tdAct = document.createElement('td');
-          const actWrap = document.createElement('div');
-          actWrap.style.display = 'flex';
-          actWrap.style.flexWrap = 'wrap';
-          actWrap.style.gap = '4px';
+            mHead.appendChild(mTitle);
+            mHead.appendChild(mMeta);
+            mGroup.appendChild(mHead);
 
-          if (!it.didNotWork) {
-            const togBtn = document.createElement('button');
-            togBtn.type = 'button';
-            togBtn.className = 'btn btn-sm';
-            togBtn.textContent = it.payoutStatus === 'paid' ? 'Gözləyir' : 'Ödənildi';
-            togBtn.addEventListener('click', () => toggleEarningPayoutStatus(it));
-            actWrap.appendChild(togBtn);
-          }
+            if (isMOpen) {
+              const mBody = document.createElement('div');
+              mBody.className = 'dearn-month-body';
+              mDays.forEach((dk) => {
+                mBody.appendChild(buildDearnDayFolderElement(dk, dayMap.get(dk) || [], autoOpenDay));
+              });
+              mGroup.appendChild(mBody);
+            }
+            dearnFoldersWrap.appendChild(mGroup);
+          });
+        } else {
+          sortedDays.forEach((dk) => {
+            dearnFoldersWrap.appendChild(buildDearnDayFolderElement(dk, dayMap.get(dk) || [], autoOpenDay));
+          });
+        }
 
-          const editBtn = document.createElement('button');
-          editBtn.type = 'button';
-          editBtn.className = 'btn btn-sm';
-          editBtn.textContent = 'Düzəliş';
-          editBtn.addEventListener('click', () => openDearnEditModal(it));
-          actWrap.appendChild(editBtn);
+        if (dearnPaginationBar && dearnPageInfo) {
+          dearnPaginationBar.style.display = 'flex';
+          dearnPageInfo.textContent = `Cəmi ${sortedDays.length} gün · ${rows.length} sətir (qovluq içi səhifə: ${dearnPageSize > 0 ? dearnPageSize : 'Hamısı'})`;
+          if (dearnPagePrevBtn) dearnPagePrevBtn.style.display = 'none';
+          if (dearnPageNextBtn) dearnPageNextBtn.style.display = 'none';
+          if (dearnPageSizeSelect) dearnPageSizeSelect.value = dearnPageSize > 0 ? String(dearnPageSize) : 'all';
+        }
 
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-sm btn-danger';
-          delBtn.textContent = dearnDeleteArmedId === it.id ? 'Əminsən?' : 'Sil';
-          delBtn.addEventListener('click', () => handleDeleteEarningRow(it));
-          actWrap.appendChild(delBtn);
-
-          tdAct.appendChild(actWrap);
-          tr.appendChild(tdAct);
-          dearnTbody.appendChild(tr);
-        });
         renderMissingCouriersPanel();
       }
 
@@ -10240,6 +11950,7 @@
           addBtn.className = 'btn btn-sm';
           addBtn.textContent = '+ Qazanc yaz';
           addBtn.addEventListener('click', () => {
+            setDearnActiveTab('upload');
             if (dearnDateInput) dearnDateInput.value = refDate;
             updateDearnDateBadge();
             if (dearnQuickDetails) dearnQuickDetails.open = true;
@@ -10732,6 +12443,13 @@
             renderDearnPreview();
             if (dearnPasteInput) dearnPasteInput.value = '';
             if (dearnFilterDate) dearnFilterDate.value = workDate;
+            if (dearnRangePreset !== 'all' && ((dearnRangeStart && workDate < dearnRangeStart) || (dearnRangeEnd && workDate > dearnRangeEnd))) {
+              dearnRangePreset = 'custom';
+              dearnRangeStart = workDate;
+              dearnRangeEnd = workDate;
+              if (dearnRangePresetSelect) dearnRangePresetSelect.value = 'custom';
+              updateDearnRangeLabel();
+            }
             renderDailyEarningsTable();
             const missingAfter = getMissingCouriersForDate(workDate).length;
             const parts = [`✓ ${formatIsoDateAzLabel(workDate)} üçün ${savedCount} sətir saxlanıldı`];
@@ -10857,6 +12575,13 @@
             liveSnapshotCollections.add('earnings');
             scheduleSaveAdminSnapshot();
             if (dearnFilterDate) dearnFilterDate.value = workDate;
+            if (dearnRangePreset !== 'all' && ((dearnRangeStart && workDate < dearnRangeStart) || (dearnRangeEnd && workDate > dearnRangeEnd))) {
+              dearnRangePreset = 'custom';
+              dearnRangeStart = workDate;
+              dearnRangeEnd = workDate;
+              if (dearnRangePresetSelect) dearnRangePresetSelect.value = 'custom';
+              updateDearnRangeLabel();
+            }
             renderDailyEarningsTable();
             dearnQuickForm.reset();
             const depMsg = markDeposit ? ' (depozit 40 AZN ödənilib kimi işarələndi)' : '';
@@ -11019,9 +12744,180 @@
       }
 
       [dearnFilterMode, dearnFilterDate, dearnFilterStatus].forEach((el) => {
-        if (el) el.addEventListener('change', renderDailyEarningsTable);
+        if (el) el.addEventListener('change', () => {
+          dearnSummaryPage = 1;
+          dearnFolderPages.clear();
+          renderDailyEarningsTable();
+        });
       });
-      if (dearnSearchInput) dearnSearchInput.addEventListener('input', renderDailyEarningsTable);
+      if (dearnSearchInput) dearnSearchInput.addEventListener('input', () => {
+        dearnSummaryPage = 1;
+        dearnFolderPages.clear();
+        renderDailyEarningsTable();
+      });
+
+      // === New MotoFly-style Event Wiring ===
+      document.querySelectorAll('[data-dearn-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          closeAllDearnPopovers();
+          setDearnActiveTab(btn.getAttribute('data-dearn-tab') || 'reports');
+        });
+      });
+      if (dearnJumpUploadBtn) {
+        dearnJumpUploadBtn.addEventListener('click', () => {
+          closeAllDearnPopovers();
+          setDearnActiveTab('upload');
+        });
+      }
+      if (dearnViewFoldersBtn) dearnViewFoldersBtn.addEventListener('click', () => setDearnViewMode('folders'));
+      if (dearnViewSummaryBtn) dearnViewSummaryBtn.addEventListener('click', () => setDearnViewMode('summary'));
+
+      if (dearnRangePresetSelect) {
+        dearnRangePresetSelect.addEventListener('change', () => {
+          const val = dearnRangePresetSelect.value;
+          dearnRangePreset = val;
+          if (val === 'custom') {
+            dearnCalDraftStart = dearnRangeStart || getTodayIsoDate();
+            dearnCalDraftEnd = dearnRangeEnd || dearnCalDraftStart;
+            const ref = new Date(dearnCalDraftStart + 'T00:00:00');
+            if (!Number.isNaN(ref.getTime())) dearnCalMonthYear = { year: ref.getFullYear(), month: ref.getMonth() };
+            renderDearnCalendar();
+            closeAllDearnPopovers();
+            if (dearnCalPopover) dearnCalPopover.classList.add('is-open');
+            if (dearnRangeBtn) { dearnRangeBtn.classList.add('is-open'); dearnRangeBtn.setAttribute('aria-expanded', 'true'); }
+            return;
+          }
+          const r = computePresetRange(val, getTodayIsoDate());
+          dearnRangeStart = r.start;
+          dearnRangeEnd = r.end;
+          syncLegacyFilterInputs();
+          updateDearnRangeLabel();
+          dearnSummaryPage = 1;
+          dearnFolderPages.clear();
+          closeAllDearnPopovers();
+          renderDailyEarningsTable();
+        });
+      }
+
+      if (dearnRangeBtn) {
+        dearnRangeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !(dearnCalPopover && dearnCalPopover.classList.contains('is-open'));
+          closeAllDearnPopovers();
+          if (willOpen && dearnCalPopover) {
+            initDearnRangeIfEmpty();
+            dearnCalDraftStart = dearnRangeStart || getTodayIsoDate();
+            dearnCalDraftEnd = dearnRangeEnd || dearnCalDraftStart;
+            const ref = new Date(dearnCalDraftEnd + 'T00:00:00');
+            if (!Number.isNaN(ref.getTime())) dearnCalMonthYear = { year: ref.getFullYear(), month: ref.getMonth() };
+            renderDearnCalendar();
+            dearnCalPopover.classList.add('is-open');
+            dearnRangeBtn.classList.add('is-open');
+            dearnRangeBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+      if (dearnCalPopover) dearnCalPopover.addEventListener('click', (e) => e.stopPropagation());
+      if (dearnCalPrev) {
+        dearnCalPrev.addEventListener('click', () => {
+          dearnCalMonthYear.month--;
+          if (dearnCalMonthYear.month < 0) { dearnCalMonthYear.month = 11; dearnCalMonthYear.year--; }
+          renderDearnCalendar();
+        });
+      }
+      if (dearnCalNext) {
+        dearnCalNext.addEventListener('click', () => {
+          dearnCalMonthYear.month++;
+          if (dearnCalMonthYear.month > 11) { dearnCalMonthYear.month = 0; dearnCalMonthYear.year++; }
+          renderDearnCalendar();
+        });
+      }
+      if (dearnCalCancel) dearnCalCancel.addEventListener('click', closeAllDearnPopovers);
+      if (dearnCalApply) {
+        dearnCalApply.addEventListener('click', () => {
+          if (!dearnCalDraftStart) { closeAllDearnPopovers(); return; }
+          const endIso = dearnCalDraftEnd || dearnCalDraftStart;
+          dearnRangeStart = dearnCalDraftStart <= endIso ? dearnCalDraftStart : endIso;
+          dearnRangeEnd = dearnCalDraftStart <= endIso ? endIso : dearnCalDraftStart;
+          dearnRangePreset = 'custom';
+          if (dearnRangePresetSelect) dearnRangePresetSelect.value = 'custom';
+          syncLegacyFilterInputs();
+          updateDearnRangeLabel();
+          dearnSummaryPage = 1;
+          dearnFolderPages.clear();
+          closeAllDearnPopovers();
+          renderDailyEarningsTable();
+        });
+      }
+
+      if (dearnColsMenuBtn && dearnColsMenuPanel) {
+        dearnColsMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !dearnColsMenuPanel.classList.contains('is-open');
+          closeAllDearnPopovers();
+          if (willOpen) {
+            dearnColsMenuPanel.classList.add('is-open');
+            dearnColsMenuBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+        dearnColsMenuPanel.addEventListener('click', (e) => e.stopPropagation());
+        dearnColsMenuPanel.querySelectorAll('[data-dearn-col]').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const key = chk.getAttribute('data-dearn-col');
+            if (key && key in dearnColPrefs) {
+              dearnColPrefs[key] = chk.checked;
+              try { localStorage.setItem(DEARN_COLS_KEY, JSON.stringify(dearnColPrefs)); } catch (err) {}
+              applyDearnColClasses();
+            }
+          });
+        });
+      }
+
+      if (dearnExportMenuBtn && dearnExportMenuPanel) {
+        dearnExportMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = !dearnExportMenuPanel.classList.contains('is-open');
+          closeAllDearnPopovers();
+          if (willOpen) {
+            dearnExportMenuPanel.classList.add('is-open');
+            dearnExportMenuBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+        dearnExportMenuPanel.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => setTimeout(closeAllDearnPopovers, 60));
+        });
+      }
+      if (dearnExportSummaryCsvBtn) dearnExportSummaryCsvBtn.addEventListener('click', exportCourierSummaryCsv);
+
+      if (dearnPageSizeSelect) {
+        dearnPageSizeSelect.addEventListener('change', () => {
+          const v = dearnPageSizeSelect.value;
+          dearnPageSize = v === 'all' ? 0 : Math.max(10, parseInt(v, 10) || 50);
+          dearnSummaryPage = 1;
+          dearnFolderPages.clear();
+          renderDailyEarningsTable();
+        });
+      }
+      if (dearnPagePrevBtn) {
+        dearnPagePrevBtn.addEventListener('click', () => {
+          dearnSummaryPage = Math.max(1, dearnSummaryPage - 1);
+          renderDailyEarningsTable();
+        });
+      }
+      if (dearnPageNextBtn) {
+        dearnPageNextBtn.addEventListener('click', () => {
+          dearnSummaryPage++;
+          renderDailyEarningsTable();
+        });
+      }
+
+      document.addEventListener('click', closeAllDearnPopovers);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllDearnPopovers();
+      });
+
+      initDearnRangeIfEmpty();
+      applyDearnColClasses();
       if (dearnRefreshBtn) {
         dearnRefreshBtn.addEventListener('click', () => {
           loadDailyEarnings(true);
@@ -11469,7 +13365,27 @@
         return btn;
       }
 
-      function buildPayMetaElement(woltId) {
+      if (dearnExpandAllBtn) {
+        dearnExpandAllBtn.addEventListener('click', () => {
+          getFilteredDailyEarnings().forEach((it) => {
+            const dk = String(it.workDate || '').trim();
+            if (dk) {
+              dearnOpenDays.add(dk);
+              if (/^\d{4}-\d{2}/.test(dk)) dearnOpenMonths.add(dk.slice(0, 7));
+            }
+          });
+          renderDailyEarningsTable();
+        });
+      }
+      if (dearnCollapseAllBtn) {
+        dearnCollapseAllBtn.addEventListener('click', () => {
+          dearnOpenDays.clear();
+          dearnOpenMonths.clear();
+          renderDailyEarningsTable();
+        });
+      }
+
+      function buildPayMetaElement(woltId, courierName) {
         const info = getCourierPaymentInfo(woltId);
         if (!info.m10 && !info.bankInfo) return null;
         const wrap = document.createElement('div');
@@ -11483,16 +13399,20 @@
           line.appendChild(createPayCopyButton(info.m10, 'Kopyala'));
           wrap.appendChild(line);
         }
-        if (info.bankInfo) {
+        const rawBank = String(info.bankInfo || '').trim();
+        const normBank = rawBank.toLowerCase().replace(/\s+/g, ' ');
+        const normName = String(courierName || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const isDuplicateName = Boolean(normBank && normName && normBank === normName && !/\d{4}/.test(rawBank));
+        if (rawBank && !isDuplicateName) {
           const line = document.createElement('div');
           line.className = 'pay-meta-line';
           const txt = document.createElement('span');
-          txt.textContent = info.bankInfo;
+          txt.textContent = rawBank;
           line.appendChild(txt);
-          line.appendChild(createPayCopyButton(info.bankInfo, 'Kopyala'));
+          line.appendChild(createPayCopyButton(rawBank, 'Kopyala'));
           wrap.appendChild(line);
         }
-        return wrap;
+        return wrap.childNodes.length ? wrap : null;
       }
 
       function setMpayBanner(msg, isError) {
