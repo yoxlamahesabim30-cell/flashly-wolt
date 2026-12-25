@@ -274,6 +274,21 @@
         "bonusAzn": {
           "type": "number"
         },
+        "tipsAzn": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "adjustmentsAzn": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "taskRelatedAzn": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20000
+        },
         "commissionPct": {
           "type": "number"
         },
@@ -1290,6 +1305,10 @@
           "type": "string",
           "minLength": 0,
           "maxLength": 40
+        },
+        "fleetStatus": {
+          "type": "string",
+          "enum": ["", "active", "offline", "blocked"]
         },
         "updatedAt": {
           "type": "string",

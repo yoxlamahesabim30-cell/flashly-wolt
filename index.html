@@ -3917,28 +3917,31 @@
       }
 
       .modal-card.ref-cabinet-card {
-        --cp-navy: #0a1f33;
-        --cp-navy-900: #0f2942;
-        --cp-cyan: #00BFFF;
-        --cp-accent: #007eb8;
-        --cp-bg: #f4f6f9;
+        --cp-navy: #202125;
+        --cp-navy-900: #111318;
+        --cp-cyan: #009de0;
+        --cp-cyan-soft: #e2f5fd;
+        --cp-cyan-soft-hover: #cdeefc;
+        --cp-accent: #0082bc;
+        --cp-bg: #ffffff;
         --cp-surface: #ffffff;
-        --cp-subtle: #f8fafc;
-        --cp-text: #0f172a;
-        --cp-secondary: #475569;
-        --cp-muted: #64748b;
-        --cp-border: #e2e8f0;
-        --cp-border-strong: #cbd5e1;
-        --cp-green: #15803d;
-        --cp-green-bg: #ecfdf5;
-        --cp-green-border: #bbf7d0;
-        --cp-amber: #b45309;
-        --cp-amber-bg: #fffbeb;
-        --cp-amber-border: #fde68a;
-        --cp-blue: #0369a1;
-        --cp-blue-bg: #eff8ff;
-        --cp-blue-border: #bae6fd;
+        --cp-subtle: #f6f8fa;
+        --cp-text: #202125;
+        --cp-secondary: #4b5563;
+        --cp-muted: #6b7280;
+        --cp-border: #eef1f5;
+        --cp-border-strong: #dde2ea;
+        --cp-green: #16794f;
+        --cp-green-bg: #eefaf3;
+        --cp-green-border: #c6ebd6;
+        --cp-amber: #a15c07;
+        --cp-amber-bg: #fff8e6;
+        --cp-amber-border: #f4d898;
+        --cp-blue: #0082bc;
+        --cp-blue-bg: #eff9fe;
+        --cp-blue-border: #bce4f7;
 
+        position: relative;
         padding: 0 !important;
         width: 100%;
         max-width: 100%;
@@ -3950,20 +3953,20 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        background: var(--cp-bg);
+        background: #ffffff;
         color: var(--cp-text);
         font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       }
 
       @media (min-width: 768px) {
         .modal-card.ref-cabinet-card {
-          max-width: 680px;
-          height: auto;
+          max-width: 440px;
+          height: min(860px, 90dvh);
           max-height: 90dvh;
           margin: auto;
-          border-radius: 14px;
-          border: 1px solid var(--cp-border-strong);
-          box-shadow: 0 22px 54px rgba(10, 31, 51, 0.24);
+          border-radius: 22px;
+          border: 1px solid #e5e9f0;
+          box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
         }
       }
 
@@ -3987,72 +3990,96 @@
       .ref-cabinet-banner {
         flex-shrink: 0;
         position: relative;
-        padding: 14px 16px;
-        background: linear-gradient(135deg, #071929 0%, #0d2f4b 62%, #09506b 100%);
-        color: #ffffff;
-        border-bottom: 2.5px solid var(--cp-cyan);
-        box-shadow: 0 4px 14px rgba(7, 25, 41, 0.16);
+        min-height: 56px;
+        padding: 6px 10px;
+        background: #ffffff;
+        color: #202125;
+        border-bottom: 1px solid #eef1f5;
+        box-shadow: none;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 8px;
+        z-index: 6;
       }
 
       .cp-header-brand {
         display: flex;
         align-items: center;
-        gap: 11px;
+        gap: 8px;
         min-width: 0;
+        flex: 1;
+      }
+
+      .cp-icon-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 0;
+        background: transparent;
+        color: #202125;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.14s ease;
+      }
+
+      .cp-icon-btn:hover {
+        background: #f3f5f8;
+      }
+
+      .cp-icon-btn:active {
+        background: #e9edf2;
       }
 
       .cp-header-logo {
-        width: 42px;
-        height: 42px;
-        border-radius: 11px;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
         object-fit: cover;
         background: #ffffff;
-        border: 1.5px solid rgba(0, 191, 255, 0.85);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        border: 1px solid #e5e9f0;
         flex-shrink: 0;
       }
 
       .cp-header-kicker {
-        font-size: 11px;
-        font-weight: 800;
-        color: #38bdf8;
-        letter-spacing: 0.08em;
-        line-height: 1.2;
+        display: none;
       }
 
       .cp-header-title {
-        margin: 2px 0 0;
-        font-size: 17px;
-        font-weight: 800;
-        color: #ffffff;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: #202125;
         line-height: 1.2;
+        letter-spacing: -0.015em;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
       .cp-close-btn {
-        min-width: 40px;
-        min-height: 40px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 999px;
+        background: transparent;
+        border: 0;
+        color: #4b5563;
+        font-size: 18px;
+        font-weight: 600;
         flex-shrink: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.15s ease, transform 0.15s ease;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
       }
 
       .cp-close-btn:hover {
-        background: rgba(255, 255, 255, 0.22);
+        background: #f3f5f8;
+        color: #202125;
       }
 
       .ref-cabinet-body {
@@ -4061,30 +4088,48 @@
         overflow-y: auto;
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
-        padding: 14px 14px 22px;
-        background: linear-gradient(180deg, #eef5f9 0%, #f4f7fa 100%);
+        padding: 12px 18px 28px;
+        background: #ffffff;
       }
 
       @media (min-width: 640px) {
         .ref-cabinet-banner {
-          padding: 15px 20px;
+          padding: 6px 14px;
         }
         .ref-cabinet-body {
-          padding: 18px 20px 24px;
+          padding: 14px 20px 28px;
         }
       }
 
-      /* Cards & Official Controls inside Portal */
+      /* Wolt-style Big Screen Heading */
+      .cp-screen-title {
+        margin: 2px 0 14px;
+        font-size: 28px;
+        font-weight: 800;
+        color: #202125;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+
+      .cp-screen-sub {
+        margin: -8px 0 14px;
+        font-size: 13.5px;
+        color: #6b7280;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      /* Airy flat cards & hairline sections */
       .cp-card {
-        background: var(--cp-surface);
-        border: 1px solid rgba(203, 213, 225, 0.72);
-        border-radius: 14px;
+        background: #ffffff;
+        border: 1px solid #eef1f5;
+        border-radius: 16px;
         padding: 16px;
-        box-shadow: 0 4px 16px rgba(10, 31, 51, 0.05);
+        box-shadow: none;
       }
 
       .cp-card + .cp-card {
-        margin-top: 13px;
+        margin-top: 14px;
       }
 
       .cp-card-head {
@@ -4098,16 +4143,17 @@
 
       .cp-card-title {
         margin: 0;
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 800;
-        color: var(--cp-navy);
+        color: #202125;
         line-height: 1.25;
+        letter-spacing: -0.01em;
       }
 
       .cp-card-sub {
         margin: 2px 0 0;
         font-size: 12.5px;
-        color: var(--cp-muted);
+        color: #6b7280;
         font-weight: 500;
       }
 
@@ -4117,22 +4163,22 @@
         justify-content: center;
         gap: 8px;
         min-height: 46px;
-        padding: 10px 16px;
-        border-radius: 8px;
-        border: 1px solid var(--cp-border-strong);
-        background: var(--cp-surface);
-        color: var(--cp-navy);
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid #dde2ea;
+        background: #ffffff;
+        color: #202125;
         font-family: inherit;
-        font-size: 14px;
+        font-size: 14.5px;
         font-weight: 700;
         text-decoration: none;
         cursor: pointer;
-        transition: background 0.15s ease, border-color 0.15s ease;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       }
 
       .cp-btn:hover:not(:disabled) {
-        background: var(--cp-subtle);
-        border-color: var(--cp-navy);
+        background: #f6f8fa;
+        border-color: #c8d0dc;
       }
 
       .cp-btn:disabled {
@@ -4141,25 +4187,36 @@
       }
 
       .cp-btn-navy {
-        background: var(--cp-navy);
-        border-color: var(--cp-navy);
+        background: #009de0;
+        border-color: #009de0;
         color: #ffffff;
       }
 
       .cp-btn-navy:hover:not(:disabled) {
-        background: var(--cp-navy-900);
-        border-color: var(--cp-navy-900);
+        background: #0088c4;
+        border-color: #0088c4;
+      }
+
+      .cp-btn-soft {
+        background: #e2f5fd;
+        border-color: #e2f5fd;
+        color: #1c3144;
+      }
+
+      .cp-btn-soft:hover:not(:disabled) {
+        background: #cdeefc;
+        border-color: #cdeefc;
       }
 
       .cp-btn-cyan {
-        background: var(--cp-cyan);
-        border-color: var(--cp-cyan);
-        color: var(--cp-navy);
+        background: #009de0;
+        border-color: #009de0;
+        color: #ffffff;
       }
 
       .cp-btn-cyan:hover:not(:disabled) {
-        background: #00a8e6;
-        border-color: #00a8e6;
+        background: #0088c4;
+        border-color: #0088c4;
       }
 
       .cp-btn-danger {
@@ -4177,11 +4234,11 @@
       .cp-textarea {
         width: 100%;
         min-height: 48px;
-        padding: 11px 13px;
-        border-radius: 10px;
-        border: 1.5px solid #cbd5e1;
-        background: #f8fafc;
-        color: var(--cp-text);
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1px solid #d7dde6;
+        background: #ffffff;
+        color: #202125;
         font-family: inherit;
         font-size: 16px;
         outline: none;
@@ -4200,8 +4257,8 @@
       .cp-select:focus,
       .cp-textarea:focus {
         background: #ffffff;
-        border-color: var(--cp-cyan);
-        box-shadow: 0 0 0 3.5px rgba(0, 191, 255, 0.2);
+        border-color: #009de0;
+        box-shadow: 0 0 0 3px rgba(0, 157, 224, 0.16);
       }
 
       .cp-textarea {
@@ -4215,19 +4272,19 @@
         margin-bottom: 5px;
         font-size: 13px;
         font-weight: 700;
-        color: var(--cp-navy);
+        color: #202125;
       }
 
       .cp-auth-hero {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 13px 14px;
-        margin-bottom: 14px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #071929 0%, #0d3250 65%, #0a607a 100%);
-        color: #ffffff;
-        box-shadow: 0 6px 18px rgba(7, 25, 41, 0.16);
+        padding: 4px 0 14px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #eef1f5;
+        background: transparent;
+        color: #202125;
+        box-shadow: none;
       }
 
       .cp-auth-hero-logo {
@@ -4236,53 +4293,58 @@
         border-radius: 12px;
         object-fit: cover;
         background: #ffffff;
-        border: 1.5px solid rgba(56, 189, 248, 0.85);
+        border: 1px solid #e5e9f0;
         flex-shrink: 0;
       }
 
       .cp-auth-hero-title {
-        font-size: 15.5px;
+        font-size: 18px;
         font-weight: 800;
-        color: #ffffff;
-        line-height: 1.25;
+        color: #202125;
+        line-height: 1.2;
       }
 
       .cp-auth-hero-sub {
         margin-top: 2px;
-        font-size: 12px;
+        font-size: 12.5px;
         font-weight: 500;
-        color: rgba(226, 243, 252, 0.86);
+        color: #6b7280;
         line-height: 1.35;
       }
 
       .ref-auth-tabs {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 6px;
-        padding: 5px;
-        border-radius: 11px;
-        background: #edf2f7;
-        border: 1px solid #d9e2ec;
+        gap: 0;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid #eef1f5;
       }
 
       .ref-auth-tab {
         min-height: 44px;
-        padding: 8px 10px;
+        padding: 10px 8px;
         border: 0;
-        border-radius: 8px;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
         background: transparent;
-        color: var(--cp-secondary);
+        color: #6b7280;
         font-family: inherit;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         line-height: 1.2;
-        transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
       }
 
       .ref-auth-tab.is-active {
-        background: linear-gradient(135deg, #0a1f33 0%, #0e3a5c 100%);
-        color: #ffffff;
-        box-shadow: 0 3px 10px rgba(10, 31, 51, 0.22);
+        background: transparent;
+        color: #202125;
+        border-bottom-color: #009de0;
+        box-shadow: none;
       }
 
       .ref-pw-wrap {
@@ -4300,18 +4362,19 @@
         transform: translateY(-50%);
         width: 38px;
         height: 38px;
-        border-radius: 7px;
+        border-radius: 8px;
         border: 0;
         background: transparent;
-        color: var(--cp-secondary);
+        color: #6b7280;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        cursor: pointer;
       }
 
       .ref-pw-toggle:hover {
-        background: #f1f5f9;
-        color: var(--cp-navy);
+        background: #f3f5f8;
+        color: #202125;
       }
 
       .ref-or-divider {
@@ -4319,7 +4382,7 @@
         align-items: center;
         gap: 10px;
         margin: 14px 0 12px;
-        color: var(--cp-muted);
+        color: #6b7280;
         font-size: 12px;
         font-weight: 700;
       }
@@ -4329,16 +4392,16 @@
         content: "";
         flex: 1;
         height: 1px;
-        background: var(--cp-border);
+        background: #eef1f5;
       }
 
       .btn-google-signin {
         width: 100%;
         min-height: 48px;
-        border-radius: 8px;
-        border: 1px solid var(--cp-border-strong);
+        border-radius: 999px;
+        border: 1px solid #d7dde6;
         background: #ffffff;
-        color: var(--cp-navy);
+        color: #202125;
         font-size: 14.5px;
         font-weight: 700;
         display: inline-flex;
@@ -4346,12 +4409,10 @@
         justify-content: center;
         gap: 10px;
         padding: 10px 16px;
-        transition: background-color 0.15s ease, border-color 0.15s ease;
       }
 
       .btn-google-signin:hover:not(:disabled) {
-        background: var(--cp-subtle);
-        border-color: var(--cp-navy);
+        background: #f6f8fa;
       }
 
       .btn-google-signin:disabled {
@@ -4359,650 +4420,549 @@
         cursor: wait;
       }
 
+      /* Compact inline courier identity bar (subtle Wolt style) */
       .ref-account-bar {
-        position: relative;
-        overflow: hidden;
-        padding: 15px 16px;
-        border-radius: 15px;
-        background:
-          radial-gradient(circle at 92% 16%, rgba(0, 191, 255, 0.30) 0%, rgba(0, 191, 255, 0) 48%),
-          linear-gradient(135deg, #071929 0%, #0d3250 58%, #07637f 100%);
-        border: 1px solid rgba(56, 189, 248, 0.32);
-        box-shadow: 0 10px 24px rgba(7, 25, 41, 0.18);
-        color: #ffffff;
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 13px;
-      }
-
-      .cp-hero-top-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: rgba(16, 185, 129, 0.18);
-        border: 1px solid rgba(52, 211, 153, 0.4);
-        color: #a7f3d0;
-        font-size: 11px;
-        font-weight: 800;
-        margin-bottom: 6px;
-      }
-
-      .cp-status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 999px;
-        background: #34d399;
-        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
-      }
-
-      .ref-account-bar .cp-hero-greeting {
-        color: #ffffff !important;
-        font-size: 18px !important;
-        letter-spacing: -0.01em;
-      }
-
-      .cp-hero-meta-row {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 7px;
-        margin-top: 6px;
-      }
-
-      .ref-account-bar .cp-hero-meta {
-        color: rgba(226, 243, 252, 0.9) !important;
-        font-size: 12px !important;
-        font-weight: 600 !important;
-      }
-
-      .cp-id-copy-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 3px 9px;
-        border-radius: 7px;
-        border: 1px solid rgba(125, 211, 252, 0.42);
-        background: rgba(255, 255, 255, 0.1);
-        color: #e0f2fe;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: background 0.15s ease, border-color 0.15s ease;
-      }
-
-      .cp-id-copy-btn:hover {
-        background: rgba(255, 255, 255, 0.18);
-        border-color: #7dd3fc;
-      }
-
-      .ref-account-bar .ref-mini-btn {
-        background: rgba(255, 255, 255, 0.12);
-        border-color: rgba(255, 255, 255, 0.28);
-        color: #fecaca !important;
-        min-height: 36px;
-        padding: 5px 11px;
-        font-size: 12px;
-        border-radius: 9px;
-      }
-
-      .ref-account-bar .ref-mini-btn:hover {
-        background: rgba(239, 68, 68, 0.22);
-        border-color: rgba(252, 165, 165, 0.55);
+        display: none;
       }
 
       .ref-mini-btn {
-        min-height: 38px;
+        min-height: 36px;
         font-size: 12.5px;
         font-weight: 700;
         padding: 6px 12px;
-        border-radius: 7px;
-        border: 1px solid var(--cp-border-strong);
+        border-radius: 999px;
+        border: 1px solid #dde2ea;
         background: #ffffff;
-        color: var(--cp-navy);
+        color: #202125;
         white-space: nowrap;
         flex-shrink: 0;
-        transition: background-color 0.15s ease, border-color 0.15s ease;
+        cursor: pointer;
       }
 
       .ref-mini-btn:hover {
-        background: var(--cp-subtle);
-        border-color: var(--cp-navy);
+        background: #f6f8fa;
       }
 
-      /* Deposit Balance & m10 Confirmation Box */
-      .cp-deposit-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin-top: 10px;
-      }
-
-      .cp-deposit-tile {
-        padding: 10px 12px;
-        border-radius: 10px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-      }
-
-      .cp-deposit-tile-label {
-        font-size: 11px;
-        font-weight: 700;
-        color: #64748b;
-      }
-
-      .cp-deposit-tile-val {
-        margin-top: 3px;
-        font-size: 15.5px;
-        font-weight: 800;
-        color: #0a1f33;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .cp-deposit-note {
-        margin-top: 8px;
-        padding: 8px 10px;
-        border-radius: 8px;
-        background: #f0f9ff;
-        border: 1px solid #bae6fd;
-        font-size: 12px;
-        font-weight: 600;
-        color: #0c4a6e;
-        line-height: 1.4;
-      }
-
-      .cp-m10-strip {
-        margin-top: 10px;
-        padding: 10px 12px;
-        border-radius: 10px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .cp-m10-change-btn {
-        min-height: 36px;
-        padding: 6px 11px;
-        border-radius: 8px;
-        border: 1px solid #0284c7;
-        background: #e0f2fe;
-        color: #0369a1;
-        font-size: 12px;
-        font-weight: 800;
-        white-space: nowrap;
-        flex-shrink: 0;
+      /* Wolt Hero Earnings Card */
+      .cp-wolt-hero-card {
+        width: 100%;
+        text-align: left;
+        background: #ffffff;
+        border: 1px solid #eef1f5;
+        border-radius: 16px;
+        padding: 18px 18px 14px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
         cursor: pointer;
-        transition: background-color 0.15s ease, color 0.15s ease;
+        font-family: inherit;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
       }
 
-      .cp-m10-change-btn:hover {
-        background: #0284c7;
-        color: #ffffff;
+      .cp-wolt-hero-card:active {
+        transform: scale(0.992);
       }
 
-      .cp-pwa-ios-guide {
-        margin-top: 10px;
-        padding: 10px 12px;
-        border-radius: 9px;
-        background: #f0f9ff;
-        border: 1px dashed #38bdf8;
-        font-size: 12.5px;
-        font-weight: 600;
-        color: #0c4a6e;
-        line-height: 1.5;
-      }
-
-      .cp-offline-pill {
-        position: fixed;
-        top: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 99999;
-        display: none;
-        align-items: center;
-        gap: 7px;
-        padding: 7px 14px;
-        border-radius: 999px;
-        background: #0a1f33;
-        color: #fef3c7;
-        border: 1px solid rgba(251, 191, 36, 0.55);
-        box-shadow: 0 10px 26px rgba(10, 31, 51, 0.35);
-        font-size: 12.5px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      .cp-offline-pill.is-visible {
+      .cp-wolt-hero-kicker {
         display: inline-flex;
-      }
-
-      /* Net Earnings Summary Grid (Today / This Week / This Month) */
-      .cp-earn-summary-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      @media (min-width: 560px) {
-        .cp-earn-summary-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-      }
-
-      .cp-earn-card {
-        background: var(--cp-surface);
-        border: 1px solid var(--cp-border);
-        border-radius: 10px;
-        padding: 13px 14px;
-        min-width: 0;
-      }
-
-      .cp-earn-card.is-navy {
-        background: var(--cp-navy);
-        border-color: var(--cp-navy);
-        color: #ffffff;
-        grid-column: span 2;
-      }
-
-      @media (min-width: 560px) {
-        .cp-earn-card.is-navy {
-          grid-column: span 1;
-        }
-      }
-
-      .cp-earn-card-top {
-        display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-
-      .cp-earn-label {
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--cp-secondary);
-      }
-
-      .cp-earn-card.is-navy .cp-earn-label {
-        color: var(--cp-cyan);
-      }
-
-      .cp-earn-tag {
-        font-size: 11px;
-        font-weight: 700;
-        padding: 2px 7px;
-        border-radius: 6px;
-        background: #eef6fa;
-        color: var(--cp-accent);
-        white-space: nowrap;
-      }
-
-      .cp-earn-card.is-navy .cp-earn-tag {
-        background: rgba(0, 191, 255, 0.16);
-        color: #e0f7ff;
-      }
-
-      .cp-earn-amount {
-        margin-top: 6px;
-        font-family: var(--font-mono);
-        font-size: 22px;
-        font-weight: 800;
-        color: var(--cp-navy);
-        line-height: 1.15;
-        font-variant-numeric: tabular-nums;
-        font-feature-settings: "zero" 0;
-      }
-
-      .cp-earn-card.is-navy .cp-earn-amount {
-        color: #ffffff;
-      }
-
-      .cp-earn-sub {
-        margin-top: 4px;
+        gap: 5px;
         font-size: 11.5px;
-        color: var(--cp-muted);
-        font-weight: 600;
-      }
-
-      .cp-earn-card.is-navy .cp-earn-sub {
-        color: #cbd5e1;
-      }
-
-      /* 7-Day Monday-Sunday Strip */
-      .ref-week-strip {
-        margin-top: 12px;
-        padding: 12px;
-        border-radius: 10px;
-        background: var(--cp-surface);
-        border: 1px solid var(--cp-border);
-      }
-
-      .ref-week-strip-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-bottom: 8px;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--cp-navy);
-      }
-
-      .ref-week-days-grid {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        gap: 4px;
-      }
-
-      .ref-week-day-cell {
-        padding: 7px 2px;
-        border-radius: 7px;
-        background: var(--cp-subtle);
-        border: 1px solid var(--cp-border);
-        text-align: center;
-        min-width: 0;
-      }
-
-      .ref-week-day-cell.has-data {
-        background: var(--cp-green-bg);
-        border-color: var(--cp-green-border);
-      }
-
-      .ref-week-day-cell.is-today {
-        border-color: var(--cp-cyan);
-        box-shadow: 0 0 0 1px rgba(0, 191, 255, 0.3);
-      }
-
-      .ref-week-day-name {
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--cp-secondary);
-        line-height: 1.1;
-      }
-
-      .ref-week-day-cell.is-today .ref-week-day-name {
-        color: var(--cp-accent);
-      }
-
-      .ref-week-day-val {
-        margin-top: 3px;
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-        font-feature-settings: "zero" 0;
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--cp-muted);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .ref-week-day-cell.has-data .ref-week-day-val {
-        color: var(--cp-green);
-      }
-
-      .ref-auto-login-card {
-        margin-bottom: 14px;
-        padding: 14px;
-        border-radius: 12px;
-        background: #f0f9ff;
-        border: 1.5px solid #7dd3fc;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-      }
-
-      .ref-remember-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 13px;
-        font-weight: 700;
-        color: #1e293b;
-        cursor: pointer;
-        user-select: none;
-      }
-
-      .ref-remember-row input[type="checkbox"] {
-        width: 17px;
-        height: 17px;
-        accent-color: #007eb8;
-        cursor: pointer;
-      }
-
-      .ref-helper-note {
-        padding: 10px 12px;
-        border-radius: 9px;
-        background: #f0f9ff;
-        border: 1px solid #bae6fd;
-        color: #0c4a6e;
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.45;
-      }
-
-      .ref-month-days-grid {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        gap: 4px;
-      }
-
-      @media (min-width: 560px) {
-        .ref-month-days-grid {
-          grid-template-columns: repeat(8, minmax(0, 1fr));
-        }
-      }
-
-      .ref-month-day-cell {
-        padding: 6px 2px;
-        border-radius: 7px;
-        background: var(--cp-subtle);
-        border: 1px solid var(--cp-border);
-        text-align: center;
-        min-width: 0;
-      }
-
-      .ref-month-day-cell.has-data {
-        background: var(--cp-green-bg);
-        border-color: var(--cp-green-border);
-      }
-
-      .ref-month-day-cell.is-today {
-        border-color: var(--cp-cyan);
-        box-shadow: 0 0 0 1px rgba(0, 191, 255, 0.35);
-      }
-
-      .ref-month-day-num {
-        font-size: 10px;
         font-weight: 800;
-        color: var(--cp-secondary);
-        line-height: 1.1;
+        letter-spacing: 0.04em;
+        color: #5b6472;
+        text-transform: uppercase;
       }
 
-      .ref-month-day-val {
-        margin-top: 2px;
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-        font-feature-settings: "zero" 0;
-        font-size: 9.5px;
+      .cp-wolt-hero-amount {
+        margin-top: 6px;
+        font-size: 36px;
         font-weight: 800;
-        color: var(--cp-navy);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: #202125;
+        font-variant-numeric: tabular-nums;
       }
 
-      /* Earnings Period Filter + Date Picker */
-      .ref-filter-bar {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .ref-period-pills {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-      }
-
-      @media (min-width: 480px) {
-        .ref-period-pills {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-      }
-
-      .ref-period-pill {
-        min-height: 40px;
-        padding: 7px 10px;
-        border-radius: 8px;
-        border: 1px solid var(--cp-border-strong);
-        background: var(--cp-surface);
-        color: var(--cp-secondary);
+      .cp-wolt-hero-sub {
+        margin-top: 6px;
         font-size: 13px;
-        font-weight: 700;
-        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        font-weight: 500;
+        color: #6b7280;
+        line-height: 1.35;
       }
 
-      .ref-period-pill:hover {
-        border-color: var(--cp-navy);
-        color: var(--cp-navy);
+      .cp-wolt-hero-divider {
+        height: 1px;
+        background: #eef1f5;
+        margin: 14px 0 11px;
       }
 
-      .ref-period-pill.is-active {
-        background: var(--cp-navy);
-        border-color: var(--cp-navy);
-        color: #ffffff;
-      }
-
-      .cp-date-picker-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-
-      .cp-date-picker-wrap {
-        flex: 1 1 170px;
-        min-width: 0;
-      }
-
-      .cp-selected-total-bar {
-        margin-top: 12px;
-        padding: 12px 14px;
-        border-radius: 9px;
-        background: var(--cp-subtle);
-        border: 1px solid var(--cp-border);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .ref-earnings-list {
-        margin-top: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .ref-earning-row {
+      .cp-wolt-hero-foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 12px 14px;
-        border-radius: 9px;
-        background: var(--cp-surface);
-        border: 1px solid var(--cp-border);
+        font-size: 12.5px;
       }
 
-      .ref-earning-right {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 4px;
-        flex-shrink: 0;
-      }
-
-      .ref-earning-net {
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-        font-feature-settings: "zero" 0;
-        font-size: 16px;
-        font-weight: 800;
-        color: var(--cp-green);
-        white-space: nowrap;
-        text-align: right;
-        flex-shrink: 0;
-      }
-
-      .cp-payout-pill {
+      .cp-wolt-hero-stat {
         display: inline-flex;
         align-items: center;
-        padding: 2px 8px;
-        border-radius: 6px;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .cp-wolt-hero-stat-lbl {
+        font-weight: 700;
+        color: #6b7280;
+        letter-spacing: 0.02em;
         font-size: 11px;
+        text-transform: uppercase;
+      }
+
+      .cp-wolt-hero-stat-val {
         font-weight: 800;
-        border: 1px solid transparent;
+        color: #202125;
+        font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
 
-      .cp-payout-pill.is-paid {
-        background: var(--cp-green-bg);
-        border-color: var(--cp-green-border);
-        color: var(--cp-green);
+      .cp-wolt-hero-stat-val.is-paid {
+        color: #16794f;
       }
 
-      .cp-payout-pill.is-pending {
-        background: #fffbeb;
-        border-color: #fcd34d;
-        color: #b45309;
+      .cp-wolt-hero-stat-val.is-pending {
+        color: #a15c07;
       }
 
-      .cp-payout-pill.is-off {
-        background: #f1f5f9;
-        border-color: #cbd5e1;
-        color: #475569;
-      }
-
-      .cp-earn-hero-grid {
+      /* Wolt Circular Quick Action Row */
+      .cp-wolt-quick-row {
         display: grid;
-        grid-template-columns: 1.25fr 1fr;
-        gap: 9px;
-        margin-bottom: 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 18px 0 14px;
       }
 
-      .cp-earn-hero-main {
-        padding: 12px 14px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #071929 0%, #0d3a5c 100%);
-        color: #ffffff;
-        box-shadow: 0 5px 14px rgba(10, 31, 51, 0.14);
+      .cp-wolt-circle-action {
+        border: 0;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 2px;
+        cursor: pointer;
+        font-family: inherit;
+        color: #202125;
       }
 
-      .cp-earn-hero-gross {
-        padding: 12px 13px;
-        border-radius: 12px;
+      .cp-wolt-circle-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        background: #f2f5f8;
+        color: #009de0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .cp-wolt-circle-action:hover .cp-wolt-circle-icon {
+        background: #e2f5fd;
+      }
+
+      .cp-wolt-circle-action:active .cp-wolt-circle-icon {
+        transform: scale(0.95);
+      }
+
+      .cp-wolt-circle-label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #4b5563;
+        text-align: center;
+        line-height: 1.2;
+      }
+
+      /* Wolt Soft Neutral Notice Strip (Nağd balans / status) */
+      .cp-wolt-notice-bar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #f3f4f6;
+        color: #374151;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      .cp-wolt-section-divider {
+        height: 1px;
+        background: #eef1f5;
+        margin: 18px -18px 0;
+      }
+
+      @media (min-width: 640px) {
+        .cp-wolt-section-divider {
+          margin: 18px -20px 0;
+        }
+      }
+
+      .cp-wolt-section-title {
+        margin: 18px 0 10px;
+        font-size: 20px;
+        font-weight: 800;
+        color: #202125;
+        letter-spacing: -0.02em;
+      }
+
+      /* Underline Tabs (Wolt Statistikanız & Əməliyyatlar style) */
+      .cp-underline-tabs {
+        display: flex;
+        align-items: stretch;
+        border-bottom: 1px solid #eef1f5;
+        margin: 0 -18px 14px;
+        padding: 0 8px;
+        gap: 2px;
+      }
+
+      @media (min-width: 640px) {
+        .cp-underline-tabs {
+          margin: 0 -20px 14px;
+          padding: 0 10px;
+        }
+      }
+
+      .cp-underline-tab {
+        flex: 1;
+        min-height: 44px;
+        border: 0;
+        border-bottom: 2.5px solid transparent;
+        background: transparent;
+        color: #6b7280;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        padding: 10px 4px 9px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .cp-underline-tab.is-active {
+        color: #202125;
+        border-bottom-color: #009de0;
+      }
+
+      /* Compact underline version for .cp-earn-filter-row inside home */
+      .cp-earn-filter-row {
+        display: flex;
+        align-items: stretch;
+        gap: 4px;
+        margin: 4px 0 8px;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid #eef1f5;
+      }
+
+      .cp-earn-filter-btn {
+        flex: 1;
+        min-height: 40px;
+        border: 0;
+        border-bottom: 2.5px solid transparent;
+        background: transparent;
+        color: #6b7280;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        padding: 8px 4px;
+        border-radius: 0;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .cp-earn-filter-btn.is-active {
+        background: transparent;
+        color: #202125;
+        border-bottom-color: #009de0;
+        box-shadow: none;
+      }
+
+      /* Wolt Dated Transaction Rows */
+      .ref-earnings-list {
+        margin-top: 2px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .cp-tx-date-head {
+        margin: 14px 0 4px;
+        font-size: 15px;
+        font-weight: 800;
+        color: #202125;
+        letter-spacing: -0.01em;
+      }
+
+      .cp-tx-date-head:first-child {
+        margin-top: 6px;
+      }
+
+      .cp-tx-row {
+        width: 100%;
+        min-height: 60px;
+        padding: 12px 0;
+        border: 0;
+        border-bottom: 1px solid #eef1f5;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background-color 0.12s ease;
+      }
+
+      .cp-tx-row:hover {
+        background: #fafbfc;
+      }
+
+      .cp-tx-row:last-child {
+        border-bottom: 1px solid #eef1f5;
+      }
+
+      .cp-tx-left {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .cp-tx-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #202125;
+        line-height: 1.3;
+      }
+
+      .cp-tx-title.is-off {
+        color: #6b7280;
+      }
+
+      .cp-tx-sub {
+        margin-top: 2px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6b7280;
+        line-height: 1.3;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .cp-tx-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .cp-tx-amt {
+        font-size: 15px;
+        font-weight: 700;
+        color: #202125;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .cp-tx-amt.is-paid {
+        color: #202125;
+      }
+
+      .cp-tx-amt.is-pending {
+        color: #a15c07;
+      }
+
+      .cp-tx-amt.is-off {
+        color: #9ca3af;
+      }
+
+      .cp-tx-chev {
+        color: #6b7280;
+        flex-shrink: 0;
+      }
+
+      .cp-tx-empty {
+        padding: 28px 14px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 500;
+        color: #6b7280;
+        border-radius: 14px;
         background: #f8fafc;
-        border: 1px solid #dbe4ee;
+        border: 1px dashed #dde2ea;
+        margin-top: 8px;
       }
 
+      /* Wolt Month Accordion (for Hamısı view) */
+      .cp-earn-month-group {
+        border: 0;
+        border-bottom: 1px solid #eef1f5;
+        border-radius: 0;
+        background: transparent;
+        overflow: visible;
+      }
+
+      .cp-earn-month-head {
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        background: transparent;
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        font-family: inherit;
+        color: #202125;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .cp-earn-month-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #009de0;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cp-earn-month-body {
+        padding: 0 0 8px 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      /* Soft sky-cyan full-width Wolt button */
+      .cp-wolt-cta-soft {
+        width: 100%;
+        min-height: 50px;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 14px;
+        background: #e2f5fd;
+        color: #1c3144;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.15s ease;
+      }
+
+      .cp-wolt-cta-soft:hover {
+        background: #cdeefc;
+      }
+
+      /* Stat Key-Value Hairline Rows (Wolt Statistikanız style) */
+      .cp-stat-date-heading {
+        margin: 8px 0 6px;
+        font-size: 15px;
+        font-weight: 800;
+        color: #202125;
+      }
+
+      .cp-stat-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 15px 0;
+        border-bottom: 1px solid #eef1f5;
+        font-size: 15px;
+        color: #202125;
+        font-weight: 600;
+      }
+
+      .cp-stat-row-val {
+        font-weight: 700;
+        color: #4b5563;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .cp-stat-row.is-total .cp-stat-row-val {
+        color: #202125;
+        font-size: 17px;
+        font-weight: 800;
+      }
+
+      .cp-stat-row.is-minus .cp-stat-row-val {
+        color: #b91c1c;
+      }
+
+      .cp-stat-row.is-plus .cp-stat-row-val {
+        color: #16794f;
+      }
+
+      .cp-custom-range-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid #eef1f5;
+      }
+
+      .cp-custom-range-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: #202125;
+      }
+
+      .cp-custom-range-input {
+        border: 0;
+        background: transparent;
+        color: #4b5563;
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 600;
+        text-align: right;
+        cursor: pointer;
+        padding: 6px 4px;
+        min-height: 40px;
+      }
+
+      .cp-custom-range-input:focus {
+        outline: 2px solid rgba(0, 157, 224, 0.25);
+        border-radius: 8px;
+      }
+
+      /* Mini 7-day bar chart (clean Wolt sky-cyan) */
       .cp-mini-chart-wrap {
         display: none;
-        margin: 10px 0 6px;
-        padding: 11px 12px 9px;
-        border-radius: 11px;
+        margin: 18px 0 4px;
+        padding: 14px 14px 10px;
+        border-radius: 14px;
         background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #eef1f5;
       }
 
       .cp-mini-chart-wrap.is-visible {
@@ -5013,10 +4973,10 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 700;
-        color: #475569;
-        margin-bottom: 8px;
+        color: #6b7280;
+        margin-bottom: 10px;
       }
 
       .cp-mini-chart-bars {
@@ -5024,7 +4984,7 @@
         grid-template-columns: repeat(7, minmax(0, 1fr));
         gap: 6px;
         align-items: end;
-        height: 74px;
+        height: 82px;
       }
 
       .cp-mini-bar-col {
@@ -5039,8 +4999,8 @@
 
       .cp-mini-bar-val {
         font-size: 9.5px;
-        font-weight: 800;
-        color: #0a1f33;
+        font-weight: 700;
+        color: #202125;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
@@ -5048,9 +5008,9 @@
       .cp-mini-bar-track {
         width: 100%;
         max-width: 24px;
-        height: 44px;
+        height: 48px;
         border-radius: 6px;
-        background: #e2e8f0;
+        background: #e9eef3;
         display: flex;
         align-items: flex-end;
         overflow: hidden;
@@ -5059,12 +5019,12 @@
       .cp-mini-bar-fill {
         width: 100%;
         border-radius: 6px 6px 2px 2px;
-        background: linear-gradient(180deg, #00bfff 0%, #0284c7 100%);
+        background: #009de0;
         transition: height 0.3s ease;
       }
 
       .cp-mini-bar-fill.is-paid {
-        background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+        background: #009de0;
       }
 
       .cp-mini-bar-fill.is-off {
@@ -5072,282 +5032,561 @@
       }
 
       .cp-mini-bar-lbl {
-        font-size: 9.5px;
-        font-weight: 700;
-        color: #64748b;
+        font-size: 10px;
+        font-weight: 600;
+        color: #6b7280;
         font-variant-numeric: tabular-nums;
       }
 
-      .cp-earn-split-strip {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin: 8px 0 4px;
-      }
-
-      .cp-earn-split-box {
-        padding: 8px 10px;
-        border-radius: 10px;
-        border: 1px solid #e2e8f0;
-        background: #f8fafc;
+      /* Cash, Deposit & m10 (clean hairline rows) */
+      .cp-cash-card {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
-        font-size: 11.5px;
-        font-weight: 700;
-        color: #475569;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #eef1f5;
+        background: transparent;
+        border-radius: 0;
+        margin-bottom: 8px;
       }
 
-      .cp-earn-split-box.is-paid {
-        background: #f0fdf4;
-        border-color: #bbf7d0;
-        color: #166534;
-      }
-
-      .cp-earn-split-box.is-pending {
-        background: #fffbeb;
-        border-color: #fde68a;
-        color: #92400e;
-      }
-
-      .cp-earn-split-box strong {
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-        font-size: 12px;
-      }
-
-      .cp-earn-month-group {
-        border: 1px solid #cbd5e1;
-        border-radius: 12px;
-        background: #f8fafc;
-        overflow: hidden;
-      }
-
-      .cp-earn-month-head {
-        width: 100%;
-        border: 0;
-        background: #eef2f6;
-        padding: 10px 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        cursor: pointer;
-        font-family: inherit;
-        color: #0a1f33;
-        font-size: 13px;
-        font-weight: 800;
-      }
-
-      .cp-earn-month-meta {
+      .cp-cash-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
         font-size: 12px;
         font-weight: 700;
-        color: #0369a1;
         white-space: nowrap;
-        font-variant-numeric: tabular-nums;
+        border: 1px solid transparent;
       }
 
-      .cp-earn-month-body {
-        padding: 8px;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
+      .cp-cash-pill.is-active {
+        background: var(--cp-green-bg);
+        border-color: var(--cp-green-border);
+        color: var(--cp-green);
       }
 
-      .cp-earn-card {
-        border-radius: 12px;
-        background: #ffffff;
-        border: 1px solid #dbe4ee;
-        border-left: 3.5px solid #f59e0b;
-        box-shadow: 0 2px 8px rgba(10, 31, 51, 0.04);
-        overflow: hidden;
-      }
-
-      .cp-earn-card.is-paid {
-        border-left-color: #16a34a;
-      }
-
-      .cp-earn-card.is-off {
-        background: #f8fafc;
-        border-color: #e2e8f0;
-        border-left-color: #94a3b8;
-        box-shadow: none;
-      }
-
-      .cp-earn-head {
-        width: 100%;
-        border: 0;
-        background: transparent;
-        padding: 11px 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        cursor: pointer;
-        font-family: inherit;
-        text-align: left;
-      }
-
-      .cp-earn-head-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
-      }
-
-      .cp-earn-head-right {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        flex-shrink: 0;
-      }
-
-      .cp-earn-row-amt {
-        font-size: 14px;
-        font-weight: 800;
-        color: #15803d;
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .cp-earn-row-amt.is-off {
-        color: #64748b;
-      }
-
-      .cp-earn-chev {
-        display: inline-block;
-        font-size: 11px;
-        color: #64748b;
-        transition: transform 0.15s ease;
-        flex-shrink: 0;
-      }
-
-      .cp-earn-card.is-open .cp-earn-chev,
-      .cp-earn-month-group.is-open .cp-earn-chev {
-        transform: rotate(180deg);
-        color: #0369a1;
-      }
-
-      .cp-earn-body {
-        padding: 0 12px 11px;
-        border-top: 1px dashed #e2e8f0;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding-top: 9px;
-      }
-
-      .cp-earn-date {
-        font-size: 13px;
-        font-weight: 800;
-        color: #0a1f33;
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .cp-earn-line {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        font-size: 12.5px;
-        color: #475569;
-        font-weight: 600;
-      }
-
-      .cp-earn-line strong {
-        font-variant-numeric: tabular-nums;
-        color: #0a1f33;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .cp-earn-line.is-minus strong {
+      .cp-cash-pill.is-inactive {
+        background: #fef2f2;
+        border-color: #fecaca;
         color: #b91c1c;
       }
 
-      .cp-earn-total-line {
+      .cp-cash-pill.is-neutral {
+        background: #f3f4f6;
+        border-color: #e5e7eb;
+        color: #4b5563;
+      }
+
+      .cp-deposit-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .cp-deposit-tile {
+        padding: 11px 12px;
+        border-radius: 12px;
+        background: #f6f8fa;
+        border: 1px solid #eef1f5;
+      }
+
+      .cp-deposit-tile-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #6b7280;
+      }
+
+      .cp-deposit-tile-val {
+        margin-top: 3px;
+        font-size: 15px;
+        font-weight: 800;
+        color: #202125;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cp-deposit-note {
+        margin-top: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: #f3f9fd;
+        border: 1px solid #d5ecf8;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #1c3144;
+        line-height: 1.4;
+      }
+
+      .cp-m10-strip {
+        margin-top: 10px;
+        padding: 11px 12px;
+        border-radius: 12px;
+        background: #f6f8fa;
+        border: 1px solid #eef1f5;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        margin-top: 2px;
-        padding-top: 7px;
-        border-top: 1px solid #e2e8f0;
-        font-size: 13px;
-        font-weight: 800;
-        color: #0a1f33;
       }
 
-      .cp-earn-total-val {
-        font-size: 15.5px;
-        font-weight: 800;
-        color: #15803d;
-        font-variant-numeric: tabular-nums;
+      .cp-m10-change-btn {
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 0;
+        background: #e2f5fd;
+        color: #0077ac;
+        font-size: 12px;
+        font-weight: 700;
         white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .cp-m10-change-btn:hover {
+        background: #cdeefc;
+      }
+
+      .cp-quick-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .cp-quick-tile {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        min-height: 62px;
+        padding: 11px 12px;
+        border-radius: 12px;
+        border: 1px solid #eef1f5;
+        background: #ffffff;
+        color: #202125;
+        text-align: left;
+        cursor: pointer;
+        font-family: inherit;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .cp-quick-tile:hover {
+        border-color: #bce4f7;
+        background: #f5fbff;
+      }
+
+      .cp-quick-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: #f2f5f8;
+        color: #009de0;
+      }
+
+      .cp-quick-icon.is-emerald,
+      .cp-quick-icon.is-cyan,
+      .cp-quick-icon.is-indigo,
+      .cp-quick-icon.is-amber {
+        background: #f2f5f8;
+        color: #009de0;
+        border: 0;
+      }
+
+      .cp-quick-tile-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+      }
+
+      .cp-quick-tile-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #202125;
+        line-height: 1.2;
+      }
+
+      .cp-quick-tile-sub {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: #6b7280;
+        line-height: 1.25;
+      }
+
+      /* Slide-in Side Drawer (Wolt screenshot 8) */
+      .cp-drawer-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.36);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 40;
+      }
+
+      .cp-drawer-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .cp-drawer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(82%, 312px);
+        background: #ffffff;
+        box-shadow: 12px 0 36px rgba(15, 23, 42, 0.16);
+        transform: translateX(-104%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 45;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .cp-drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .cp-drawer-profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 20px 18px;
+        border-bottom: 1px solid #eef1f5;
+      }
+
+      .cp-drawer-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: #f2f5f8;
+        color: #202125;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         flex-shrink: 0;
       }
 
-      .cp-earn-note {
+      .cp-drawer-name {
+        font-size: 16px;
+        font-weight: 800;
+        color: #202125;
+        line-height: 1.25;
+      }
+
+      .cp-drawer-status {
         margin-top: 2px;
-        padding: 7px 10px;
-        border-radius: 8px;
-        background: #f0f9ff;
-        border: 1px solid #bae6fd;
-        color: #0c4a6e;
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.4;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6b7280;
       }
 
-      .cp-earn-filter-row {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 5px;
-        margin-top: 8px;
-        padding: 4px;
-        border-radius: 10px;
-        background: #edf2f7;
-        border: 1px solid #d9e2ec;
+      .cp-drawer-nav {
+        display: flex;
+        flex-direction: column;
+        padding: 6px 0;
+        flex: 1;
       }
 
-      .cp-earn-filter-btn {
+      .cp-drawer-item {
+        width: 100%;
+        min-height: 54px;
+        padding: 12px 20px;
         border: 0;
+        border-bottom: 1px solid #f2f4f7;
         background: transparent;
-        color: #475569;
+        color: #202125;
+        font-family: inherit;
+        font-size: 15.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.14s ease;
+      }
+
+      .cp-drawer-item:hover {
+        background: #f6f8fa;
+      }
+
+      .cp-drawer-item.is-active {
+        color: #009de0;
+      }
+
+      .cp-drawer-item.is-danger {
+        color: #b91c1c;
+      }
+
+      .cp-drawer-foot {
+        padding: 16px 20px 22px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #9ca3af;
+      }
+
+      /* Daily Detail Sheet (Wolt ÖDƏMƏ screenshot 1) */
+      .cp-detail-backdrop {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        transform: translateX(100%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        pointer-events: none;
+      }
+
+      .cp-detail-backdrop.is-open {
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+
+      .cp-detail-head {
+        flex-shrink: 0;
+        min-height: 56px;
+        padding: 6px 10px;
+        border-bottom: 1px solid #eef1f5;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+      }
+
+      .cp-detail-body {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 18px 20px 32px;
+      }
+
+      .cp-detail-kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #6b7280;
+        text-transform: uppercase;
+      }
+
+      .cp-detail-amount {
+        margin-top: 6px;
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.08;
+        color: #202125;
+        letter-spacing: -0.025em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cp-detail-card {
+        margin-top: 18px;
+        background: #ffffff;
+        border: 1px solid #eef1f5;
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      }
+
+      .cp-detail-card-kicker {
         font-size: 11.5px;
         font-weight: 700;
-        padding: 7px 4px;
-        border-radius: 7px;
-        cursor: pointer;
-        transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
       }
 
-      .cp-earn-filter-btn.is-active {
-        background: #0a1f33;
-        color: #ffffff;
-        box-shadow: 0 2px 6px rgba(10, 31, 51, 0.18);
+      .cp-detail-card-val {
+        margin-top: 4px;
+        font-size: 26px;
+        font-weight: 800;
+        color: #202125;
+        font-variant-numeric: tabular-nums;
       }
 
-      /* Quick Actions Grid */
-      .cp-quick-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+      .cp-detail-hint {
+        margin-top: 14px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #6b7280;
+        font-weight: 500;
+      }
+
+      .cp-detail-section-title {
+        margin: 22px 0 6px;
+        font-size: 18px;
+        font-weight: 800;
+        color: #202125;
+      }
+
+      .cp-detail-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid #eef1f5;
+      }
+
+      .cp-detail-row-lbl {
+        font-size: 15px;
+        font-weight: 700;
+        color: #202125;
+      }
+
+      .cp-detail-row-sub {
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: #6b7280;
+        font-weight: 500;
+      }
+
+      .cp-detail-row-val {
+        font-size: 15px;
+        font-weight: 700;
+        color: #202125;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .cp-detail-row-val.is-minus {
+        color: #b91c1c;
+      }
+
+      .cp-detail-row-val.is-plus {
+        color: #16794f;
+      }
+
+      .cp-detail-note {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #f6f8fa;
+        border: 1px solid #eef1f5;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: #374151;
+        font-weight: 500;
+      }
+
+      .cp-payout-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+
+      .cp-payout-pill.is-paid {
+        background: var(--cp-green-bg);
+        border-color: var(--cp-green-border);
+        color: var(--cp-green);
+      }
+
+      .cp-payout-pill.is-pending {
+        background: var(--cp-amber-bg);
+        border-color: var(--cp-amber-border);
+        color: var(--cp-amber);
+      }
+
+      .cp-payout-pill.is-off {
+        background: #f3f4f6;
+        border-color: #e5e7eb;
+        color: #4b5563;
+      }
+
+      /* Referrals, Support, Profile & Helpers */
+      .ref-auto-login-card {
+        margin-bottom: 14px;
+        padding: 14px;
+        border-radius: 14px;
+        background: #f3f9fd;
+        border: 1px solid #bce4f7;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .ref-remember-row {
+        display: flex;
+        align-items: center;
         gap: 8px;
-        margin-top: 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #202125;
+        cursor: pointer;
+        user-select: none;
       }
 
-      @media (max-width: 359px) {
-        .cp-quick-actions {
-          grid-template-columns: 1fr;
-        }
+      .ref-remember-row input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        accent-color: #009de0;
+        cursor: pointer;
       }
 
-      /* Referral KPIs & List */
+      .ref-helper-note {
+        padding: 11px 13px;
+        border-radius: 12px;
+        background: #f3f9fd;
+        border: 1px solid #d5ecf8;
+        color: #1c3144;
+        font-size: 12.5px;
+        font-weight: 500;
+        line-height: 1.45;
+      }
+
+      .cp-pwa-ios-guide {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #f3f9fd;
+        border: 1px dashed #7ccfee;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #1c3144;
+        line-height: 1.5;
+      }
+
+      .cp-offline-pill {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 99999;
+        display: none;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #202125;
+        color: #fef3c7;
+        border: 1px solid rgba(251, 191, 36, 0.55);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .cp-offline-pill.is-visible {
+        display: inline-flex;
+      }
+
       .ref-kpi-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5356,9 +5595,9 @@
       }
 
       .ref-kpi-card {
-        background: var(--cp-subtle);
-        border: 1px solid var(--cp-border);
-        border-radius: 9px;
+        background: #f6f8fa;
+        border: 1px solid #eef1f5;
+        border-radius: 12px;
         padding: 11px 6px;
         text-align: center;
         min-width: 0;
@@ -5370,25 +5609,25 @@
         font-feature-settings: "zero" 0;
         font-size: 17px;
         font-weight: 800;
-        color: var(--cp-navy);
+        color: #202125;
         line-height: 1.15;
       }
 
       .ref-kpi-label {
         font-size: 11px;
-        font-weight: 700;
-        color: var(--cp-muted);
+        font-weight: 600;
+        color: #6b7280;
         margin-top: 4px;
         line-height: 1.25;
       }
 
       .ref-code-copy-box {
-        margin-top: 12px;
-        padding: 13px 14px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #071929 0%, #0d3a5c 62%, #0a6b82 100%);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        box-shadow: 0 6px 16px rgba(7, 25, 41, 0.14);
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #f3f9fd;
+        border: 1px solid #bce4f7;
+        box-shadow: none;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -5400,35 +5639,35 @@
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
         font-feature-settings: "zero" 0;
-        font-size: 16px;
+        font-size: 17px;
         font-weight: 800;
-        color: #ffffff;
-        letter-spacing: 0.05em;
+        color: #0077ac;
+        letter-spacing: 0.04em;
       }
 
       .ref-code-copy-box .ref-mini-btn {
-        background: #ffffff;
-        border-color: #ffffff;
-        color: #0a1f33;
+        background: #009de0;
+        border-color: #009de0;
+        color: #ffffff;
       }
 
       .ref-code-copy-box .ref-mini-btn:hover {
-        background: #e0f2fe;
-        border-color: #e0f2fe;
+        background: #0088c4;
+        border-color: #0088c4;
       }
 
       .ref-link-box {
         margin-top: 8px;
         padding: 11px 12px;
-        border-radius: 8px;
-        background: var(--cp-subtle);
-        border: 1px dashed var(--cp-cyan);
-        color: var(--cp-navy);
+        border-radius: 12px;
+        background: #f6f8fa;
+        border: 1px dashed #93d5f2;
+        color: #202125;
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
         font-feature-settings: "zero" 0;
         font-size: 12.5px;
-        font-weight: 700;
+        font-weight: 600;
         word-break: break-all;
         text-align: center;
       }
@@ -5438,18 +5677,18 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        border-radius: 8px;
-        background: #0082ba;
+        border-radius: 999px;
+        background: #009de0;
         color: #ffffff;
         font-weight: 700;
         padding: 10px 14px;
         min-height: 46px;
         border: none;
-        transition: background-color 0.15s ease;
+        text-decoration: none;
       }
 
       .btn-tg-blue:hover {
-        background: #006fa0;
+        background: #0088c4;
       }
 
       .ref-invite-list {
@@ -5463,10 +5702,10 @@
         display: flex;
         flex-direction: column;
         gap: 8px;
-        padding: 11px 12px;
-        border-radius: 9px;
-        background: var(--cp-subtle);
-        border: 1px solid var(--cp-border);
+        padding: 12px 13px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #eef1f5;
       }
 
       .ref-invite-row-top {
@@ -5479,7 +5718,7 @@
 
       .ref-invite-status {
         font-size: 11.5px;
-        font-weight: 800;
+        font-weight: 700;
         white-space: nowrap;
         flex-shrink: 0;
       }
@@ -5490,7 +5729,7 @@
       .ref-invite-status.is-deposit-done { color: var(--cp-blue); }
       .ref-invite-status.is-bag,
       .ref-invite-status.is-started,
-      .ref-invite-status.is-collecting { color: var(--cp-accent); }
+      .ref-invite-status.is-collecting { color: #0082bc; }
       .ref-invite-status.is-registered { color: var(--cp-amber); }
       .ref-invite-status.is-rejected { color: #b91c1c; }
 
@@ -5505,27 +5744,27 @@
         align-items: center;
         justify-content: space-between;
         font-size: 11.5px;
-        font-weight: 700;
-        color: var(--cp-secondary);
+        font-weight: 600;
+        color: #6b7280;
       }
 
       .ref-deposit-bar-track {
         width: 100%;
-        height: 8px;
+        height: 7px;
         border-radius: 999px;
-        background: #e2e8f0;
+        background: #eef1f5;
         overflow: hidden;
       }
 
       .ref-deposit-bar-fill {
         height: 100%;
         border-radius: 999px;
-        background: linear-gradient(90deg, #00bfff 0%, #0284c7 100%);
+        background: #009de0;
         transition: width 0.3s ease;
       }
 
       .ref-deposit-bar-fill.is-full {
-        background: linear-gradient(90deg, #22c55e 0%, #15803d 100%);
+        background: #16a34a;
       }
 
       /* Support Tickets */
@@ -5536,10 +5775,10 @@
       }
 
       .cp-ticket-card {
-        background: var(--cp-subtle);
-        border: 1px solid var(--cp-border);
-        border-radius: 9px;
-        padding: 13px;
+        background: #ffffff;
+        border: 1px solid #eef1f5;
+        border-radius: 14px;
+        padding: 14px;
       }
 
       .cp-ticket-head {
@@ -5552,16 +5791,16 @@
       }
 
       .cp-ticket-topic {
-        font-size: 13.5px;
-        font-weight: 800;
-        color: var(--cp-navy);
+        font-size: 14px;
+        font-weight: 700;
+        color: #202125;
       }
 
       .cp-ticket-badge {
         font-size: 11.5px;
         font-weight: 700;
         padding: 3px 9px;
-        border-radius: 6px;
+        border-radius: 999px;
         border: 1px solid transparent;
         white-space: nowrap;
       }
@@ -5591,149 +5830,21 @@
       }
 
       .cp-ticket-badge[data-status='closed'] {
-        background: #f1f5f9;
-        border-color: #cbd5e1;
-        color: #475569;
+        background: #f3f4f6;
+        border-color: #e5e7eb;
+        color: #4b5563;
       }
 
       .cp-ticket-req-detail {
         margin-bottom: 6px;
         padding: 6px 10px;
-        border-radius: 7px;
-        background: #f0f9ff;
-        border: 1px solid #bae6fd;
-        color: #0369a1;
+        border-radius: 8px;
+        background: #f3f9fd;
+        border: 1px solid #d5ecf8;
+        color: #0077ac;
         font-size: 12.5px;
-        font-weight: 700;
-        word-break: break-word;
-      }
-
-      .cp-cash-card {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 13px 14px;
-        border-radius: 10px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        margin-bottom: 12px;
-      }
-
-      .cp-cash-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 11px;
-        border-radius: 999px;
-        font-size: 12.5px;
-        font-weight: 800;
-        white-space: nowrap;
-        border: 1px solid transparent;
-      }
-
-      .cp-cash-pill.is-active {
-        background: var(--cp-green-bg);
-        border-color: var(--cp-green-border);
-        color: var(--cp-green);
-      }
-
-      .cp-cash-pill.is-inactive {
-        background: #fef2f2;
-        border-color: #fecaca;
-        color: #b91c1c;
-      }
-
-      .cp-cash-pill.is-neutral {
-        background: #f1f5f9;
-        border-color: #cbd5e1;
-        color: #475569;
-      }
-
-      .cp-quick-grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-      }
-
-      .cp-quick-tile {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-        min-height: 68px;
-        padding: 12px 12px;
-        border-radius: 12px;
-        border: 1px solid #dbe4ee;
-        background: #ffffff;
-        color: var(--cp-navy);
-        text-align: left;
-        cursor: pointer;
-        font-family: inherit;
-        box-shadow: 0 2px 8px rgba(10, 31, 51, 0.04);
-        transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-      }
-
-      .cp-quick-tile:hover {
-        border-color: var(--cp-cyan);
-        background: #f4fbff;
-        transform: translateY(-1px);
-        box-shadow: 0 6px 14px rgba(0, 153, 187, 0.12);
-      }
-
-      .cp-quick-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-
-      .cp-quick-icon.is-emerald {
-        background: #ecfdf5;
-        color: #059669;
-        border: 1px solid #a7f3d0;
-      }
-
-      .cp-quick-icon.is-cyan {
-        background: #ecfeff;
-        color: #0284c7;
-        border: 1px solid #a5f3fc;
-      }
-
-      .cp-quick-icon.is-indigo {
-        background: #eef2ff;
-        color: #4f46e5;
-        border: 1px solid #c7d2fe;
-      }
-
-      .cp-quick-icon.is-amber {
-        background: #fffbeb;
-        color: #d97706;
-        border: 1px solid #fde68a;
-      }
-
-      .cp-quick-tile-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        min-width: 0;
-      }
-
-      .cp-quick-tile-title {
-        font-size: 13px;
-        font-weight: 800;
-        color: var(--cp-navy);
-        line-height: 1.2;
-      }
-
-      .cp-quick-tile-sub {
-        font-size: 11px;
         font-weight: 600;
-        color: var(--cp-muted);
-        line-height: 1.25;
+        word-break: break-word;
       }
 
       .cp-cash-action-group {
@@ -5745,27 +5856,26 @@
       .cp-cash-action-btn {
         min-height: 44px;
         padding: 8px 10px;
-        border-radius: 8px;
-        border: 1.5px solid #cbd5e1;
+        border-radius: 999px;
+        border: 1px solid #dde2ea;
         background: #ffffff;
-        color: #334155;
+        color: #4b5563;
         font-family: inherit;
-        font-size: 13px;
-        font-weight: 800;
+        font-size: 13.5px;
+        font-weight: 700;
         cursor: pointer;
-        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
       }
 
       .cp-cash-action-btn.is-active {
-        border-color: var(--cp-navy);
-        background: var(--cp-navy);
-        color: #ffffff;
+        border-color: #009de0;
+        background: #e2f5fd;
+        color: #0077ac;
       }
 
       .cp-ticket-msg {
         font-size: 13.5px;
         line-height: 1.5;
-        color: var(--cp-text);
+        color: #202125;
         white-space: pre-wrap;
         word-break: break-word;
       }
@@ -5773,31 +5883,31 @@
       .cp-ticket-date {
         margin-top: 6px;
         font-size: 11.5px;
-        color: var(--cp-muted);
+        color: #6b7280;
       }
 
       .cp-ticket-reply-box {
         margin-top: 10px;
         padding: 10px 12px;
-        border-radius: 8px;
-        background: #ffffff;
-        border: 1px solid var(--cp-blue-border);
-        border-left: 3.5px solid var(--cp-cyan);
+        border-radius: 10px;
+        background: #f3f9fd;
+        border: 1px solid #d5ecf8;
+        border-left: 3px solid #009de0;
       }
 
       .cp-ticket-reply-label {
         font-size: 11.5px;
-        font-weight: 800;
-        color: var(--cp-accent);
+        font-weight: 700;
+        color: #0082bc;
         margin-bottom: 4px;
       }
 
       .cp-alert-banner {
         display: none;
         padding: 10px 12px;
-        border-radius: 8px;
+        border-radius: 10px;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 600;
       }
 
       .cp-alert-banner.is-ok {
@@ -5818,10 +5928,10 @@
       .ref-portal-kv-list {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        font-size: 13.5px;
-        color: var(--cp-secondary);
-        font-weight: 600;
+        gap: 0;
+        font-size: 14px;
+        color: #6b7280;
+        font-weight: 500;
       }
 
       .ref-portal-kv-row {
@@ -5829,25 +5939,25 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding-bottom: 7px;
-        border-bottom: 1px solid var(--cp-border);
+        padding: 12px 0;
+        border-bottom: 1px solid #eef1f5;
       }
 
       .ref-portal-kv-row:last-child {
-        padding-bottom: 0;
+        padding-bottom: 2px;
         border-bottom: 0;
       }
 
-      /* Fixed Bottom Navigation (4 Tabs) */
+      /* Clean White Fixed Bottom Navigation (4 Tabs) */
       .ref-bottom-nav {
         display: none;
         flex-shrink: 0;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        background: rgba(255, 255, 255, 0.98);
-        border-top: 1px solid #dbe4ee;
-        box-shadow: 0 -4px 16px rgba(10, 31, 51, 0.06);
-        padding: 6px 6px calc(7px + env(safe-area-inset-bottom, 0px));
-        gap: 4px;
+        background: #ffffff;
+        border-top: 1px solid #eef1f5;
+        box-shadow: none;
+        padding: 4px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        gap: 2px;
         z-index: 5;
       }
 
@@ -5857,50 +5967,39 @@
 
       .ref-bottom-btn {
         position: relative;
-        min-height: 54px;
+        min-height: 50px;
         padding: 5px 2px;
         border: 0;
-        border-radius: 11px;
+        border-radius: 10px;
         background: transparent;
-        color: #64748b;
+        color: #6b7280;
         font-family: inherit;
         font-size: 10.5px;
-        font-weight: 700;
+        font-weight: 600;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 3px;
         min-width: 0;
-        transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        cursor: pointer;
+        transition: color 0.14s ease;
       }
 
       @media (min-width: 420px) {
         .ref-bottom-btn {
           font-size: 11px;
-          padding: 6px 3px;
         }
       }
 
       .ref-bottom-btn.is-active {
-        color: var(--cp-navy);
-        background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
-      }
-
-      .ref-bottom-btn.is-active::before {
-        content: "";
-        position: absolute;
-        top: -6px;
-        left: 26%;
-        right: 26%;
-        height: 3px;
-        background: linear-gradient(90deg, #00bfff 0%, #0284c7 100%);
-        border-radius: 0 0 4px 4px;
+        color: #009de0;
+        font-weight: 700;
+        background: transparent;
       }
 
       .ref-bottom-btn.is-active svg {
-        color: #0284c7;
-        transform: translateY(-1px);
+        color: #009de0;
       }
 
       .ref-bottom-btn span {
@@ -5917,7 +6016,7 @@
         width: 8px;
         height: 8px;
         border-radius: 999px;
-        background: var(--cp-cyan);
+        background: #009de0;
         border: 1.5px solid #ffffff;
         display: none;
       }
@@ -9938,12 +10037,26 @@
       </div>
     </div>
 
-    <!-- COURIER PORTAL MODAL (ADMIN-MATCHED OFFICIAL DESIGN + MOBILE BOTTOM NAV) -->
+    <!-- COURIER PORTAL MODAL (WOLT COURIER PARTNER MOBILE STYLE) -->
     <div id="referral-modal" class="modal-backdrop" style="z-index: 76;" role="dialog" aria-modal="true" aria-labelledby="referral-modal-title">
       <div class="modal-card ref-cabinet-card">
         <div class="ref-cabinet-banner">
           <div class="cp-header-brand">
+            <button type="button" id="cp-drawer-open-btn" class="cp-icon-btn" aria-label="Menyu" style="display: none;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            </button>
+            <button type="button" id="cp-header-back-btn" class="cp-icon-btn" aria-label="Geri" style="display: none;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
             <img
+              id="cp-header-logo-img"
               src="/assets/aistudio/image_d66d0dde.png"
               alt="FLASHLY"
               class="cp-header-logo"
@@ -9957,6 +10070,94 @@
           <button type="button" id="referral-close-x" class="cp-close-btn" aria-label="Bağla">
             ✕
           </button>
+        </div>
+
+        <div id="cp-drawer-backdrop" class="cp-drawer-backdrop" aria-hidden="true"></div>
+        <aside id="cp-drawer" class="cp-drawer" aria-label="Kuryer menyusu">
+          <div class="cp-drawer-profile">
+            <div class="cp-drawer-avatar" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div style="min-width: 0;">
+              <div id="cp-drawer-name" class="cp-drawer-name">Kuryer</div>
+              <div id="cp-drawer-status" class="cp-drawer-status">Aktiv Kuryer</div>
+            </div>
+          </div>
+          <div class="cp-drawer-nav">
+            <button type="button" class="cp-drawer-item is-active" data-cp-drawer-tab="home">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <circle cx="12" cy="12" r="2.5"></circle>
+                <path d="M6 12h.01M18 12h.01"></path>
+              </svg>
+              <span>Maliyyə</span>
+            </button>
+            <button type="button" class="cp-drawer-item" data-cp-drawer-tab="stats">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-4 3 3 5-6"></path>
+              </svg>
+              <span>Statistika</span>
+            </button>
+            <button type="button" class="cp-drawer-item" data-cp-drawer-tab="activity">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span>Əməliyyatlar</span>
+            </button>
+            <button type="button" class="cp-drawer-item" data-cp-drawer-tab="invites">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+              <span>Əlavə qazanc əldə edin</span>
+            </button>
+            <button type="button" class="cp-drawer-item" data-cp-drawer-tab="support">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Dəstək</span>
+            </button>
+            <button type="button" class="cp-drawer-item" data-cp-drawer-tab="profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Parametrlər / Profil</span>
+            </button>
+            <button type="button" id="cp-drawer-logout-btn" class="cp-drawer-item is-danger">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Çıxış</span>
+            </button>
+          </div>
+          <div class="cp-drawer-foot">FLASHLY Kuryer Portalı</div>
+        </aside>
+
+        <div id="cp-earn-detail-backdrop" class="cp-detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="cp-detail-title">
+          <div class="cp-detail-head">
+            <button type="button" id="cp-detail-close-btn" class="cp-icon-btn" aria-label="Geri">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <span id="cp-detail-title" style="font-size: 16px; font-weight: 700; color: #202125;">Ödəmə təfərrüatı</span>
+          </div>
+          <div id="cp-detail-body" class="cp-detail-body"></div>
         </div>
 
         <div class="ref-cabinet-body">
@@ -10177,70 +10378,105 @@
               <button type="button" id="ref-logout-btn" class="ref-mini-btn">Çıxış</button>
             </div>
 
-            <!-- TAB 1: ANA SƏHİFƏ -->
+            <!-- TAB 1: MALİYYƏ (WOLT COURIER PARTNER STYLE) -->
             <div id="ref-home-panel">
-              <div class="cp-card" id="ref-earnings-card">
-                <div class="cp-card-head">
-                  <div>
-                    <h3 class="cp-card-title">Gündəlik Qazancım</h3>
-                    <p class="cp-card-sub">Ümumi qazanc və 20% komissiya üzrə gündəlik hesabat</p>
+              <div id="ref-earnings-card">
+                <h1 class="cp-screen-title cp-title-font">Maliyyə</h1>
+
+                <button type="button" id="cp-hero-open-stats-btn" class="cp-wolt-hero-card">
+                  <div class="cp-wolt-hero-kicker">
+                    <span>ÜMUMİ QAZANC</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                   </div>
+                  <div id="ref-earn-sum-net" class="cp-wolt-hero-amount">0,00 ₼</div>
+                  <div class="cp-wolt-hero-sub">
+                    Ümumi işlənən: <span id="ref-earn-sum-gross" style="font-variant-numeric: tabular-nums; font-weight: 700; color: #202125;">0,00 ₼</span> · Komissiya (20%)
+                  </div>
+                  <div class="cp-wolt-hero-divider"></div>
+                  <div id="ref-earn-split-strip" class="cp-wolt-hero-foot" aria-live="polite">
+                    <span class="cp-wolt-hero-stat">
+                      <span class="cp-wolt-hero-stat-lbl">Ödənildi</span>
+                      <span id="ref-earn-paid-sum" class="cp-wolt-hero-stat-val is-paid">0,00 ₼</span>
+                    </span>
+                    <span class="cp-wolt-hero-stat">
+                      <span class="cp-wolt-hero-stat-lbl">Gözləyir</span>
+                      <span id="ref-earn-pending-sum" class="cp-wolt-hero-stat-val is-pending">0,00 ₼</span>
+                    </span>
+                  </div>
+                </button>
+
+                <div class="cp-wolt-quick-row">
+                  <button type="button" id="cp-quick-open-stats" class="cp-wolt-circle-action">
+                    <span class="cp-wolt-circle-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 3v18h18"></path>
+                        <path d="M7 15l4-4 3 3 5-6"></path>
+                      </svg>
+                    </span>
+                    <span class="cp-wolt-circle-label">Statistika</span>
+                  </button>
+                  <button type="button" id="cp-quick-open-activity" class="cp-wolt-circle-action">
+                    <span class="cp-wolt-circle-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                      </svg>
+                    </span>
+                    <span class="cp-wolt-circle-label">Əməliyyatlar</span>
+                  </button>
+                  <button type="button" id="ref-home-go-invites" class="cp-wolt-circle-action">
+                    <span class="cp-wolt-circle-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                      </svg>
+                    </span>
+                    <span class="cp-wolt-circle-label">+5 AZN Dəvət</span>
+                  </button>
                 </div>
 
-                <div class="cp-earn-hero-grid">
-                  <div class="cp-earn-hero-main">
-                    <div style="font-size: 11px; font-weight: 700; color: rgba(224, 242, 254, 0.85);">Sizə çatacaq (Yekun)</div>
-                    <div id="ref-earn-sum-net" style="font-size: 20px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap;">0 AZN</div>
-                  </div>
-                  <div class="cp-earn-hero-gross">
-                    <div style="font-size: 11px; font-weight: 700; color: #64748b;">Ümumi işlədiyiniz</div>
-                    <div id="ref-earn-sum-gross" style="font-size: 19px; font-weight: 800; color: #0a1f33; margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap;">0 AZN</div>
-                  </div>
+                <div class="cp-wolt-notice-bar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span id="ref-home-cash-desc">Nağd hesab müraciəti</span>
+                  <span id="ref-home-cash-pill" class="cp-cash-pill is-neutral">Qeyd edilməyib</span>
                 </div>
 
-                <div id="ref-earn-split-strip" class="cp-earn-split-strip" aria-live="polite">
-                  <div class="cp-earn-split-box is-paid">
-                    <span>Ödənildi</span>
-                    <strong id="ref-earn-paid-sum">0.00 AZN</strong>
-                  </div>
-                  <div class="cp-earn-split-box is-pending">
-                    <span>Gözləyir</span>
-                    <strong id="ref-earn-pending-sum">0.00 AZN</strong>
-                  </div>
-                </div>
+                <div class="cp-wolt-section-divider"></div>
 
-                <div id="ref-earn-mini-chart" class="cp-mini-chart-wrap" aria-label="Son 7 günün qazanc qrafiki">
-                  <div class="cp-mini-chart-head">
-                    <span>Son 7 iş günü</span>
-                    <span style="color: #0284c7;">Yekun qazanc (AZN)</span>
-                  </div>
-                  <div id="ref-earn-mini-bars" class="cp-mini-chart-bars"></div>
-                </div>
+                <h2 class="cp-wolt-section-title cp-title-font">Ən son tranzaksiyalar</h2>
 
                 <div class="cp-earn-filter-row" role="tablist" aria-label="Qazanc dövrü">
                   <button type="button" class="cp-earn-filter-btn is-active" data-earn-period="month">Bu ay</button>
-                  <button type="button" class="cp-earn-filter-btn" data-earn-period="week">Bu həftə</button>
+                  <button type="button" class="cp-earn-filter-btn" data-earn-period="week">Həftə</button>
                   <button type="button" class="cp-earn-filter-btn" data-earn-period="today">Bu gün</button>
                   <button type="button" class="cp-earn-filter-btn" data-earn-period="all">Hamısı</button>
                 </div>
 
                 <div id="ref-earnings-list" class="ref-earnings-list"></div>
+
+                <button type="button" id="cp-go-activity-btn" class="cp-wolt-cta-soft">
+                  Ətraflı baxın
+                </button>
               </div>
 
-              <div class="cp-card">
+              <div class="cp-card" style="margin-top: 22px;">
                 <div class="cp-card-head">
                   <div>
-                    <h3 class="cp-card-title">Nağd Hesab, Depozit və m10</h3>
-                    <p class="cp-card-sub">Nağd statusunuz, depozit balansınız, verilmə tarixi və təsdiqlənmiş m10 nömrəniz</p>
+                    <h3 class="cp-card-title">Depozit və m10</h3>
+                    <p class="cp-card-sub">Balans, verilmə tarixi və təsdiqlənmiş m10 nömrəniz</p>
                   </div>
-                </div>
-
-                <div class="cp-cash-card">
-                  <div>
-                    <div style="font-size: 11.5px; font-weight: 700; color: #64748b;">Cari vəziyyət</div>
-                    <div id="ref-home-cash-desc" style="margin-top: 2px; font-size: 13.5px; font-weight: 800; color: #0a1f33;">Nağd hesab müraciəti</div>
-                  </div>
-                  <span id="ref-home-cash-pill" class="cp-cash-pill is-neutral">Qeyd edilməyib</span>
                 </div>
 
                 <div class="cp-deposit-grid">
@@ -10257,32 +10493,31 @@
 
                 <div class="cp-m10-strip">
                   <div style="min-width: 0;">
-                    <div style="font-size: 11px; font-weight: 700; color: #64748b;">Mənim m10 Nömrəm</div>
-                    <div id="ref-home-m10-value" class="font-mono" style="margin-top: 2px; font-size: 14px; font-weight: 800; color: #0a1f33; word-break: break-word;">Qeyd edilməyib</div>
+                    <div style="font-size: 11.5px; font-weight: 600; color: #6b7280;">Mənim m10 Nömrəm</div>
+                    <div id="ref-home-m10-value" class="font-mono" style="margin-top: 2px; font-size: 14px; font-weight: 700; color: #202125; word-break: break-word;">Qeyd edilməyib</div>
                   </div>
                   <button type="button" id="ref-home-m10-edit-btn" class="cp-m10-change-btn">m10 dəyiş</button>
                 </div>
 
-                <button type="button" id="ref-home-cash-action-btn" class="cp-btn cp-btn-navy" style="width: 100%; min-height: 44px; margin-top: 10px;">
+                <button type="button" id="ref-home-cash-action-btn" class="cp-btn cp-btn-soft" style="width: 100%; min-height: 46px; margin-top: 12px;">
                   Nağd hesab üçün müraciət et
                 </button>
               </div>
 
-              <div class="cp-card">
+              <div class="cp-card" style="margin-top: 14px;">
                 <div class="cp-card-head">
                   <div>
                     <h3 class="cp-card-title">Tez Müraciətlər</h3>
-                    <p class="cp-card-sub">Məlumat dəyişikliyi və ya problem üçün bölmə seçin</p>
+                    <p class="cp-card-sub">Məlumat dəyişikliyi və ya dəstək üçün seçin</p>
                   </div>
                 </div>
 
                 <div class="cp-quick-grid-2">
                   <button type="button" id="ref-home-go-cash" class="cp-quick-tile">
-                    <span class="cp-quick-icon is-emerald" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="cp-quick-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="6" width="20" height="12" rx="2"></rect>
                         <circle cx="12" cy="12" r="2.5"></circle>
-                        <path d="M6 12h.01M18 12h.01"></path>
                       </svg>
                     </span>
                     <span class="cp-quick-tile-copy">
@@ -10291,32 +10526,32 @@
                     </span>
                   </button>
                   <button type="button" id="ref-home-go-phone" class="cp-quick-tile">
-                    <span class="cp-quick-icon is-cyan" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="cp-quick-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="6" y="2" width="12" height="20" rx="2"></rect>
                         <line x1="12" y1="18" x2="12.01" y2="18"></line>
                       </svg>
                     </span>
                     <span class="cp-quick-tile-copy">
                       <span class="cp-quick-tile-title">Nömrə dəyiş</span>
-                      <span class="cp-quick-tile-sub">Yeni +994 nömrə</span>
+                      <span class="cp-quick-tile-sub">Yeni +994</span>
                     </span>
                   </button>
                   <button type="button" id="ref-home-go-email" class="cp-quick-tile">
-                    <span class="cp-quick-icon is-indigo" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="cp-quick-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                         <path d="M22 6l-10 7L2 6"></path>
                       </svg>
                     </span>
                     <span class="cp-quick-tile-copy">
                       <span class="cp-quick-tile-title">Gmail dəyiş</span>
-                      <span class="cp-quick-tile-sub">Yeni Gmail ünvanı</span>
+                      <span class="cp-quick-tile-sub">Yeni ünvan</span>
                     </span>
                   </button>
                   <button type="button" id="ref-home-go-support" class="cp-quick-tile">
-                    <span class="cp-quick-icon is-amber" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="cp-quick-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"></circle>
                         <path d="M12 8v4"></path>
                         <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -10329,18 +10564,59 @@
                   </button>
                 </div>
               </div>
+            </div>
 
-              <div class="cp-card">
-                <div class="cp-card-head">
-                  <div>
-                    <h3 class="cp-card-title">Dostunu Dəvət Et (+5 AZN Bonus)</h3>
-                    <p class="cp-card-sub">Dəvət etdiyin kuryer 40 AZN depozit yığdıqda 5 AZN bonus qazan</p>
-                  </div>
+            <!-- SUB-VIEW: STATİSTİKANIZ (WOLT SCREENSHOT 6 & 7) -->
+            <div id="cp-stats-panel" style="display: none;">
+              <h1 class="cp-screen-title cp-title-font">Statistikanız</h1>
+              <div class="cp-underline-tabs" role="tablist" aria-label="Statistika dövrü">
+                <button type="button" class="cp-underline-tab is-active" data-stats-period="today">Bu gün</button>
+                <button type="button" class="cp-underline-tab" data-stats-period="week">Həftə</button>
+                <button type="button" class="cp-underline-tab" data-stats-period="month">Ay</button>
+                <button type="button" class="cp-underline-tab" data-stats-period="custom">Fərdi</button>
+              </div>
+
+              <div id="cp-stats-custom-wrap" style="display: none;">
+                <div class="cp-custom-range-row">
+                  <label for="cp-stats-from" class="cp-custom-range-label">Buradan</label>
+                  <input id="cp-stats-from" type="date" class="cp-custom-range-input" />
                 </div>
-                <button type="button" id="ref-home-go-invites" class="cp-btn" style="width: 100%; min-height: 44px;">
-                  Dəvətlərim (+5 AZN)
+                <div class="cp-custom-range-row">
+                  <label for="cp-stats-to" class="cp-custom-range-label">Buraya</label>
+                  <input id="cp-stats-to" type="date" class="cp-custom-range-input" />
+                </div>
+                <div style="margin: 12px 0 6px; text-align: center; font-size: 12.5px; color: #6b7280; font-weight: 500;">
+                  Tarix aralığını seçib axtarış edin
+                </div>
+                <button type="button" id="cp-stats-search-btn" class="cp-wolt-cta-soft" style="border-radius: 999px; margin-top: 8px; margin-bottom: 14px;">
+                  Axtarış
                 </button>
               </div>
+
+              <div id="cp-stats-date-heading" class="cp-stat-date-heading"></div>
+              <div id="cp-stats-rows"></div>
+
+              <div id="ref-earn-mini-chart" class="cp-mini-chart-wrap" aria-label="Son 7 günün qazanc qrafiki">
+                <div class="cp-mini-chart-head">
+                  <span>Son 7 iş günü</span>
+                  <span style="color: #009de0;">Yekun ödəniləcək (₼)</span>
+                </div>
+                <div id="ref-earn-mini-bars" class="cp-mini-chart-bars"></div>
+              </div>
+            </div>
+
+            <!-- SUB-VIEW: ƏMƏLİYYATLAR (WOLT SCREENSHOT 3) -->
+            <div id="cp-activity-panel" style="display: none;">
+              <h1 class="cp-screen-title cp-title-font">Əməliyyatlar</h1>
+              <div class="cp-underline-tabs" role="tablist" aria-label="Əməliyyat filtri">
+                <button type="button" class="cp-underline-tab is-active" data-activity-filter="all">Hamısı</button>
+                <button type="button" class="cp-underline-tab" data-activity-filter="paid">Ödənilənlər</button>
+                <button type="button" class="cp-underline-tab" data-activity-filter="pending">Gözləyənlər</button>
+              </div>
+              <div id="cp-activity-subtitle" style="margin: 6px 0 10px; font-size: 13.5px; color: #6b7280; font-weight: 500;">
+                Bütün qazanc və ödəniş qeydləriniz.
+              </div>
+              <div id="cp-activity-list" class="ref-earnings-list"></div>
             </div>
 
             <!-- TAB 3: DƏVƏTLƏRİM -->
@@ -10611,11 +10887,11 @@
         <!-- FIXED BOTTOM NAVIGATION (4 TABS) -->
         <nav id="ref-bottom-nav" class="ref-bottom-nav" aria-label="Kuryer portalı menyusu">
           <button type="button" id="ref-tab-home" class="ref-bottom-btn is-active" aria-selected="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 10.5L12 3l9 7.5"></path>
-              <path d="M5 9.5V21h14V9.5"></path>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+              <circle cx="12" cy="12" r="2.5"></circle>
             </svg>
-            <span>Ana səhifə</span>
+            <span>Maliyyə</span>
           </button>
 
           <button type="button" id="ref-tab-support" class="ref-bottom-btn" aria-selected="false">
@@ -16567,15 +16843,94 @@
           }
         }
 
+        var cpDrawerOpenBtn = document.getElementById('cp-drawer-open-btn');
+        var cpHeaderBackBtn = document.getElementById('cp-header-back-btn');
+        var cpHeaderLogoImg = document.getElementById('cp-header-logo-img');
+        var cpDrawerBackdrop = document.getElementById('cp-drawer-backdrop');
+        var cpDrawer = document.getElementById('cp-drawer');
+        var cpDrawerName = document.getElementById('cp-drawer-name');
+        var cpDrawerStatus = document.getElementById('cp-drawer-status');
+        var cpDrawerLogoutBtn = document.getElementById('cp-drawer-logout-btn');
+        var cpDetailBackdrop = document.getElementById('cp-earn-detail-backdrop');
+        var cpDetailCloseBtn = document.getElementById('cp-detail-close-btn');
+        var cpDetailTitle = document.getElementById('cp-detail-title');
+        var cpDetailBody = document.getElementById('cp-detail-body');
+        var cpStatsPanel = document.getElementById('cp-stats-panel');
+        var cpActivityPanel = document.getElementById('cp-activity-panel');
+        var cpStatsCustomWrap = document.getElementById('cp-stats-custom-wrap');
+        var cpStatsFrom = document.getElementById('cp-stats-from');
+        var cpStatsTo = document.getElementById('cp-stats-to');
+        var cpStatsSearchBtn = document.getElementById('cp-stats-search-btn');
+        var cpStatsDateHeading = document.getElementById('cp-stats-date-heading');
+        var cpStatsRows = document.getElementById('cp-stats-rows');
+        var cpActivityList = document.getElementById('cp-activity-list');
+        var cpActivitySubtitle = document.getElementById('cp-activity-subtitle');
+        var cpHeroOpenStatsBtn = document.getElementById('cp-hero-open-stats-btn');
+        var cpQuickOpenStats = document.getElementById('cp-quick-open-stats');
+        var cpQuickOpenActivity = document.getElementById('cp-quick-open-activity');
+        var cpGoActivityBtn = document.getElementById('cp-go-activity-btn');
+        var currentCpStatsPeriod = 'today';
+        var currentCpActivityFilter = 'all';
+        var lastCabinetViewMode = 'auth';
+
+        function cpOpenDrawer() {
+          if (cpDrawerBackdrop) cpDrawerBackdrop.classList.add('is-open');
+          if (cpDrawer) cpDrawer.classList.add('is-open');
+        }
+
+        function cpCloseDrawer() {
+          if (cpDrawerBackdrop) cpDrawerBackdrop.classList.remove('is-open');
+          if (cpDrawer) cpDrawer.classList.remove('is-open');
+        }
+
+        function cpCloseEarnDetail() {
+          if (cpDetailBackdrop) cpDetailBackdrop.classList.remove('is-open');
+        }
+
+        function cpSyncHeaderChrome() {
+          var titleEl = document.getElementById('referral-modal-title');
+          var isCabinet = lastCabinetViewMode === 'cabinet';
+          var isSubView = isCabinet && (refCabinetTab === 'stats' || refCabinetTab === 'activity');
+          if (cpHeaderLogoImg) cpHeaderLogoImg.style.display = isCabinet ? 'none' : '';
+          if (cpDrawerOpenBtn) cpDrawerOpenBtn.style.display = isCabinet && !isSubView ? 'inline-flex' : 'none';
+          if (cpHeaderBackBtn) cpHeaderBackBtn.style.display = isSubView ? 'inline-flex' : 'none';
+          if (titleEl) {
+            if (!isCabinet) {
+              titleEl.textContent = 'Kuryer Portalı';
+            } else if (refCabinetTab === 'stats') {
+              titleEl.textContent = 'Statistika';
+            } else if (refCabinetTab === 'activity') {
+              titleEl.textContent = 'Əməliyyatlar';
+            } else if (refCabinetTab === 'support') {
+              titleEl.textContent = 'Müraciətlər';
+            } else if (refCabinetTab === 'invites') {
+              titleEl.textContent = 'Dəvətlərim';
+            } else if (refCabinetTab === 'profile') {
+              titleEl.textContent = 'Profil';
+            } else {
+              titleEl.textContent = 'FLASHLY';
+            }
+          }
+          document.querySelectorAll('[data-cp-drawer-tab]').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-cp-drawer-tab') === refCabinetTab);
+          });
+        }
+
         function setCabinetView(viewName) {
+          lastCabinetViewMode = viewName;
           if (refAuthView) refAuthView.style.display = viewName === 'auth' ? 'block' : 'none';
           if (refPendingView) refPendingView.style.display = viewName === 'pending' ? 'block' : 'none';
           if (refStepResult) refStepResult.style.display = viewName === 'cabinet' ? 'block' : 'none';
           if (refBottomNav) refBottomNav.classList.toggle('is-visible', viewName === 'cabinet');
+          if (viewName !== 'cabinet') {
+            cpCloseDrawer();
+            cpCloseEarnDetail();
+          }
           if (viewName === 'auth') {
             var fb = window.FLASHLY_FB;
             updateAutoLoginCardVisibility(Boolean(fb && fb.isReady() && fb.getUser()));
           }
+          cpSyncHeaderChrome();
         }
 
         function setRefAuthTab(tabName) {
@@ -16594,26 +16949,84 @@
         }
 
         function setRefCabinetTab(tabName) {
-          var allowedTabs = { home: true, invites: true, support: true, profile: true };
+          var allowedTabs = { home: true, stats: true, activity: true, invites: true, support: true, profile: true };
           refCabinetTab = allowedTabs[tabName] ? tabName : 'home';
+          cpCloseDrawer();
+          cpCloseEarnDetail();
           var map = [
             { id: 'home', btn: refTabHome, panel: refHomePanel },
+            { id: 'stats', btn: null, panel: cpStatsPanel },
+            { id: 'activity', btn: null, panel: cpActivityPanel },
             { id: 'support', btn: refTabSupport, panel: refSupportPanel },
             { id: 'invites', btn: refTabInvites, panel: refInvitesPanel },
             { id: 'profile', btn: refTabProfile, panel: refProfilePanel },
           ];
           map.forEach(function (t) {
             var active = refCabinetTab === t.id;
-            if (t.btn) {
-              t.btn.classList.toggle('is-active', active);
-              t.btn.setAttribute('aria-selected', active ? 'true' : 'false');
-            }
             if (t.panel) {
               t.panel.style.display = active ? 'block' : 'none';
             }
           });
+          var isHomeFamily = refCabinetTab === 'home' || refCabinetTab === 'stats' || refCabinetTab === 'activity';
+          [
+            { el: refTabHome, active: isHomeFamily },
+            { el: refTabSupport, active: refCabinetTab === 'support' },
+            { el: refTabInvites, active: refCabinetTab === 'invites' },
+            { el: refTabProfile, active: refCabinetTab === 'profile' },
+          ].forEach(function (nav) {
+            if (nav.el) {
+              nav.el.classList.toggle('is-active', nav.active);
+              nav.el.setAttribute('aria-selected', nav.active ? 'true' : 'false');
+            }
+          });
+          cpSyncHeaderChrome();
+          if (refCabinetTab === 'stats') {
+            renderCpStatsPanel();
+          } else if (refCabinetTab === 'activity') {
+            renderCpActivityPanel();
+          }
           var bodyEl = referralModal ? referralModal.querySelector('.ref-cabinet-body') : null;
           if (bodyEl) bodyEl.scrollTop = 0;
+        }
+
+        if (cpDrawerOpenBtn) {
+          cpDrawerOpenBtn.addEventListener('click', cpOpenDrawer);
+        }
+        if (cpDrawerBackdrop) {
+          cpDrawerBackdrop.addEventListener('click', cpCloseDrawer);
+        }
+        if (cpHeaderBackBtn) {
+          cpHeaderBackBtn.addEventListener('click', function () {
+            setRefCabinetTab('home');
+          });
+        }
+        if (cpDetailCloseBtn) {
+          cpDetailCloseBtn.addEventListener('click', cpCloseEarnDetail);
+        }
+        if (cpHeroOpenStatsBtn) {
+          cpHeroOpenStatsBtn.addEventListener('click', function () { setRefCabinetTab('stats'); });
+        }
+        if (cpQuickOpenStats) {
+          cpQuickOpenStats.addEventListener('click', function () { setRefCabinetTab('stats'); });
+        }
+        if (cpQuickOpenActivity) {
+          cpQuickOpenActivity.addEventListener('click', function () { setRefCabinetTab('activity'); });
+        }
+        if (cpGoActivityBtn) {
+          cpGoActivityBtn.addEventListener('click', function () { setRefCabinetTab('activity'); });
+        }
+        document.querySelectorAll('[data-cp-drawer-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetTab = btn.getAttribute('data-cp-drawer-tab') || 'home';
+            if (targetTab === 'support') syncSupportTopicFields();
+            setRefCabinetTab(targetTab);
+          });
+        });
+        if (cpDrawerLogoutBtn) {
+          cpDrawerLogoutBtn.addEventListener('click', function () {
+            cpCloseDrawer();
+            if (refLogoutBtn) refLogoutBtn.click();
+          });
         }
 
         function setCashActionSelection(actionVal) {
@@ -17051,146 +17464,410 @@
           return n.toFixed(1).replace(/\.0$/, '');
         }
 
-        function buildCpEarningCard(it, forceOpen) {
-          var card = document.createElement('div');
-          var isOff = Boolean(it.didNotWork);
-          var key = String(it.workDate || '') + '_' + String(it.id || '');
-          var isOpen = Boolean(forceOpen || openCourierEarnDates[key]);
-          card.className = (isOff
-            ? 'cp-earn-card is-off'
-            : (it.payoutStatus === 'paid' ? 'cp-earn-card is-paid' : 'cp-earn-card'))
-            + (isOpen ? ' is-open' : '');
+        function cpFormatManat(val) {
+          var n = Math.round((Number(val) || 0) * 100) / 100;
+          var sign = n < 0 ? '-' : '';
+          return sign + Math.abs(n).toFixed(2).replace('.', ',') + ' ₼';
+        }
 
-          var head = document.createElement('button');
-          head.type = 'button';
-          head.className = 'cp-earn-head';
-          head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          head.addEventListener('click', function () {
-            openCourierEarnDates[key] = !openCourierEarnDates[key];
-            renderMyEarnings();
-          });
+        function cpAzOrdinal(dayNum) {
+          var d = Math.abs(parseInt(dayNum, 10) || 0);
+          var last = d % 10;
+          if (last === 1 || last === 5 || last === 8) return d + '-inci';
+          if (last === 2 || last === 7) return d + '-nci';
+          if (last === 3 || last === 4) return d + '-üncü';
+          if (last === 6) return d + '-ncı';
+          if (last === 9) return d + '-uncu';
+          if (d === 20) return '20-nci';
+          return d + '-uncu';
+        }
 
+        function formatCpDateHeadingAz(isoDate, includeYear) {
+          var s = String(isoDate || '').trim();
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+          if (!m) return s || 'Tarix göstərilməyib';
+          var mIdx = parseInt(m[2], 10) - 1;
+          var monthName = CP_AZ_MONTHS[mIdx] || m[2];
+          var ord = cpAzOrdinal(m[3]);
+          return includeYear ? (ord + ' ' + monthName + ' ' + m[1] + ' il') : (ord + ' ' + monthName);
+        }
+
+        function appendCpDetailRow(parent, label, sub, valueText, modifierCls) {
+          var row = document.createElement('div');
+          row.className = 'cp-detail-row';
           var left = document.createElement('div');
-          left.className = 'cp-earn-head-left';
-          var dateEl = document.createElement('span');
-          dateEl.className = 'cp-earn-date';
-          dateEl.textContent = formatWorkDateShortAz(it.workDate);
-
-          var pill = document.createElement('span');
-          if (isOff) {
-            pill.className = 'cp-payout-pill is-off';
-            pill.textContent = 'İşləməyib';
-          } else if (it.payoutStatus === 'paid') {
-            pill.className = 'cp-payout-pill is-paid';
-            pill.textContent = 'Ödənildi';
-          } else {
-            pill.className = 'cp-payout-pill is-pending';
-            pill.textContent = 'Gözləyir';
+          left.style.minWidth = '0';
+          var lbl = document.createElement('div');
+          lbl.className = 'cp-detail-row-lbl';
+          lbl.textContent = label;
+          left.appendChild(lbl);
+          if (sub) {
+            var subEl = document.createElement('div');
+            subEl.className = 'cp-detail-row-sub';
+            subEl.textContent = sub;
+            left.appendChild(subEl);
           }
-          left.appendChild(dateEl);
-          left.appendChild(pill);
+          var valEl = document.createElement('div');
+          valEl.className = 'cp-detail-row-val' + (modifierCls ? ' ' + modifierCls : '');
+          valEl.textContent = valueText;
+          row.appendChild(left);
+          row.appendChild(valEl);
+          parent.appendChild(row);
+        }
 
-          var right = document.createElement('div');
-          right.className = 'cp-earn-head-right';
-          var rowAmt = document.createElement('span');
-          rowAmt.className = 'cp-earn-row-amt' + (isOff ? ' is-off' : '');
-          rowAmt.textContent = isOff ? '—' : formatAznFixed(Number(it.payoutAzn) || 0);
-          var chev = document.createElement('span');
-          chev.className = 'cp-earn-chev';
-          chev.textContent = '▾';
-          right.appendChild(rowAmt);
-          right.appendChild(chev);
+        function openCpEarnDetail(it) {
+          if (!it || !cpDetailBackdrop || !cpDetailBody) return;
+          var isOff = Boolean(it.didNotWork);
+          var isPaid = !isOff && it.payoutStatus === 'paid';
+          var dateText = formatWorkDateShortAz(it.workDate);
+          var netVal = Number(it.payoutAzn) || 0;
+          var grossVal = Number(it.grossAzn) || 0;
+          var dedVal = Number(it.deductionAzn) || 0;
+          var bonusVal = Number(it.bonusAzn) || 0;
+          var tipsVal = Number(it.tipsAzn) || 0;
+          var adjVal = Number(it.adjustmentsAzn) || 0;
+          var taskVal = Number(it.taskRelatedAzn) || 0;
+          var pct = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
+          var baseVal = Math.max(0, Math.round((grossVal - dedVal) * 100) / 100);
+          var commVal = typeof it.commissionAzn === 'number'
+            ? it.commissionAzn
+            : (grossVal > 0 ? Math.round(baseVal * (pct / 100) * 100) / 100 : 0);
 
-          head.appendChild(left);
-          head.appendChild(right);
-          card.appendChild(head);
+          if (cpDetailTitle) cpDetailTitle.textContent = 'Ödəmə təfərrüatı';
+          cpDetailBody.innerHTML = '';
 
-          if (!isOpen) return card;
+          var kicker = document.createElement('div');
+          kicker.className = 'cp-detail-kicker';
+          kicker.textContent = 'ÖDƏMƏ ' + dateText;
+          cpDetailBody.appendChild(kicker);
 
-          var body = document.createElement('div');
-          body.className = 'cp-earn-body';
+          var bigAmt = document.createElement('div');
+          bigAmt.className = 'cp-detail-amount';
+          bigAmt.textContent = isOff ? '0,00 ₼' : cpFormatManat(netVal);
+          cpDetailBody.appendChild(bigAmt);
+
+          var card = document.createElement('div');
+          card.className = 'cp-detail-card';
+          var cKicker = document.createElement('div');
+          cKicker.className = 'cp-detail-card-kicker';
+          cKicker.textContent = isOff ? 'STATUS' : (isPaid ? 'ÖDƏNİŞ STATUSU · ÖDƏNİLDİ' : 'ÖDƏNİŞ STATUSU · GÖZLƏYİR');
+          var cVal = document.createElement('div');
+          cVal.className = 'cp-detail-card-val';
+          cVal.textContent = isOff ? 'İşləməyib' : (grossVal > 0 ? cpFormatManat(grossVal) : cpFormatManat(netVal));
+          var cSub = document.createElement('div');
+          cSub.style.marginTop = '4px';
+          cSub.style.fontSize = '12.5px';
+          cSub.style.fontWeight = '500';
+          cSub.style.color = '#6b7280';
+          cSub.textContent = isOff
+            ? 'Bu tarixdə iş qeydə alınmayıb.'
+            : (grossVal > 0 ? 'Ümumi işlənən (100%)' : 'Yekun ödəniləcək məbləğ');
+          card.appendChild(cKicker);
+          card.appendChild(cVal);
+          card.appendChild(cSub);
+          cpDetailBody.appendChild(card);
 
           if (!isOff) {
-            var dedVal = Number(it.deductionAzn) || 0;
-            var grossNum = Number(it.grossAzn) || 0;
-            var hasBreakdown = grossNum > 0;
-            if (hasBreakdown) {
-              var grossLine = document.createElement('div');
-              grossLine.className = 'cp-earn-line';
-              grossLine.innerHTML = '<span>Ümumi işlədiyi</span><strong></strong>';
-              grossLine.querySelector('strong').textContent = formatAznFixed(grossNum);
-              body.appendChild(grossLine);
+            var hint = document.createElement('div');
+            hint.className = 'cp-detail-hint';
+            hint.textContent = isPaid
+              ? 'Bu gün üzrə hesablanmış məbləğ ödənilib.'
+              : 'Bu məbləğ növbəti ödəniş dövründə hesabınıza köçürüləcək.';
+            cpDetailBody.appendChild(hint);
+
+            var secTitle = document.createElement('div');
+            secTitle.className = 'cp-detail-section-title cp-title-font';
+            secTitle.textContent = 'Xülasə';
+            cpDetailBody.appendChild(secTitle);
+
+            if (taskVal > 0) {
+              appendCpDetailRow(cpDetailBody, 'Sifariş üzrə', 'Çatdırılmalardan qazanc', cpFormatManat(taskVal), '');
+            } else if (grossVal > 0) {
+              appendCpDetailRow(cpDetailBody, 'Ümumi işlədiyi', 'Komissiya çıxılmazdan əvvəl (100%)', cpFormatManat(grossVal), '');
             }
-
-            if (dedVal > 0) {
-              var dedLine = document.createElement('div');
-              dedLine.className = 'cp-earn-line is-minus';
-              dedLine.innerHTML = '<span>Tutulma / Depozit</span><strong></strong>';
-              dedLine.querySelector('strong').textContent = '−' + formatAznFixed(dedVal);
-              body.appendChild(dedLine);
+            if (tipsVal > 0) {
+              appendCpDetailRow(cpDetailBody, 'Bəxşiş (Tips)', 'Müştəri bəxşişləri', '+' + cpFormatManat(tipsVal), 'is-plus');
             }
-
-            if (hasBreakdown) {
-              var baseVal = Math.max(0, Math.round((grossNum - dedVal) * 100) / 100);
-              if (dedVal > 0) {
-                var baseLine = document.createElement('div');
-                baseLine.className = 'cp-earn-line';
-                baseLine.innerHTML = '<span>Qalan baza</span><strong></strong>';
-                baseLine.querySelector('strong').textContent = formatAznFixed(baseVal);
-                body.appendChild(baseLine);
-              }
-
-              var pct = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
-              var commVal = typeof it.commissionAzn === 'number' ? it.commissionAzn : Math.round(baseVal * (pct / 100) * 100) / 100;
-              if (commVal > 0) {
-                var commLine = document.createElement('div');
-                commLine.className = 'cp-earn-line is-minus';
-                commLine.innerHTML = '<span></span><strong></strong>';
-                commLine.querySelector('span').textContent = 'Komissiya (' + pct + '%)';
-                commLine.querySelector('strong').textContent = '−' + formatAznFixed(commVal);
-                body.appendChild(commLine);
-              }
+            if (adjVal !== 0) {
+              appendCpDetailRow(
+                cpDetailBody,
+                'Əlavələr / Çıxılmalar',
+                'Düzəlişlər (Adjustments)',
+                (adjVal > 0 ? '+' : '') + cpFormatManat(adjVal),
+                adjVal < 0 ? 'is-minus' : 'is-plus'
+              );
             }
-
-            var bonusVal = Number(it.bonusAzn) || 0;
             if (bonusVal > 0) {
-              var bonusLine = document.createElement('div');
-              bonusLine.className = 'cp-earn-line';
-              bonusLine.innerHTML = '<span>Bonus</span><strong style="color:#15803d;"></strong>';
-              bonusLine.querySelector('strong').textContent = '+' + formatAznFixed(bonusVal);
-              body.appendChild(bonusLine);
+              appendCpDetailRow(cpDetailBody, 'Bonus', 'Əlavə bonus ödənişi', '+' + cpFormatManat(bonusVal), 'is-plus');
             }
-
-            var totLine = document.createElement('div');
-            totLine.className = 'cp-earn-total-line';
-            var totLabel = document.createElement('span');
-            totLabel.textContent = 'Yekun';
-            var totVal = document.createElement('span');
-            totVal.className = 'cp-earn-total-val';
-            var netPay = Number(it.payoutAzn) || 0;
-            totVal.textContent = formatAznFixed(netPay);
-            if (netPay <= 0) totVal.style.color = '#64748b';
-            totLine.appendChild(totLabel);
-            totLine.appendChild(totVal);
-            body.appendChild(totLine);
-          } else {
-            var offInfo = document.createElement('div');
-            offInfo.style.fontSize = '12px';
-            offInfo.style.color = '#64748b';
-            offInfo.textContent = 'Bu gün iş qeydə alınmayıb.';
-            body.appendChild(offInfo);
+            if (dedVal > 0) {
+              appendCpDetailRow(cpDetailBody, 'Tutulma / Depozit', 'Gündəlik tutulma', '−' + cpFormatManat(dedVal), 'is-minus');
+            }
+            if (commVal > 0) {
+              appendCpDetailRow(cpDetailBody, 'Komissiya (' + pct + '%)', 'Fleet xidmət haqqı', '−' + cpFormatManat(commVal), 'is-minus');
+            }
+            appendCpDetailRow(cpDetailBody, 'Yekun ödəniləcək', dateText, cpFormatManat(netVal), '');
           }
 
           if (it.note) {
-            var noteEl = document.createElement('div');
-            noteEl.className = 'cp-earn-note';
-            noteEl.textContent = it.note;
-            body.appendChild(noteEl);
+            var noteBox = document.createElement('div');
+            noteBox.className = 'cp-detail-note';
+            noteBox.textContent = it.note;
+            cpDetailBody.appendChild(noteBox);
           }
 
-          card.appendChild(body);
-          return card;
+          cpDetailBody.scrollTop = 0;
+          cpDetailBackdrop.classList.add('is-open');
         }
+
+        function buildCpEarningCard(it) {
+          var isOff = Boolean(it.didNotWork);
+          var isPaid = !isOff && it.payoutStatus === 'paid';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cp-tx-row';
+          btn.addEventListener('click', function () {
+            openCpEarnDetail(it);
+          });
+
+          var left = document.createElement('div');
+          left.className = 'cp-tx-left';
+
+          var title = document.createElement('div');
+          title.className = 'cp-tx-title' + (isOff ? ' is-off' : '');
+          title.textContent = isOff ? 'İşləməyib' : (isPaid ? 'Ödənildi' : 'Ödəniş gözləyir');
+
+          var sub = document.createElement('div');
+          sub.className = 'cp-tx-sub';
+          if (isOff) {
+            sub.textContent = it.note ? String(it.note) : 'İş qeydə alınmayıb';
+          } else {
+            var parts = [];
+            if (Number(it.grossAzn) > 0) {
+              parts.push('Ümumi: ' + cpFormatManat(it.grossAzn));
+            }
+            var pctLbl = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
+            if (Number(it.grossAzn) > 0) {
+              parts.push(pctLbl + '% komissiya');
+            }
+            if (Number(it.tipsAzn) > 0) {
+              parts.push('Tips: ' + cpFormatManat(it.tipsAzn));
+            }
+            if (!parts.length && it.note) {
+              parts.push(String(it.note));
+            } else if (!parts.length) {
+              parts.push(formatWorkDateShortAz(it.workDate));
+            }
+            sub.textContent = parts.join(' · ');
+          }
+
+          left.appendChild(title);
+          left.appendChild(sub);
+
+          var right = document.createElement('div');
+          right.className = 'cp-tx-right';
+
+          var amt = document.createElement('span');
+          amt.className = 'cp-tx-amt ' + (isOff ? 'is-off' : (isPaid ? 'is-paid' : 'is-pending'));
+          amt.textContent = isOff ? '—' : cpFormatManat(Number(it.payoutAzn) || 0);
+
+          var chevWrap = document.createElement('span');
+          chevWrap.className = 'cp-tx-chev';
+          chevWrap.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+          right.appendChild(amt);
+          right.appendChild(chevWrap);
+
+          btn.appendChild(left);
+          btn.appendChild(right);
+          return btn;
+        }
+
+        function appendCpDateGroupedRows(container, items) {
+          var dateBuckets = {};
+          var dateOrder = [];
+          items.forEach(function (it) {
+            var dk = String((it && it.workDate) || 'other').trim();
+            if (!dateBuckets[dk]) {
+              dateBuckets[dk] = [];
+              dateOrder.push(dk);
+            }
+            dateBuckets[dk].push(it);
+          });
+          dateOrder.sort(function (a, b) { return b.localeCompare(a); });
+          dateOrder.forEach(function (dk) {
+            var h = document.createElement('div');
+            h.className = 'cp-tx-date-head';
+            h.textContent = formatCpDateHeadingAz(dk, true);
+            container.appendChild(h);
+            dateBuckets[dk].forEach(function (it) {
+              container.appendChild(buildCpEarningCard(it));
+            });
+          });
+        }
+
+        function appendCpStatRow(parent, label, valText, modifierCls) {
+          var row = document.createElement('div');
+          row.className = 'cp-stat-row' + (modifierCls ? ' ' + modifierCls : '');
+          var l = document.createElement('span');
+          l.textContent = label;
+          var v = document.createElement('span');
+          v.className = 'cp-stat-row-val';
+          v.textContent = valText;
+          row.appendChild(l);
+          row.appendChild(v);
+          parent.appendChild(row);
+        }
+
+        function renderCpStatsPanel() {
+          if (!cpStatsRows) return;
+          var todayStr = getBakuTodayIso();
+          if (cpStatsCustomWrap) {
+            cpStatsCustomWrap.style.display = currentCpStatsPeriod === 'custom' ? 'block' : 'none';
+          }
+          if (cpStatsFrom && !cpStatsFrom.value) {
+            cpStatsFrom.value = shiftIsoDate(todayStr, -30) || todayStr;
+          }
+          if (cpStatsTo && !cpStatsTo.value) {
+            cpStatsTo.value = todayStr;
+          }
+
+          var items = [];
+          var headingText = '';
+          if (currentCpStatsPeriod === 'custom') {
+            var fromIso = cpStatsFrom ? String(cpStatsFrom.value || '') : '';
+            var toIso = cpStatsTo ? String(cpStatsTo.value || '') : '';
+            items = cachedMyEarnings.filter(function (it) {
+              var wd = String((it && it.workDate) || '').trim();
+              if (!wd) return false;
+              if (fromIso && wd < fromIso) return false;
+              if (toIso && wd > toIso) return false;
+              return true;
+            });
+            headingText = (fromIso && toIso)
+              ? (formatWorkDateShortAz(fromIso) + ' – ' + formatWorkDateShortAz(toIso))
+              : 'Seçilmiş dövr';
+          } else {
+            items = filterEarningsByPeriod(cachedMyEarnings, currentCpStatsPeriod, '');
+            if (currentCpStatsPeriod === 'today') {
+              headingText = formatCpDateHeadingAz(todayStr, false);
+            } else if (currentCpStatsPeriod === 'week') {
+              var wr = getMondayWeekRange(todayStr);
+              headingText = wr ? ('Bu həftə · ' + wr.rangeLabel) : 'Bu həftə';
+            } else {
+              headingText = formatCpMonthAz(todayStr.slice(0, 7));
+            }
+          }
+
+          if (cpStatsDateHeading) cpStatsDateHeading.textContent = headingText;
+
+          var workedDays = 0;
+          var sumGross = 0;
+          var sumTask = 0;
+          var sumTips = 0;
+          var sumAdj = 0;
+          var sumBonus = 0;
+          var sumDed = 0;
+          var sumComm = 0;
+          var sumNet = 0;
+
+          items.forEach(function (it) {
+            if (!it || it.didNotWork) return;
+            workedDays += 1;
+            var g = Number(it.grossAzn) || 0;
+            var n = Number(it.payoutAzn) || 0;
+            var d = Number(it.deductionAzn) || 0;
+            var pct = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
+            var c = typeof it.commissionAzn === 'number'
+              ? it.commissionAzn
+              : (g > 0 ? Math.round(Math.max(0, g - d) * (pct / 100) * 100) / 100 : 0);
+            sumGross += g > 0 ? g : n;
+            sumTask += Number(it.taskRelatedAzn) || 0;
+            sumTips += Number(it.tipsAzn) || 0;
+            sumAdj += Number(it.adjustmentsAzn) || 0;
+            sumBonus += Number(it.bonusAzn) || 0;
+            sumDed += d;
+            sumComm += c;
+            sumNet += n;
+          });
+
+          cpStatsRows.innerHTML = '';
+          appendCpStatRow(cpStatsRows, 'İşlənmiş gün', String(workedDays), '');
+          appendCpStatRow(cpStatsRows, 'Ümumi qazanc (100%)', workedDays > 0 ? cpFormatManat(sumGross) : '-', '');
+          if (sumTask > 0) {
+            appendCpStatRow(cpStatsRows, 'Sifariş üzrə', cpFormatManat(sumTask), '');
+          }
+          if (sumTips > 0) {
+            appendCpStatRow(cpStatsRows, 'Bəxşiş (Tips)', '+' + cpFormatManat(sumTips), 'is-plus');
+          }
+          if (sumAdj !== 0) {
+            appendCpStatRow(cpStatsRows, 'Düzəlişlər', (sumAdj > 0 ? '+' : '') + cpFormatManat(sumAdj), sumAdj < 0 ? 'is-minus' : 'is-plus');
+          }
+          if (sumBonus > 0) {
+            appendCpStatRow(cpStatsRows, 'Bonus', '+' + cpFormatManat(sumBonus), 'is-plus');
+          }
+          if (sumDed > 0) {
+            appendCpStatRow(cpStatsRows, 'Tutulma / Depozit', '−' + cpFormatManat(sumDed), 'is-minus');
+          }
+          if (sumComm > 0) {
+            appendCpStatRow(cpStatsRows, 'Komissiya (20%)', '−' + cpFormatManat(sumComm), 'is-minus');
+          }
+          appendCpStatRow(cpStatsRows, 'Yekun ödəniləcək', workedDays > 0 ? cpFormatManat(sumNet) : '-', 'is-total');
+        }
+
+        function renderCpActivityPanel() {
+          if (!cpActivityList) return;
+          var list = cachedMyEarnings.slice().filter(function (it) {
+            if (!it) return false;
+            if (currentCpActivityFilter === 'paid') return !it.didNotWork && it.payoutStatus === 'paid';
+            if (currentCpActivityFilter === 'pending') return !it.didNotWork && it.payoutStatus !== 'paid';
+            return true;
+          });
+          if (cpActivitySubtitle) {
+            if (currentCpActivityFilter === 'paid') {
+              cpActivitySubtitle.textContent = 'Ödənilmiş bütün qazanc qeydləriniz.';
+            } else if (currentCpActivityFilter === 'pending') {
+              cpActivitySubtitle.textContent = 'Ödəniş gözləyən qazanc qeydləriniz.';
+            } else {
+              cpActivitySubtitle.textContent = 'Bütün qazanc və ödəniş qeydləriniz.';
+            }
+          }
+          cpActivityList.innerHTML = '';
+          if (list.length === 0) {
+            var empty = document.createElement('div');
+            empty.className = 'cp-tx-empty';
+            empty.textContent = 'Bu bölmədə qeyd tapılmadı.';
+            cpActivityList.appendChild(empty);
+            return;
+          }
+          appendCpDateGroupedRows(cpActivityList, list);
+        }
+
+        document.querySelectorAll('[data-stats-period]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentCpStatsPeriod = btn.getAttribute('data-stats-period') || 'today';
+            document.querySelectorAll('[data-stats-period]').forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            renderCpStatsPanel();
+          });
+        });
+
+        if (cpStatsSearchBtn) {
+          cpStatsSearchBtn.addEventListener('click', function () {
+            renderCpStatsPanel();
+          });
+        }
+
+        document.querySelectorAll('[data-activity-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentCpActivityFilter = btn.getAttribute('data-activity-filter') || 'all';
+            document.querySelectorAll('[data-activity-filter]').forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            renderCpActivityPanel();
+          });
+        });
 
         function renderMyEarnings(entries) {
           if (Array.isArray(entries)) {
@@ -17209,12 +17886,12 @@
             if (it && it.payoutStatus === 'paid') sumPaid += np;
             else sumPending += np;
           });
-          if (refEarnSumNet) refEarnSumNet.textContent = formatAznFixed(sumNet);
-          if (refEarnSumGross) refEarnSumGross.textContent = formatAznFixed(sumGross);
+          if (refEarnSumNet) refEarnSumNet.textContent = cpFormatManat(sumNet);
+          if (refEarnSumGross) refEarnSumGross.textContent = cpFormatManat(sumGross);
           var paidSumEl = document.getElementById('ref-earn-paid-sum');
           var pendingSumEl = document.getElementById('ref-earn-pending-sum');
-          if (paidSumEl) paidSumEl.textContent = formatAznFixed(sumPaid);
-          if (pendingSumEl) pendingSumEl.textContent = formatAznFixed(sumPending);
+          if (paidSumEl) paidSumEl.textContent = cpFormatManat(sumPaid);
+          if (pendingSumEl) pendingSumEl.textContent = cpFormatManat(sumPending);
 
           if (refEarnMiniChart && refEarnMiniBars) {
             var recentItems = cachedMyEarnings.slice().filter(function (x) { return x && x.workDate; });
@@ -17247,7 +17924,7 @@
                 var fill = document.createElement('div');
                 fill.className = 'cp-mini-bar-fill' + (isOffBar ? ' is-off' : (it.payoutStatus === 'paid' ? ' is-paid' : ''));
                 fill.style.height = pctH + '%';
-                fill.title = formatWorkDateShortAz(it.workDate) + ': ' + formatAznFixed(val);
+                fill.title = formatWorkDateShortAz(it.workDate) + ': ' + cpFormatManat(val);
 
                 var lbl = document.createElement('div');
                 lbl.className = 'cp-mini-bar-lbl';
@@ -17266,25 +17943,19 @@
             }
           }
 
+          if (refCabinetTab === 'stats') renderCpStatsPanel();
+          if (refCabinetTab === 'activity') renderCpActivityPanel();
+
           if (!refEarningsList) return;
           refEarningsList.innerHTML = '';
 
           if (filtered.length === 0) {
             var empty = document.createElement('div');
-            empty.style.padding = '16px 12px';
-            empty.style.borderRadius = '9px';
-            empty.style.background = '#f8fafc';
-            empty.style.border = '1px dashed #cbd5e1';
-            empty.style.fontSize = '12.5px';
-            empty.style.fontWeight = '600';
-            empty.style.color = '#64748b';
-            empty.style.textAlign = 'center';
+            empty.className = 'cp-tx-empty';
             empty.textContent = 'Bu dövr üçün hələ qazanc qeydi əlavə edilməyib.';
             refEarningsList.appendChild(empty);
             return;
           }
-
-          var autoExpandOne = currentEarnPeriod === 'today' || filtered.length === 1;
 
           if (currentEarnPeriod === 'all') {
             var monthBuckets = {};
@@ -17327,11 +17998,7 @@
               mTitle.textContent = formatCpMonthAz(mk);
               var mMeta = document.createElement('span');
               mMeta.className = 'cp-earn-month-meta';
-              mMeta.textContent = mWorked + ' gün · ' + formatAznFixed(mNet) + ' ';
-              var mChev = document.createElement('span');
-              mChev.className = 'cp-earn-chev';
-              mChev.textContent = '▾';
-              mMeta.appendChild(mChev);
+              mMeta.textContent = mWorked + ' gün · ' + cpFormatManat(mNet);
               mHead.appendChild(mTitle);
               mHead.appendChild(mMeta);
               grp.appendChild(mHead);
@@ -17339,17 +18006,13 @@
               if (isMOpen) {
                 var mBody = document.createElement('div');
                 mBody.className = 'cp-earn-month-body';
-                mItems.forEach(function (it) {
-                  mBody.appendChild(buildCpEarningCard(it, false));
-                });
+                appendCpDateGroupedRows(mBody, mItems);
                 grp.appendChild(mBody);
               }
               refEarningsList.appendChild(grp);
             });
           } else {
-            filtered.forEach(function (it) {
-              refEarningsList.appendChild(buildCpEarningCard(it, autoExpandOne));
-            });
+            appendCpDateGroupedRows(refEarningsList, filtered);
           }
         }
 
@@ -17597,6 +18260,15 @@
 
           if (refResGreeting) {
             refResGreeting.textContent = 'Salam, ' + firstName + '!';
+          }
+          if (cpDrawerName) {
+            cpDrawerName.textContent = displayFullName;
+          }
+          if (cpDrawerStatus) {
+            var stMeta = formatPortalStatusAz(profile.status);
+            cpDrawerStatus.textContent = profile.woltId
+              ? (stMeta.text + ' · ID: ' + profile.woltId)
+              : stMeta.text;
           }
           if (refResMeta) {
             var metaParts = [];
@@ -17977,6 +18649,8 @@
 
         function closeReferralModal() {
           if (!referralModal) return;
+          cpCloseDrawer();
+          cpCloseEarnDetail();
           stopMyProfileWatcher();
           stopMyReferralsWatcher();
           stopMySupportWatcher();

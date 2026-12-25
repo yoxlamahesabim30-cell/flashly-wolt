@@ -204,6 +204,9 @@ service cloud.firestore {
           'grossAzn',
           'netAzn',
           'bonusAzn',
+          'tipsAzn',
+          'adjustmentsAzn',
+          'taskRelatedAzn',
           'commissionPct',
           'commissionAzn',
           'deductionAzn',
@@ -231,6 +234,9 @@ service cloud.firestore {
         && (data.bonusAzn is int || data.bonusAzn is float)
         && data.bonusAzn >= 0
         && data.bonusAzn <= 5000
+        && (!('tipsAzn' in data) || ((data.tipsAzn is int || data.tipsAzn is float) && data.tipsAzn >= 0 && data.tipsAzn <= 20000))
+        && (!('adjustmentsAzn' in data) || ((data.adjustmentsAzn is int || data.adjustmentsAzn is float) && data.adjustmentsAzn >= -20000 && data.adjustmentsAzn <= 20000))
+        && (!('taskRelatedAzn' in data) || ((data.taskRelatedAzn is int || data.taskRelatedAzn is float) && data.taskRelatedAzn >= 0 && data.taskRelatedAzn <= 20000))
         && (!('commissionPct' in data) || ((data.commissionPct is int || data.commissionPct is float) && data.commissionPct >= 0 && data.commissionPct <= 100))
         && (!('commissionAzn' in data) || ((data.commissionAzn is int || data.commissionAzn is float) && data.commissionAzn >= 0 && data.commissionAzn <= 20000))
         && (!('deductionAzn' in data) || ((data.deductionAzn is int || data.deductionAzn is float) && data.deductionAzn >= 0 && data.deductionAzn <= 20000))
@@ -646,7 +652,7 @@ service cloud.firestore {
 
     function isValidCourierDirectoryDoc(data, woltIdPath) {
       return data.keys().hasAll(['woltId', 'fullName', 'phone', 'contactEmail', 'transport', 'updatedAt'])
-        && data.keys().hasOnly(['woltId', 'fullName', 'phone', 'contactEmail', 'transport', 'm10', 'bankInfo', 'groupName', 'updatedAt'])
+        && data.keys().hasOnly(['woltId', 'fullName', 'phone', 'contactEmail', 'transport', 'm10', 'bankInfo', 'groupName', 'fleetStatus', 'updatedAt'])
         && data.woltId is string
         && data.woltId == woltIdPath
         && isValidWoltId(data.woltId)
@@ -661,6 +667,7 @@ service cloud.firestore {
         && (!('m10' in data) || (data.m10 is string && data.m10.size() <= 40))
         && (!('bankInfo' in data) || (data.bankInfo is string && data.bankInfo.size() <= 80))
         && (!('groupName' in data) || (data.groupName is string && data.groupName.size() <= 40))
+        && (!('fleetStatus' in data) || (data.fleetStatus is string && data.fleetStatus in ['', 'active', 'offline', 'blocked']))
         && data.updatedAt is timestamp;
     }
 
