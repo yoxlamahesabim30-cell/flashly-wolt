@@ -110,6 +110,7 @@ function getGeminiClient(): GoogleGenAI | null {
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
+  app.use('/api/drive-upload', express.json({ limit: '4mb' }));
   app.use(express.json({ limit: '32kb' }));
 
   app.post('/api/assistant', async (req: Request, res: Response) => {
@@ -245,6 +246,121 @@ async function startServer() {
       res.status(502).json({
         error: 'AI xidməti ilə əlaqədə xəta baş verdi. Zəhmət olmasa bir az sonra yenidən cəhd edin.',
       });
+    }
+  });
+
+  const ALLOWED_DRIVE_DOC_KEYS = new Set([
+    'id_front',
+    'id_back',
+    'selfie',
+    'dl_front',
+    'dl_back',
+    'tech_front',
+    'tech_back',
+    'parent_consent',
+  ]);
+  const SAFE_DRIVE_DATA_URL_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  const SAFE_DRIVE_ID_RE = /^[a-zA-Z0-9_-]{6,80}$/;
+  const SAFE_DRIVE_FOLDER_ID_RE = /^[a-zA-Z0-9_-]{0,100}$/;
+
+  app.post('/api/drive-upload', async (req: Request, res: Response) => {
+    const clientIp = String(req.ip || req.socket.remoteAddress || 'unknown');
+    if (!checkRateLimit(clientIp)) {
+      res.status(429).json({ ok: false, error: 'Çox sayda sorğu göndərildi. Bir dəqiqə sonra yenidən cəhd edin.' });
+      return;
+    }
+
+    const webhookUrl = String(process.env.DRIVE_WEBHOOK_URL || '').trim();
+    if (!webhookUrl || webhookUrl === 'MY_DRIVE_WEBHOOK_URL' || !webhookUrl.startsWith('https://script.google.com/')) {
+      res.status(503).json({ ok: false, notConfigured: true, error: 'Google Drive inteqrasiyası hələ qoşulmayıb.' });
+      return;
+    }
+
+    const uploadSecret = String(process.env.DRIVE_UPLOAD_SECRET || '').trim();
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+    const cleanStr = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+    const registrationId = cleanStr(body.registrationId, 80);
+    if (!SAFE_DRIVE_ID_RE.test(registrationId)) {
+      res.status(400).json({ ok: false, error: 'Yanlış qeydiyyat ID-si.' });
+      return;
+    }
+
+    const folderId = cleanStr(body.folderId, 100);
+    if (!SAFE_DRIVE_FOLDER_ID_RE.test(folderId)) {
+      res.status(400).json({ ok: false, error: 'Yanlış qovluq ID-si.' });
+      return;
+    }
+
+    const rawDocs = Array.isArray(body.docs) ? body.docs : [];
+    if (rawDocs.length === 0 || rawDocs.length > 8) {
+      res.status(400).json({ ok: false, error: 'Göndəriləcək sənəd tapılmadı.' });
+      return;
+    }
+
+    const docs: Array<{ docKey: string; label: string; dataUrl: string }> = [];
+    for (const entry of rawDocs) {
+      if (!entry || typeof entry !== 'object') continue;
+      const item = entry as Record<string, unknown>;
+      const docKey = cleanStr(item.docKey, 32);
+      const label = cleanStr(item.label, 80) || docKey;
+      const dataUrl = typeof item.dataUrl === 'string' ? item.dataUrl.trim() : '';
+      if (!ALLOWED_DRIVE_DOC_KEYS.has(docKey)) {
+        res.status(400).json({ ok: false, error: `Dəstəklənməyən sənəd növü: ${docKey}` });
+        return;
+      }
+      if (!SAFE_DRIVE_DATA_URL_RE.test(dataUrl) || dataUrl.length > 750_000) {
+        res.status(400).json({ ok: false, error: `Sənəd şəkli uyğun deyil: ${label}` });
+        return;
+      }
+      docs.push({ docKey, label, dataUrl });
+    }
+
+    const rawMeta = body.meta && typeof body.meta === 'object' ? (body.meta as Record<string, unknown>) : {};
+    const meta = {
+      fullName: cleanStr(rawMeta.fullName, 100),
+      phone: cleanStr(rawMeta.phone, 30),
+      whatsapp: cleanStr(rawMeta.whatsapp, 30),
+      email: cleanStr(rawMeta.email, 120),
+      city: cleanStr(rawMeta.city, 60),
+      ageGroup: cleanStr(rawMeta.ageGroup, 12),
+      transport: cleanStr(rawMeta.transport, 40),
+      wantsRental: Boolean(rawMeta.wantsRental),
+      m10: cleanStr(rawMeta.m10, 40),
+      woltId: cleanStr(rawMeta.woltId, 24),
+      invitedByCode: cleanStr(rawMeta.invitedByCode, 32),
+    };
+
+    try {
+      const upstreamResp = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify({ secret: uploadSecret, registrationId, folderId, meta, docs }),
+      });
+      const text = await upstreamResp.text();
+      const parsed = JSON.parse(text) as Record<string, unknown>;
+      const returnedUrl = cleanStr(parsed.folderUrl, 300);
+      const safeFolderUrl = returnedUrl.startsWith('https://drive.google.com/') ? returnedUrl : '';
+      const returnedFolderId = cleanStr(parsed.folderId, 100);
+      const safeFolderId = SAFE_DRIVE_FOLDER_ID_RE.test(returnedFolderId) ? returnedFolderId : '';
+      const savedKeys = Array.isArray(parsed.savedKeys)
+        ? parsed.savedKeys.filter((k): k is string => typeof k === 'string' && ALLOWED_DRIVE_DOC_KEYS.has(k))
+        : [];
+      const failedDocs = Array.isArray(parsed.failedDocs) ? parsed.failedDocs : [];
+      if (!parsed.ok && savedKeys.length === 0) {
+        res.status(502).json({
+          ok: false,
+          error: cleanStr(parsed.error, 120) || 'Google Diskə yükləmə alınmadı.',
+          savedKeys,
+          failedDocs,
+        });
+        return;
+      }
+      res.json({ ok: Boolean(parsed.ok), folderId: safeFolderId, folderUrl: safeFolderUrl, savedKeys, failedDocs });
+    } catch (err) {
+      console.error('Drive upload proxy error:', err);
+      res.status(502).json({ ok: false, error: 'Google Disk bağlantısında xəta baş verdi.' });
     }
   });
 

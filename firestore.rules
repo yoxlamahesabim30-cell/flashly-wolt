@@ -298,6 +298,9 @@ service cloud.firestore {
           'invitedByCode',
           'depositAzn',
           'bonusPaid',
+          'driveFolderUrl',
+          'driveFolderId',
+          'docsStorage',
           'createdAt',
           'updatedAt'
         ])
@@ -354,6 +357,9 @@ service cloud.firestore {
         && (!('invitedByCode' in data) || (data.invitedByCode is string && data.invitedByCode.size() <= 32 && data.invitedByCode.matches('^[A-Z0-9_\\-]{0,32}$')))
         && (!('depositAzn' in data) || ((data.depositAzn is int || data.depositAzn is float) && data.depositAzn >= 0 && data.depositAzn <= 40))
         && (!('bonusPaid' in data) || data.bonusPaid is bool)
+        && (!('driveFolderUrl' in data) || (data.driveFolderUrl is string && data.driveFolderUrl.size() <= 300 && data.driveFolderUrl.matches('^(https://drive\\.google\\.com/.*)?$')))
+        && (!('driveFolderId' in data) || (data.driveFolderId is string && data.driveFolderId.size() <= 100 && data.driveFolderId.matches('^[a-zA-Z0-9_\\-]{0,100}$')))
+        && (!('docsStorage' in data) || (data.docsStorage is string && data.docsStorage in ['', 'drive', 'firestore']))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -1201,6 +1207,9 @@ service cloud.firestore {
               'invitedByCode',
               'depositAzn',
               'bonusPaid',
+              'driveFolderUrl',
+              'driveFolderId',
+              'docsStorage',
               'updatedAt'
             ])
           ) || (
@@ -1228,6 +1237,9 @@ service cloud.firestore {
               'status',
               'missingSteps',
               'submittedAt',
+              'driveFolderUrl',
+              'driveFolderId',
+              'docsStorage',
               'updatedAt'
             ])
           )

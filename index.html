@@ -15428,7 +15428,83 @@
             var savedFinalToCloud = false;
             var docsAllSavedOk = false;
             var failedRequiredDocLabels = [];
+            var driveMetaForSave = { folderId: '', folderUrl: '', storage: '' };
+            var driveBlockedSubmit = false;
+            var useFirestoreDocFallback = false;
             setSavedCourierName(fullName);
+
+            async function uploadAndVerifyRegistrationDocsToDrive(targetRegId, payloadMeta, existingFolderId) {
+              var out = { ok: false, notConfigured: false, allOk: false, folderId: existingFolderId || '', folderUrl: '', failedLabels: [], error: '' };
+              if (!window.FLASHLY_FB || typeof window.FLASHLY_FB.uploadRegistrationDocsToDrive !== 'function') {
+                out.notConfigured = true;
+                return out;
+              }
+              var pendingDocs = [];
+              var requiredKeySet = {};
+              requiredDocs.forEach(function (rd) {
+                requiredKeySet[rd.key] = rd.label;
+              });
+              requiredDocs.forEach(function (rd) {
+                var f = docFiles[rd.key];
+                if (!f) return;
+                var sig = 'drive|' + targetRegId + '|' + String(f.name || '') + '_' + String(f.size || 0) + '_' + String(f.lastModified || 0);
+                if (syncedCloudDocSigs[rd.key] === sig && existingFolderId) return;
+                pendingDocs.push({ docKey: rd.key, label: rd.label || REG_DOC_LABELS[rd.key] || rd.key, file: f, sig: sig });
+              });
+
+              var saveRes = { ok: true, notConfigured: false, folderId: existingFolderId || '', folderUrl: '', savedKeys: [], failedDocs: [], error: '' };
+              if (pendingDocs.length > 0) {
+                setSubmitProgress(45, 'Sənədlər Google Diskə yüklənir (' + pendingDocs.length + ')...');
+                var rawRes = await window.FLASHLY_FB.uploadRegistrationDocsToDrive({
+                  registrationId: targetRegId,
+                  folderId: existingFolderId || '',
+                  docs: pendingDocs,
+                  meta: payloadMeta,
+                  onProgress: function (doneCount, totalCount) {
+                    var pct = Math.min(80, 40 + Math.round((doneCount / Math.max(1, totalCount)) * 40));
+                    setSubmitProgress(pct, 'Sənədlər Google Diskə yüklənir (' + doneCount + '/' + totalCount + ')...');
+                  },
+                });
+                if (rawRes && typeof rawRes === 'object') {
+                  saveRes = {
+                    ok: Boolean(rawRes.ok),
+                    notConfigured: Boolean(rawRes.notConfigured),
+                    folderId: String(rawRes.folderId || existingFolderId || ''),
+                    folderUrl: String(rawRes.folderUrl || ''),
+                    savedKeys: Array.isArray(rawRes.savedKeys) ? rawRes.savedKeys : [],
+                    failedDocs: Array.isArray(rawRes.failedDocs) ? rawRes.failedDocs : [],
+                    error: String(rawRes.error || ''),
+                  };
+                }
+                if (saveRes.notConfigured) {
+                  out.notConfigured = true;
+                  out.error = saveRes.error;
+                  return out;
+                }
+                pendingDocs.forEach(function (dd) {
+                  if (saveRes.savedKeys.indexOf(dd.docKey) !== -1) {
+                    syncedCloudDocSigs[dd.docKey] = dd.sig;
+                  }
+                });
+              }
+
+              var missingLabels = [];
+              requiredDocs.forEach(function (rd) {
+                var f = docFiles[rd.key];
+                var expectedSig = f ? ('drive|' + targetRegId + '|' + String(f.name || '') + '_' + String(f.size || 0) + '_' + String(f.lastModified || 0)) : '';
+                if (!f || syncedCloudDocSigs[rd.key] !== expectedSig) {
+                  missingLabels.push(rd.label || requiredKeySet[rd.key] || rd.key);
+                }
+              });
+
+              out.folderId = saveRes.folderId || existingFolderId || '';
+              out.folderUrl = saveRes.folderUrl || '';
+              out.failedLabels = missingLabels;
+              out.allOk = missingLabels.length === 0 && Boolean(out.folderUrl);
+              out.ok = out.allOk;
+              out.error = saveRes.error || '';
+              return out;
+            }
 
             async function uploadAndVerifyRegistrationDocs(targetRegId, draftToken, payloadMeta) {
               var out = { allOk: false, failedLabels: [] };
@@ -15495,33 +15571,89 @@
                 prePayload.invitedByCode = invitedByCode;
 
                 var preTargetRegId = preDraft.registrationId;
-                var regDocReady = false;
-                if (preDraft.cloudCreated && preDraft.pendingCreated && preTargetRegId) {
-                  regDocReady = true;
+                var docMetaObj = {
+                  fullName: fullName || [prePayload.firstName || '', prePayload.lastName || ''].join(' ').trim(),
+                  phone: normPhoneStrict || prePayload.phone || prePayload.whatsapp || '',
+                  whatsapp: prePayload.whatsapp || normPhoneStrict || '',
+                  email: normEmailStrict || prePayload.email || '',
+                  city: prePayload.city || 'Bakı',
+                  ageGroup: prePayload.ageGroup || '',
+                  transport: prePayload.transport || '',
+                  wantsRental: Boolean(prePayload.wantsRental),
+                  m10: prePayload.m10 || '',
+                  woltId: prePayload.woltId || '',
+                  invitedByCode: invitedByCode || '',
+                };
+
+                // 1) Try automatic Google Drive upload BEFORE creating the Firestore registration doc
+                //    so driveFolderUrl / driveFolderId / docsStorage='drive' are saved cleanly on create.
+                var driveAlreadyDone = Boolean(preDraft.driveFolderUrl && /^https:\/\/drive\.google\.com\//.test(preDraft.driveFolderUrl) && preDraft.docsUploadedToDrive);
+                if (driveAlreadyDone) {
+                  driveMetaForSave = {
+                    folderId: String(preDraft.driveFolderId || ''),
+                    folderUrl: String(preDraft.driveFolderUrl || ''),
+                    storage: 'drive',
+                  };
+                  docsAllSavedOk = true;
                 } else {
-                  setSubmitProgress(25, 'Məlumatlar yadda saxlanır...');
-                  var preSaveRes = await window.FLASHLY_FB.upsertRegistrationDraft(prePayload);
-                  preTargetRegId = (preSaveRes && preSaveRes.id) ? preSaveRes.id : preDraft.registrationId;
-                  if (preSaveRes && preSaveRes.ok) {
-                    regDocReady = true;
-                    preDraft.cloudCreated = true;
-                    preDraft.pendingCreated = true;
-                    preDraft.registrationId = preTargetRegId || preDraft.registrationId;
+                  var driveCheck = await uploadAndVerifyRegistrationDocsToDrive(preTargetRegId, docMetaObj, String(preDraft.driveFolderId || ''));
+                  if (driveCheck.folderId) {
+                    preDraft.driveFolderId = driveCheck.folderId;
+                  }
+                  if (driveCheck.folderUrl) {
+                    preDraft.driveFolderUrl = driveCheck.folderUrl;
+                  }
+                  saveLocalRegDraft(preDraft);
+
+                  if (driveCheck.notConfigured) {
+                    useFirestoreDocFallback = true;
+                    driveMetaForSave = { folderId: '', folderUrl: '', storage: 'firestore' };
+                  } else if (driveCheck.allOk) {
+                    preDraft.docsUploadedToDrive = true;
                     saveLocalRegDraft(preDraft);
+                    driveMetaForSave = {
+                      folderId: driveCheck.folderId,
+                      folderUrl: driveCheck.folderUrl,
+                      storage: 'drive',
+                    };
+                    docsAllSavedOk = true;
+                  } else {
+                    driveBlockedSubmit = true;
+                    docsAllSavedOk = false;
+                    failedRequiredDocLabels = driveCheck.failedLabels;
                   }
                 }
 
-                if (regDocReady) {
-                  savedFinalToCloud = true;
-                  savedFinalRegId = preTargetRegId || '';
-                  var docCheck = await uploadAndVerifyRegistrationDocs(preTargetRegId, preDraft.draftToken, {
-                    fullName: fullName || [prePayload.firstName || '', prePayload.lastName || ''].join(' ').trim(),
-                    phone: normPhoneStrict || prePayload.phone || prePayload.whatsapp || '',
-                    woltId: prePayload.woltId || '',
-                    email: normEmailStrict || prePayload.email || '',
-                  });
-                  docsAllSavedOk = docCheck.allOk;
-                  failedRequiredDocLabels = docCheck.failedLabels;
+                if (!driveBlockedSubmit) {
+                  prePayload.driveFolderId = driveMetaForSave.folderId;
+                  prePayload.driveFolderUrl = driveMetaForSave.folderUrl;
+                  prePayload.docsStorage = driveMetaForSave.storage || (useFirestoreDocFallback ? 'firestore' : 'drive');
+
+                  var regDocReady = false;
+                  if (preDraft.cloudCreated && preDraft.pendingCreated && preTargetRegId) {
+                    regDocReady = true;
+                  } else {
+                    setSubmitProgress(82, 'Məlumatlar yadda saxlanır...');
+                    var preSaveRes = await window.FLASHLY_FB.upsertRegistrationDraft(prePayload);
+                    preTargetRegId = (preSaveRes && preSaveRes.id) ? preSaveRes.id : preDraft.registrationId;
+                    if (preSaveRes && preSaveRes.ok) {
+                      regDocReady = true;
+                      preDraft.cloudCreated = true;
+                      preDraft.pendingCreated = true;
+                      preDraft.registrationId = preTargetRegId || preDraft.registrationId;
+                      saveLocalRegDraft(preDraft);
+                    }
+                  }
+
+                  if (regDocReady) {
+                    savedFinalToCloud = true;
+                    savedFinalRegId = preTargetRegId || '';
+                    if (useFirestoreDocFallback) {
+                      var docCheck = await uploadAndVerifyRegistrationDocs(preTargetRegId, preDraft.draftToken, docMetaObj);
+                      docsAllSavedOk = docCheck.allOk;
+                      failedRequiredDocLabels = docCheck.failedLabels;
+                    }
+                  }
                 }
               } catch (preFbErr) {
                 console.warn('Firestore pre-submit save skipped:', preFbErr);
@@ -15757,9 +15889,9 @@
                 setSubmitProgress(75, 'Məlumatlar admin panelə yazılır...');
               }
 
-              // Persist courier name, ensure final registration & all required documents are saved to Firestore (status: 'pending')
+              // Persist courier name, ensure final registration & all required documents are saved (Drive or Firestore fallback)
               setSavedCourierName(fullName);
-              if (!savedFinalToCloud && window.FLASHLY_FB && window.FLASHLY_FB.isReady() && typeof window.FLASHLY_FB.upsertRegistrationDraft === 'function') {
+              if (!driveBlockedSubmit && !savedFinalToCloud && window.FLASHLY_FB && window.FLASHLY_FB.isReady() && typeof window.FLASHLY_FB.upsertRegistrationDraft === 'function') {
                 try {
                   var finalDraft = ensureRegDraftState();
                   var finalPayload = buildCurrentRegistrationPayload('pending');
@@ -15767,26 +15899,44 @@
                   finalPayload.draftToken = finalDraft.draftToken;
                   finalPayload.cloudCreated = Boolean(finalDraft.cloudCreated);
                   finalPayload.invitedByCode = invitedByCode;
+                  finalPayload.driveFolderId = driveMetaForSave.folderId || String(finalDraft.driveFolderId || '');
+                  finalPayload.driveFolderUrl = driveMetaForSave.folderUrl || String(finalDraft.driveFolderUrl || '');
+                  finalPayload.docsStorage = driveMetaForSave.storage || (useFirestoreDocFallback ? 'firestore' : (finalPayload.driveFolderUrl ? 'drive' : 'firestore'));
                   var finalSaveRes = await window.FLASHLY_FB.upsertRegistrationDraft(finalPayload);
                   var targetRegId = (finalSaveRes && finalSaveRes.id) ? finalSaveRes.id : finalDraft.registrationId;
                   if (finalSaveRes && finalSaveRes.ok) {
                     savedFinalToCloud = true;
                     savedFinalRegId = targetRegId || savedFinalRegId;
                     finalDraft.cloudCreated = true;
+                    finalDraft.pendingCreated = true;
                     finalDraft.registrationId = savedFinalRegId || finalDraft.registrationId;
                     saveLocalRegDraft(finalDraft);
-                    var docCheckRetry = await uploadAndVerifyRegistrationDocs(targetRegId, finalDraft.draftToken, {
-                      fullName: fullName || [finalPayload.firstName || '', finalPayload.lastName || ''].join(' ').trim(),
-                      phone: normPhoneStrict || finalPayload.phone || finalPayload.whatsapp || '',
-                      woltId: finalPayload.woltId || '',
-                      email: normEmailStrict || finalPayload.email || '',
-                    });
-                    docsAllSavedOk = docCheckRetry.allOk;
-                    failedRequiredDocLabels = docCheckRetry.failedLabels;
+                    if (finalPayload.docsStorage === 'firestore') {
+                      var docCheckRetry = await uploadAndVerifyRegistrationDocs(targetRegId, finalDraft.draftToken, {
+                        fullName: fullName || [finalPayload.firstName || '', finalPayload.lastName || ''].join(' ').trim(),
+                        phone: normPhoneStrict || finalPayload.phone || finalPayload.whatsapp || '',
+                        woltId: finalPayload.woltId || '',
+                        email: normEmailStrict || finalPayload.email || '',
+                      });
+                      docsAllSavedOk = docCheckRetry.allOk;
+                      failedRequiredDocLabels = docCheckRetry.failedLabels;
+                    }
                   }
                 } catch (fbRegErr) {
                   console.warn('Firestore registration save skipped:', fbRegErr);
                 }
+              }
+
+              if (!TELEGRAM_ENABLED && driveBlockedSubmit) {
+                if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+                var driveFailedText = failedRequiredDocLabels.length > 0
+                  ? failedRequiredDocLabels.join(', ')
+                  : 'Sənəd şəkilləri';
+                showFormError(
+                  'Bu sənədlər Google Diskə tam yüklənmədi: ' + driveFailedText + '. Zəhmət olmasa internet bağlantısını yoxlayıb (və ya daha kiçik JPG/PNG seçib) yenidən «Müraciəti Göndər» basın.',
+                  false
+                );
+                return;
               }
 
               if (!TELEGRAM_ENABLED && !savedFinalToCloud) {
@@ -20023,6 +20173,11 @@
           const ageGroup = raw.ageGroup === '15-18' ? '15-18' : (raw.ageGroup === '18+' ? '18+' : '');
           const invitedByCode = String(raw.invitedByCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
 
+          const rawDriveUrl = String(raw.driveFolderUrl || '').trim().slice(0, 300);
+          const driveFolderUrl = /^https:\/\/drive\.google\.com\//.test(rawDriveUrl) ? rawDriveUrl : '';
+          const driveFolderId = String(raw.driveFolderId || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 100);
+          const docsStorage = raw.docsStorage === 'drive' || raw.docsStorage === 'firestore' ? raw.docsStorage : '';
+
           const baseFields = {
             firstName,
             lastName,
@@ -20042,6 +20197,9 @@
             submittedAt: status === 'pending' ? serverTimestamp() : null,
             updatedAt: serverTimestamp(),
           };
+          if (driveFolderUrl) baseFields.driveFolderUrl = driveFolderUrl;
+          if (driveFolderId) baseFields.driveFolderId = driveFolderId;
+          if (docsStorage) baseFields.docsStorage = docsStorage;
 
           const docRef = doc(db, 'registrations', regId);
           const buildCreatePayload = (targetId) => ({
@@ -20102,6 +20260,186 @@
               return { ok: false };
             }
           }
+        },
+        uploadRegistrationDocsToDrive: async ({ registrationId, folderId, docs, meta, onProgress }) => {
+          const empty = { ok: false, notConfigured: false, folderId: '', folderUrl: '', savedKeys: [], failedDocs: [], error: '' };
+          if (!registrationId || !Array.isArray(docs) || docs.length === 0) return empty;
+          const cleanRegId = String(registrationId).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+          if (cleanRegId.length < 6) return empty;
+
+          const allowedKeys = new Set([
+            'id_front',
+            'id_back',
+            'selfie',
+            'dl_front',
+            'dl_back',
+            'tech_front',
+            'tech_back',
+            'parent_consent',
+          ]);
+
+          const compressToDataUrl = (fileOrBlob) =>
+            new Promise((resolve) => {
+              if (!fileOrBlob) {
+                resolve({ dataUrl: null, reason: 'missing_file' });
+                return;
+              }
+              const objUrl = URL.createObjectURL(fileOrBlob);
+              const img = new Image();
+              img.onload = () => {
+                URL.revokeObjectURL(objUrl);
+                try {
+                  const nw = img.naturalWidth || img.width || 1200;
+                  const nh = img.naturalHeight || img.height || 900;
+                  const scales = [1280, 1080, 900, 720];
+                  const qualities = [0.78, 0.66, 0.52];
+                  let bestUrl = '';
+
+                  for (let sIdx = 0; sIdx < scales.length; sIdx++) {
+                    const maxDim = scales[sIdx];
+                    let tw = nw;
+                    let th = nh;
+                    if (tw > maxDim || th > maxDim) {
+                      if (tw >= th) {
+                        th = Math.max(1, Math.round((nh * maxDim) / nw));
+                        tw = maxDim;
+                      } else {
+                        tw = Math.max(1, Math.round((nw * maxDim) / nh));
+                        th = maxDim;
+                      }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = tw;
+                    canvas.height = th;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, tw, th);
+                    ctx.drawImage(img, 0, 0, tw, th);
+                    for (let qIdx = 0; qIdx < qualities.length; qIdx++) {
+                      const candidate = canvas.toDataURL('image/jpeg', qualities[qIdx]);
+                      bestUrl = candidate;
+                      if (candidate.length <= 420000) {
+                        resolve({ dataUrl: candidate, reason: '' });
+                        return;
+                      }
+                    }
+                  }
+                  if (bestUrl && bestUrl.length <= 680000) {
+                    resolve({ dataUrl: bestUrl, reason: '' });
+                  } else {
+                    resolve({ dataUrl: null, reason: 'too_large' });
+                  }
+                } catch (err) {
+                  resolve({ dataUrl: null, reason: 'encode_error' });
+                }
+              };
+              img.onerror = () => {
+                URL.revokeObjectURL(objUrl);
+                resolve({ dataUrl: null, reason: 'decode_error' });
+              };
+              img.src = objUrl;
+            });
+
+          const prepared = [];
+          const failedDocs = [];
+          for (const item of docs) {
+            if (!item || !allowedKeys.has(item.docKey) || !item.file) continue;
+            const label = String(item.label || item.docKey).trim().slice(0, 80) || item.docKey;
+            const comp = await compressToDataUrl(item.file);
+            const dataUrl = comp && comp.dataUrl ? comp.dataUrl : '';
+            if (!dataUrl || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl)) {
+              failedDocs.push({ docKey: item.docKey, label, reason: (comp && comp.reason) || 'invalid_image' });
+              continue;
+            }
+            prepared.push({ docKey: item.docKey, label, dataUrl });
+          }
+
+          if (prepared.length === 0) {
+            return { ...empty, failedDocs, error: 'Keçərli sənəd şəkli tapılmadı.' };
+          }
+
+          let activeFolderId = String(folderId || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 100);
+          let activeFolderUrl = '';
+          const savedKeys = [];
+          let lastError = '';
+          const chunkSize = 2;
+
+          for (let i = 0; i < prepared.length; i += chunkSize) {
+            const chunk = prepared.slice(i, i + chunkSize);
+            let chunkDone = false;
+            for (let attempt = 0; attempt < 2; attempt++) {
+              try {
+                const resp = await fetch('/api/drive-upload', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    registrationId: cleanRegId,
+                    folderId: activeFolderId,
+                    meta: meta || {},
+                    docs: chunk,
+                  }),
+                });
+                let data = {};
+                try {
+                  data = await resp.json();
+                } catch (jsonErr) {
+                  data = {};
+                }
+
+                if ((resp.status === 503 && data && data.notConfigured) || resp.status === 404) {
+                  if (i === 0 && !activeFolderId) {
+                    return { ...empty, notConfigured: true, error: String((data && data.error) || '') };
+                  }
+                }
+
+                if (data && data.folderId) {
+                  activeFolderId = String(data.folderId).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 100);
+                }
+                if (data && data.folderUrl && /^https:\/\/drive\.google\.com\//.test(String(data.folderUrl).trim())) {
+                  activeFolderUrl = String(data.folderUrl).trim().slice(0, 300);
+                }
+                if (data && Array.isArray(data.savedKeys)) {
+                  data.savedKeys.forEach((k) => {
+                    if (allowedKeys.has(k) && savedKeys.indexOf(k) === -1) savedKeys.push(k);
+                  });
+                }
+                if (resp.ok && data && data.ok) {
+                  if (Array.isArray(data.failedDocs)) {
+                    data.failedDocs.forEach((fd) => failedDocs.push(fd));
+                  }
+                  chunkDone = true;
+                  break;
+                }
+                lastError = String((data && data.error) || ('http_' + resp.status));
+                if (resp.status === 400) break;
+              } catch (netErr) {
+                lastError = netErr && netErr.message ? netErr.message : 'network_error';
+              }
+              await new Promise((r) => setTimeout(r, 600));
+            }
+            if (!chunkDone) {
+              chunk.forEach((c) => {
+                if (savedKeys.indexOf(c.docKey) === -1) {
+                  failedDocs.push({ docKey: c.docKey, label: c.label, reason: lastError || 'upload_failed' });
+                }
+              });
+            }
+            if (typeof onProgress === 'function') {
+              try {
+                onProgress(Math.min(prepared.length, i + chunk.length), prepared.length);
+              } catch (pErr) {}
+            }
+          }
+
+          return {
+            ok: savedKeys.length === prepared.length && Boolean(activeFolderUrl),
+            notConfigured: false,
+            folderId: activeFolderId,
+            folderUrl: activeFolderUrl,
+            savedKeys,
+            failedDocs,
+            error: lastError,
+          };
         },
         saveRegistrationDocuments: async ({ registrationId, draftToken, docs }) => {
           const empty = { savedKeys: [], failedDocs: [] };
@@ -20205,8 +20543,7 @@
                 sizeBytes: dataUrl.length,
                 updatedAt: serverTimestamp(),
               };
-              // Single canonical write to registrations/{id}/documents/{docKey} (avoids 2x write quota).
-              // Admin panel automatically archives docs permanently into document_archive on delete.
+              // Single canonical fallback write to registrations/{id}/documents/{docKey} when Google Drive is not configured yet.
               let saved = false;
               let lastCode = '';
               for (let attempt = 0; attempt < 2; attempt++) {

@@ -5289,7 +5289,7 @@
               <div class="card-head">
                 <div>
                   <h2 class="card-title">Sənəd Arxivi</h2>
-                  <p class="card-sub">Qeydiyyatdan keçən bütün kuryerlərin sənədləri avtomatik burada saxlanılır və heç vaxt avtomatik silinmir — yalnız özünüz silə bilərsiniz.</p>
+                  <p class="card-sub">Yeni qeydiyyatların sənədləri birbaşa Google Diskə köçürülür. Bu bölmə yalnız köhnə arxivləşmiş sənədlər üçündür və avtomatik arxivləmə söndürülüb.</p>
                 </div>
                 <div class="archive-toolbar-actions">
                   <button type="button" id="archive-sync-btn" class="btn">Köhnə sənədləri arxivlə</button>
@@ -8458,9 +8458,49 @@
           cand.status === 'active' ||
           Boolean(cand.submittedAt);
 
+        const driveUrl = typeof cand.driveFolderUrl === 'string' && /^https:\/\/drive\.google\.com\//.test(cand.driveFolderUrl.trim())
+          ? cand.driveFolderUrl.trim()
+          : '';
+
         detailVideoBox.className = 'video-status-box' + (hasSubmittedVideo ? ' is-sent' : '');
-        detailVideoBox.textContent =
-          'Bütün qeydiyyat məlumatları və sənədlər birbaşa bu admin panelində saxlanılır. Video çəkilişi müvəqqəti söndürülüb.';
+        detailVideoBox.textContent = driveUrl
+          ? 'Bu kuryerin sənədləri şəxsi Google Disk qovluğunda saxlanılır (Firebase limiti istifadə olunmur).'
+          : 'Bütün qeydiyyat məlumatları və sənədlər birbaşa bu admin panelində saxlanılır. Video çəkilişi müvəqqəti söndürülüb.';
+
+        if (driveUrl) {
+          detailPdfBtn.disabled = true;
+          detailPdfBtn.title = 'Sənədlər Google Disk qovluğundadır';
+          detailDocsContainer.innerHTML = '';
+
+          const driveCard = document.createElement('div');
+          driveCard.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px solid #d1e7dd;border-radius:12px;background:#f4fbf7;';
+
+          const driveInfo = document.createElement('div');
+          driveInfo.style.cssText = 'display:flex;flex-direction:column;gap:4px;min-width:200px;';
+
+          const driveTitle = document.createElement('div');
+          driveTitle.style.cssText = 'font-weight:700;font-size:15px;color:#0f5132;';
+          driveTitle.textContent = 'Sənədlər Google Diskdə saxlanılır';
+
+          const driveSub = document.createElement('div');
+          driveSub.style.cssText = 'font-size:13px;color:#3d5a4c;';
+          driveSub.textContent = 'Bütün şəkillər və məlumat faylı şəxsi qovluqda səliqəli şəkildə yerləşdirilib.';
+
+          driveInfo.appendChild(driveTitle);
+          driveInfo.appendChild(driveSub);
+
+          const driveLink = document.createElement('a');
+          driveLink.href = driveUrl;
+          driveLink.target = '_blank';
+          driveLink.rel = 'noopener noreferrer';
+          driveLink.className = 'btn btn-navy';
+          driveLink.textContent = 'Google Diskdə aç';
+
+          driveCard.appendChild(driveInfo);
+          driveCard.appendChild(driveLink);
+          detailDocsContainer.appendChild(driveCard);
+          return;
+        }
 
         const frontDoc = selectedCourierDocs.find((d) => d.docKey === 'id_front');
         const backDoc = selectedCourierDocs.find((d) => d.docKey === 'id_back');
@@ -8541,8 +8581,15 @@
       }
 
       async function loadCourierDocuments(cand) {
-        if (!db || !cand) return;
+        if (!cand) return;
         selectedCourierDocs = [];
+        const hasDriveUrl = typeof cand.driveFolderUrl === 'string' && /^https:\/\/drive\.google\.com\//.test(cand.driveFolderUrl.trim());
+        if (hasDriveUrl) {
+          // Skip Firestore documents read completely when documents live in Google Drive
+          renderCourierDocuments(cand);
+          return;
+        }
+        if (!db) return;
         if (detailDocsContainer) {
           detailDocsContainer.innerHTML = '<div class="docs-empty">Sənədlər oxunur...</div>';
         }
@@ -9380,7 +9427,6 @@
           detailDeleteBtn.disabled = true;
           detailDeleteBtn.textContent = 'Silinir...';
 
-          let archiveFailedCount = 0;
           try {
             let docsSnap = null;
             let histSnap = null;
@@ -9393,42 +9439,6 @@
               histSnap = await getDocs(collection(db, 'registrations', cand.id, 'history'));
             } catch (histReadErr) {
               console.warn('Could not read history subcollection before delete:', histReadErr);
-            }
-
-            // Preserve all courier documents permanently in document_archive before deleting registration
-            if (docsSnap && docsSnap.docs && docsSnap.docs.length > 0) {
-              for (const dSnap of docsSnap.docs) {
-                const d = dSnap.data() || {};
-                const docKey = String(d.docKey || dSnap.id || '');
-                if (!docKey || docKey === 'video_thumb') continue;
-                const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
-                if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) continue;
-                const archiveId = `${cand.id}__${docKey}`.slice(0, 110);
-                try {
-                  const existingArch = await getDoc(doc(db, 'document_archive', archiveId));
-                  if (!existingArch.exists()) {
-                    await setDoc(doc(db, 'document_archive', archiveId), {
-                      archiveId,
-                      registrationId: String(cand.id).slice(0, 80),
-                      draftToken: String(d.draftToken || cand.draftToken || 'archived_token').slice(0, 80),
-                      docKey,
-                      label: String(DOC_KEY_LABELS[docKey] || d.label || docKey).slice(0, 80),
-                      mimeType: ['image/jpeg', 'image/png', 'image/webp'].includes(d.mimeType) ? d.mimeType : 'image/jpeg',
-                      dataUrl,
-                      sizeBytes: Math.max(10, Math.min(550000, Number(d.sizeBytes) || dataUrl.length)),
-                      fullName: getCandidateDisplayName(cand).slice(0, 120),
-                      phone: String(cand.phone || cand.whatsapp || '').slice(0, 30),
-                      woltId: String(cand.woltId || '').slice(0, 20),
-                      email: String(cand.email || '').slice(0, 120),
-                      createdAt: serverTimestamp(),
-                      updatedAt: serverTimestamp(),
-                    });
-                  }
-                } catch (archErr) {
-                  archiveFailedCount += 1;
-                  console.warn('Archive preserve before delete skipped:', archErr);
-                }
-              }
             }
 
             const subDocRefs = [];
@@ -9468,11 +9478,12 @@
             selectedCourierHistory = [];
             if (couriersSplitEl) couriersSplitEl.classList.remove('has-mobile-detail');
             renderCourierDetail(null, false);
+            const hadDriveFolder = typeof cand.driveFolderUrl === 'string' && /^https:\/\/drive\.google\.com\//.test(cand.driveFolderUrl.trim());
             showToast(
-              archiveFailedCount > 0
-                ? 'Qeydiyyat silindi (amma bəzi sənədlər arxivə düşmədi — limiti/bağlantını yoxlayın).'
-                : 'Kuryer qeydiyyatı silindi. Sənədləri «Sənəd Arxivi»ndə saxlanıldı.',
-              archiveFailedCount > 0 ? undefined : 'success'
+              hadDriveFolder
+                ? 'Kuryer qeydiyyatı silindi. Google Diskdəki sənəd qovluğu saxlanılıb.'
+                : 'Kuryer qeydiyyatı silindi.',
+              'success'
             );
           } catch (error) {
             detailDeleteBtn.disabled = false;
