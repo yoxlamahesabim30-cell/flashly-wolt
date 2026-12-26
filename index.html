@@ -13563,16 +13563,32 @@
         var regCameraFallbackBtn = document.getElementById('reg-camera-fallback-btn');
         var regCameraCloseX = document.getElementById('reg-camera-close-x');
         var photoStream = null;
+        var photoSessionToken = 0;
+        var isSnappingPhoto = false;
+        var defaultSnapBtnText = regCameraSnapBtn ? (regCameraSnapBtn.textContent || 'Şəkli Çək').trim() : 'Şəkli Çək';
+
+        function resetSnapBtnState() {
+          isSnappingPhoto = false;
+          if (regCameraSnapBtn) {
+            regCameraSnapBtn.disabled = false;
+            regCameraSnapBtn.textContent = defaultSnapBtnText || 'Şəkli Çək';
+          }
+        }
 
         function stopPhotoCameraStream() {
           if (photoStream) {
             photoStream.getTracks().forEach(function (t) { t.stop(); });
             photoStream = null;
           }
-          if (regCameraLive) regCameraLive.srcObject = null;
+          if (regCameraLive) {
+            try { regCameraLive.pause(); } catch (e) {}
+            regCameraLive.srcObject = null;
+          }
         }
 
         function closePhotoCameraModal() {
+          photoSessionToken += 1;
+          resetSnapBtnState();
           stopPhotoCameraStream();
           if (regCameraModal) regCameraModal.classList.remove('is-open');
         }
@@ -13878,7 +13894,29 @@
           });
         }
 
+        function attachPhotoStream(stream, sessionId) {
+          if (sessionId !== photoSessionToken) {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            return;
+          }
+          photoStream = stream;
+          if (regCameraLive) {
+            regCameraLive.srcObject = stream;
+            try {
+              var playPromise = regCameraLive.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(function () {});
+              }
+            } catch (e) {}
+          }
+        }
+
         function openPhotoCameraForCard(card) {
+          stopPhotoCameraStream();
+          resetSnapBtnState();
+          photoSessionToken += 1;
+          var mySession = photoSessionToken;
+
           activeDocTarget = card;
           var facing = card.getAttribute('data-facing') || 'environment';
           var label = card.getAttribute('data-doc-label') || 'Şəkil Çək';
@@ -13904,24 +13942,25 @@
             .getUserMedia({
               video: {
                 facingMode: facing,
-                width: { ideal: 4032 },
-                height: { ideal: 3024 },
+                width: { ideal: 1280, max: 1920 },
+                height: { ideal: 960, max: 1440 },
+                frameRate: { ideal: 30, max: 30 },
               },
               audio: false,
             })
             .then(function (stream) {
-              photoStream = stream;
-              if (regCameraLive) regCameraLive.srcObject = stream;
+              attachPhotoStream(stream, mySession);
             })
             .catch(function (err) {
+              if (mySession !== photoSessionToken) return;
               if (err && (err.name === 'OverconstrainedError' || err.name === 'ConstraintNotSatisfiedError')) {
                 navigator.mediaDevices
                   .getUserMedia({ video: { facingMode: facing }, audio: false })
                   .then(function (stream) {
-                    photoStream = stream;
-                    if (regCameraLive) regCameraLive.srcObject = stream;
+                    attachPhotoStream(stream, mySession);
                   })
                   .catch(function () {
+                    if (mySession !== photoSessionToken) return;
                     if (regCameraErr) {
                       regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Cihazdan Yüklə" istifadə edin.';
                       regCameraErr.style.display = 'block';
@@ -13956,30 +13995,75 @@
 
         if (regCameraSnapBtn) {
           regCameraSnapBtn.addEventListener('click', function () {
-            if (!regCameraLive || !photoStream || !activeDocTarget) return;
-            var w = regCameraLive.videoWidth || 1920;
-            var h = regCameraLive.videoHeight || 1440;
-            var canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext('2d');
-            if (activeDocTarget.getAttribute('data-facing') === 'user') {
-              ctx.translate(w, 0);
-              ctx.scale(-1, 1);
+            if (isSnappingPhoto || !regCameraLive || !photoStream || !activeDocTarget) return;
+            var vw = regCameraLive.videoWidth || 0;
+            var vh = regCameraLive.videoHeight || 0;
+            if (!vw || !vh) {
+              if (regCameraErr) {
+                regCameraErr.textContent = 'Kamera hələ hazır deyil, 1 saniyə gözləyib yenidən basın.';
+                regCameraErr.style.display = 'block';
+              }
+              return;
             }
-            ctx.drawImage(regCameraLive, 0, 0, w, h);
-            canvas.toBlob(
-              function (blob) {
-                if (!blob) return;
-                var file = new File([blob], (activeDocTarget.getAttribute('data-doc-key') || 'photo') + '.jpg', {
-                  type: 'image/jpeg',
-                });
-                handleSelectedDocFile(file);
-                closePhotoCameraModal();
-              },
-              'image/jpeg',
-              0.95
-            );
+            isSnappingPhoto = true;
+            regCameraSnapBtn.disabled = true;
+            regCameraSnapBtn.textContent = 'Çəkilir...';
+            var targetCard = activeDocTarget;
+            var isFrontCam = targetCard.getAttribute('data-facing') === 'user';
+            var docKeyName = targetCard.getAttribute('data-doc-key') || 'photo';
+
+            // Cap captured photo at 1280px max side so mobile devices snap instantaneously without freezing
+            var maxSide = 1280;
+            var cw = vw;
+            var ch = vh;
+            if (cw > maxSide || ch > maxSide) {
+              if (cw >= ch) {
+                ch = Math.max(1, Math.round((vh * maxSide) / vw));
+                cw = maxSide;
+              } else {
+                cw = Math.max(1, Math.round((vw * maxSide) / vh));
+                ch = maxSide;
+              }
+            }
+
+            window.setTimeout(function () {
+              try {
+                var canvas = document.createElement('canvas');
+                canvas.width = cw;
+                canvas.height = ch;
+                var ctx = canvas.getContext('2d');
+                if (isFrontCam) {
+                  ctx.translate(cw, 0);
+                  ctx.scale(-1, 1);
+                }
+                ctx.drawImage(regCameraLive, 0, 0, cw, ch);
+                try { regCameraLive.pause(); } catch (e) {}
+
+                canvas.toBlob(
+                  function (blob) {
+                    canvas.width = 0;
+                    canvas.height = 0;
+                    if (!blob) {
+                      resetSnapBtnState();
+                      try { regCameraLive.play(); } catch (e) {}
+                      return;
+                    }
+                    var file = new File([blob], docKeyName + '.jpg', {
+                      type: 'image/jpeg',
+                      lastModified: Date.now(),
+                    });
+                    activeDocTarget = targetCard;
+                    handleSelectedDocFile(file);
+                    closePhotoCameraModal();
+                  },
+                  'image/jpeg',
+                  0.84
+                );
+              } catch (snapErr) {
+                resetSnapBtnState();
+                try { regCameraLive.play(); } catch (e) {}
+              }
+            }, 0);
           });
         }
 
@@ -15454,7 +15538,7 @@
 
               var saveRes = { ok: true, notConfigured: false, folderId: existingFolderId || '', folderUrl: '', savedKeys: [], failedDocs: [], error: '' };
               if (pendingDocs.length > 0) {
-                setSubmitProgress(45, 'Sənədlər Google Diskə yüklənir (' + pendingDocs.length + ')...');
+                setSubmitProgress(45, 'Sənədlər yüklənir (' + pendingDocs.length + ')...');
                 var rawRes = await window.FLASHLY_FB.uploadRegistrationDocsToDrive({
                   registrationId: targetRegId,
                   folderId: existingFolderId || '',
@@ -15462,7 +15546,7 @@
                   meta: payloadMeta,
                   onProgress: function (doneCount, totalCount) {
                     var pct = Math.min(80, 40 + Math.round((doneCount / Math.max(1, totalCount)) * 40));
-                    setSubmitProgress(pct, 'Sənədlər Google Diskə yüklənir (' + doneCount + '/' + totalCount + ')...');
+                    setSubmitProgress(pct, 'Sənədlər yüklənir (' + doneCount + '/' + totalCount + ')...');
                   },
                 });
                 if (rawRes && typeof rawRes === 'object') {
@@ -15933,7 +16017,7 @@
                   ? failedRequiredDocLabels.join(', ')
                   : 'Sənəd şəkilləri';
                 showFormError(
-                  'Bu sənədlər Google Diskə tam yüklənmədi: ' + driveFailedText + '. Zəhmət olmasa internet bağlantısını yoxlayıb (və ya daha kiçik JPG/PNG seçib) yenidən «Müraciəti Göndər» basın.',
+                  'Bu sənədlər tam yüklənmədi: ' + driveFailedText + '. Zəhmət olmasa internet bağlantısını yoxlayıb (və ya daha kiçik JPG/PNG seçib) yenidən «Müraciəti Göndər» basın.',
                   false
                 );
                 return;

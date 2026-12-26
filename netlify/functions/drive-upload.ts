@@ -35,7 +35,7 @@ export default async function handler(req: Request): Promise<Response> {
   const webhookUrl = String(process.env.DRIVE_WEBHOOK_URL || '').trim();
   if (!webhookUrl || webhookUrl === 'MY_DRIVE_WEBHOOK_URL' || !webhookUrl.startsWith('https://script.google.com/')) {
     return jsonResponse(
-      { ok: false, notConfigured: true, error: 'Google Drive inteqrasiyası hələ qoşulmayıb.' },
+      { ok: false, notConfigured: true, error: 'Sənəd göndərmə xidməti hələ qoşulmayıb.' },
       503
     );
   }
@@ -121,7 +121,7 @@ export default async function handler(req: Request): Promise<Response> {
       parsed = JSON.parse(text) as Record<string, unknown>;
     } catch {
       return jsonResponse(
-        { ok: false, error: 'Google Disk servisindən düzgün cavab gəlmədi.' },
+        { ok: false, error: 'Sənədlər göndərilərkən düzgün cavab alınmadı.' },
         502
       );
     }
@@ -139,7 +139,7 @@ export default async function handler(req: Request): Promise<Response> {
       return jsonResponse(
         {
           ok: false,
-          error: cleanStr(parsed.error, 120) || 'Google Diskə yükləmə alınmadı.',
+          error: cleanStr(parsed.error, 120) || 'Sənədlərin yüklənməsi alınmadı.',
           savedKeys,
           failedDocs,
         },
@@ -156,6 +156,6 @@ export default async function handler(req: Request): Promise<Response> {
     });
   } catch (err) {
     console.error('Netlify drive-upload error:', err);
-    return jsonResponse({ ok: false, error: 'Google Disk bağlantısında xəta baş verdi.' }, 502);
+    return jsonResponse({ ok: false, error: 'Sənədlərin göndərilməsində xəta baş verdi.' }, 502);
   }
 }

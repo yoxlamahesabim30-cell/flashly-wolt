@@ -272,7 +272,7 @@ async function startServer() {
 
     const webhookUrl = String(process.env.DRIVE_WEBHOOK_URL || '').trim();
     if (!webhookUrl || webhookUrl === 'MY_DRIVE_WEBHOOK_URL' || !webhookUrl.startsWith('https://script.google.com/')) {
-      res.status(503).json({ ok: false, notConfigured: true, error: 'Google Drive inteqrasiyası hələ qoşulmayıb.' });
+      res.status(503).json({ ok: false, notConfigured: true, error: 'Sənəd göndərmə xidməti hələ qoşulmayıb.' });
       return;
     }
 
@@ -351,7 +351,7 @@ async function startServer() {
       if (!parsed.ok && savedKeys.length === 0) {
         res.status(502).json({
           ok: false,
-          error: cleanStr(parsed.error, 120) || 'Google Diskə yükləmə alınmadı.',
+          error: cleanStr(parsed.error, 120) || 'Sənədlərin yüklənməsi alınmadı.',
           savedKeys,
           failedDocs,
         });
@@ -360,7 +360,7 @@ async function startServer() {
       res.json({ ok: Boolean(parsed.ok), folderId: safeFolderId, folderUrl: safeFolderUrl, savedKeys, failedDocs });
     } catch (err) {
       console.error('Drive upload proxy error:', err);
-      res.status(502).json({ ok: false, error: 'Google Disk bağlantısında xəta baş verdi.' });
+      res.status(502).json({ ok: false, error: 'Sənədlərin göndərilməsində xəta baş verdi.' });
     }
   });
 
