@@ -15081,8 +15081,8 @@
         }
 
         async function syncIncompleteRegistrationDraft(force) {
-          var fb = window.FLASHLY_FB;
-          if (!fb || !fb.isReady() || typeof fb.upsertRegistrationDraft !== 'function') return;
+          // Persist draft fields locally in browser storage only — avoids burning Firestore
+          // write quota on keystrokes and prevents incomplete/doc-less drafts in Admin "Yeni".
           var first = regFirstname ? regFirstname.value.trim() : '';
           var last = regLastname ? regLastname.value.trim() : '';
           var phoneDigits = regPhone ? regPhone.value.replace(/\D/g, '') : '';
@@ -15091,16 +15091,10 @@
 
           var hasIdentity = (first.length >= 2 || last.length >= 2);
           var hasContact = phoneDigits.length >= 7 || waDigits.length >= 7 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
-          if (!hasIdentity || (!hasContact && !force)) return;
-          if (!hasContact && force && first.length < 2) return;
+          if (!hasIdentity && !hasContact && !force) return;
 
           var state = ensureRegDraftState();
           var payload = buildCurrentRegistrationPayload('incomplete');
-          payload.registrationId = state.registrationId;
-          payload.draftToken = state.draftToken;
-          payload.cloudCreated = Boolean(state.cloudCreated);
-
-          // Persist field values locally in case user reloads or opens reminder link
           state.fields = {
             firstName: payload.firstName,
             lastName: payload.lastName,
@@ -15113,47 +15107,6 @@
             invitedByCode: payload.invitedByCode,
           };
           saveLocalRegDraft(state);
-
-          try {
-            var res = await fb.upsertRegistrationDraft(payload);
-            if (res && res.ok) {
-              state.cloudCreated = true;
-              if (res.id && res.id !== state.registrationId) {
-                state.registrationId = res.id;
-              }
-              saveLocalRegDraft(state);
-              if (typeof fb.saveRegistrationDocuments === 'function') {
-                var draftDocs = [];
-                Object.keys(docFiles).forEach(function (dk) {
-                  var f = docFiles[dk];
-                  if (!f) return;
-                  var sig = String(f.name || '') + '_' + String(f.size || 0) + '_' + String(f.lastModified || 0);
-                  if (syncedCloudDocSigs[dk] === sig) return;
-                  draftDocs.push({ docKey: dk, label: REG_DOC_LABELS[dk] || dk, file: f, sig: sig });
-                });
-                if (draftDocs.length > 0) {
-                  var savedKeys = await fb.saveRegistrationDocuments({
-                    registrationId: state.registrationId,
-                    draftToken: state.draftToken,
-                    docs: draftDocs,
-                    meta: {
-                      fullName: [payload.firstName || '', payload.lastName || ''].join(' ').trim(),
-                      phone: payload.phone || payload.whatsapp || '',
-                      woltId: payload.woltId || '',
-                      email: payload.email || '',
-                    },
-                  });
-                  if (Array.isArray(savedKeys)) {
-                    draftDocs.forEach(function (dd) {
-                      if (savedKeys.indexOf(dd.docKey) !== -1) syncedCloudDocSigs[dd.docKey] = dd.sig;
-                    });
-                  }
-                }
-              }
-            }
-          } catch (draftErr) {
-            console.warn('Draft sync skipped:', draftErr && draftErr.message ? draftErr.message : draftErr);
-          }
         }
 
         function scheduleDraftSync(delayMs) {
@@ -15470,11 +15423,68 @@
               return;
             }
 
-            // Save final registration & documents to Firestore immediately so no application is ever lost if Telegram fails
+            // Save final registration & strictly verify every required document is saved before locking contacts or reporting success
             var savedFinalRegId = '';
             var savedFinalToCloud = false;
+            var docsAllSavedOk = false;
+            var failedRequiredDocLabels = [];
             setSavedCourierName(fullName);
-            saveLocalSubmittedContact(normPhoneStrict, normEmailStrict);
+
+            async function uploadAndVerifyRegistrationDocs(targetRegId, draftToken, payloadMeta) {
+              var out = { allOk: false, failedLabels: [] };
+              if (!window.FLASHLY_FB || typeof window.FLASHLY_FB.saveRegistrationDocuments !== 'function') {
+                return out;
+              }
+              var pendingDocs = [];
+              var requiredKeySet = {};
+              requiredDocs.forEach(function (rd) {
+                requiredKeySet[rd.key] = rd.label;
+              });
+              requiredDocs.forEach(function (rd) {
+                var f = docFiles[rd.key];
+                if (!f) return;
+                var sig = targetRegId + '|' + String(f.name || '') + '_' + String(f.size || 0) + '_' + String(f.lastModified || 0);
+                if (syncedCloudDocSigs[rd.key] === sig) return;
+                pendingDocs.push({ docKey: rd.key, label: rd.label || REG_DOC_LABELS[rd.key] || rd.key, file: f, sig: sig });
+              });
+
+              var saveRes = { savedKeys: [], failedDocs: [] };
+              if (pendingDocs.length > 0) {
+                setSubmitProgress(55, 'Sənədlər yüklənir (' + pendingDocs.length + ')...');
+                var rawRes = await window.FLASHLY_FB.saveRegistrationDocuments({
+                  registrationId: targetRegId,
+                  draftToken: draftToken,
+                  docs: pendingDocs,
+                  meta: payloadMeta,
+                });
+                if (Array.isArray(rawRes)) {
+                  saveRes = { savedKeys: rawRes, failedDocs: [] };
+                } else if (rawRes && typeof rawRes === 'object') {
+                  saveRes = {
+                    savedKeys: Array.isArray(rawRes.savedKeys) ? rawRes.savedKeys : [],
+                    failedDocs: Array.isArray(rawRes.failedDocs) ? rawRes.failedDocs : [],
+                  };
+                }
+                pendingDocs.forEach(function (dd) {
+                  if (saveRes.savedKeys.indexOf(dd.docKey) !== -1) {
+                    syncedCloudDocSigs[dd.docKey] = dd.sig;
+                  }
+                });
+              }
+
+              var missingLabels = [];
+              requiredDocs.forEach(function (rd) {
+                var f = docFiles[rd.key];
+                var expectedSig = f ? (targetRegId + '|' + String(f.name || '') + '_' + String(f.size || 0) + '_' + String(f.lastModified || 0)) : '';
+                if (!f || syncedCloudDocSigs[rd.key] !== expectedSig) {
+                  missingLabels.push(rd.label || requiredKeySet[rd.key] || rd.key);
+                }
+              });
+              out.allOk = missingLabels.length === 0;
+              out.failedLabels = missingLabels;
+              return out;
+            }
+
             if (window.FLASHLY_FB && window.FLASHLY_FB.isReady() && typeof window.FLASHLY_FB.upsertRegistrationDraft === 'function') {
               try {
                 var preDraft = ensureRegDraftState();
@@ -15483,46 +15493,35 @@
                 prePayload.draftToken = preDraft.draftToken;
                 prePayload.cloudCreated = Boolean(preDraft.cloudCreated);
                 prePayload.invitedByCode = invitedByCode;
-                var preSaveRes = await window.FLASHLY_FB.upsertRegistrationDraft(prePayload);
-                var preTargetRegId = (preSaveRes && preSaveRes.id) ? preSaveRes.id : preDraft.registrationId;
-                if (preSaveRes && preSaveRes.ok) {
+
+                var preTargetRegId = preDraft.registrationId;
+                var regDocReady = false;
+                if (preDraft.cloudCreated && preDraft.pendingCreated && preTargetRegId) {
+                  regDocReady = true;
+                } else {
+                  setSubmitProgress(25, 'Məlumatlar yadda saxlanır...');
+                  var preSaveRes = await window.FLASHLY_FB.upsertRegistrationDraft(prePayload);
+                  preTargetRegId = (preSaveRes && preSaveRes.id) ? preSaveRes.id : preDraft.registrationId;
+                  if (preSaveRes && preSaveRes.ok) {
+                    regDocReady = true;
+                    preDraft.cloudCreated = true;
+                    preDraft.pendingCreated = true;
+                    preDraft.registrationId = preTargetRegId || preDraft.registrationId;
+                    saveLocalRegDraft(preDraft);
+                  }
+                }
+
+                if (regDocReady) {
                   savedFinalToCloud = true;
                   savedFinalRegId = preTargetRegId || '';
-                  preDraft.cloudCreated = true;
-                  preDraft.registrationId = savedFinalRegId || preDraft.registrationId;
-                  saveLocalRegDraft(preDraft);
-                  if (typeof window.FLASHLY_FB.recordRegContactLocks === 'function') {
-                    await window.FLASHLY_FB.recordRegContactLocks({
-                      registrationId: savedFinalRegId,
-                      phone: normPhoneStrict,
-                      email: normEmailStrict,
-                    });
-                  }
-                  if (typeof window.FLASHLY_FB.saveRegistrationDocuments === 'function') {
-                    var preDocsToSave = [];
-                    Object.keys(docFiles).forEach(function (dk) {
-                      if (docFiles[dk]) {
-                        preDocsToSave.push({
-                          docKey: dk,
-                          label: REG_DOC_LABELS[dk] || dk,
-                          file: docFiles[dk],
-                        });
-                      }
-                    });
-                    if (preDocsToSave.length > 0) {
-                      await window.FLASHLY_FB.saveRegistrationDocuments({
-                        registrationId: preTargetRegId,
-                        draftToken: preDraft.draftToken,
-                        docs: preDocsToSave,
-                        meta: {
-                          fullName: fullName || [prePayload.firstName || '', prePayload.lastName || ''].join(' ').trim(),
-                          phone: normPhoneStrict || prePayload.phone || prePayload.whatsapp || '',
-                          woltId: prePayload.woltId || '',
-                          email: normEmailStrict || prePayload.email || '',
-                        },
-                      });
-                    }
-                  }
+                  var docCheck = await uploadAndVerifyRegistrationDocs(preTargetRegId, preDraft.draftToken, {
+                    fullName: fullName || [prePayload.firstName || '', prePayload.lastName || ''].join(' ').trim(),
+                    phone: normPhoneStrict || prePayload.phone || prePayload.whatsapp || '',
+                    woltId: prePayload.woltId || '',
+                    email: normEmailStrict || prePayload.email || '',
+                  });
+                  docsAllSavedOk = docCheck.allOk;
+                  failedRequiredDocLabels = docCheck.failedLabels;
                 }
               } catch (preFbErr) {
                 console.warn('Firestore pre-submit save skipped:', preFbErr);
@@ -15758,7 +15757,7 @@
                 setSubmitProgress(75, 'Məlumatlar admin panelə yazılır...');
               }
 
-              // Persist courier name, ensure final registration & documents are saved to Firestore (status: 'pending'), mark Wolt ID registered, and increment inviter count
+              // Persist courier name, ensure final registration & all required documents are saved to Firestore (status: 'pending')
               setSavedCourierName(fullName);
               if (!savedFinalToCloud && window.FLASHLY_FB && window.FLASHLY_FB.isReady() && typeof window.FLASHLY_FB.upsertRegistrationDraft === 'function') {
                 try {
@@ -15773,38 +15772,17 @@
                   if (finalSaveRes && finalSaveRes.ok) {
                     savedFinalToCloud = true;
                     savedFinalRegId = targetRegId || savedFinalRegId;
-                    if (typeof window.FLASHLY_FB.recordRegContactLocks === 'function') {
-                      await window.FLASHLY_FB.recordRegContactLocks({
-                        registrationId: savedFinalRegId,
-                        phone: normPhoneStrict,
-                        email: normEmailStrict,
-                      });
-                    }
-                    if (typeof window.FLASHLY_FB.saveRegistrationDocuments === 'function') {
-                      var finalDocsToSave = [];
-                      Object.keys(docFiles).forEach(function (dk) {
-                        if (docFiles[dk]) {
-                          finalDocsToSave.push({
-                            docKey: dk,
-                            label: REG_DOC_LABELS[dk] || dk,
-                            file: docFiles[dk],
-                          });
-                        }
-                      });
-                      if (finalDocsToSave.length > 0) {
-                        await window.FLASHLY_FB.saveRegistrationDocuments({
-                          registrationId: targetRegId,
-                          draftToken: finalDraft.draftToken,
-                          docs: finalDocsToSave,
-                          meta: {
-                            fullName: fullName || [finalPayload.firstName || '', finalPayload.lastName || ''].join(' ').trim(),
-                            phone: normPhoneStrict || finalPayload.phone || finalPayload.whatsapp || '',
-                            woltId: finalPayload.woltId || '',
-                            email: normEmailStrict || finalPayload.email || '',
-                          },
-                        });
-                      }
-                    }
+                    finalDraft.cloudCreated = true;
+                    finalDraft.registrationId = savedFinalRegId || finalDraft.registrationId;
+                    saveLocalRegDraft(finalDraft);
+                    var docCheckRetry = await uploadAndVerifyRegistrationDocs(targetRegId, finalDraft.draftToken, {
+                      fullName: fullName || [finalPayload.firstName || '', finalPayload.lastName || ''].join(' ').trim(),
+                      phone: normPhoneStrict || finalPayload.phone || finalPayload.whatsapp || '',
+                      woltId: finalPayload.woltId || '',
+                      email: normEmailStrict || finalPayload.email || '',
+                    });
+                    docsAllSavedOk = docCheckRetry.allOk;
+                    failedRequiredDocLabels = docCheckRetry.failedLabels;
                   }
                 } catch (fbRegErr) {
                   console.warn('Firestore registration save skipped:', fbRegErr);
@@ -15815,6 +15793,32 @@
                 if (regSubmitProgress) regSubmitProgress.style.display = 'none';
                 showFormError('Müraciət saxlanılmadı. Zəhmət olmasa internet bağlantısını yoxlayıb yenidən cəhd edin.', true, summaryMsgPlain);
                 return;
+              }
+
+              if (!TELEGRAM_ENABLED && savedFinalToCloud && !docsAllSavedOk) {
+                if (regSubmitProgress) regSubmitProgress.style.display = 'none';
+                var failedListText = failedRequiredDocLabels.length > 0
+                  ? failedRequiredDocLabels.join(', ')
+                  : 'Sənəd şəkilləri';
+                showFormError(
+                  'Bu sənədlər bazaya tam yüklənmədi: ' + failedListText + '. Zəhmət olmasa daha kiçik JPG/PNG şəkil seçib (və ya interneti yoxlayıb) yenidən «Müraciəti Göndər» basın.',
+                  false
+                );
+                return;
+              }
+
+              // Record duplicate locks ONLY after registration & all required docs are verified saved
+              saveLocalSubmittedContact(normPhoneStrict, normEmailStrict);
+              if (savedFinalRegId && window.FLASHLY_FB && typeof window.FLASHLY_FB.recordRegContactLocks === 'function') {
+                try {
+                  await window.FLASHLY_FB.recordRegContactLocks({
+                    registrationId: savedFinalRegId,
+                    phone: normPhoneStrict,
+                    email: normEmailStrict,
+                  });
+                } catch (lockErr) {
+                  console.warn('Contact lock save skipped:', lockErr);
+                }
               }
 
               setSubmitProgress(100, TELEGRAM_ENABLED && REGISTRATION_VIDEO_ENABLED ? '✓ Video göndərildi' : '✓ Sorğunuz qəbul olundu', true);
@@ -20099,15 +20103,12 @@
             }
           }
         },
-        saveRegistrationDocuments: async ({ registrationId, draftToken, docs, meta }) => {
-          if (!db || !registrationId || !draftToken || !Array.isArray(docs) || docs.length === 0) return [];
+        saveRegistrationDocuments: async ({ registrationId, draftToken, docs }) => {
+          const empty = { savedKeys: [], failedDocs: [] };
+          if (!db || !registrationId || !draftToken || !Array.isArray(docs) || docs.length === 0) return empty;
           const cleanRegId = String(registrationId).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
           const cleanToken = String(draftToken).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
-          if (cleanRegId.length < 6 || cleanToken.length < 8) return [];
-          const archFullName = String((meta && meta.fullName) || '').trim().slice(0, 120);
-          const archPhone = String((meta && meta.phone) || '').trim().slice(0, 30);
-          const archWoltId = String((meta && meta.woltId) || '').trim().slice(0, 20);
-          const archEmail = String((meta && meta.email) || '').trim().slice(0, 120);
+          if (cleanRegId.length < 6 || cleanToken.length < 8) return empty;
 
           const allowedKeys = new Set([
             'id_front',
@@ -20123,7 +20124,7 @@
           const compressToDataUrl = (fileOrBlob) =>
             new Promise((resolve) => {
               if (!fileOrBlob) {
-                resolve(null);
+                resolve({ dataUrl: null, reason: 'missing_file' });
                 return;
               }
               const objUrl = URL.createObjectURL(fileOrBlob);
@@ -20133,8 +20134,8 @@
                 try {
                   const nw = img.naturalWidth || img.width || 1200;
                   const nh = img.naturalHeight || img.height || 900;
-                  const scales = [1200, 960, 720];
-                  const qualities = [0.74, 0.58, 0.44];
+                  const scales = [1080, 900, 720, 600];
+                  const qualities = [0.70, 0.56, 0.42];
                   let bestUrl = '';
 
                   for (let sIdx = 0; sIdx < scales.length; sIdx++) {
@@ -20160,32 +20161,41 @@
                     for (let qIdx = 0; qIdx < qualities.length; qIdx++) {
                       const candidate = canvas.toDataURL('image/jpeg', qualities[qIdx]);
                       bestUrl = candidate;
-                      if (candidate.length <= 450000) {
-                        resolve(candidate);
+                      if (candidate.length <= 320000) {
+                        resolve({ dataUrl: candidate, reason: '' });
                         return;
                       }
                     }
                   }
-                  resolve(bestUrl && bestUrl.length <= 540000 ? bestUrl : null);
+                  if (bestUrl && bestUrl.length <= 540000) {
+                    resolve({ dataUrl: bestUrl, reason: '' });
+                  } else {
+                    resolve({ dataUrl: null, reason: 'too_large' });
+                  }
                 } catch (err) {
-                  resolve(null);
+                  resolve({ dataUrl: null, reason: 'encode_error' });
                 }
               };
               img.onerror = () => {
                 URL.revokeObjectURL(objUrl);
-                resolve(null);
+                resolve({ dataUrl: null, reason: 'decode_error' });
               };
               img.src = objUrl;
             });
 
           const savedKeys = [];
+          const failedDocs = [];
           for (const item of docs) {
             if (!item || !allowedKeys.has(item.docKey) || !item.file) continue;
+            const label = String(item.label || item.docKey).trim().slice(0, 80) || item.docKey;
             try {
-              const dataUrl = await compressToDataUrl(item.file);
-              if (!dataUrl || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl)) continue;
-              const label = String(item.label || item.docKey).trim().slice(0, 80) || item.docKey;
-              await setDoc(doc(db, 'registrations', cleanRegId, 'documents', item.docKey), {
+              const comp = await compressToDataUrl(item.file);
+              const dataUrl = comp && comp.dataUrl ? comp.dataUrl : '';
+              if (!dataUrl || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl)) {
+                failedDocs.push({ docKey: item.docKey, label, reason: (comp && comp.reason) || 'invalid_image' });
+                continue;
+              }
+              const docPayload = {
                 registrationId: cleanRegId,
                 draftToken: cleanToken,
                 docKey: item.docKey,
@@ -20194,36 +20204,37 @@
                 dataUrl,
                 sizeBytes: dataUrl.length,
                 updatedAt: serverTimestamp(),
-              });
-              savedKeys.push(item.docKey);
-              if (item.docKey !== 'video_thumb') {
-                const archiveId = `${cleanRegId}__${item.docKey}`.slice(0, 110);
+              };
+              // Single canonical write to registrations/{id}/documents/{docKey} (avoids 2x write quota).
+              // Admin panel automatically archives docs permanently into document_archive on delete.
+              let saved = false;
+              let lastCode = '';
+              for (let attempt = 0; attempt < 2; attempt++) {
                 try {
-                  await setDoc(doc(db, 'document_archive', archiveId), {
-                    archiveId,
-                    registrationId: cleanRegId,
-                    draftToken: cleanToken,
-                    docKey: item.docKey,
-                    label,
-                    mimeType: 'image/jpeg',
-                    dataUrl,
-                    sizeBytes: dataUrl.length,
-                    fullName: archFullName,
-                    phone: archPhone,
-                    woltId: archWoltId,
-                    email: archEmail,
-                    createdAt: serverTimestamp(),
-                    updatedAt: serverTimestamp(),
-                  });
-                } catch (archErr) {
-                  // Ignore if already archived permanently (immutable for non-admins).
+                  await setDoc(doc(db, 'registrations', cleanRegId, 'documents', item.docKey), docPayload);
+                  saved = true;
+                  break;
+                } catch (writeErr) {
+                  lastCode = writeErr && writeErr.code ? String(writeErr.code) : 'write_failed';
+                  if (lastCode.includes('permission-denied') || lastCode.includes('resource-exhausted')) {
+                    break;
+                  }
+                  await new Promise((r) => setTimeout(r, 450));
                 }
               }
+              if (saved) {
+                savedKeys.push(item.docKey);
+              } else {
+                failedDocs.push({ docKey: item.docKey, label, reason: lastCode || 'write_failed' });
+                console.warn('Registration document save failed:', item.docKey, lastCode);
+              }
             } catch (docSaveErr) {
-              console.warn('Registration document save skipped:', item.docKey, docSaveErr && docSaveErr.message ? docSaveErr.message : docSaveErr);
+              const errMsg = docSaveErr && docSaveErr.message ? docSaveErr.message : String(docSaveErr);
+              failedDocs.push({ docKey: item.docKey, label, reason: errMsg });
+              console.warn('Registration document save skipped:', item.docKey, errMsg);
             }
           }
-          return savedKeys;
+          return { savedKeys, failedDocs };
         },
         computeRegContactLockKey: async (kind, value) => {
           const clean = String(value || '').trim();

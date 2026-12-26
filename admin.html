@@ -5312,6 +5312,9 @@
                 <div id="archive-groups-container" class="archive-groups-stack">
                   <div class="empty-row">Sənədləri görmək üçün bölmə açılır...</div>
                 </div>
+                <div id="archive-load-more-wrap" style="display: none; justify-content: center; margin-top: 14px">
+                  <button type="button" id="archive-load-more-btn" class="btn">Daha çox yüklə (24 sənəd)</button>
+                </div>
               </div>
             </div>
           </section>
@@ -6686,6 +6689,7 @@
         where,
         orderBy,
         limit,
+        startAfter,
         onSnapshot,
         serverTimestamp,
       } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
@@ -6781,6 +6785,8 @@
       const archiveSummaryTextEl = document.getElementById('archive-summary-text');
       const archiveStatusLineEl = document.getElementById('archive-status-line');
       const archiveGroupsContainer = document.getElementById('archive-groups-container');
+      const archiveLoadMoreWrap = document.getElementById('archive-load-more-wrap');
+      const archiveLoadMoreBtn = document.getElementById('archive-load-more-btn');
       const cashStatusForm = document.getElementById('cash-status-form');
       const cashStatusWoltInput = document.getElementById('cash-status-wolt-input');
       const cashStatusSelect = document.getElementById('cash-status-select');
@@ -6988,6 +6994,10 @@
       let archiveDocs = [];
       let archiveLoaded = false;
       let archiveLoading = false;
+      let archiveLastDocSnap = null;
+      let archiveHasMore = false;
+      let archiveUseOrderBy = true;
+      const ARCHIVE_PAGE_SIZE = 24;
       let archiveSyncBusy = false;
       let archiveDeleteArmedKey = null;
       let archiveDeleteTimer = null;
@@ -8398,7 +8408,7 @@
           const stSpan = document.createElement('span');
           stSpan.className = 'status-text';
           stSpan.setAttribute('data-status', norm);
-          stSpan.textContent = getStatusLabel(norm);
+          stSpan.textContent = cand.status === 'incomplete' ? 'Yeni (Yarımçıq)' : getStatusLabel(norm);
 
           top.appendChild(nameSpan);
           top.appendChild(stSpan);
@@ -9370,61 +9380,117 @@
           detailDeleteBtn.disabled = true;
           detailDeleteBtn.textContent = 'Silinir...';
 
+          let archiveFailedCount = 0;
           try {
-            const [docsSnap, histSnap] = await Promise.all([
-              getDocs(collection(db, 'registrations', cand.id, 'documents')),
-              getDocs(collection(db, 'registrations', cand.id, 'history')),
-            ]);
+            let docsSnap = null;
+            let histSnap = null;
+            try {
+              docsSnap = await getDocs(collection(db, 'registrations', cand.id, 'documents'));
+            } catch (docsReadErr) {
+              console.warn('Could not read documents subcollection before delete:', docsReadErr);
+            }
+            try {
+              histSnap = await getDocs(collection(db, 'registrations', cand.id, 'history'));
+            } catch (histReadErr) {
+              console.warn('Could not read history subcollection before delete:', histReadErr);
+            }
+
             // Preserve all courier documents permanently in document_archive before deleting registration
-            for (const dSnap of docsSnap.docs) {
-              const d = dSnap.data() || {};
-              const docKey = String(d.docKey || dSnap.id || '');
-              if (!docKey || docKey === 'video_thumb') continue;
-              const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
-              if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) continue;
-              const archiveId = `${cand.id}__${docKey}`.slice(0, 110);
-              try {
-                const existingArch = await getDoc(doc(db, 'document_archive', archiveId));
-                if (!existingArch.exists()) {
-                  await setDoc(doc(db, 'document_archive', archiveId), {
-                    archiveId,
-                    registrationId: String(cand.id).slice(0, 80),
-                    draftToken: String(d.draftToken || cand.draftToken || 'archived_token').slice(0, 80),
-                    docKey,
-                    label: String(DOC_KEY_LABELS[docKey] || d.label || docKey).slice(0, 80),
-                    mimeType: ['image/jpeg', 'image/png', 'image/webp'].includes(d.mimeType) ? d.mimeType : 'image/jpeg',
-                    dataUrl,
-                    sizeBytes: Math.max(10, Math.min(550000, Number(d.sizeBytes) || dataUrl.length)),
-                    fullName: getCandidateDisplayName(cand).slice(0, 120),
-                    phone: String(cand.phone || cand.whatsapp || '').slice(0, 30),
-                    woltId: String(cand.woltId || '').slice(0, 20),
-                    email: String(cand.email || '').slice(0, 120),
-                    createdAt: serverTimestamp(),
-                    updatedAt: serverTimestamp(),
-                  });
+            if (docsSnap && docsSnap.docs && docsSnap.docs.length > 0) {
+              for (const dSnap of docsSnap.docs) {
+                const d = dSnap.data() || {};
+                const docKey = String(d.docKey || dSnap.id || '');
+                if (!docKey || docKey === 'video_thumb') continue;
+                const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
+                if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) continue;
+                const archiveId = `${cand.id}__${docKey}`.slice(0, 110);
+                try {
+                  const existingArch = await getDoc(doc(db, 'document_archive', archiveId));
+                  if (!existingArch.exists()) {
+                    await setDoc(doc(db, 'document_archive', archiveId), {
+                      archiveId,
+                      registrationId: String(cand.id).slice(0, 80),
+                      draftToken: String(d.draftToken || cand.draftToken || 'archived_token').slice(0, 80),
+                      docKey,
+                      label: String(DOC_KEY_LABELS[docKey] || d.label || docKey).slice(0, 80),
+                      mimeType: ['image/jpeg', 'image/png', 'image/webp'].includes(d.mimeType) ? d.mimeType : 'image/jpeg',
+                      dataUrl,
+                      sizeBytes: Math.max(10, Math.min(550000, Number(d.sizeBytes) || dataUrl.length)),
+                      fullName: getCandidateDisplayName(cand).slice(0, 120),
+                      phone: String(cand.phone || cand.whatsapp || '').slice(0, 30),
+                      woltId: String(cand.woltId || '').slice(0, 20),
+                      email: String(cand.email || '').slice(0, 120),
+                      createdAt: serverTimestamp(),
+                      updatedAt: serverTimestamp(),
+                    });
+                  }
+                } catch (archErr) {
+                  archiveFailedCount += 1;
+                  console.warn('Archive preserve before delete skipped:', archErr);
                 }
-              } catch (archErr) {
-                console.warn('Archive preserve before delete skipped:', archErr);
               }
             }
-            const batch = writeBatch(db);
-            docsSnap.forEach((d) => batch.delete(d.ref));
-            histSnap.forEach((h) => batch.delete(h.ref));
-            batch.delete(doc(db, 'registrations', cand.id));
-            await batch.commit();
+
+            const subDocRefs = [];
+            if (docsSnap) docsSnap.forEach((d) => subDocRefs.push(d.ref));
+            if (histSnap) histSnap.forEach((h) => subDocRefs.push(h.ref));
+
+            let combinedOk = false;
+            if (subDocRefs.length < 400) {
+              try {
+                const batch = writeBatch(db);
+                subDocRefs.forEach((ref) => batch.delete(ref));
+                batch.delete(doc(db, 'registrations', cand.id));
+                await batch.commit();
+                combinedOk = true;
+              } catch (batchErr) {
+                console.warn('Combined batch delete failed, retrying individually:', batchErr);
+              }
+            }
+
+            if (!combinedOk) {
+              // Fallback: delete sub-docs in smaller independent steps so one bad doc does not hide the real error
+              for (const ref of subDocRefs) {
+                try {
+                  await deleteDoc(ref);
+                } catch (subDelErr) {
+                  console.warn('Sub-doc delete skipped:', ref.path, subDelErr);
+                }
+              }
+              await deleteDoc(doc(db, 'registrations', cand.id));
+            }
+
             if (archiveLoaded) archiveLoaded = false;
+            archiveLastDocSnap = null;
+            archiveHasMore = false;
             selectedCourierId = null;
             selectedCourierDocs = [];
             selectedCourierHistory = [];
             if (couriersSplitEl) couriersSplitEl.classList.remove('has-mobile-detail');
             renderCourierDetail(null, false);
-            showToast('Kuryer qeydiyyatı silindi. Sənədləri «Sənəd Arxivi»ndə saxlanıldı.', 'success');
+            showToast(
+              archiveFailedCount > 0
+                ? 'Qeydiyyat silindi (amma bəzi sənədlər arxivə düşmədi — limiti/bağlantını yoxlayın).'
+                : 'Kuryer qeydiyyatı silindi. Sənədləri «Sənəd Arxivi»ndə saxlanıldı.',
+              archiveFailedCount > 0 ? undefined : 'success'
+            );
           } catch (error) {
             detailDeleteBtn.disabled = false;
             detailDeleteBtn.className = 'btn btn-danger-outline';
             detailDeleteBtn.textContent = 'Sil';
-            showToast('Qeydiyyat silinə bilmədi.', 'error');
-            handleFirestoreError(error, OperationType.DELETE, `registrations/${cand.id}`);
+            const errCode = error && error.code ? String(error.code) : '';
+            const reasonMap = {
+              'resource-exhausted': 'Firebase gündəlik limiti dolub',
+              'permission-denied': 'İcazə xətası — səhifəni yeniləyib yenidən giriş edin',
+              unavailable: 'İnternet/baza bağlantısı yoxdur',
+              'failed-precondition': 'Baza şərti/indeks xətası',
+            };
+            const friendly = reasonMap[errCode] || '';
+            showToast(
+              'Qeydiyyat silinə bilmədi' + (friendly ? `: ${friendly}` : '') + (errCode ? ` (${errCode}).` : '.'),
+              'error'
+            );
+            logFirestoreErrorSafe(error, OperationType.DELETE, `registrations/${cand.id}`);
           }
         });
       }
@@ -11614,19 +11680,26 @@
 
         const groups = Array.from(groupsMap.values()).sort((a, b) => b.createdAtMs - a.createdAtMs);
         if (archiveSummaryTextEl) {
-          archiveSummaryTextEl.textContent = `${groups.length} kuryer · ${filtered.length} sənəd`;
+          archiveSummaryTextEl.textContent = `${groups.length} kuryer · ${filtered.length} sənəd` + (archiveHasMore ? ' (daha çox var)' : '');
+        }
+        if (archiveLoadMoreWrap) {
+          archiveLoadMoreWrap.style.display = archiveHasMore && !q ? 'flex' : 'none';
+        }
+        if (archiveLoadMoreBtn) {
+          archiveLoadMoreBtn.disabled = archiveLoading;
+          archiveLoadMoreBtn.textContent = archiveLoading ? 'Yüklənir...' : `Daha çox yüklə (${ARCHIVE_PAGE_SIZE} sənəd)`;
         }
 
         archiveGroupsContainer.innerHTML = '';
-        if (archiveLoading) {
+        if (archiveLoading && archiveDocs.length === 0) {
           archiveGroupsContainer.innerHTML = '<div class="empty-row">Arxiv sənədləri yüklənir...</div>';
           return;
         }
         if (groups.length === 0) {
           archiveGroupsContainer.innerHTML = `<div class="empty-row">${
             archiveDocs.length === 0
-              ? 'Arxivdə hələ sənəd yoxdur. Yeni qeydiyyatların sənədləri avtomatik buraya düşəcək; köhnə sənədlər üçün «Köhnə sənədləri arxivlə» düyməsinə basın.'
-              : 'Axtarışa uyğun sənəd tapılmadı.'
+              ? 'Arxivdə hələ sənəd yoxdur. Silinmiş qeydiyyatların sənədləri avtomatik buraya düşür; aktiv qeydiyyatları köçürmək üçün «Köhnə sənədləri arxivlə» düyməsinə basın.'
+              : 'Yüklənmiş arxivdə axtarışa uyğun sənəd tapılmadı.'
           }</div>`;
           return;
         }
@@ -11764,23 +11837,28 @@
         });
       }
 
-      async function loadArchiveDocuments(force) {
+      async function loadArchiveDocuments(force, append) {
         if (!db || archiveLoading) return;
-        if (archiveLoaded && !force) {
+        if (archiveLoaded && !force && !append) {
           renderArchiveView();
           return;
         }
+        if (append && (!archiveHasMore || !archiveLastDocSnap)) {
+          return;
+        }
         archiveLoading = true;
-        setArchiveStatusLine('Arxiv sənədləri oxunur...', false);
+        if (!append) {
+          archiveLastDocSnap = null;
+          archiveHasMore = false;
+        }
+        setArchiveStatusLine(append ? 'Növbəti arxiv sənədləri oxunur...' : 'Arxiv sənədləri oxunur...', false);
         renderArchiveView();
         try {
-          const snap = await getDocs(query(collection(db, 'document_archive'), limit(500)));
-          const list = [];
-          snap.forEach((docSnap) => {
+          const mapArchiveSnap = (docSnap) => {
             const d = docSnap.data() || {};
             const dataUrl = typeof d.dataUrl === 'string' ? d.dataUrl.trim() : '';
-            if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) return;
-            list.push({
+            if (!SAFE_IMAGE_DATA_URL_RE.test(dataUrl)) return null;
+            return {
               archiveId: String(d.archiveId || docSnap.id),
               registrationId: String(d.registrationId || ''),
               draftToken: String(d.draftToken || ''),
@@ -11794,9 +11872,52 @@
               email: String(d.email || ''),
               createdAt: d.createdAt || d.updatedAt || null,
               updatedAt: d.updatedAt || d.createdAt || null,
-            });
+            };
+          };
+
+          const buildArchiveQuery = (useOrder) => {
+            const parts = [collection(db, 'document_archive')];
+            if (useOrder) parts.push(orderBy('createdAt', 'desc'));
+            if (append && archiveLastDocSnap) parts.push(startAfter(archiveLastDocSnap));
+            parts.push(limit(ARCHIVE_PAGE_SIZE));
+            return query(...parts);
+          };
+
+          let snap;
+          try {
+            snap = await getDocs(buildArchiveQuery(archiveUseOrderBy));
+          } catch (qErr) {
+            if (archiveUseOrderBy && isIndexFallbackError(qErr)) {
+              archiveUseOrderBy = false;
+              snap = await getDocs(buildArchiveQuery(false));
+            } else {
+              throw qErr;
+            }
+          }
+
+          const pageItems = [];
+          snap.forEach((docSnap) => {
+            const item = mapArchiveSnap(docSnap);
+            if (item) pageItems.push(item);
           });
-          archiveDocs = sortDocsDesc(list, 'createdAt');
+
+          if (snap.docs.length > 0) {
+            archiveLastDocSnap = snap.docs[snap.docs.length - 1];
+          }
+          archiveHasMore = snap.docs.length === ARCHIVE_PAGE_SIZE;
+
+          if (append) {
+            const seen = new Set(archiveDocs.map((x) => x.archiveId));
+            pageItems.forEach((item) => {
+              if (!seen.has(item.archiveId)) {
+                archiveDocs.push(item);
+                seen.add(item.archiveId);
+              }
+            });
+            archiveDocs = sortDocsDesc(archiveDocs, 'createdAt');
+          } else {
+            archiveDocs = sortDocsDesc(pageItems, 'createdAt');
+          }
           archiveLoaded = true;
           updateArchiveNavBadge();
           setArchiveStatusLine('', false);
@@ -11888,7 +12009,10 @@
         archiveSearchInput.addEventListener('input', renderArchiveView);
       }
       if (archiveRefreshBtn) {
-        archiveRefreshBtn.addEventListener('click', () => loadArchiveDocuments(true));
+        archiveRefreshBtn.addEventListener('click', () => loadArchiveDocuments(true, false));
+      }
+      if (archiveLoadMoreBtn) {
+        archiveLoadMoreBtn.addEventListener('click', () => loadArchiveDocuments(false, true));
       }
       if (archiveSyncBtn) {
         archiveSyncBtn.addEventListener('click', () => syncLegacyDocsToArchive());
