@@ -591,6 +591,7 @@
       }
 
       .brand-link {
+        position: relative;
         display: inline-flex;
         align-items: center;
         flex-shrink: 0;
@@ -7566,6 +7567,404 @@
           animation: none !important;
         }
       }
+
+      /* === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ) === */
+      .ny-loading-note {
+        margin-top: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #B45309;
+      }
+
+      .top-trust-bar {
+        background: linear-gradient(90deg, #07201A 0%, #0A1F33 32%, #0A1F33 68%, #07201A 100%);
+        border-bottom: 1px solid rgba(245, 198, 92, 0.28);
+      }
+
+      .ny-greeting-strip {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(90deg, #0B3A2E 0%, #10493A 50%, #0B3A2E 100%);
+        color: #FFF7E0;
+        text-align: center;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.35;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-bottom: 1px solid rgba(245, 198, 92, 0.35);
+      }
+
+      .ny-greeting-strip::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 0%, rgba(255, 224, 130, 0.14) 50%, transparent 100%);
+        transform: translateX(-100%);
+        animation: nyShimmer 6.5s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .ny-greeting-year {
+        color: #FCD34D;
+        font-weight: 800;
+      }
+
+      .ny-greeting-desktop-extra {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .ny-greeting-strip {
+          font-size: 12.5px;
+          padding: 7px 18px;
+        }
+        .ny-greeting-desktop-extra {
+          display: inline;
+          color: rgba(255, 247, 224, 0.88);
+          font-weight: 600;
+        }
+      }
+
+      @keyframes nyShimmer {
+        0%, 60% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+
+      /* Delicate fairy-light wire draped under the site header */
+      .ny-garland-wrap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -15px;
+        height: 16px;
+        pointer-events: none;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .ny-garland-svg {
+        width: 100%;
+        min-width: 780px;
+        max-width: 1600px;
+        height: 16px;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .ny-bulb {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: nyTwinkle 3.2s ease-in-out infinite;
+      }
+      .ny-bulb.b2 { animation-delay: 0.7s; }
+      .ny-bulb.b3 { animation-delay: 1.4s; }
+      .ny-bulb.b4 { animation-delay: 2.1s; }
+
+      @keyframes nyTwinkle {
+        0%, 100% { opacity: 0.96; }
+        50% { opacity: 0.52; }
+      }
+
+      /* Subtle corner pine sprigs & ornaments inside hero section */
+      .ny-hero-corner {
+        position: absolute;
+        top: 0;
+        width: 150px;
+        height: 112px;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.5;
+      }
+      .ny-hero-corner.is-left { left: -6px; }
+      .ny-hero-corner.is-right { right: -6px; transform: scaleX(-1); }
+
+      @media (min-width: 768px) {
+        .ny-hero-corner {
+          width: 240px;
+          height: 175px;
+          opacity: 0.92;
+        }
+      }
+
+      .ny-hero-festive-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(11,58,46,0.18) 0%, rgba(245,198,92,0.72) 28%, rgba(0,153,187,0.55) 50%, rgba(245,198,92,0.72) 72%, rgba(11,58,46,0.18) 100%);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* Playful Santa hat perched cleanly on desktop hero emblem */
+      .ny-santa-hat {
+        position: absolute;
+        top: -30px;
+        right: -12px;
+        width: 96px;
+        height: 82px;
+        transform: rotate(19deg);
+        filter: drop-shadow(0 6px 10px rgba(10, 31, 51, 0.2));
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .hero-logo-emblem {
+        border-color: rgba(217, 170, 62, 0.42);
+      }
+
+      /* Ultra-lightweight falling snow (sits behind header/modals/forms) */
+      .ny-snow-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 4;
+      }
+
+      .ny-flake {
+        position: absolute;
+        top: -24px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(210, 240, 250, 0.7) 70%, rgba(255, 255, 255, 0) 100%);
+        box-shadow: 0 0 6px rgba(186, 230, 253, 0.55);
+        will-change: transform;
+        animation: nyFall linear infinite;
+      }
+
+      @keyframes nyFall {
+        0% {
+          transform: translate3d(0, -4vh, 0);
+        }
+        50% {
+          transform: translate3d(var(--ny-drift, 16px), 52vh, 0);
+        }
+        100% {
+          transform: translate3d(calc(var(--ny-drift, 16px) * -0.4), 108vh, 0);
+        }
+      }
+
+      .ny-flake.is-star {
+        background: none;
+        box-shadow: none;
+        color: rgba(186, 230, 253, 0.85);
+        font-size: 13px;
+        line-height: 1;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+      }
+
+      @media (max-width: 767px) {
+        .ny-flake.is-desktop-only {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ny-snow-layer,
+        .ny-greeting-strip::after {
+          display: none !important;
+        }
+        .ny-bulb {
+          animation: none !important;
+          opacity: 0.9 !important;
+        }
+      }
+
+      /* Santa hat perched on the blue Wolt bag in the top-left header logo (mobile + desktop) */
+      .ny-header-bag-hat {
+        position: absolute;
+        left: 11.5%;
+        top: -20%;
+        width: 22%;
+        max-width: 34px;
+        min-width: 22px;
+        height: auto;
+        transform: rotate(-14deg);
+        filter: drop-shadow(0 2px 3px rgba(10, 31, 51, 0.25));
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      /* New Year Free Registration Campaign Modal */
+      .ny-campaign-card {
+        padding: 0 !important;
+        overflow: hidden;
+        max-width: 440px;
+        border: 1.5px solid rgba(217, 170, 62, 0.45);
+        box-shadow: 0 24px 60px rgba(7, 32, 26, 0.34), 0 6px 20px rgba(10, 31, 51, 0.2);
+      }
+
+      .ny-campaign-hero {
+        position: relative;
+        background: linear-gradient(145deg, #07201A 0%, #0E4436 52%, #0A2538 100%);
+        color: #FFFFFF;
+        padding: 24px 22px 22px;
+        text-align: center;
+        overflow: hidden;
+        border-bottom: 2px solid rgba(245, 198, 92, 0.55);
+      }
+
+      .ny-campaign-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #FFFFFF;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .ny-campaign-close:hover {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .ny-campaign-kicker {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #FCD34D;
+        margin: 0 0 8px;
+      }
+
+      .ny-campaign-title {
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+        margin: 0;
+      }
+
+      .ny-campaign-title-accent {
+        color: #FCD34D;
+      }
+
+      .ny-campaign-date-line {
+        margin: 10px 0 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: #D1FAE5;
+      }
+
+      .ny-campaign-body {
+        padding: 20px 22px 22px;
+        background: #FFFFFF;
+      }
+
+      .ny-campaign-desc {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #334155;
+        text-align: center;
+      }
+
+      .ny-campaign-price-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        background: #F0FDF4;
+        border: 1px solid #BBF7D0;
+      }
+
+      .ny-campaign-price-num {
+        font-size: 30px;
+        font-weight: 900;
+        color: #065F46;
+        line-height: 1;
+      }
+
+      .ny-campaign-price-note {
+        font-size: 13px;
+        font-weight: 700;
+        color: #047857;
+      }
+
+      .ny-campaign-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .ny-campaign-list li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #0F172A;
+        line-height: 1.35;
+      }
+
+      .ny-campaign-check {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: #DCFCE7;
+        color: #15803D;
+        font-size: 12px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .ny-campaign-dismiss {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        border: none;
+        background: transparent;
+        color: #64748B;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .ny-campaign-dismiss:hover {
+        color: #0A1F33;
+      }
+
+      @media (max-width: 480px) {
+        .ny-campaign-hero {
+          padding: 22px 18px 18px;
+        }
+        .ny-campaign-title {
+          font-size: 21px;
+        }
+        .ny-campaign-body {
+          padding: 18px 18px 18px;
+        }
+      }
+      /* === /YENİ İL 2027 BƏZƏYİ === */
     </style>
   </head>
   <body>
@@ -7588,6 +7987,23 @@
       <p style="margin-top: 4px; font-size: 13px; font-weight: 700; color: #007E9C;">
         Wolt Kuryer Qeydiyyatı | Bakı
       </p>
+      <p class="ny-loading-note">✦ Yeni İliniz Mübarək · 2027 ✦</p>
+    </div>
+
+    <!-- === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ): Qar yağışı === -->
+    <div id="ny-snow-layer" class="ny-snow-layer" aria-hidden="true"></div>
+
+    <!-- NEW YEAR 2027 GREETING STRIP -->
+    <div class="ny-greeting-strip" role="region" aria-label="Yeni İl təbriki">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true" style="flex-shrink:0;">
+        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+      </svg>
+      <span>
+        Yeni İliniz Mübarək, <span class="ny-greeting-year">2027</span>!<span class="ny-greeting-desktop-extra"> · Bütün kuryerlərə bol qazanc və uğurlu yollar diləyirik</span>
+      </span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true" style="flex-shrink:0;">
+        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+      </svg>
     </div>
 
 
@@ -7603,13 +8019,14 @@
         <button type="button" id="top-promo-prev" class="top-promo-nav-btn" aria-label="Əvvəlki elan">‹</button>
         <button type="button" id="top-promo-cta" class="top-promo-slide-btn" aria-live="polite">
           <span class="top-promo-dot" aria-hidden="true"></span>
-          <span id="top-promo-text" class="top-promo-text">Dostunu gətir, 5 AZN bonus qazan</span>
+          <span id="top-promo-text" class="top-promo-text">Yeni ilə özəl: 31 dekabra qədər qeydiyyat ödənişsizdir</span>
           <span class="top-promo-action">Qeydiyyat →</span>
         </button>
         <div class="top-promo-dots" role="tablist" aria-label="Elan seçimi">
           <button type="button" class="top-promo-pip is-active" data-promo-idx="0" aria-label="1-ci elan" aria-selected="true"></button>
           <button type="button" class="top-promo-pip" data-promo-idx="1" aria-label="2-ci elan" aria-selected="false"></button>
           <button type="button" class="top-promo-pip" data-promo-idx="2" aria-label="3-cü elan" aria-selected="false"></button>
+          <button type="button" class="top-promo-pip" data-promo-idx="3" aria-label="4-cü elan" aria-selected="false"></button>
         </div>
         <button type="button" id="top-promo-next" class="top-promo-nav-btn" aria-label="Növbəti elan">›</button>
       </div>
@@ -7624,6 +8041,14 @@
           class="brand-link"
           aria-label="FLASHLY yuxarı qayıt"
         >
+          <!-- === YENİ İL 2027 BƏZƏYİ: Sol üst çanta üstündə Şaxta baba papağı === -->
+          <svg class="ny-header-bag-hat" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+            <path d="M18 72 C24 34, 58 14, 96 22 C86 30, 82 40, 86 50 C70 50, 52 58, 42 72 Z" fill="#DC2626"/>
+            <path d="M24 68 C30 38, 56 22, 86 24 C66 32, 46 44, 34 68 Z" fill="#EF4444" opacity="0.65"/>
+            <path d="M88 22 C100 26, 108 38, 106 50" stroke="#B91C1C" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="106" cy="54" r="10.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="8" y="64" width="76" height="19" rx="9.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+          </svg>
           <img
             class="brand-top-logo"
             src="assets/aistudio/flashly_logo_top.png"
@@ -7663,11 +8088,67 @@
           </button>
         </div>
       </div>
+      <!-- === YENİ İL 2027 BƏZƏYİ: Header altı işıq zolağı === -->
+      <div class="ny-garland-wrap" aria-hidden="true">
+        <svg class="ny-garland-svg" viewBox="0 0 1200 18" preserveAspectRatio="xMidYMin slice" fill="none">
+          <path d="M0 1 Q 60 11 120 1 T 240 1 T 360 1 T 480 1 T 600 1 T 720 1 T 840 1 T 960 1 T 1080 1 T 1200 1" stroke="rgba(11,58,46,0.42)" stroke-width="1.4" fill="none"/>
+          <circle class="ny-bulb" cx="60" cy="8.5" r="3.2" fill="#F59E0B"/>
+          <circle class="ny-bulb b2" cx="180" cy="8.5" r="3.0" fill="#00B4D8"/>
+          <circle class="ny-bulb b3" cx="300" cy="8.5" r="3.2" fill="#E11D48"/>
+          <circle class="ny-bulb b4" cx="420" cy="8.5" r="3.0" fill="#FDE047"/>
+          <circle class="ny-bulb" cx="540" cy="8.5" r="3.2" fill="#00B4D8"/>
+          <circle class="ny-bulb b2" cx="660" cy="8.5" r="3.2" fill="#F59E0B"/>
+          <circle class="ny-bulb b3" cx="780" cy="8.5" r="3.0" fill="#E11D48"/>
+          <circle class="ny-bulb b4" cx="900" cy="8.5" r="3.2" fill="#FDE047"/>
+          <circle class="ny-bulb" cx="1020" cy="8.5" r="3.0" fill="#00B4D8"/>
+          <circle class="ny-bulb b2" cx="1140" cy="8.5" r="3.2" fill="#F59E0B"/>
+        </svg>
+      </div>
     </header>
 
     <main id="top">
       <!-- HERO SECTION -->
       <section class="hero-section">
+        <!-- === YENİ İL 2027 BƏZƏYİ: Şam budaqları və bəzəklər === -->
+        <svg class="ny-hero-corner is-left" viewBox="0 0 240 175" fill="none" aria-hidden="true">
+          <path d="M-8 12 C48 28, 108 18, 178 4 C132 34, 86 58, 22 76" stroke="#14532D" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+          <path d="M-10 8 C35 4, 80 18, 130 6" stroke="#166534" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 10" opacity="0.65"/>
+          <path d="M-12 28 C28 52, 68 72, 104 92" stroke="#15803D" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.55"/>
+          <path d="M40 14 C72 34, 112 40, 156 26" stroke="#0B3A2E" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 10" opacity="0.5"/>
+          <line x1="68" y1="22" x2="68" y2="54" stroke="#B45309" stroke-width="1.4"/>
+          <circle cx="68" cy="64" r="11" fill="#DC2626"/>
+          <circle cx="64.5" cy="60.5" r="3" fill="#FCA5A5" opacity="0.75"/>
+          <rect x="65" y="51.5" width="6" height="4" rx="1" fill="#F59E0B"/>
+          <line x1="118" y1="12" x2="118" y2="38" stroke="#B45309" stroke-width="1.3"/>
+          <circle cx="118" cy="46" r="8.5" fill="#F59E0B"/>
+          <circle cx="115" cy="43" r="2.4" fill="#FEF08A" opacity="0.85"/>
+          <rect x="115.5" y="36" width="5" height="3.2" rx="1" fill="#B45309"/>
+          <line x1="34" y1="42" x2="34" y2="86" stroke="#0E7490" stroke-width="1.2"/>
+          <circle cx="34" cy="95" r="9" fill="#0099BB"/>
+          <circle cx="31" cy="92" r="2.5" fill="#BAE6FD" opacity="0.85"/>
+          <rect x="31.5" y="84.5" width="5" height="3.2" rx="1" fill="#F59E0B"/>
+          <path d="M162 28l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2 2.2-5.8z" fill="#F59E0B" opacity="0.9"/>
+        </svg>
+        <svg class="ny-hero-corner is-right" viewBox="0 0 240 175" fill="none" aria-hidden="true">
+          <path d="M-8 12 C48 28, 108 18, 178 4 C132 34, 86 58, 22 76" stroke="#14532D" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+          <path d="M-10 8 C35 4, 80 18, 130 6" stroke="#166534" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 10" opacity="0.65"/>
+          <path d="M-12 28 C28 52, 68 72, 104 92" stroke="#15803D" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.55"/>
+          <path d="M40 14 C72 34, 112 40, 156 26" stroke="#0B3A2E" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 10" opacity="0.5"/>
+          <line x1="68" y1="22" x2="68" y2="54" stroke="#B45309" stroke-width="1.4"/>
+          <circle cx="68" cy="64" r="11" fill="#F59E0B"/>
+          <circle cx="64.5" cy="60.5" r="3" fill="#FEF08A" opacity="0.85"/>
+          <rect x="65" y="51.5" width="6" height="4" rx="1" fill="#B45309"/>
+          <line x1="118" y1="12" x2="118" y2="38" stroke="#0E7490" stroke-width="1.3"/>
+          <circle cx="118" cy="46" r="8.5" fill="#DC2626"/>
+          <circle cx="115" cy="43" r="2.4" fill="#FCA5A5" opacity="0.8"/>
+          <rect x="115.5" y="36" width="5" height="3.2" rx="1" fill="#F59E0B"/>
+          <line x1="34" y1="42" x2="34" y2="86" stroke="#B45309" stroke-width="1.2"/>
+          <circle cx="34" cy="95" r="9" fill="#0099BB"/>
+          <circle cx="31" cy="92" r="2.5" fill="#BAE6FD" opacity="0.85"/>
+          <rect x="31.5" y="84.5" width="5" height="3.2" rx="1" fill="#F59E0B"/>
+          <path d="M162 28l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2 2.2-5.8z" fill="#0099BB" opacity="0.85"/>
+        </svg>
+        <div class="ny-hero-festive-line" aria-hidden="true"></div>
         <div class="hero-ambient-bg" aria-hidden="true"></div>
         <div class="hero-ambient-scrim" aria-hidden="true"></div>
         <div class="container">
@@ -7734,6 +8215,14 @@
             <div class="hero-logo-stage" aria-hidden="true">
               <div class="hero-logo-ring"></div>
               <div class="hero-logo-emblem">
+                <!-- === YENİ İL 2027 BƏZƏYİ: Logo üstündə Şaxta baba papağı === -->
+                <svg class="ny-santa-hat" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+                  <path d="M18 72 C24 34, 58 14, 96 22 C86 30, 82 40, 86 50 C70 50, 52 58, 42 72 Z" fill="#DC2626"/>
+                  <path d="M24 68 C30 38, 56 22, 86 24 C66 32, 46 44, 34 68 Z" fill="#EF4444" opacity="0.65"/>
+                  <path d="M88 22 C100 26, 108 38, 106 50" stroke="#B91C1C" stroke-width="11" stroke-linecap="round"/>
+                  <circle cx="106" cy="54" r="10.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                  <rect x="8" y="64" width="76" height="19" rx="9.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                </svg>
                 <img
                   src="assets/aistudio/WhatsApp_Image_2026-12-09_at_21.43.15_beb5202a.jpeg"
                   alt="FLASHLY — Wolt Kuryer Qeydiyyatı"
@@ -10923,6 +11412,56 @@
       </div>
     </div>
 
+    <!-- === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ): 31 DEKABRA QƏDƏR ÖDƏNİŞSİZ QEYDİYYAT KAMPANİYASI === -->
+    <div id="ny-campaign-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ny-campaign-heading">
+      <div class="modal-card ny-campaign-card">
+        <div class="ny-campaign-hero">
+          <button type="button" id="ny-campaign-close-x" class="ny-campaign-close" aria-label="Bağla">✕</button>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true" style="margin: 0 auto 8px; display: block;">
+            <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+          </svg>
+          <p class="ny-campaign-kicker">Yeni İlə Özəl · 2027 Kampaniyası</p>
+          <h2 id="ny-campaign-heading" class="ny-campaign-title">
+            Qeydiyyat <span class="ny-campaign-title-accent">Ödənişsizdir!</span>
+          </h2>
+          <p class="ny-campaign-date-line">31 dekabra qədər qüvvədədir</p>
+        </div>
+
+        <div class="ny-campaign-body">
+          <p class="ny-campaign-desc">
+            Yeni İl kampaniyasından yararlanın — Wolt kuryeri olmaq üçün qeydiyyatdan heç bir ödəniş etmədən keçin.
+          </p>
+
+          <div class="ny-campaign-price-row">
+            <span class="ny-campaign-price-num">0 AZN</span>
+            <span class="ny-campaign-price-note">qeydiyyat haqqı</span>
+          </div>
+
+          <ul class="ny-campaign-list">
+            <li>
+              <span class="ny-campaign-check" aria-hidden="true">✓</span>
+              <span>31 dekabra qədər qeydiyyat tamamilə ödənişsiz</span>
+            </li>
+            <li>
+              <span class="ny-campaign-check" aria-hidden="true">✓</span>
+              <span>Onlayn müraciət cəmi 10 dəqiqə çəkir</span>
+            </li>
+            <li>
+              <span class="ny-campaign-check" aria-hidden="true">✓</span>
+              <span>VÖEN-siz rəsmi fəaliyyət və gündəlik qazanc</span>
+            </li>
+          </ul>
+
+          <button type="button" id="ny-campaign-start-btn" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px; justify-content: center;">
+            Ödənişsiz Qeydiyyatdan Keç →
+          </button>
+          <button type="button" id="ny-campaign-dismiss-btn" class="ny-campaign-dismiss">
+            Sonra baxaram
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- REGISTRATION WELCOME & OFFICIAL VÖEN-FREE ENTRY MODAL -->
     <div id="reg-welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reg-welcome-heading">
       <div class="modal-card modal-card-welcome">
@@ -12389,6 +12928,7 @@
 
         // 8B. TOP ROTATING PROMO BANNER
         var TOP_PROMO_MESSAGES = [
+          'Yeni ilə özəl: 31 dekabra qədər qeydiyyat ödənişsizdir',
           'Dostunu gətir, 5 AZN bonus qazan',
           'Sənədlərdə kömək edirik, dəstək xidməti hər gün yanındadır',
           'Qazancını telefondan izlə',
@@ -16188,25 +16728,82 @@
           });
         }
 
-        var welcomeAlreadyShown = false;
-        try {
-          welcomeAlreadyShown = sessionStorage.getItem('flashly_reg_welcome_shown') === '1';
-        } catch (e) {}
+        // === YENİ İL 2027 BƏZƏYİ: Bayramdan sonra false edib əvvəlki VÖEN açılışını bərpa etmək olar ===
+        var NY_FREE_REG_CAMPAIGN_ACTIVE = true;
+        var nyCampaignModal = document.getElementById('ny-campaign-modal');
+        var nyCampaignCloseX = document.getElementById('ny-campaign-close-x');
+        var nyCampaignStartBtn = document.getElementById('ny-campaign-start-btn');
+        var nyCampaignDismissBtn = document.getElementById('ny-campaign-dismiss-btn');
 
-        if (!welcomeAlreadyShown && regWelcomeModal) {
-          window.setTimeout(function () {
-            if (
-              (regModal && regModal.classList.contains('is-open')) ||
-              (regChooserModal && regChooserModal.classList.contains('is-open')) ||
-              (regInfoModal && regInfoModal.classList.contains('is-open'))
-            ) {
-              return;
-            }
-            openRegWelcomeModal();
-            try {
-              sessionStorage.setItem('flashly_reg_welcome_shown', '1');
-            } catch (e) {}
-          }, 1100);
+        function openNyCampaignModal() {
+          if (!nyCampaignModal) return;
+          nyCampaignModal.classList.add('is-open');
+          syncBodyScrollLock();
+        }
+
+        function closeNyCampaignModal() {
+          if (!nyCampaignModal) return;
+          nyCampaignModal.classList.remove('is-open');
+          syncBodyScrollLock();
+        }
+
+        if (nyCampaignCloseX) nyCampaignCloseX.addEventListener('click', closeNyCampaignModal);
+        if (nyCampaignDismissBtn) nyCampaignDismissBtn.addEventListener('click', closeNyCampaignModal);
+        if (nyCampaignStartBtn) {
+          nyCampaignStartBtn.addEventListener('click', function () {
+            closeNyCampaignModal();
+            openRegChooserModal();
+          });
+        }
+        if (nyCampaignModal) {
+          nyCampaignModal.addEventListener('click', function (e) {
+            if (e.target === nyCampaignModal) closeNyCampaignModal();
+          });
+        }
+
+        if (NY_FREE_REG_CAMPAIGN_ACTIVE && nyCampaignModal) {
+          var nyShown = false;
+          try {
+            nyShown = sessionStorage.getItem('flashly_ny_2027_campaign_shown') === '1';
+          } catch (e) {}
+          if (!nyShown) {
+            window.setTimeout(function () {
+              if (
+                (regModal && regModal.classList.contains('is-open')) ||
+                (regChooserModal && regChooserModal.classList.contains('is-open')) ||
+                (regInfoModal && regInfoModal.classList.contains('is-open')) ||
+                (regWelcomeModal && regWelcomeModal.classList.contains('is-open'))
+              ) {
+                return;
+              }
+              openNyCampaignModal();
+              try {
+                sessionStorage.setItem('flashly_ny_2027_campaign_shown', '1');
+              } catch (e) {}
+            }, 900);
+          }
+        } else {
+          // Original VÖEN-free welcome modal auto-open (restored automatically when NY_FREE_REG_CAMPAIGN_ACTIVE = false)
+          var welcomeAlreadyShown = false;
+          try {
+            welcomeAlreadyShown = sessionStorage.getItem('flashly_reg_welcome_shown') === '1';
+          } catch (e) {}
+
+          if (!welcomeAlreadyShown && regWelcomeModal) {
+            window.setTimeout(function () {
+              if (
+                (regModal && regModal.classList.contains('is-open')) ||
+                (regChooserModal && regChooserModal.classList.contains('is-open')) ||
+                (regInfoModal && regInfoModal.classList.contains('is-open'))
+              ) {
+                return;
+              }
+              openRegWelcomeModal();
+              try {
+                sessionStorage.setItem('flashly_reg_welcome_shown', '1');
+              } catch (e) {}
+            }, 1100);
+          }
         }
 
         // 13. HEADER PILL SCROLL & RENTAL MODAL
@@ -19462,6 +20059,7 @@
             closeRegModal();
             closeRegSuccessModal();
             closeRegWelcomeModal();
+            if (typeof closeNyCampaignModal === 'function') closeNyCampaignModal();
             closeReferralModal();
             closeMapChooser();
             closeWaChooser();
@@ -20825,6 +21423,36 @@
             if (installCard) installCard.style.display = 'none';
           });
         }
+      })();
+    </script>
+
+    <!-- === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ): Yüngül qar yağışı generatoru === -->
+    <script>
+      (function () {
+        var layer = document.getElementById('ny-snow-layer');
+        if (!layer) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var totalFlakes = 22;
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < totalFlakes; i++) {
+          var el = document.createElement('span');
+          var isStar = i % 4 === 0;
+          el.className = 'ny-flake' + (isStar ? ' is-star' : '') + (i >= 11 ? ' is-desktop-only' : '');
+          if (isStar) {
+            el.textContent = '❄';
+          } else {
+            var size = (i % 3 === 0 ? 6 : i % 2 === 0 ? 5 : 4);
+            el.style.width = size + 'px';
+            el.style.height = size + 'px';
+          }
+          el.style.left = ((i * 4.7 + (i % 5) * 1.9) % 98).toFixed(1) + '%';
+          el.style.opacity = (0.48 + (i % 4) * 0.12).toFixed(2);
+          el.style.setProperty('--ny-drift', ((i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 6)) + 'px');
+          el.style.animationDuration = (9 + (i % 7) * 2.1).toFixed(1) + 's';
+          el.style.animationDelay = (-1 * ((i * 1.35) % 14)).toFixed(2) + 's';
+          frag.appendChild(el);
+        }
+        layer.appendChild(frag);
       })();
     </script>
   </body>
