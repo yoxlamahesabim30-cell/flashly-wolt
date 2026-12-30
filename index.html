@@ -10768,15 +10768,17 @@
         </div>
 
         <div class="chat-chips" aria-label="Tez-tez verilən suallar">
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Qeydiyyat üçün hansı sənədlər lazımdır və hansı şəhərlər aktivdir?">Qeydiyyat və sənədlər</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Gündəlik (80/20) və 15 günlük (82/18) qazanc sistemi necə işləyir?">Qazanc və faizlər</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Termo çanta, -40 AZN depozit və 31 dekabra qədər pulsuz qeydiyyat necədir?">Çanta və kampaniya</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Skuter və velosiped icarəsi qiymətləri necədir, dost dəvətinə bonus necə verilir?">İcarə və +5 AZN bonus</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Bolt Food qeydiyyatı, şəhərlər, faizlər və lazım olan sənədlər necədir?">Bolt Food şərtləri</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Wolt ilə Bolt Food arasındakı fərq nədir?">Wolt vs Bolt fərqi</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Wolt qeydiyyatı üçün hansı sənədlər lazımdır və hansı şəhərlər aktivdir?">Wolt qeydiyyatı</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Wolt-da gündəlik (80/20) və 15 günlük (82/18) qazanc sistemi necə işləyir?">Qazanc və faizlər</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Termo çanta, -40 AZN depozit və qeydiyyat haqqı necədir?">Çanta və kampaniya</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Skuter və velosiped icarəsi qiymətləri necədir?">İcarə nəqliyyat</button>
         </div>
 
         <div id="assistant-messages" class="chat-messages" aria-live="polite">
           <div class="chat-bubble chat-bubble-bot">
-            <div class="chat-bubble-text">Salam, xoş gəldiniz! Qeydiyyat, qazanc sistemi, çanta və ya icarə ilə bağlı nə sualınız varsa rahat yazın, kömək edim.</div>
+            <div class="chat-bubble-text">Salam, xoş gəldiniz! Wolt və Bolt Food qeydiyyatı, faizlər, sənədlər, çanta və ya icarə ilə bağlı nə sualınız varsa rahat yazın, dəqiq izah edim.</div>
           </div>
         </div>
 
@@ -10785,7 +10787,7 @@
             type="text"
             id="assistant-input"
             class="chat-input"
-            placeholder="İşlə bağlı istənilən sualı yazın..."
+            placeholder="Wolt və ya Bolt Food barədə sualınızı yazın..."
             autocomplete="off"
             maxlength="800"
             aria-label="Sualınızı yazın"
@@ -15664,9 +15666,8 @@
             .getUserMedia({
               video: {
                 facingMode: { ideal: facing },
-                width: { ideal: 1280, max: 1920 },
-                height: { ideal: 960, max: 1440 },
-                frameRate: { ideal: 30, max: 30 },
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
               },
               audio: false,
             })
@@ -15787,8 +15788,8 @@
               ? (extOpts.docKey || 'photo')
               : (targetCard.getAttribute('data-doc-key') || 'photo');
 
-            // Cap captured photo at 1440px max side so ID text stays crisp and mobile snaps cleanly without freezing
-            var maxSide = 1440;
+            // Keep capture fast and crisp on mobile: cap at 1080px and release hardware stream immediately after drawImage
+            var maxSide = 1080;
             var cw = vw;
             var ch = vh;
             if (cw > maxSide || ch > maxSide) {
@@ -15805,36 +15806,32 @@
               var canvas = document.createElement('canvas');
               canvas.width = cw;
               canvas.height = ch;
-              var ctx = canvas.getContext('2d');
+              var ctx = canvas.getContext('2d', { alpha: false });
               if (isFrontCam) {
                 ctx.translate(cw, 0);
                 ctx.scale(-1, 1);
               }
               ctx.drawImage(regCameraLive, 0, 0, cw, ch);
+              closePhotoCameraModal();
 
               canvas.toBlob(
                 function (blob) {
                   canvas.width = 0;
                   canvas.height = 0;
-                  if (!blob) {
-                    resetSnapBtnState();
-                    return;
-                  }
+                  if (!blob) return;
                   var file = new File([blob], docKeyName + '.jpg', {
                     type: 'image/jpeg',
                     lastModified: Date.now(),
                   });
                   if (extOpts && typeof extOpts.onCapture === 'function') {
-                    closePhotoCameraModal();
                     extOpts.onCapture(file);
                   } else {
                     activeDocTarget = targetCard;
                     handleSelectedDocFile(file);
-                    closePhotoCameraModal();
                   }
                 },
                 'image/jpeg',
-                0.86
+                0.80
               );
             } catch (snapErr) {
               resetSnapBtnState();
@@ -18425,12 +18422,15 @@
           return bubble;
         }
 
-        function buildAssistantActionButton(actionName) {
+        function buildAssistantActionButton(actionName, supportQuestion) {
           if (!actionName || actionName === 'none') return null;
 
           if (actionName === 'whatsapp') {
             var waBtn = document.createElement('a');
-            waBtn.href = 'https://wa.me/994998007565';
+            var cleanQ = String(supportQuestion || '').trim().slice(0, 260);
+            waBtn.href = cleanQ
+              ? 'https://wa.me/994998007565?text=' + encodeURIComponent('Salam! Saytdan yazıram, sualım var: ' + cleanQ)
+              : 'https://wa.me/994998007565';
             waBtn.target = '_blank';
             waBtn.rel = 'noopener noreferrer';
             waBtn.className = 'btn-wa-green';
@@ -18446,8 +18446,22 @@
           btn.type = 'button';
           btn.className = 'chat-action-btn';
 
+          if (actionName === 'bolt_register') {
+            btn.className = 'btn-bolt-green';
+            btn.style.marginTop = '10px';
+            btn.style.minHeight = '36px';
+            btn.style.padding = '7px 14px';
+            btn.style.fontSize = '12.5px';
+            btn.textContent = 'Bolt Food Qeydiyyatından Keç →';
+            btn.addEventListener('click', function () {
+              closeAssistantModal();
+              var boltTrigger = document.getElementById('hero-open-bolt-btn');
+              if (boltTrigger) boltTrigger.click();
+            });
+            return btn;
+          }
           if (actionName === 'register') {
-            btn.textContent = 'Qeydiyyatdan Keç →';
+            btn.textContent = 'Wolt Qeydiyyatından Keç →';
             btn.addEventListener('click', function () {
               closeAssistantModal();
               openRegChooserModal();
@@ -18499,12 +18513,12 @@
               ? opts.suggestedAction
               : (opts.needsSupport ? 'whatsapp' : 'none');
 
-            var primaryBtn = buildAssistantActionButton(primaryAction);
+            var primaryBtn = buildAssistantActionButton(primaryAction, opts.supportQuestion);
             if (primaryBtn) {
               bubble.appendChild(primaryBtn);
             }
             if (opts.needsSupport && primaryAction !== 'whatsapp') {
-              var extraWa = buildAssistantActionButton('whatsapp');
+              var extraWa = buildAssistantActionButton('whatsapp', opts.supportQuestion);
               if (extraWa) {
                 extraWa.style.marginLeft = '6px';
                 bubble.appendChild(extraWa);
@@ -18530,7 +18544,7 @@
 
           if (!q) {
             return {
-              reply: 'Buyurun, sualınızı yazın — qeydiyyat, qazanc, çanta və ya icarə ilə bağlı nə lazımsa kömək edim.',
+              reply: 'Buyurun, sualınızı yazın — Wolt və ya Bolt Food qeydiyyatı, qazanc, çanta və icarə ilə bağlı kömək edim.',
               needsSupport: false,
               suggestedAction: 'none',
             };
@@ -18538,22 +18552,89 @@
 
           if (/(bot|suni|intellekt|robot|\bai\b|insansan|canli|adam)/.test(q)) {
             return {
-              reply: 'FLASHLY dəstək komandasındayam, buyurun, nə sualınız varsa rahat yazın, kömək edim.',
+              reply: 'FLASHLY dəstək komandasındayam, buyurun, Wolt və ya Bolt Food barədə nə sualınız varsa kömək edim.',
               needsSupport: false,
               suggestedAction: 'none',
             };
           }
 
-          if (/(gence|mingecevir|lenkeran|seki|naxcivan|xirdalan|rayon|region|seher|sumqayit|baki)/.test(q) && !/(ofis|unvan|saat)/.test(q)) {
-            if (/(gence|mingecevir|lenkeran|seki|naxcivan|xirdalan|rayon|region)/.test(q)) {
+          var mentionsBolt = /(bolt|boltfood)/.test(q);
+          var mentionsWolt = /(wolt|volt)/.test(q);
+          var prevBoltCtx = assistantHistory.slice(-4).some(function (h) {
+            return /bolt/i.test(String(h.text || ''));
+          }) && !mentionsWolt;
+          var isBolt = mentionsBolt || (!mentionsWolt && prevBoltCtx);
+
+          // Wolt vs Bolt comparison
+          if ((mentionsBolt && mentionsWolt) || /(ferq|muqayise|hansi yaxsi|hansini sec)/.test(q)) {
+            return {
+              reply: 'Qısa fərq belədir:\n• Şəhərlər: Wolt — Bakı, Sumqayıt; Bolt Food — Bakı, Sumqayıt və Gəncə.\n• Faiz: Wolt — Gündəlik 20% (80% sənə) və ya 15 günlük 18% (82% sənə). Bolt Food — Həftəlik 18% (82% sənə) və ya 15 günlük 15% (85% sənə), gündəlik hələ yoxdur.\n• Çanta və haqq: Wolt-da -40 AZN çanta depoziti var (31 dekabra qədər qeydiyyat pulsuz, sonra 10 AZN). Bolt Food-da hələlik qeydiyyat pulsuz, çanta depoziti də yoxdur.\n• Sənəd: Wolt-da 5–60 san video və ayrıca M10 nömrəsi lazımdır; Bolt Food-da video yoxdur, PDF də yüklənir, qazanc isə qeydiyyat nömrəsinin M10-una gedir.',
+              needsSupport: false,
+              suggestedAction: 'bolt_register',
+            };
+          }
+
+          // Specific Bolt Food questions
+          if (isBolt) {
+            if (/(saatliq|nece qazan|odenis gunu|hansi gun|ne vaxt kocur|blok|kohne|berpa|evvel|balans|cerime)/.test(q)) {
               return {
-                reply: 'Hazırda qeydiyyat yalnız Bakı və Sumqayıt üçün aktivdir, digər şəhərlər hələlik açıq deyil. Bakı və ya Sumqayıtda işləmək fikriniz varsa rahat qeydiyyatdan keçə bilərsiniz.',
+                reply: 'Bolt Food üzrə bu məlumatı dəqiq yoxlayıb sizə bildirmək üçün WhatsApp-da komandamıza (+994 99 800 75 65) yazın, uşaqlar tez baxıb kömək edəcək.',
+                needsSupport: true,
+                suggestedAction: 'whatsapp',
+              };
+            }
+            if (/(m10|nomre|kart|bank)/.test(q)) {
+              return {
+                reply: 'Bolt Food qeydiyyatında ayrıca M10 xanası yoxdur — qazanc birbaşa qeydiyyatdan keçirdiyiniz telefon nömrəsinin M10 pul qabısına göndərilir. Əgər o nömrədə M10 yoxdursa, əvvəlcə M10 tətbiqində hesab açın.',
                 needsSupport: false,
-                suggestedAction: 'register',
+                suggestedAction: 'bolt_register',
+              };
+            }
+            if (/(qazanc|faiz|18|15|82|85|heftelik|gundelik|odenis|maas)/.test(q)) {
+              return {
+                reply: 'Bolt Food-da 2 qazanc sistemi var:\n• Həftəlik: 18% tutulur, 82% kuryerə qalır.\n• 15 günlük: 15% tutulur, 85% kuryerə qalır.\nGündəlik qazanc sistemi hələlik yoxdur. Qazanc qeydiyyat nömrəsinin M10 pul qabısına göndərilir.',
+                needsSupport: false,
+                suggestedAction: 'bolt_register',
+              };
+            }
+            if (/(canta|depozit|pulsuz|odenissiz|haqq|qiymet)/.test(q)) {
+              return {
+                reply: 'Bolt Food-da qeydiyyat haqqı hələlik tamamilə ödənişsizdir (0 AZN) və çanta depoziti yoxdur. Çantanın verilmə qaydası ilə bağlı əlavə sualınız olsa WhatsApp-da (+994 99 800 75 65) yaza bilərsiniz.',
+                needsSupport: false,
+                suggestedAction: 'bolt_register',
+              };
+            }
+            if (/(sened|vesiqe|pdf|video|selfie|gmail|yas|16|17|18|valideyn|masin|avtomobil|surucu|texpasport)/.test(q)) {
+              return {
+                reply: 'Bolt Food üçün lazımdır: şəxsiyyət vəsiqəsi (ön-arxa), selfie, aktiv telefon/WhatsApp nömrəsi və Gmail. Video təqdimat tələb olunmur, sənədləri şəkil və ya PDF kimi yükləyə bilərsiniz (2 səhifəlik PDF olsa arxa da avtomatik dolur).\n16–18 yaş üçün valideyn icazə kağızı, avtomobillə işləyənlər üçün isə sürücülük vəsiqəsi və texpasport (ön-arxa) əlavə olunur.',
+                needsSupport: false,
+                suggestedAction: 'bolt_register',
               };
             }
             return {
-              reply: 'Bəli, hazırda Bakı və Sumqayıt üzrə qeydiyyat aktivdir. Formanı dolduranda elə ordaca şəhəri seçə bilərsiniz.',
+              reply: 'Bolt Food qeydiyyatı Bakı, Sumqayıt və Gəncə şəhərlərində aktivdir.\n• Qeydiyyat ödənişsizdir (0 AZN), çanta depoziti yoxdur.\n• Həftəlik (18% tutulur / 82% sənə) və 15 günlük (15% tutulur / 85% sənə) seçim var.\n• Qazanc qeydiyyat nömrəsinin M10 pul qabısına gedir; video təqdimat lazım deyil, sənədləri şəkil və ya PDF yükləmək olur.',
+              needsSupport: false,
+              suggestedAction: 'bolt_register',
+            };
+          }
+
+          if (/(gence|mingecevir|lenkeran|seki|naxcivan|xirdalan|rayon|region|seher|sumqayit|baki)/.test(q) && !/(ofis|unvan|saat)/.test(q)) {
+            if (/gence/.test(q)) {
+              return {
+                reply: 'Gəncə şəhərində Bolt Food qeydiyyatı aktivdir (ödənişsiz, çanta depozitsiz). Wolt isə hələlik yalnız Bakı və Sumqayıt üçün açıqdır.',
+                needsSupport: false,
+                suggestedAction: 'bolt_register',
+              };
+            }
+            if (/(mingecevir|lenkeran|seki|naxcivan|xirdalan|rayon|region)/.test(q)) {
+              return {
+                reply: 'Bu şəhərdə hələlik qeydiyyat açıq deyil. Hazırda Wolt: Bakı və Sumqayıt, Bolt Food: Bakı, Sumqayıt və Gəncə üzrə aktivdir. Ətraflı yoxlamaq üçün WhatsApp-da (+994 99 800 75 65) yaza bilərsiniz.',
+                needsSupport: true,
+                suggestedAction: 'whatsapp',
+              };
+            }
+            return {
+              reply: 'Bakı və Sumqayıtda həm Wolt, həm də Bolt Food qeydiyyatı aktivdir. Gəncədə isə Bolt Food aktivdir.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -18561,7 +18642,7 @@
 
           if (/(odenissiz|pulsuz|kampaniya|yeni il|dekabr|31)/.test(q)) {
             return {
-              reply: 'Yeni ilə özəl 31 dekabra qədər qeydiyyat tamamilə ödənişsizdir (0 AZN). 31 dekabrdan sonra standart 10 AZN haqq olacaq — onda da əl ilə öncədən ödənilmir, qazancdan tutulur.',
+              reply: 'Wolt-da 31 dekabra qədər qeydiyyat ödənişsizdir (sonra standart 10 AZN, qazancdan tutulur). Bolt Food-da isə hələlik qeydiyyat tamamilə ödənişsizdir və çanta depoziti yoxdur.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -18577,7 +18658,7 @@
 
           if (/(voen|vöen|vergi|resmi)/.test(q) && !/(ofis|unvan|saat)/.test(q)) {
             return {
-              reply: 'Rahat olun, şəxsi VÖEN açmağa ehtiyac yoxdur. Hər şey rəsmi şirkət sənədləri ilə gedir.',
+              reply: 'Rahat olun, həm Wolt, həm də Bolt Food-da şəxsi VÖEN açmağa ehtiyac yoxdur. Hər şey rəsmi şirkət sənədləri ilə gedir.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -18586,7 +18667,7 @@
           if (/(icare|skuter|scooter|xiaomi|velosiped|velo|moto|masin|avtomobil|neqliyyat)/.test(q)) {
             if (/(avtomobil|masin|surucu|texpasport)/.test(q) && !/(icare|skuter|velosiped)/.test(q)) {
               return {
-                reply: 'Avtomobillə işləmək üçün adi sənədlərə əlavə olaraq sürücülük vəsiqəsi və texpasportun ön-arxa şəkilləri də lazım olur.',
+                reply: 'Avtomobillə işləmək üçün (həm Wolt, həm Bolt Food-da) adi sənədlərə əlavə olaraq sürücülük vəsiqəsi və texpasportun ön-arxa şəkilləri də lazım olur.',
                 needsSupport: false,
                 suggestedAction: 'register',
               };
@@ -18600,7 +18681,7 @@
 
           if (/(canta|depozit|termo|geyim|kurtka|qaytar|aktivles|aktiv)/.test(q)) {
             return {
-              reply: 'Öncədən əl ilə heç nə ödəmirsən. 31 dekabra qədər qeydiyyat pulsuzdur (sonra 10 AZN olacaq), hesab aktivləşəndə balansda -40 AZN çanta depoziti olur və işlədikcə qazancdan bağlanır.\nÇantanı götürmək üçün qeydiyyatdan sonra +994 60 446 64 04 nömrəsinə WhatsApp-da yazmaq lazımdır. Qaytaranda 32 AZN geri verilir, hazırda geyim verilmir.',
+              reply: 'Bolt Food-da hələlik çanta depoziti yoxdur.\nWolt-da isə hesab aktivləşəndə balansda -40 AZN çanta depoziti olur və işlədikcə qazancdan bağlanır. Çanta götürmək üçün +994 60 446 64 04 nömrəsinə WhatsApp-da yazmaq lazımdır; qaytaranda 32 AZN geri verilir, hazırda geyim verilmir.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -18608,7 +18689,7 @@
 
           if (/(referal|devet|dost|bonus|kabinet|5 azn|link)/.test(q)) {
             return {
-              reply: 'Kuryer Kabinetindən daxil olub öz dəvət linkini götürə bilərsən. Dostun o linklə qeydiyyatdan keçib -40 AZN çanta depozitini bağlayanda sənə +5 AZN bonus yazılır, kabinetdə də canlı görünür.',
+              reply: 'Wolt Kuryer Kabinetindən daxil olub öz dəvət linkini götürə bilərsən. Dostun o linklə qeydiyyatdan keçib -40 AZN çanta depozitini bağlayanda sənə +5 AZN bonus yazılır, kabinetdə də canlı görünür.',
               needsSupport: false,
               suggestedAction: 'cabinet',
             };
@@ -18616,7 +18697,7 @@
 
           if (/(qazanc|maas|odenis|pul|m10|kart|faiz|80|20|82|18|saatliq|hesab|gundelik|heftelik|15 gun)/.test(q)) {
             return {
-              reply: 'Qeydiyyatda 2 seçim var: gündəlik qazanc 80/20 faiz (80% sənə, 20% şirkətə), 15 günlük qazanc isə 82/18 faizdir (82% sənə, 18% şirkətə). 15 günlükdə ayın 1–15-i arası 16–18-də, 16-dan ay sonuna kimi olanı növbəti ayın 1–4-də göndərilir.\nMaaş üçün aktiv M10 nömrəsi lazımdır; təxmini saatlıq qazancı saytdakı hesablayıcıda görə bilərsən.',
+              reply: 'Wolt: gündəlik 80/20 (80% sənə) və 15 günlük 82/18 (82% sənə); ayın 1–15-i arası 16–18-də, 16-dan sonrakı növbəti ayın 1–4-də göndərilir. Təxmini saatlıq qazancı hesablayıcıda görə bilərsən.\nBolt Food: həftəlik 18% tutulur (82% sənə) və 15 günlük 15% tutulur (85% sənə), gündəlik hələlik yoxdur; qazanc qeydiyyat nömrəsinin M10 pul qabısına gedir.',
               needsSupport: false,
               suggestedAction: 'calculator',
             };
@@ -18624,15 +18705,15 @@
 
           if (/(ofis|unvan|harada|hara|saat|elaqe|nomre|whatsapp|vatsap)/.test(q)) {
             return {
-              reply: 'Ofisimiz Məmməd Araz 25A-da, Avropa qapıları ilə üzbəüz English Yard Biznes Mərkəzindədir (2-ci mərtəbə, 7-ci ofis, soldan 3-cü otaq). Həftə içi 10:00–18:00 işləyirik.\nYeni qeydiyyat üçün +994 99 800 75 65, çanta növbəsi üçün isə +994 60 446 64 04 nömrəsinə yaza bilərsən.',
+              reply: 'Ofisimiz Məmməd Araz 25A-da, Avropa qapıları ilə üzbəüz English Yard Biznes Mərkəzindədir (2-ci mərtəbə, 7-ci ofis, soldan 3-cü otaq). Həftə içi 10:00–18:00 işləyirik.\nYeni qeydiyyat (Wolt/Bolt) üçün +994 99 800 75 65, Wolt çanta növbəsi üçün isə +994 60 446 64 04 nömrəsinə yaza bilərsən.',
               needsSupport: true,
               suggestedAction: 'whatsapp',
             };
           }
 
-          if (/(qeydiyyat|sened|vesiqe|yas|15|16|17|18|video|teqdimat|selfie|gmail|nece basla|ise duzel|qrafik|part)/.test(q)) {
+          if (/(qeydiyyat|sened|vesiqe|yas|15|16|17|18|video|teqdimat|selfie|gmail|nece basla|ise duzel|qrafik|part|pdf)/.test(q)) {
             return {
-              reply: 'Qeydiyyat üçün şəxsiyyət vəsiqəsinin ön-arxa şəkli, selfie, aktiv telefon/WhatsApp, Gmail, M10 nömrəsi və 5–60 saniyəlik video təqdimat lazımdır (15–18 yaş üçün notariusdan valideyn icazəsi də). VÖEN lazım deyil, qrafik də tam sərbəstdir.\nHazırda Bakı və Sumqayıt aktivdir, 31 dekabra qədər qeydiyyat da pulsuzdur. Adətən yarım saat ərzində WhatsApp-da cavab veririk.',
+              reply: 'Wolt üçün: vəsiqə (ön-arxa), selfie, telefon/WhatsApp, Gmail, M10 və 5–60 san video təqdimat (15–18 yaş üçün notarius icazəsi). Bakı və Sumqayıt aktivdir.\nBolt Food üçün: vəsiqə (ön-arxa), selfie, telefon/WhatsApp və Gmail — video tələb olunmur, PDF də yüklənir (16–18 yaş üçün valideyn icazəsi). Bakı, Sumqayıt və Gəncə aktivdir.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -18640,14 +18721,14 @@
 
           if (/^(salam|salamlar|sabah|axsaminiz|necesen|necesiz|hi|hello|privet|merhaba)(\b|$)/.test(q) || q === 'komek' || q === 'sualim var') {
             return {
-              reply: 'Salam, xoş gəldiniz! Necə kömək edə bilərəm — qeydiyyat, qazanc sistemi, çanta, yoxsa icarə ilə bağlı maraqlanırsınız?',
+              reply: 'Salam, xoş gəldiniz! Wolt, yoxsa Bolt Food ilə maraqlanırsınız? Qeydiyyat, faizlər, sənədlər, çanta və ya icarə barədə rahat yazın.',
               needsSupport: false,
               suggestedAction: 'none',
             };
           }
 
           return {
-            reply: 'Bunu dəqiq yoxlamaq üçün komandamıza WhatsApp-da (+994 99 800 75 65) yazsanız uşaqlar tez baxıb deyəcək.',
+            reply: 'Bunu dəqiq yoxlayıb sizə bildirmək üçün WhatsApp-da komandamıza (+994 99 800 75 65) yazın, uşaqlar tez baxıb kömək edəcək.',
             needsSupport: true,
             suggestedAction: 'whatsapp',
           };
@@ -18701,7 +18782,11 @@
                 if (assistantHistory.length > 20) {
                   assistantHistory = assistantHistory.slice(-20);
                 }
-                appendChatMessage(fallback.reply, false, fallback);
+                appendChatMessage(fallback.reply, false, {
+                  needsSupport: fallback.needsSupport,
+                  suggestedAction: fallback.suggestedAction,
+                  supportQuestion: clean,
+                });
                 return;
               }
               if (typingBubble && typingBubble.parentNode) {
@@ -18710,7 +18795,11 @@
               var errText = (data && typeof data.error === 'string' && data.error)
                 ? data.error
                 : 'Hazırda yazışmada kiçik problem oldu. Dəqiq cavab üçün WhatsApp-da (+994 99 800 75 65) yaza bilərsiniz.';
-              appendChatMessage(errText, false, { needsSupport: true, suggestedAction: 'whatsapp' });
+              appendChatMessage(errText, false, {
+                needsSupport: true,
+                suggestedAction: 'whatsapp',
+                supportQuestion: clean,
+              });
               return;
             }
 
@@ -18727,6 +18816,7 @@
             appendChatMessage(data.reply, false, {
               needsSupport: Boolean(data.needsSupport),
               suggestedAction: data.suggestedAction || 'none',
+              supportQuestion: clean,
             });
           } catch (networkErr) {
             var offlineFallback = getVerifiedAssistantFallback(clean);
@@ -18741,7 +18831,11 @@
             if (assistantHistory.length > 20) {
               assistantHistory = assistantHistory.slice(-20);
             }
-            appendChatMessage(offlineFallback.reply, false, offlineFallback);
+            appendChatMessage(offlineFallback.reply, false, {
+              needsSupport: offlineFallback.needsSupport,
+              suggestedAction: offlineFallback.suggestedAction,
+              supportQuestion: clean,
+            });
           } finally {
             setAssistantBusy(false);
             if (assistantInput) {
@@ -23184,7 +23278,7 @@
               return;
             }
             // Already small JPEG/WebP from live camera modal — keep immediately for zero lag
-            if (file.size <= 380 * 1024 && /image\/(jpeg|webp)/i.test(file.type || '')) {
+            if (file.size <= 500 * 1024 && /image\/(jpeg|webp)/i.test(file.type || '')) {
               resolve(file);
               return;
             }
@@ -23193,9 +23287,9 @@
             img.onload = function () {
               URL.revokeObjectURL(objUrl);
               try {
-                var nw = img.naturalWidth || 1280;
-                var nh = img.naturalHeight || 960;
-                var maxDim = 1440;
+                var nw = img.naturalWidth || 1080;
+                var nh = img.naturalHeight || 720;
+                var maxDim = 1080;
                 var tw = nw;
                 var th = nh;
                 if (tw > maxDim || th > maxDim) {
@@ -23210,7 +23304,7 @@
                 var canvas = document.createElement('canvas');
                 canvas.width = tw;
                 canvas.height = th;
-                var ctx = canvas.getContext('2d');
+                var ctx = canvas.getContext('2d', { alpha: false });
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, tw, th);
                 ctx.drawImage(img, 0, 0, tw, th);
@@ -23225,7 +23319,7 @@
                     resolve(new File([blob], (docKey || 'doc') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() }));
                   },
                   'image/jpeg',
-                  0.86
+                  0.80
                 );
               } catch (e) {
                 resolve(file);
