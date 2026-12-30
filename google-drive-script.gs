@@ -21,6 +21,7 @@
  */
 
 var ROOT_FOLDER_NAME = 'FLASHLY Kuryer Sənədləri';
+var BOLT_ROOT_FOLDER_NAME = 'FLASHLY Bolt Food Sənədləri';
 
 var FILE_NAME_MAP = {
   id_front: '1_vesiqe_on',
@@ -47,12 +48,13 @@ function jsonOut(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function getOrCreateRootFolder() {
-  var it = DriveApp.getFoldersByName(ROOT_FOLDER_NAME);
+function getOrCreateRootFolder(platform) {
+  var name = String(platform || '').toLowerCase() === 'bolt' ? BOLT_ROOT_FOLDER_NAME : ROOT_FOLDER_NAME;
+  var it = DriveApp.getFoldersByName(name);
   if (it.hasNext()) {
     return it.next();
   }
-  return DriveApp.createFolder(ROOT_FOLDER_NAME);
+  return DriveApp.createFolder(name);
 }
 
 function getOrCreateCourierFolder(rootFolder, folderId, meta, registrationId) {
@@ -89,7 +91,39 @@ function upsertInfoFile(folder, meta, registrationId) {
   var existing = folder.getFilesByName('melumat.txt');
   if (existing.hasNext()) return;
 
-  var lines = [
+  var isBolt = String(meta.platform || '').toLowerCase() === 'bolt';
+  var planLabel = String(meta.payoutPlan || '');
+  if (isBolt) {
+    planLabel = planLabel === 'biweekly_15'
+      ? '15 günlük qazanc (15% tutulur / 85% kuryer)'
+      : planLabel === 'weekly_18'
+        ? 'Həftəlik qazanc (18% tutulur / 82% kuryer)'
+        : planLabel || '-';
+  } else {
+    planLabel = planLabel === 'biweekly_82_18'
+      ? '15 günlük qazanc (82% / 18%)'
+      : planLabel === 'daily_80_20'
+        ? 'Gündəlik qazanc (80% / 20%)'
+        : planLabel || '-';
+  }
+
+  var lines = isBolt ? [
+    'FLASHLY — BOLT FOOD KURYER QEYDİYYAT MƏLUMATI',
+    '==============================================',
+    'Platforma: Bolt Food',
+    'Ad Soyad: ' + String(meta.fullName || '-'),
+    'Telefon (M10): ' + String(meta.phone || '-'),
+    'WhatsApp: ' + String(meta.whatsapp || '-'),
+    'Gmail: ' + String(meta.email || '-'),
+    'Şəhər: ' + String(meta.city || '-'),
+    'Yaş qrupu: ' + String(meta.ageGroup || '-'),
+    'Nəqliyyat: ' + String(meta.transport || '-'),
+    'İcarə lazımdır: ' + (meta.wantsRental ? 'Bəli' : 'Xeyr'),
+    'Qazanc sistemi: ' + planLabel,
+    'Qeydiyyat haqqı: Ödənişsiz (çanta depoziti yoxdur)',
+    'Qeydiyyat ID: ' + String(registrationId || '-'),
+    'Tarix (Bakı): ' + Utilities.formatDate(new Date(), 'Asia/Baku', 'dd.MM.yyyy HH:mm'),
+  ] : [
     'FLASHLY — KURYER QEYDİYYAT MƏLUMATI',
     '====================================',
     'Ad Soyad: ' + String(meta.fullName || '-'),
@@ -100,6 +134,7 @@ function upsertInfoFile(folder, meta, registrationId) {
     'Yaş qrupu: ' + String(meta.ageGroup || '-'),
     'Nəqliyyat: ' + String(meta.transport || '-'),
     'İcarə lazımdır: ' + (meta.wantsRental ? 'Bəli' : 'Xeyr'),
+    'Qazanc sistemi: ' + planLabel,
     'M10: ' + String(meta.m10 || '-'),
     'Wolt ID: ' + String(meta.woltId || '-'),
     'Dəvət kodu: ' + String(meta.invitedByCode || '-'),
@@ -156,7 +191,7 @@ function doPost(e) {
       return jsonOut({ ok: false, error: 'no_docs' });
     }
 
-    var rootFolder = getOrCreateRootFolder();
+    var rootFolder = getOrCreateRootFolder(meta.platform);
     var folder = getOrCreateCourierFolder(rootFolder, payload.folderId || '', meta, registrationId);
     upsertInfoFile(folder, meta, registrationId);
 

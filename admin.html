@@ -4440,6 +4440,481 @@
           gap: 4px;
         }
       }
+
+      /* === BOLT FOOD ADMIN SECTION (Green Theme, Isolated, No Earnings) === */
+      .nav-item-bolt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .nav-item-bolt .bolt-nav-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-item-bolt .bolt-nav-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #34d186;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 3px rgba(52, 209, 134, 0.22);
+      }
+      .nav-item-bolt.is-active {
+        background: rgba(52, 209, 134, 0.16) !important;
+        color: #6ee7b7 !important;
+      }
+      .bolt-count-pill {
+        background: #16a34a !important;
+        color: #ffffff !important;
+      }
+      .bolt-admin-card {
+        background: #ffffff;
+        border: 1px solid #d1fae5;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06);
+      }
+      .bolt-admin-header {
+        background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #16a34a 100%);
+        color: #ffffff;
+        padding: 18px 22px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .bolt-admin-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .bolt-admin-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .bolt-admin-sub {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .bolt-admin-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bolt-meta-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #ecfdf5;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .bolt-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding: 14px 18px;
+        background: #f0fdf4;
+        border-bottom: 1px solid #d1fae5;
+      }
+      .bolt-toolbar .input,
+      .bolt-toolbar select {
+        height: 36px;
+        border: 1px solid #bbf7d0;
+        border-radius: 8px;
+        padding: 0 11px;
+        font-size: 13px;
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .bolt-toolbar .bolt-search-input {
+        flex: 1 1 220px;
+        min-width: 180px;
+      }
+      .bolt-split {
+        display: grid;
+        grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+        min-height: 540px;
+      }
+      .bolt-list-pane {
+        border-right: 1px solid #e2e8f0;
+        background: #ffffff;
+        max-height: 700px;
+        overflow-y: auto;
+      }
+      .bolt-list-item {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid #f1f5f9;
+        background: #ffffff;
+        padding: 13px 16px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: background 0.14s ease, border-left-color 0.14s ease;
+        border-left: 3px solid transparent;
+      }
+      .bolt-list-item:hover {
+        background: #f0fdf4;
+      }
+      .bolt-list-item.is-selected {
+        background: #ecfdf5;
+        border-left-color: #16a34a;
+      }
+      .bolt-item-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .bolt-item-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .bolt-item-sub {
+        font-size: 12px;
+        color: #475569;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .bolt-item-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .bolt-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .bolt-pill-plan-weekly {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .bolt-pill-plan-biweekly {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .bolt-pill-status-new {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+      .bolt-pill-status-pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .bolt-pill-status-messaged {
+        background: #e0e7ff;
+        color: #3730a3;
+      }
+      .bolt-pill-status-active {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .bolt-pill-status-rejected {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .bolt-detail-pane {
+        padding: 20px 22px;
+        background: #f8fafc;
+        overflow-y: auto;
+        max-height: 700px;
+      }
+      .bolt-detail-empty {
+        padding: 48px 24px;
+        text-align: center;
+        color: #64748b;
+        font-size: 14px;
+      }
+      .bolt-detail-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .bolt-detail-name {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .bolt-m10-callout {
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .bolt-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .bolt-info-box {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .bolt-info-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #64748b;
+        margin-bottom: 4px;
+      }
+      .bolt-info-value {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #0f172a;
+        word-break: break-word;
+      }
+      .bolt-actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .bolt-btn-green {
+        background: #16a34a;
+        color: #ffffff;
+        border: 1px solid #15803d;
+      }
+      .bolt-btn-green:hover {
+        background: #15803d;
+      }
+      .bolt-control-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .bolt-control-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #334155;
+        margin: 0 0 10px;
+      }
+      .bolt-status-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .bolt-note-input {
+        width: 100%;
+        min-height: 70px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 9px 11px;
+        font-size: 13px;
+        font-family: inherit;
+        resize: vertical;
+        margin-bottom: 8px;
+      }
+      .bolt-docs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .bolt-doc-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: border-color 0.14s ease, transform 0.14s ease;
+        padding: 0;
+        text-align: left;
+      }
+      .bolt-doc-card:hover {
+        border-color: #16a34a;
+        transform: translateY(-1px);
+      }
+      .bolt-doc-thumb {
+        width: 100%;
+        height: 112px;
+        object-fit: cover;
+        display: block;
+        background: #e2e8f0;
+      }
+      .bolt-doc-caption {
+        padding: 6px 8px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .bolt-empty-list {
+        padding: 36px 18px;
+        text-align: center;
+        color: #64748b;
+        font-size: 13px;
+      }
+      @media (max-width: 960px) {
+        .bolt-split {
+          grid-template-columns: 1fr;
+        }
+        .bolt-list-pane {
+          border-right: 0;
+          border-bottom: 1px solid #e2e8f0;
+          max-height: 320px;
+        }
+        .bolt-detail-pane {
+          max-height: none;
+        }
+      }
+
+      /* === RATE CODE PILLS & GOOGLE SHEETS MATRIX CARD === */
+      .rate-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        margin-top: 3px;
+      }
+      .rate-pill.is-daily {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+      }
+      .rate-pill.is-weekly {
+        background: #fffbeb;
+        color: #b45309;
+        border: 1px solid #fde68a;
+      }
+      .rate-pill.is-biweekly {
+        background: #f5f3ff;
+        color: #6d28d9;
+        border: 1px solid #ddd6fe;
+      }
+      .rate-pill.is-other {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+      }
+      .dearn-gsheet-card {
+        border: 1px solid #bae6fd;
+        background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+      }
+      .dearn-gsheet-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .dearn-gsheet-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: #0c4a6e;
+      }
+      .dearn-gsheet-sub {
+        font-size: 12px;
+        color: #475569;
+        margin-top: 2px;
+      }
+      .dearn-gsheet-grid {
+        display: grid;
+        grid-template-columns: minmax(220px, 2fr) minmax(135px, 1fr) minmax(125px, 0.8fr);
+        gap: 10px;
+        align-items: end;
+      }
+      .dearn-gsheet-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .dearn-gsheet-range-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+      }
+      .dearn-gsheet-range-box input {
+        width: 52px;
+        height: 28px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: 700;
+      }
+      .dearn-gsheet-preview-bar {
+        display: none;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+        font-size: 12.5px;
+        font-weight: 600;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .dearn-gsheet-preview-bar.is-open {
+        display: flex;
+      }
+      @media (max-width: 820px) {
+        .dearn-gsheet-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4544,6 +5019,13 @@
 
           <button type="button" class="nav-item" data-view="earnings">
             <span>Gündəlik Qazanc</span>
+          </button>
+          <button type="button" class="nav-item nav-item-bolt" data-view="bolt">
+            <span class="bolt-nav-label">
+              <span class="bolt-nav-dot" aria-hidden="true"></span>
+              <span>Bolt Food</span>
+            </span>
+            <span id="nav-bolt-count" class="nav-count font-mono bolt-count-pill" style="display: none">0</span>
           </button>
           <button type="button" class="nav-item" data-view="portal-codes">
             <span>Portal Giriş</span>
@@ -4821,6 +5303,11 @@
                       </div>
 
                       <div class="info-item">
+                        <div class="info-label">Qazanc sistemi</div>
+                        <div id="detail-payout-plan-val" class="info-value">-</div>
+                      </div>
+
+                      <div class="info-item">
                         <div class="info-label">Depozit (0 – 40 AZN)</div>
                         <div class="inline-save-row">
                           <input
@@ -5037,6 +5524,69 @@
                 <code>to_email</code> <code>to_name</code> <code>subject</code> <code>message</code>
               </div>
               <div id="ejs-status-banner" class="status-banner" role="status" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <!-- VIEW: BOLT FOOD (ISOLATED — INFO, DOCUMENTS & COURIER LIST ONLY, NO EARNINGS) -->
+          <section id="view-bolt" class="view-section" aria-label="Bolt Food">
+            <div class="bolt-admin-card">
+              <div class="bolt-admin-header">
+                <div>
+                  <h2 class="bolt-admin-title">
+                    <span>Bolt Food — Qeydiyyatlar və Kuryerlər</span>
+                    <span id="bolt-total-pill" class="bolt-admin-badge font-mono">0</span>
+                  </h2>
+                  <p class="bolt-admin-sub">
+                    Wolt bölməsindən tam ayrıdır. Qazanc sistemi yoxdur — yalnız qeydiyyat məlumatları, sənədlər və kuryer siyahısı.
+                  </p>
+                </div>
+                <div class="bolt-admin-meta">
+                  <span class="bolt-meta-chip">Bakı · Sumqayıt · Gəncə</span>
+                  <span class="bolt-meta-chip">Ödənişsiz · Depozitsiz</span>
+                  <span class="bolt-meta-chip">Həftəlik 18% · 15 günlük 15%</span>
+                </div>
+              </div>
+
+              <div class="bolt-toolbar">
+                <input
+                  type="search"
+                  id="bolt-search-input"
+                  class="input bolt-search-input"
+                  placeholder="Ad, telefon, e-poçt və ya şəhər axtar..."
+                  aria-label="Bolt Food kuryer axtarışı"
+                />
+                <select id="bolt-status-filter" aria-label="Status üzrə filtr">
+                  <option value="all">Status: Hamısı</option>
+                  <option value="new">Yeni</option>
+                  <option value="pending">Gözləyir</option>
+                  <option value="messaged">Mesaj göndərilib</option>
+                  <option value="active">Aktiv</option>
+                  <option value="rejected">Rədd edildi</option>
+                </select>
+                <select id="bolt-plan-filter" aria-label="Qazanc sistemi üzrə filtr">
+                  <option value="all">Qazanc planı: Hamısı</option>
+                  <option value="weekly_18">Həftəlik · 18%</option>
+                  <option value="biweekly_15">15 günlük · 15%</option>
+                </select>
+                <select id="bolt-city-filter" aria-label="Şəhər üzrə filtr">
+                  <option value="all">Şəhər: Hamısı</option>
+                  <option value="Bakı">Bakı</option>
+                  <option value="Sumqayıt">Sumqayıt</option>
+                  <option value="Gəncə">Gəncə</option>
+                </select>
+                <button type="button" id="bolt-refresh-btn" class="btn btn-sm">Yenilə</button>
+              </div>
+
+              <div class="bolt-split">
+                <div id="bolt-list-pane" class="bolt-list-pane" aria-label="Bolt Food kuryer siyahısı">
+                  <div class="bolt-empty-list">Yüklənir...</div>
+                </div>
+                <div id="bolt-detail-pane" class="bolt-detail-pane" aria-label="Seçilmiş Bolt Food kuryer məlumatları">
+                  <div class="bolt-detail-empty">
+                    Ətraflı məlumat və sənədləri görmək üçün soldan kuryer seçin.
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -5813,11 +6363,11 @@
           <section id="view-earnings" class="view-section" aria-label="Gündəlik Qazanc">
             <div class="dearn-top-tabs" role="tablist" aria-label="Gündəlik Qazanc bölmələri">
               <div class="dearn-top-tabs-group">
-                <button type="button" class="dearn-top-tab is-active" role="tab" aria-selected="true" data-dearn-tab="reports">Qovluqlar və Hesabat</button>
+                <button type="button" class="dearn-top-tab is-active" role="tab" aria-selected="true" data-dearn-tab="reports">Hesabat və Ödəniş</button>
                 <button type="button" class="dearn-top-tab" role="tab" aria-selected="false" data-dearn-tab="upload">Data Yüklə (Excel / CSV)</button>
                 <button type="button" class="dearn-top-tab" role="tab" aria-selected="false" data-dearn-tab="finance">Depozit və m10</button>
               </div>
-              <button type="button" id="dearn-jump-upload-btn" class="btn btn-navy btn-sm">+ Excel yüklə</button>
+              <button type="button" id="dearn-jump-upload-btn" class="btn btn-navy btn-sm">+ Sheets / Excel</button>
             </div>
 
             <div class="card dearn-pane is-hidden" data-dearn-pane="upload">
@@ -5830,6 +6380,60 @@
                   </p>
                 </div>
                 <span id="dearn-date-badge" class="sheets-status-pill">Tarix: —</span>
+              </div>
+
+              <!-- GOOGLE SHEETS MATRIX SYNC (B=ID, C=Ad Soyad, D=Faiz, E..AI=1..31) -->
+              <div class="dearn-gsheet-card">
+                <div class="dearn-gsheet-head">
+                  <div>
+                    <div class="dearn-gsheet-title">Google Sheets-dən avtomatik çək (G / 7G / 15G faiz sistemi)</div>
+                    <div class="dearn-gsheet-sub">
+                      Sütunlar: <strong>B</strong> = ID, <strong>C</strong> = Ad Soyad, <strong>D</strong> = Faiz (<code>G20</code>, <code>G17</code>, <code>7G18</code>, <code>15G15</code>...), <strong>E–AI</strong> = 1–31 günlər (3-cü sətirdən).
+                    </div>
+                  </div>
+                  <span class="sheets-status-pill" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc">Yalnız oxuyur</span>
+                </div>
+
+                <div class="dearn-gsheet-grid">
+                  <div class="dearn-field">
+                    <label for="dearn-gsheet-url">Google Sheets linki</label>
+                    <input
+                      type="url"
+                      id="dearn-gsheet-url"
+                      class="input font-mono"
+                      placeholder="https://docs.google.com/spreadsheets/d/..."
+                      value="https://docs.google.com/spreadsheets/d/1cn_Ei91qlt8AD8bDZpr3cv17DHXvZs8abQh5lawPhro/edit?gid=1614072224#gid=1614072224"
+                    />
+                  </div>
+                  <div class="dearn-field">
+                    <label for="dearn-gsheet-tab">Vərəq adı (məs: Yanvar 2027)</label>
+                    <input type="text" id="dearn-gsheet-tab" class="input" value="Yanvar 2027" placeholder="Yanvar 2027" />
+                  </div>
+                  <div class="dearn-field">
+                    <label for="dearn-gsheet-month">Ay (YYYY-AA)</label>
+                    <input type="month" id="dearn-gsheet-month" class="input" value="2027-01" />
+                  </div>
+                </div>
+
+                <div class="dearn-gsheet-actions">
+                  <button type="button" id="dearn-gsheet-pull-day-btn" class="btn btn-navy">Seçilmiş günü çək</button>
+                  <div class="dearn-gsheet-range-box">
+                    <span>Gün aralığı:</span>
+                    <input type="number" id="dearn-gsheet-day-from" min="1" max="31" value="1" aria-label="Başlanğıc gün" />
+                    <span>—</span>
+                    <input type="number" id="dearn-gsheet-day-to" min="1" max="31" value="31" aria-label="Bitmə günü" />
+                  </div>
+                  <button type="button" id="dearn-gsheet-pull-range-btn" class="btn btn-approve-solid">Aralığı çək</button>
+                  <button type="button" id="dearn-gsheet-save-link-btn" class="btn btn-sm">Linki yadda saxla</button>
+                </div>
+
+                <div id="dearn-gsheet-range-bar" class="dearn-gsheet-preview-bar" role="status" aria-live="polite">
+                  <span id="dearn-gsheet-range-text"></span>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" id="dearn-gsheet-range-save-btn" class="btn btn-sm btn-approve-solid">Təsdiqlə və Bazaya Yaz</button>
+                    <button type="button" id="dearn-gsheet-range-cancel-btn" class="btn btn-sm">Ləğv et</button>
+                  </div>
+                </div>
               </div>
 
               <div class="dearn-controls-row">
@@ -5934,8 +6538,9 @@
                         <th>Kuryer ID</th>
                         <th>Ad Soyad</th>
                         <th>Ümumi (100%)</th>
-                        <th>Komissiya (20%)</th>
-                        <th>Ödəniləcək (80%)</th>
+                        <th>Faiz / Rejim</th>
+                        <th>Komissiya</th>
+                        <th>Ödəniləcək</th>
                         <th>Qeyd</th>
                         <th>Status</th>
                       </tr>
@@ -5963,11 +6568,11 @@
                 <span id="dearn-kpi-gross" class="dearn-kpi-val">0.00 AZN</span>
               </div>
               <div class="dearn-kpi-card">
-                <span class="dearn-kpi-label">Komissiya (20%)</span>
+                <span class="dearn-kpi-label">Komissiya (Cəmi)</span>
                 <span id="dearn-kpi-comm" class="dearn-kpi-val">0.00 AZN</span>
               </div>
               <div class="dearn-kpi-card is-accent">
-                <span class="dearn-kpi-label">Kuryerlərə Ödəniləcək (80%)</span>
+                <span class="dearn-kpi-label">Kuryerlərə Ödəniləcək</span>
                 <span id="dearn-kpi-net" class="dearn-kpi-val">0.00 AZN</span>
               </div>
             </div>
@@ -6042,6 +6647,16 @@
                       <option value="off">İşləməyib</option>
                     </select>
                   </div>
+                  <div class="dearn-range-field">
+                    <label for="dearn-filter-cycle">Rejim / Faiz</label>
+                    <select id="dearn-filter-cycle" class="input" style="min-width: 155px; height: 38px">
+                      <option value="all">Bütün rejimlər</option>
+                      <option value="daily">Günlük (G)</option>
+                      <option value="weekly">7 günlük (7G)</option>
+                      <option value="biweekly">15 günlük (15G)</option>
+                      <option value="other">Digər period</option>
+                    </select>
+                  </div>
                   <!-- Hidden legacy synced inputs for existing handlers -->
                   <select id="dearn-filter-mode" style="display:none" aria-hidden="true" tabindex="-1">
                     <option value="day">day</option>
@@ -6049,11 +6664,6 @@
                     <option value="all">all</option>
                   </select>
                   <input type="date" id="dearn-filter-date" style="display:none" aria-hidden="true" tabindex="-1" />
-                </div>
-
-                <div class="dearn-view-switch" role="group" aria-label="Görünüş rejimi">
-                  <button type="button" id="dearn-view-summary-btn" class="dearn-view-btn is-active" data-dearn-view="summary">Kuryer cəmi</button>
-                  <button type="button" id="dearn-view-folders-btn" class="dearn-view-btn" data-dearn-view="folders">Qovluqlar</button>
                 </div>
               </div>
 
@@ -6073,10 +6683,9 @@
                   placeholder="Ad, Wolt ID, telefon, Gmail və ya qeyd axtar..."
                 />
                 <button type="button" id="dearn-filter-payable-btn" class="btn btn-payable-toggle">Yalnız ödəniləcəklər</button>
-                <button type="button" id="dearn-expand-all-btn" class="btn" title="Bütün günlük papkaları aç" style="display:none">Hamısını aç</button>
-                <button type="button" id="dearn-collapse-all-btn" class="btn" title="Bütün günlük papkaları bağla" style="display:none">Hamısını bağla</button>
                 <button type="button" id="dearn-refresh-btn" class="btn">Yenilə</button>
                 <button type="button" id="dearn-bulk-paid-btn" class="btn btn-approve-solid">Aralığı «Ödənildi» et</button>
+                <button type="button" id="dearn-bulk-delete-btn" class="btn btn-danger-outline">Aralığı sil</button>
 
                 <div class="dearn-menu-wrap">
                   <button type="button" id="dearn-cols-menu-btn" class="btn" aria-expanded="false">Sütunlar ▾</button>
@@ -6087,7 +6696,7 @@
                     <label class="dearn-col-check"><input type="checkbox" data-dearn-col="adj" checked /><span>Düzəlişlər</span></label>
                     <label class="dearn-col-check"><input type="checkbox" data-dearn-col="task" checked /><span>Sifariş üzrə</span></label>
                     <label class="dearn-col-check"><input type="checkbox" data-dearn-col="bonus" checked /><span>Bonus</span></label>
-                    <label class="dearn-col-check"><input type="checkbox" data-dearn-col="comm" checked /><span>Komissiya (20%)</span></label>
+                    <label class="dearn-col-check"><input type="checkbox" data-dearn-col="comm" checked /><span>Komissiya</span></label>
                     <label class="dearn-col-check"><input type="checkbox" data-dearn-col="note" checked /><span>Qeyd</span></label>
                     <label class="dearn-col-check"><input type="checkbox" data-dearn-col="pay" checked /><span>m10 / Bank</span></label>
                     <label class="dearn-col-check"><input type="checkbox" data-dearn-col="status" checked /><span>Status</span></label>
@@ -6108,6 +6717,19 @@
               </div>
 
               <div id="dearn-group-hint" class="fleet-group-hint" role="status" aria-live="polite"></div>
+
+              <div
+                id="dearn-bulk-delete-bar"
+                role="alert"
+                aria-live="assertive"
+                style="display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px; padding: 11px 14px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 13px; font-weight: 600;"
+              >
+                <span id="dearn-bulk-delete-text"></span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" id="dearn-bulk-delete-confirm-btn" class="btn btn-sm btn-danger-solid">Bəli, Sil</button>
+                  <button type="button" id="dearn-bulk-delete-cancel-btn" class="btn btn-sm">Ləğv et</button>
+                </div>
+              </div>
 
               <div id="dearn-fin-bulk-bar" class="dos-fin-bulk-bar" aria-live="polite">
                 <span id="dearn-fin-bulk-label">Seçilən: 0 kuryer</span>
@@ -6458,6 +7080,38 @@
       </div>
     </div>
 
+    <!-- COURIER DAYS BREAKDOWN MODAL (replaces folder view) -->
+    <div id="dearn-courier-days-modal" class="portal-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="dearn-days-title">
+      <div class="portal-edit-dialog" style="max-width: 780px; max-height: 90vh; overflow-y: auto">
+        <div class="portal-edit-head">
+          <div>
+            <h3 id="dearn-days-title" class="portal-edit-title">Kuryerin Günləri</h3>
+            <p id="dearn-days-sub" class="portal-edit-sub">Seçilmiş aralıq üzrə gün-gün qazanc siyahısı</p>
+          </div>
+          <button type="button" id="dearn-days-close" class="btn btn-sm" aria-label="Bağla">Bağla ×</button>
+        </div>
+        <div class="portal-edit-body" style="gap: 12px">
+          <div id="dearn-days-summary" class="dearn-calc-preview"></div>
+          <div style="overflow-x: auto; border: 1px solid var(--border); border-radius: 10px">
+            <table class="dos-fin-table" style="min-width: 640px">
+              <thead>
+                <tr>
+                  <th>Tarix</th>
+                  <th class="dos-fin-th-num">Ümumi (bəxşişsiz)</th>
+                  <th class="dos-fin-th-num">Bəxşiş</th>
+                  <th class="dos-fin-th-num">Komissiya</th>
+                  <th class="dos-fin-th-num">Ödəniləcək</th>
+                  <th>Status</th>
+                  <th>Əməliyyat</th>
+                </tr>
+              </thead>
+              <tbody id="dearn-days-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- DAILY EARNINGS EDIT MODAL -->
     <div id="dearn-edit-modal" class="portal-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="dearn-edit-title">
       <div class="portal-edit-dialog" style="max-width: 520px">
@@ -6477,6 +7131,10 @@
             <div class="portal-edit-field">
               <label for="dearn-edit-gross">Ümumi Qazanc (AZN)</label>
               <input type="number" id="dearn-edit-gross" class="input" min="0" max="20000" step="0.01" />
+            </div>
+            <div class="portal-edit-field">
+              <label for="dearn-edit-rate-code">Rejim / Faiz kodu (məs: G20, 7G18, 15G15)</label>
+              <input type="text" id="dearn-edit-rate-code" class="input font-mono" maxlength="16" placeholder="G20" />
             </div>
             <div class="portal-edit-field">
               <label for="dearn-edit-pct">Komissiya (%)</label>
@@ -6944,6 +7602,7 @@
       const sheetsExportCsvBtn = document.getElementById('sheets-export-csv-btn');
       const dashExportNewCsvBtn = document.getElementById('dash-export-new-csv-btn');
       const detailTransportVal = document.getElementById('detail-transport-val');
+      const detailPayoutPlanVal = document.getElementById('detail-payout-plan-val');
       const detailPortalResetBtn = document.getElementById('detail-portal-reset-btn');
       const detailPortalResetWa = document.getElementById('detail-portal-reset-wa');
       const sheetsTestBtn = document.getElementById('sheets-test-btn');
@@ -6984,6 +7643,13 @@
       let unsubscribeSheetsReviews = null;
       let unsubscribeDuplicateAttempts = null;
       let unsubscribePortalCouriers = null;
+      let unsubscribeBoltRegistrations = null;
+      let boltRegistrations = [];
+      let boltRegistrationsLoaded = false;
+      let selectedBoltId = null;
+      let boltDocsCache = new Map();
+      let boltDeleteArmedId = null;
+      let boltDeleteTimer = null;
       let activeView = 'dashboard';
       let candidates = [];
       let allEarnings = [];
@@ -7247,6 +7913,12 @@
           } catch (e) {}
           unsubscribePortalCouriers = null;
         }
+        if (typeof unsubscribeBoltRegistrations === 'function') {
+          try {
+            unsubscribeBoltRegistrations();
+          } catch (e) {}
+          unsubscribeBoltRegistrations = null;
+        }
       }
 
       async function denyAndExit(reason) {
@@ -7273,6 +7945,11 @@
         updatePortalApprovalBadges();
         selectedCourierId = null;
         selectedSupportId = null;
+        boltRegistrations = [];
+        boltRegistrationsLoaded = false;
+        selectedBoltId = null;
+        boltDocsCache = new Map();
+        boltDeleteArmedId = null;
         document.title = 'FLASHLY Admin';
         if (adminAppEl) adminAppEl.style.display = 'none';
         if (authGateEl) authGateEl.style.display = 'flex';
@@ -7630,6 +8307,7 @@
         couriers: 'Qeydiyyatlar',
         active: 'Kuryerlər və Qruplar',
         earnings: 'Gündəlik Qazanc',
+        bolt: 'Bolt Food',
         'portal-codes': 'Portal Giriş',
         archive: 'Sənəd Arxivi',
         support: 'Dəstək Sorğuları',
@@ -7868,6 +8546,8 @@
           loadCourierDirectory(false);
         } else if (activeView === 'earnings' && db) {
           initDailyEarningsView();
+        } else if (activeView === 'bolt') {
+          renderBoltAdminView();
         }
       }
 
@@ -8966,6 +9646,14 @@
         if (detailCreatedVal) detailCreatedVal.textContent = formatDateAz(cand.createdAt);
         if (detailStatusSelect) detailStatusSelect.value = normStatus;
         if (detailInvitedCodeVal) detailInvitedCodeVal.textContent = cand.invitedByCode || 'Yoxdur';
+        if (detailPayoutPlanVal) {
+          detailPayoutPlanVal.textContent =
+            cand.payoutPlan === 'daily_80_20'
+              ? 'Gündəlik qazanc (80/20%)'
+              : cand.payoutPlan === 'biweekly_82_18'
+                ? '15 günlük qazanc (82/18%)'
+                : '-';
+        }
 
         const depVal = Math.min(40, Math.max(0, Math.round((Number(cand.depositAzn) || 0) * 100) / 100));
         if (detailDepositInput && document.activeElement !== detailDepositInput) {
@@ -13735,9 +14423,15 @@
       const dearnFilterGroup = document.getElementById('dearn-filter-group');
       const dearnGroupHint = document.getElementById('dearn-group-hint');
       const dearnFilterStatus = document.getElementById('dearn-filter-status');
+      const dearnFilterCycle = document.getElementById('dearn-filter-cycle');
       const dearnSearchInput = document.getElementById('dearn-search-input');
       const dearnRefreshBtn = document.getElementById('dearn-refresh-btn');
       const dearnBulkPaidBtn = document.getElementById('dearn-bulk-paid-btn');
+      const dearnBulkDeleteBtn = document.getElementById('dearn-bulk-delete-btn');
+      const dearnBulkDeleteBar = document.getElementById('dearn-bulk-delete-bar');
+      const dearnBulkDeleteText = document.getElementById('dearn-bulk-delete-text');
+      const dearnBulkDeleteConfirmBtn = document.getElementById('dearn-bulk-delete-confirm-btn');
+      const dearnBulkDeleteCancelBtn = document.getElementById('dearn-bulk-delete-cancel-btn');
       const dearnFilterPayableBtn = document.getElementById('dearn-filter-payable-btn');
       const dearnExpandAllBtn = document.getElementById('dearn-expand-all-btn');
       const dearnCollapseAllBtn = document.getElementById('dearn-collapse-all-btn');
@@ -13796,6 +14490,13 @@
       const dearnFinBulkLabel = document.getElementById('dearn-fin-bulk-label');
       const dearnFinBulkPaidBtn = document.getElementById('dearn-fin-bulk-paid-btn');
       const dearnFinBulkClearBtn = document.getElementById('dearn-fin-bulk-clear-btn');
+      const dearnDaysModal = document.getElementById('dearn-courier-days-modal');
+      const dearnDaysTitle = document.getElementById('dearn-days-title');
+      const dearnDaysSub = document.getElementById('dearn-days-sub');
+      const dearnDaysSummary = document.getElementById('dearn-days-summary');
+      const dearnDaysTbody = document.getElementById('dearn-days-tbody');
+      const dearnDaysCloseBtn = document.getElementById('dearn-days-close');
+      let activeDearnDaysWoltId = '';
 
       let dearnActiveTab = 'reports';
       let dearnViewMode = 'summary';
@@ -13948,12 +14649,8 @@
         }
       }
 
-      function setDearnViewMode(mode) {
-        dearnViewMode = mode === 'summary' ? 'summary' : 'folders';
-        if (dearnViewFoldersBtn) dearnViewFoldersBtn.classList.toggle('is-active', dearnViewMode === 'folders');
-        if (dearnViewSummaryBtn) dearnViewSummaryBtn.classList.toggle('is-active', dearnViewMode === 'summary');
-        if (dearnExpandAllBtn) dearnExpandAllBtn.style.display = dearnViewMode === 'folders' ? '' : 'none';
-        if (dearnCollapseAllBtn) dearnCollapseAllBtn.style.display = dearnViewMode === 'folders' ? '' : 'none';
+      function setDearnViewMode() {
+        dearnViewMode = 'summary';
         dearnSummaryPage = 1;
         renderDailyEarningsTable();
       }
@@ -14101,6 +14798,9 @@
             map.set(id, {
               woltId: id,
               courierName: it.courierName || `Kuryer ${id}`,
+              rateCode: it.rateCode || '',
+              payoutCycleDays: Number(it.payoutCycleDays) || 1,
+              commissionPct: typeof it.commissionPct === 'number' ? it.commissionPct : 20,
               daysSet: new Set(),
               grossAzn: 0,
               totalWoTipsAzn: 0,
@@ -14120,6 +14820,11 @@
           }
           const agg = map.get(id);
           agg.items.push(it);
+          if (it.rateCode) {
+            agg.rateCode = it.rateCode;
+            agg.payoutCycleDays = Number(it.payoutCycleDays) || 1;
+            if (typeof it.commissionPct === 'number') agg.commissionPct = it.commissionPct;
+          }
           if (it.courierName && (!agg.courierName || agg.courierName.startsWith('Kuryer '))) {
             agg.courierName = it.courierName;
           }
@@ -14232,6 +14937,7 @@
       const dearnEditForm = document.getElementById('dearn-edit-form');
       const dearnEditOff = document.getElementById('dearn-edit-off');
       const dearnEditGross = document.getElementById('dearn-edit-gross');
+      const dearnEditRateCode = document.getElementById('dearn-edit-rate-code');
       const dearnEditPct = document.getElementById('dearn-edit-pct');
       const dearnEditTask = document.getElementById('dearn-edit-task');
       const dearnEditTips = document.getElementById('dearn-edit-tips');
@@ -14393,8 +15099,49 @@
         return !(existingCash && typeof existingCash.depositAzn === 'number' && existingCash.depositAzn >= 40);
       }
 
+      function parseRateCode(raw) {
+        const cleaned = String(raw || '').trim().toUpperCase().replace(/\s+/g, '').replace(',', '.');
+        const fallbackPct = typeof getDearnPct === 'function' ? getDearnPct() : 20;
+        if (!cleaned) {
+          return { valid: false, rateCode: '', cycleDays: 1, commissionPct: fallbackPct, label: `Günlük · ${fallbackPct}%` };
+        }
+        const m = /^(\d{1,2})?G(\d{1,2}(?:\.\d{1,2})?)$/.exec(cleaned);
+        if (!m) {
+          return { valid: false, rateCode: '', cycleDays: 1, commissionPct: fallbackPct, label: cleaned };
+        }
+        const cycleDays = m[1] ? Math.max(1, Math.min(31, Number(m[1]) || 1)) : 1;
+        const pct = Math.max(0, Math.min(100, round2Money(Number(m[2]))));
+        const pctStr = Number.isInteger(pct) ? String(pct) : String(pct);
+        const rateCode = (cycleDays > 1 ? String(cycleDays) : '') + 'G' + pctStr;
+        const cycleLabel = cycleDays === 1 ? 'Günlük' : `${cycleDays} günlük`;
+        return { valid: true, rateCode, cycleDays, commissionPct: pct, label: `${cycleLabel} · ${pctStr}%` };
+      }
+
+      function getCycleCategory(cycleDays) {
+        const d = Number(cycleDays) || 1;
+        if (d <= 1) return 'daily';
+        if (d === 7) return 'weekly';
+        if (d === 15) return 'biweekly';
+        return 'other';
+      }
+
+      function createRatePillElement(rateCode, cycleDays, commissionPct) {
+        const d = Number(cycleDays) || 1;
+        const pct = typeof commissionPct === 'number' ? commissionPct : 20;
+        const pctStr = Number.isInteger(pct) ? String(pct) : String(pct);
+        const cat = getCycleCategory(d);
+        const cycleLabel = d <= 1 ? 'Günlük' : `${d} günlük`;
+        const codeText = rateCode ? `${rateCode} · ` : '';
+        const span = document.createElement('span');
+        span.className = `rate-pill is-${cat}`;
+        span.textContent = `${codeText}${cycleLabel} (${pctStr}%)`;
+        return span;
+      }
+
       function computeDearnRowMath(row) {
-        const pct = getDearnPct();
+        const pct = (row && row.fixedPct && typeof row.commissionPct === 'number')
+          ? Math.max(0, Math.min(100, round2Money(row.commissionPct)))
+          : getDearnPct();
         row.commissionPct = pct;
         if (row.didNotWork || !row.validId) {
           row.commissionAzn = 0;
@@ -14731,6 +15478,14 @@
           tdGross.textContent = row.didNotWork ? '—' : formatAznText(row.grossAzn);
           tr.appendChild(tdGross);
 
+          const tdRate = document.createElement('td');
+          if (row.didNotWork) {
+            tdRate.textContent = '—';
+          } else {
+            tdRate.appendChild(createRatePillElement(row.rateCode || '', row.payoutCycleDays || 1, row.commissionPct));
+          }
+          tr.appendChild(tdRate);
+
           const tdComm = document.createElement('td');
           tdComm.className = 'dearn-minus-val';
           tdComm.textContent = row.didNotWork ? '—' : (row.commissionAzn > 0 ? '−' + formatAznText(row.commissionAzn) : '0.00 AZN');
@@ -14845,6 +15600,8 @@
               grossAzn: gross,
               commissionPct: pct,
               commissionAzn: comm,
+              rateCode: typeof d.rateCode === 'string' ? d.rateCode.trim().toUpperCase().slice(0, 16) : '',
+              payoutCycleDays: typeof d.payoutCycleDays === 'number' ? Math.max(1, Math.min(31, Math.round(d.payoutCycleDays))) : 1,
               deductionAzn: ded,
               netAzn: round2Money(d.netAzn),
               bonusAzn: round2Money(d.bonusAzn),
@@ -14941,6 +15698,7 @@
       function getFilteredDailyEarnings(ignoreGroup) {
         initDearnRangeIfEmpty();
         const st = dearnFilterStatus ? dearnFilterStatus.value : 'all';
+        const cyc = dearnFilterCycle ? dearnFilterCycle.value : 'all';
         const grp = dearnFilterGroup ? dearnFilterGroup.value : '__all__';
         const q = String(dearnSearchInput ? dearnSearchInput.value : '').trim().toLowerCase();
 
@@ -14951,13 +15709,14 @@
             if (dearnRangeEnd && wd > dearnRangeEnd) return false;
           }
           if (!ignoreGroup && !matchesGroupFilter(item.woltId, grp)) return false;
+          if (cyc !== 'all' && getCycleCategory(item.payoutCycleDays || 1) !== cyc) return false;
           if (dearnPayableOnly && (item.didNotWork || item.payoutStatus === 'paid')) return false;
           if (st === 'off' && !item.didNotWork) return false;
           if (st === 'paid' && (item.didNotWork || item.payoutStatus !== 'paid')) return false;
           if (st === 'pending' && (item.didNotWork || item.payoutStatus === 'paid')) return false;
           if (q) {
             const dir = courierDirectoryMap.get(String(item.woltId || '').replace(/\D/g, '').slice(0, 12)) || {};
-            const hay = `${item.woltId} ${item.courierName} ${item.note} ${item.workDate} ${dir.phone || ''} ${dir.contactEmail || ''} ${dir.m10 || ''} ${dir.groupName || ''}`.toLowerCase();
+            const hay = `${item.woltId} ${item.courierName} ${item.rateCode || ''} ${item.note} ${item.workDate} ${dir.phone || ''} ${dir.contactEmail || ''} ${dir.m10 || ''} ${dir.groupName || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -15478,6 +16237,9 @@
           if (dearnPaginationBar) dearnPaginationBar.style.display = 'none';
           dearnFoldersWrap.innerHTML = '<div class="empty-row" style="padding:18px;text-align:center;border:1px dashed var(--border);border-radius:12px;">Seçilmiş tarix aralığında qazanc qeydi tapılmadı.</div>';
           renderMissingCouriersPanel();
+          if (activeDearnDaysWoltId && dearnDaysModal && dearnDaysModal.classList.contains('is-open')) {
+            renderDearnCourierDaysModal(activeDearnDaysWoltId);
+          }
           return;
         }
 
@@ -15526,8 +16288,8 @@
             { label: 'Düzəlişlər', sortKey: 'adj', cls: 'dos-fin-th-num col-dearn-adj' },
             { label: 'Sifariş üzrə', sortKey: 'task', cls: 'dos-fin-th-num col-dearn-task' },
             { label: 'Bonus', sortKey: 'bonus', cls: 'dos-fin-th-num col-dearn-bonus' },
-            { label: 'Komissiya (20%)', sortKey: 'comm', cls: 'dos-fin-th-num col-dearn-comm' },
-            { label: 'Ödəniləcək (80%)', sortKey: 'net', cls: 'dos-fin-th-num' },
+            { label: 'Komissiya', sortKey: 'comm', cls: 'dos-fin-th-num col-dearn-comm' },
+            { label: 'Ödəniləcək', sortKey: 'net', cls: 'dos-fin-th-num' },
             { label: 'Status', sortKey: '', cls: 'col-dearn-status' },
             { label: 'Əməliyyat', sortKey: '', cls: '' },
           ];
@@ -15612,6 +16374,8 @@
               tdCourier.appendChild(phoneDiv);
             }
             if (agg.workedCount > 0) {
+              const rateBadge = createRatePillElement(agg.rateCode || '', agg.payoutCycleDays || 1, agg.commissionPct);
+              tdCourier.appendChild(rateBadge);
               const pMeta = buildPayMetaElement(agg.woltId, agg.courierName);
               if (pMeta) tdCourier.appendChild(pMeta);
             }
@@ -15687,8 +16451,7 @@
             detBtn.className = 'btn btn-sm';
             detBtn.textContent = 'Günlər';
             detBtn.addEventListener('click', () => {
-              if (dearnSearchInput) dearnSearchInput.value = agg.woltId;
-              setDearnViewMode('folders');
+              openDearnCourierDaysModal(agg.woltId);
             });
             actWrap.appendChild(detBtn);
 
@@ -15740,6 +16503,9 @@
             if (dearnPageSizeSelect) dearnPageSizeSelect.value = dearnPageSize > 0 ? String(dearnPageSize) : 'all';
           }
           renderMissingCouriersPanel();
+          if (activeDearnDaysWoltId && dearnDaysModal && dearnDaysModal.classList.contains('is-open')) {
+            renderDearnCourierDaysModal(activeDearnDaysWoltId);
+          }
           return;
         }
         updateDearnFinBulkBar();
@@ -15947,6 +16713,157 @@
         }
       }
 
+      function renderDearnCourierDaysModal(woltId) {
+        if (!dearnDaysModal || !dearnDaysTbody) return;
+        const cleanWolt = String(woltId || '').trim();
+        const rows = getFilteredDailyEarnings(false).filter((it) => String(it.woltId || '').trim() === cleanWolt);
+        rows.sort((a, b) => String(b.workDate || '').localeCompare(String(a.workDate || '')));
+
+        const name = (rows.find((x) => x.courierName && !x.courierName.startsWith('Kuryer ')) || rows[0] || {}).courierName || `Kuryer ${cleanWolt}`;
+        const rangeTxt = dearnRangeLabel ? dearnRangeLabel.textContent : '';
+        if (dearnDaysTitle) dearnDaysTitle.textContent = `${name} · ID ${cleanWolt}`;
+        if (dearnDaysSub) dearnDaysSub.textContent = rangeTxt ? `Aralıq: ${rangeTxt} · ${rows.length} gün qeydi` : `${rows.length} gün qeydi`;
+
+        let sumWoTips = 0;
+        let sumComm = 0;
+        let sumNet = 0;
+        rows.forEach((it) => {
+          if (it.didNotWork) return;
+          const bd = resolveEarningWoltBreakdown(it);
+          sumWoTips += bd.totalWoTips;
+          sumComm += it.commissionAzn;
+          sumNet += it.netAzn + bd.bonus;
+        });
+
+        if (dearnDaysSummary) {
+          dearnDaysSummary.innerHTML = '';
+          const addStat = (label, val, color) => {
+            const box = document.createElement('div');
+            const sp = document.createElement('span');
+            sp.textContent = label;
+            const st = document.createElement('strong');
+            st.textContent = val;
+            if (color) st.style.color = color;
+            box.appendChild(sp);
+            box.appendChild(st);
+            dearnDaysSummary.appendChild(box);
+          };
+          addStat('İşlədiyi (100%)', formatAznText(round2Money(sumWoTips)), '');
+          addStat('Komissiya', formatAznText(round2Money(sumComm)), '#b91c1c');
+          addStat('Ödəniləcək', formatAznText(round2Money(sumNet)), '#15803d');
+        }
+
+        dearnDaysTbody.innerHTML = '';
+        if (!rows.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.className = 'empty-row';
+          td.style.padding = '16px';
+          td.style.textAlign = 'center';
+          td.textContent = 'Bu aralıqda qazanc qeydi tapılmadı.';
+          tr.appendChild(td);
+          dearnDaysTbody.appendChild(tr);
+          return;
+        }
+
+        rows.forEach((it) => {
+          const tr = document.createElement('tr');
+          const tdDate = document.createElement('td');
+          tdDate.style.fontWeight = '700';
+          tdDate.style.whiteSpace = 'nowrap';
+          tdDate.textContent = formatIsoDateAzLabel(it.workDate || '');
+          tr.appendChild(tdDate);
+
+          const bd = it.didNotWork ? null : resolveEarningWoltBreakdown(it);
+          const addMoneyCell = (val, cls) => {
+            const td = document.createElement('td');
+            td.className = 'dos-fin-num' + (cls ? ' ' + cls : '');
+            if (it.didNotWork) {
+              td.classList.add('is-muted');
+              td.textContent = '-';
+            } else {
+              const txt = formatManatWolt(val);
+              if (txt === '-') td.classList.add('is-muted');
+              td.textContent = txt;
+            }
+            tr.appendChild(td);
+          };
+          addMoneyCell(bd ? bd.totalWoTips : 0, '');
+          addMoneyCell(bd ? bd.tips : 0, '');
+          addMoneyCell(it.didNotWork ? 0 : (it.commissionAzn > 0 ? -it.commissionAzn : 0), 'is-comm');
+          addMoneyCell(bd ? (it.netAzn + bd.bonus) : 0, 'is-net');
+
+          const tdSt = document.createElement('td');
+          const stSpan = document.createElement('span');
+          if (it.didNotWork) {
+            stSpan.className = 'dos-fin-status-txt is-off';
+            stSpan.textContent = 'İşləməyib';
+          } else if (it.payoutStatus === 'paid') {
+            stSpan.className = 'dos-fin-status-txt is-paid';
+            stSpan.textContent = 'Ödənildi';
+          } else {
+            stSpan.className = 'dos-fin-status-txt is-pending';
+            stSpan.textContent = 'Gözləyir';
+          }
+          tdSt.appendChild(stSpan);
+          tr.appendChild(tdSt);
+
+          const tdAct = document.createElement('td');
+          const wrap = document.createElement('div');
+          wrap.className = 'dos-fin-act-wrap';
+          if (!it.didNotWork) {
+            const payToggle = document.createElement('button');
+            payToggle.type = 'button';
+            payToggle.className = it.payoutStatus === 'paid' ? 'btn btn-sm' : 'btn btn-sm btn-approve-solid';
+            payToggle.textContent = it.payoutStatus === 'paid' ? 'Gözləyir et' : 'Ödənildi et';
+            payToggle.addEventListener('click', () => toggleEarningPayoutStatus(it));
+            wrap.appendChild(payToggle);
+          }
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-sm';
+          editBtn.textContent = 'Düzəlt';
+          editBtn.addEventListener('click', () => openDearnEditModal(it));
+          wrap.appendChild(editBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = dearnDeleteArmedId === it.id ? 'btn btn-sm btn-reject' : 'btn btn-sm';
+          delBtn.textContent = dearnDeleteArmedId === it.id ? 'Təsdiq: Sil' : 'Sil';
+          delBtn.addEventListener('click', () => handleDeleteEarningRow(it));
+          wrap.appendChild(delBtn);
+
+          tdAct.appendChild(wrap);
+          tr.appendChild(tdAct);
+          dearnDaysTbody.appendChild(tr);
+        });
+      }
+
+      function openDearnCourierDaysModal(woltId) {
+        if (!dearnDaysModal) return;
+        activeDearnDaysWoltId = String(woltId || '').trim();
+        renderDearnCourierDaysModal(activeDearnDaysWoltId);
+        dearnDaysModal.classList.add('is-open');
+      }
+
+      function closeDearnCourierDaysModal() {
+        activeDearnDaysWoltId = '';
+        if (dearnDaysModal) dearnDaysModal.classList.remove('is-open');
+      }
+
+      if (dearnDaysCloseBtn) dearnDaysCloseBtn.addEventListener('click', closeDearnCourierDaysModal);
+      if (dearnDaysModal) {
+        dearnDaysModal.addEventListener('click', (e) => {
+          if (e.target === dearnDaysModal) closeDearnCourierDaysModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dearnDaysModal && dearnDaysModal.classList.contains('is-open') && !(dearnEditModal && dearnEditModal.classList.contains('is-open'))) {
+          closeDearnCourierDaysModal();
+        }
+      });
+
       function renderCourierDebtsTable() {
         const list = Array.from(courierDebtsMap.values()).sort((a, b) => b.debtAzn - a.debtAzn || a.courierName.localeCompare(b.courierName));
         const activeDebtors = list.filter((x) => x.debtAzn > 0).length;
@@ -16116,6 +17033,7 @@
         if (dearnEditSub) dearnEditSub.textContent = `${item.courierName || 'Kuryer'} (ID: ${item.woltId}) — ${formatIsoDateAzLabel(item.workDate)}`;
         if (dearnEditOff) dearnEditOff.checked = Boolean(item.didNotWork);
         if (dearnEditGross) dearnEditGross.value = String(item.grossAzn || 0);
+        if (dearnEditRateCode) dearnEditRateCode.value = String(item.rateCode || '');
         if (dearnEditPct) dearnEditPct.value = String(item.commissionPct);
         if (dearnEditTask) dearnEditTask.value = (item.taskRelatedAzn !== null && item.taskRelatedAzn !== undefined) ? String(item.taskRelatedAzn) : '';
         if (dearnEditTips) dearnEditTips.value = String(item.tipsAzn || 0);
@@ -16222,6 +17140,8 @@
           grossAzn: round2Money(payload.grossAzn),
           commissionPct: typeof payload.commissionPct === 'number' ? round2Money(payload.commissionPct) : 20,
           commissionAzn: round2Money(payload.commissionAzn),
+          rateCode: typeof payload.rateCode === 'string' ? payload.rateCode : '',
+          payoutCycleDays: typeof payload.payoutCycleDays === 'number' ? payload.payoutCycleDays : 1,
           deductionAzn: round2Money(payload.deductionAzn),
           netAzn: round2Money(payload.netAzn),
           bonusAzn: round2Money(payload.bonusAzn),
@@ -16334,6 +17254,13 @@
                   payload.tipsAzn = keepTips;
                   payload.adjustmentsAzn = keepAdj;
                   if (keepTask !== null) payload.taskRelatedAzn = keepTask;
+                }
+                if (row.rateCode && /^(?:\d{1,2})?G\d{1,2}(?:\.\d{1,2})?$/.test(String(row.rateCode))) {
+                  payload.rateCode = String(row.rateCode);
+                  payload.payoutCycleDays = Math.max(1, Math.min(31, Math.round(Number(row.payoutCycleDays) || 1)));
+                } else if (liveExisting && liveExisting.rateCode) {
+                  payload.rateCode = String(liveExisting.rateCode);
+                  payload.payoutCycleDays = Math.max(1, Math.min(31, Math.round(Number(liveExisting.payoutCycleDays) || 1)));
                 }
                 batch.set(doc(db, 'earnings', docId), payload);
                 localEarningUpdates.push({ docId, payload });
@@ -16930,6 +17857,385 @@
         });
       }
 
+      let dearnBulkDeleteIds = [];
+      let dearnBulkDeleteBusy = false;
+
+      function resetDearnBulkDeleteBar() {
+        dearnBulkDeleteIds = [];
+        if (dearnBulkDeleteBar) dearnBulkDeleteBar.style.display = 'none';
+        if (dearnBulkDeleteConfirmBtn) {
+          dearnBulkDeleteConfirmBtn.disabled = false;
+          dearnBulkDeleteConfirmBtn.textContent = 'Bəli, Sil';
+        }
+        if (dearnBulkDeleteCancelBtn) dearnBulkDeleteCancelBtn.disabled = false;
+        if (dearnBulkDeleteBtn) dearnBulkDeleteBtn.disabled = false;
+      }
+
+      if (dearnBulkDeleteBtn) {
+        dearnBulkDeleteBtn.addEventListener('click', () => {
+          if (!db || dearnBulkDeleteBusy) return;
+          const targets = getFilteredDailyEarnings(false).filter((it) => it && it.id);
+          if (!targets.length) {
+            resetDearnBulkDeleteBar();
+            showToast('Seçilmiş aralıqda silinəcək qeyd yoxdur.', 'info');
+            return;
+          }
+          dearnBulkDeleteIds = targets.map((it) => it.id);
+          const rangeLabel = (dearnRangeLabel && dearnRangeLabel.textContent) || 'Seçilmiş aralıq';
+          const datesSet = new Set(targets.map((it) => it.workDate).filter(Boolean));
+          const daysInfo = datesSet.size === 1 ? formatIsoDateAzLabel([...datesSet][0]) : rangeLabel;
+          if (dearnBulkDeleteText) {
+            dearnBulkDeleteText.textContent =
+              `Diqqət! ${daysInfo} üçün ${targets.length} qazanc qeydi birdəfəlik silinəcək. Davam edilsin?`;
+          }
+          if (dearnBulkDeleteConfirmBtn) {
+            dearnBulkDeleteConfirmBtn.textContent = `Bəli, Sil (${targets.length})`;
+          }
+          if (dearnBulkDeleteBar) dearnBulkDeleteBar.style.display = 'flex';
+        });
+      }
+
+      if (dearnBulkDeleteCancelBtn) {
+        dearnBulkDeleteCancelBtn.addEventListener('click', resetDearnBulkDeleteBar);
+      }
+
+      if (dearnBulkDeleteConfirmBtn) {
+        dearnBulkDeleteConfirmBtn.addEventListener('click', async () => {
+          if (!db || dearnBulkDeleteBusy || !dearnBulkDeleteIds.length) return;
+          dearnBulkDeleteBusy = true;
+          const idsToDelete = dearnBulkDeleteIds.slice();
+          dearnBulkDeleteConfirmBtn.disabled = true;
+          dearnBulkDeleteConfirmBtn.textContent = 'Silinir...';
+          if (dearnBulkDeleteCancelBtn) dearnBulkDeleteCancelBtn.disabled = true;
+          if (dearnBulkDeleteBtn) dearnBulkDeleteBtn.disabled = true;
+          try {
+            const CHUNK = 300;
+            for (let i = 0; i < idsToDelete.length; i += CHUNK) {
+              const batch = writeBatch(db);
+              idsToDelete.slice(i, i + CHUNK).forEach((id) => {
+                batch.delete(doc(db, 'earnings', id));
+              });
+              await batch.commit();
+            }
+            const deletedSet = new Set(idsToDelete);
+            dailyEarningsList = dailyEarningsList.filter((x) => !deletedSet.has(x.id));
+            scheduleSaveAdminSnapshot();
+            resetDearnBulkDeleteBar();
+            renderDailyEarningsTable();
+            showToast(`${idsToDelete.length} qazanc qeydi silindi.`, 'success');
+          } catch (error) {
+            logFirestoreErrorSafe(error, OperationType.DELETE, 'earnings');
+            showToast('Seçilmiş aralığı silmək mümkün olmadı.', 'error');
+            dearnBulkDeleteConfirmBtn.disabled = false;
+            dearnBulkDeleteConfirmBtn.textContent = `Bəli, Sil (${idsToDelete.length})`;
+            if (dearnBulkDeleteCancelBtn) dearnBulkDeleteCancelBtn.disabled = false;
+            if (dearnBulkDeleteBtn) dearnBulkDeleteBtn.disabled = false;
+          } finally {
+            dearnBulkDeleteBusy = false;
+          }
+        });
+      }
+
+      if (dearnFilterCycle) dearnFilterCycle.addEventListener('change', () => { dearnSummaryPage = 1; resetDearnBulkDeleteBar(); renderDailyEarningsTable(); });
+      [dearnRangePresetSelect, dearnFilterGroup, dearnFilterStatus, dearnSearchInput].forEach((el) => {
+        if (el) el.addEventListener('change', resetDearnBulkDeleteBar);
+      });
+      if (dearnSearchInput) dearnSearchInput.addEventListener('input', resetDearnBulkDeleteBar);
+      if (dearnCalApply) dearnCalApply.addEventListener('click', resetDearnBulkDeleteBar);
+
+      // === GOOGLE SHEETS MATRIX IMPORTER (B=ID, C=Ad Soyad, D=Faiz, E..AI=1..31) ===
+      const DEARN_GSHEET_LS_URL = 'flashly_dearn_gsheet_url_v1';
+      const DEARN_GSHEET_LS_TAB = 'flashly_dearn_gsheet_tab_v1';
+      const DEARN_GSHEET_DEFAULT_URL = 'https://docs.google.com/spreadsheets/d/1cn_Ei91qlt8AD8bDZpr3cv17DHXvZs8abQh5lawPhro/edit?gid=1614072224#gid=1614072224';
+      const dearnGsheetUrlInput = document.getElementById('dearn-gsheet-url');
+      const dearnGsheetTabInput = document.getElementById('dearn-gsheet-tab');
+      const dearnGsheetMonthInput = document.getElementById('dearn-gsheet-month');
+      const dearnGsheetDayFrom = document.getElementById('dearn-gsheet-day-from');
+      const dearnGsheetDayTo = document.getElementById('dearn-gsheet-day-to');
+      const dearnGsheetPullDayBtn = document.getElementById('dearn-gsheet-pull-day-btn');
+      const dearnGsheetPullRangeBtn = document.getElementById('dearn-gsheet-pull-range-btn');
+      const dearnGsheetSaveLinkBtn = document.getElementById('dearn-gsheet-save-link-btn');
+      const dearnGsheetRangeBar = document.getElementById('dearn-gsheet-range-bar');
+      const dearnGsheetRangeText = document.getElementById('dearn-gsheet-range-text');
+      const dearnGsheetRangeSaveBtn = document.getElementById('dearn-gsheet-range-save-btn');
+      const dearnGsheetRangeCancelBtn = document.getElementById('dearn-gsheet-range-cancel-btn');
+      let dearnGsheetRangePayloads = [];
+
+      try {
+        const savedUrl = localStorage.getItem(DEARN_GSHEET_LS_URL);
+        const savedTab = localStorage.getItem(DEARN_GSHEET_LS_TAB);
+        if (dearnGsheetUrlInput) dearnGsheetUrlInput.value = savedUrl || DEARN_GSHEET_DEFAULT_URL;
+        if (dearnGsheetTabInput && savedTab) dearnGsheetTabInput.value = savedTab;
+      } catch (e) {}
+
+      if (dearnGsheetSaveLinkBtn) {
+        dearnGsheetSaveLinkBtn.addEventListener('click', () => {
+          const u = String((dearnGsheetUrlInput && dearnGsheetUrlInput.value) || '').trim();
+          const t = String((dearnGsheetTabInput && dearnGsheetTabInput.value) || '').trim();
+          try {
+            localStorage.setItem(DEARN_GSHEET_LS_URL, u);
+            localStorage.setItem(DEARN_GSHEET_LS_TAB, t);
+            showToast('Google Sheets linki yadda saxlanıldı.', 'success');
+          } catch (e) {
+            showToast('Linki saxlamaq mümkün olmadı.', 'error');
+          }
+        });
+      }
+
+      function parseSheetMoneyCell(raw) {
+        const s = String(raw ?? '').replace(/\u00a0/g, ' ').replace(/azn|₼|\s/gi, '').trim();
+        if (!s || s === '-' || s === '—' || s === '–' || s === '.') return null;
+        const normalized = s.includes(',') && s.includes('.')
+          ? (s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''))
+          : s.replace(',', '.');
+        const num = Number(normalized);
+        if (!Number.isFinite(num) || num <= 0) return null;
+        return round2Money(num);
+      }
+
+      async function fetchDearnMatrixCsv() {
+        const rawUrl = String((dearnGsheetUrlInput && dearnGsheetUrlInput.value) || '').trim();
+        const tabName = String((dearnGsheetTabInput && dearnGsheetTabInput.value) || '').trim();
+        if (!rawUrl || !rawUrl.includes('docs.google.com/spreadsheets/')) {
+          throw new Error('Düzgün Google Sheets linki daxil edin.');
+        }
+        try {
+          localStorage.setItem(DEARN_GSHEET_LS_URL, rawUrl);
+          localStorage.setItem(DEARN_GSHEET_LS_TAB, tabName);
+        } catch (e) {}
+        const csvUrl = tabName ? toGoogleSheetsTabCsvUrl(rawUrl, tabName) : toGoogleSheetsCsvUrl(rawUrl);
+        const resp = await fetch(csvUrl, { cache: 'no-store' });
+        if (!resp.ok) {
+          throw new Error('Cədvəli oxumaq olmadı. Google Sheets-də «Linki olan hər kəs baxa bilər» aktiv olduğunu yoxlayın.');
+        }
+        const text = await resp.text();
+        if (/<!doctype html|<html/i.test(text.slice(0, 300))) {
+          throw new Error('Cədvəl qapalıdır. «Paylaş → Linki olan hər kəs baxa bilər» edin.');
+        }
+        const matrix = parseDelimitedMatrix(text);
+        if (!matrix || matrix.length < 3) {
+          throw new Error('Cədvəldə kifayət qədər sətir tapılmadı (ən azı 3 sətir olmalıdır).');
+        }
+        return matrix;
+      }
+
+      function buildDayColumnMap(matrix) {
+        const dayColMap = new Map();
+        const headerRows = [matrix[1] || [], matrix[0] || []];
+        for (const hr of headerRows) {
+          let found = 0;
+          hr.forEach((cell, idx) => {
+            if (idx < 4) return;
+            const n = Number(String(cell || '').trim());
+            if (Number.isInteger(n) && n >= 1 && n <= 31 && !dayColMap.has(n)) {
+              dayColMap.set(n, idx);
+              found++;
+            }
+          });
+          if (found >= 20) break;
+        }
+        for (let d = 1; d <= 31; d++) {
+          if (!dayColMap.has(d)) dayColMap.set(d, 4 + (d - 1));
+        }
+        return dayColMap;
+      }
+
+      function buildMatrixDayRows(matrix, dayNum, workDate, dayColMap) {
+        const colIdx = dayColMap.has(dayNum) ? dayColMap.get(dayNum) : (4 + (dayNum - 1));
+        const saveOff = !dearnSaveOffChk || dearnSaveOffChk.checked;
+        const rows = [];
+        for (let r = 2; r < matrix.length; r++) {
+          const line = matrix[r] || [];
+          const cleanId = String(line[1] || '').replace(/\D/g, '').slice(0, 12);
+          if (!/^\d{4,12}$/.test(cleanId)) continue;
+          const rawName = String(line[2] || '').trim().slice(0, 80);
+          const rateInfo = parseRateCode(line[3]);
+          const gross = parseSheetMoneyCell(line[colIdx]);
+          if (gross === null && !saveOff) continue;
+          const didNotWork = gross === null;
+          const existing = dailyEarningsList.find((x) => x.id === `${cleanId}_${workDate}`);
+          const courierName = rawName || (existing && existing.courierName) || lookupKnownCourierName(cleanId) || `Kuryer ${cleanId}`;
+          const rowObj = {
+            woltId: cleanId,
+            courierName,
+            workDate,
+            validId: true,
+            grossAzn: didNotWork ? 0 : gross,
+            commissionPct: rateInfo.commissionPct,
+            fixedPct: true,
+            rateCode: rateInfo.rateCode,
+            payoutCycleDays: rateInfo.cycleDays,
+            commissionAzn: 0,
+            deductionAzn: 0,
+            netAzn: 0,
+            didNotWork,
+            hasWoltCols: false,
+            existingStatus: existing ? existing.payoutStatus : 'pending',
+            existingOrdersCount: existing ? Number(existing.ordersCount) || 0 : 0,
+            existingBonusAzn: existing ? round2Money(existing.bonusAzn) : 0,
+            note: existing ? existing.note : '',
+          };
+          computeDearnRowMath(rowObj);
+          rows.push(rowObj);
+        }
+        return rows;
+      }
+
+      if (dearnGsheetPullDayBtn) {
+        dearnGsheetPullDayBtn.addEventListener('click', async () => {
+          const selectedDate = (dearnDateInput && dearnDateInput.value) || getTodayIsoDate();
+          const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(selectedDate);
+          if (!m) {
+            setDearnBanner('Əvvəlcə aşağıda Qazanc Tarixini seçin.', true);
+            return;
+          }
+          const dayNum = Number(m[3]);
+          dearnGsheetPullDayBtn.disabled = true;
+          dearnGsheetPullDayBtn.textContent = 'Oxunur...';
+          setDearnBanner('Google Sheets-dən məlumat oxunur...', false);
+          try {
+            if (!dailyEarningsLoaded) await loadDailyEarnings(false);
+            const matrix = await fetchDearnMatrixCsv();
+            const dayColMap = buildDayColumnMap(matrix);
+            const pulled = buildMatrixDayRows(matrix, dayNum, selectedDate, dayColMap);
+            if (!pulled.length) {
+              setDearnBanner(`${formatIsoDateAzLabel(selectedDate)} (gün ${dayNum}) üçün dolu qazanc xanası tapılmadı.`, true);
+              return;
+            }
+            if (dearnGsheetRangeBar) dearnGsheetRangeBar.classList.remove('is-open');
+            dearnGsheetRangePayloads = [];
+            dearnPendingRows = pulled;
+            renderDearnPreview();
+            const workedCount = pulled.filter((r) => !r.didNotWork).length;
+            const c15 = pulled.filter((r) => !r.didNotWork && r.payoutCycleDays === 15).length;
+            const c7 = pulled.filter((r) => !r.didNotWork && r.payoutCycleDays === 7).length;
+            setDearnBanner(
+              `✓ ${formatIsoDateAzLabel(selectedDate)} üçün ${workedCount} işləyən sətir çəkildi (7 günlük: ${c7}, 15 günlük: ${c15}). Yoxlayıb «Təsdiqlə və Saxla» basın.`,
+              false
+            );
+          } catch (err) {
+            setDearnBanner((err && err.message) || 'Google Sheets oxuna bilmədi.', true);
+          } finally {
+            dearnGsheetPullDayBtn.disabled = false;
+            dearnGsheetPullDayBtn.textContent = 'Seçilmiş günü çək';
+          }
+        });
+      }
+
+      if (dearnGsheetPullRangeBtn) {
+        dearnGsheetPullRangeBtn.addEventListener('click', async () => {
+          const ym = String((dearnGsheetMonthInput && dearnGsheetMonthInput.value) || '').trim();
+          if (!/^\d{4}-\d{2}$/.test(ym)) {
+            setDearnBanner('Ayı seçin (məs: 2027-01).', true);
+            return;
+          }
+          const dFrom = Math.max(1, Math.min(31, Number(dearnGsheetDayFrom && dearnGsheetDayFrom.value) || 1));
+          const dTo = Math.max(dFrom, Math.min(31, Number(dearnGsheetDayTo && dearnGsheetDayTo.value) || 31));
+          dearnGsheetPullRangeBtn.disabled = true;
+          dearnGsheetPullRangeBtn.textContent = 'Oxunur...';
+          setDearnBanner(`Google Sheets-dən ${dFrom}–${dTo} günləri oxunur...`, false);
+          try {
+            if (!dailyEarningsLoaded) await loadDailyEarnings(false);
+            const matrix = await fetchDearnMatrixCsv();
+            const dayColMap = buildDayColumnMap(matrix);
+            const allRows = [];
+            let workedDays = 0;
+            for (let d = dFrom; d <= dTo; d++) {
+              const workDate = `${ym}-${String(d).padStart(2, '0')}`;
+              const dayRows = buildMatrixDayRows(matrix, d, workDate, dayColMap).filter((r) => !r.didNotWork);
+              if (dayRows.length) {
+                workedDays++;
+                allRows.push(...dayRows);
+              }
+            }
+            if (!allRows.length) {
+              dearnGsheetRangePayloads = [];
+              if (dearnGsheetRangeBar) dearnGsheetRangeBar.classList.remove('is-open');
+              setDearnBanner(`${ym} (${dFrom}–${dTo}) aralığında dolu qazanc xanası tapılmadı.`, true);
+              return;
+            }
+            dearnGsheetRangePayloads = allRows;
+            const totalGross = round2Money(allRows.reduce((s, r) => s + r.grossAzn, 0));
+            const totalNet = round2Money(allRows.reduce((s, r) => s + r.netAzn, 0));
+            if (dearnGsheetRangeText) {
+              dearnGsheetRangeText.textContent =
+                `${ym} (${dFrom}–${dTo}): ${workedDays} gün, ${allRows.length} qazanc sətri tapıldı · Ümumi: ${formatAznText(totalGross)} · Ödəniləcək: ${formatAznText(totalNet)}`;
+            }
+            if (dearnGsheetRangeBar) dearnGsheetRangeBar.classList.add('is-open');
+            setDearnBanner('Aralıq hazırdır — təsdiqləyib bazaya yaza bilərsiniz.', false);
+          } catch (err) {
+            setDearnBanner((err && err.message) || 'Google Sheets oxuna bilmədi.', true);
+          } finally {
+            dearnGsheetPullRangeBtn.disabled = false;
+            dearnGsheetPullRangeBtn.textContent = 'Aralığı çək';
+          }
+        });
+      }
+
+      if (dearnGsheetRangeCancelBtn) {
+        dearnGsheetRangeCancelBtn.addEventListener('click', () => {
+          dearnGsheetRangePayloads = [];
+          if (dearnGsheetRangeBar) dearnGsheetRangeBar.classList.remove('is-open');
+        });
+      }
+
+      if (dearnGsheetRangeSaveBtn) {
+        dearnGsheetRangeSaveBtn.addEventListener('click', async () => {
+          if (!db || !dearnGsheetRangePayloads.length) return;
+          dearnGsheetRangeSaveBtn.disabled = true;
+          dearnGsheetRangeSaveBtn.textContent = 'Yazılır...';
+          try {
+            const CHUNK = 200;
+            const toSave = dearnGsheetRangePayloads.slice();
+            for (let i = 0; i < toSave.length; i += CHUNK) {
+              const batch = writeBatch(db);
+              toSave.slice(i, i + CHUNK).forEach((row) => {
+                const docId = `${row.woltId}_${row.workDate}`;
+                const liveExisting = dailyEarningsList.find((x) => x.id === docId);
+                const payload = {
+                  woltId: row.woltId,
+                  courierName: row.courierName,
+                  workDate: row.workDate,
+                  ordersCount: liveExisting ? Number(liveExisting.ordersCount) || 0 : 0,
+                  grossAzn: Math.min(20000, round2Money(row.grossAzn)),
+                  netAzn: Math.max(0, Math.min(20000, round2Money(row.netAzn))),
+                  bonusAzn: liveExisting ? round2Money(liveExisting.bonusAzn) : 0,
+                  commissionPct: row.commissionPct,
+                  commissionAzn: row.commissionAzn,
+                  deductionAzn: 0,
+                  didNotWork: false,
+                  payoutStatus: liveExisting && liveExisting.payoutStatus === 'paid' ? 'paid' : 'pending',
+                  note: liveExisting ? liveExisting.note : '',
+                  updatedAt: serverTimestamp(),
+                };
+                if (row.rateCode && /^(?:\d{1,2})?G\d{1,2}(?:\.\d{1,2})?$/.test(String(row.rateCode))) {
+                  payload.rateCode = String(row.rateCode);
+                  payload.payoutCycleDays = Math.max(1, Math.min(31, Math.round(Number(row.payoutCycleDays) || 1)));
+                }
+                batch.set(doc(db, 'earnings', docId), payload);
+                upsertLocalEarningItem(docId, payload);
+              });
+              await batch.commit();
+            }
+            sortDailyEarningsInMemory();
+            scheduleSaveAdminSnapshot();
+            renderDailyEarningsTable();
+            const countSaved = toSave.length;
+            dearnGsheetRangePayloads = [];
+            if (dearnGsheetRangeBar) dearnGsheetRangeBar.classList.remove('is-open');
+            showToast(`✓ ${countSaved} qazanc sətri Google Sheets-dən bazaya yazıldı.`, 'success');
+            setDearnBanner(`✓ ${countSaved} qazanc sətri uğurla saxlanıldı.`, false);
+          } catch (err) {
+            logFirestoreErrorSafe(err, OperationType.WRITE, 'earnings');
+            setDearnBanner('Aralığı bazaya yazmaq mümkün olmadı.', true);
+            showToast('Aralıq saxlanılmadı.', 'error');
+          } finally {
+            dearnGsheetRangeSaveBtn.disabled = false;
+            dearnGsheetRangeSaveBtn.textContent = 'Təsdiqlə və Bazaya Yaz';
+          }
+        });
+      }
+
       if (dearnExportCsvBtn) {
         dearnExportCsvBtn.addEventListener('click', () => {
           const rows = getFilteredDailyEarnings();
@@ -17247,6 +18553,8 @@
           if (!db || !target) return;
           const isOff = Boolean(dearnEditOff && dearnEditOff.checked);
           const gross = isOff ? 0 : Math.max(0, Math.min(20000, round2Money(dearnEditGross ? dearnEditGross.value : 0)));
+          const rawRateCode = dearnEditRateCode ? String(dearnEditRateCode.value || '').trim() : '';
+          const parsedRate = rawRateCode ? parseRateCode(rawRateCode) : null;
           const pct = isOff ? 0 : Math.max(0, Math.min(100, round2Money(dearnEditPct ? dearnEditPct.value : 20)));
           const ded = 0;
           const comm = isOff ? 0 : round2Money(gross * (pct / 100));
@@ -17275,6 +18583,13 @@
             note,
             updatedAt: serverTimestamp(),
           };
+          if (parsedRate && parsedRate.valid) {
+            savePayload.rateCode = parsedRate.rateCode;
+            savePayload.payoutCycleDays = parsedRate.cycleDays;
+          } else if (!rawRateCode && target.rateCode) {
+            savePayload.rateCode = target.rateCode;
+            savePayload.payoutCycleDays = Math.max(1, Math.min(31, Math.round(Number(target.payoutCycleDays) || 1)));
+          }
           if (!isOff && (tipsVal > 0 || adjVal !== 0 || taskVal !== null)) {
             savePayload.tipsAzn = tipsVal;
             savePayload.adjustmentsAzn = adjVal;
@@ -17288,6 +18603,8 @@
               grossAzn: gross,
               commissionPct: pct,
               commissionAzn: comm,
+              rateCode: savePayload.rateCode || '',
+              payoutCycleDays: savePayload.payoutCycleDays || 1,
               deductionAzn: ded,
               bonusAzn: bonus,
               tipsAzn: tipsVal,
@@ -17307,6 +18624,15 @@
             showToast('Düzəliş saxlanıla bilmədi.', 'error');
           } finally {
             if (dearnEditSave) dearnEditSave.disabled = false;
+          }
+        });
+      }
+      if (dearnEditRateCode) {
+        dearnEditRateCode.addEventListener('input', () => {
+          const parsed = parseRateCode(dearnEditRateCode.value);
+          if (parsed.valid && dearnEditPct) {
+            dearnEditPct.value = String(parsed.commissionPct);
+            updateDearnEditPreview();
           }
         });
       }
@@ -17510,7 +18836,7 @@
             cells.forEach((val) => {
               if (!val) return;
               const digits = val.replace(/\D/g, '');
-              if (!woltId && /^\d{4,12}$/.test(digits) && digits === val.replace(/\s/g, '') && !/^0\d{9}$/.test(digits)) {
+              if (!woltId && /^\d{4,12}$/.test(digits) && digits === val.replace(/\s/g, '') && !/^(?:0\d{9}|(?:50|51|55|70|77|99|10)\d{7}|994\d{9})$/.test(digits)) {
                 woltId = digits;
               } else if (!m10 && (val.startsWith('+') || /^(994|050|051|055|070|077|099|010|50|51|55|70|77|99|10)/.test(digits)) && digits.length >= 9 && digits.length <= 13) {
                 m10 = val;
@@ -21004,6 +22330,453 @@
           portalCouriersLoaded = true;
           console.warn('Portal couriers listener setup failed:', error);
         }
+
+        // Bolt Food isolated registrations watcher
+        attachWatchedQuery(
+          'bolt_registrations',
+          'createdAt',
+          300,
+          (u) => {
+            unsubscribeBoltRegistrations = u;
+          },
+          (items) => {
+            boltRegistrations = items;
+            boltRegistrationsLoaded = true;
+            try {
+              renderBoltAdminView();
+            } catch (err) {
+              console.error('renderBoltAdminView error:', err);
+            }
+          },
+          (error) => {
+            boltRegistrationsLoaded = true;
+            console.warn('Bolt Food listener failed:', error);
+            try {
+              renderBoltAdminView();
+            } catch (err) {}
+          }
+        );
+      }
+
+      // === BOLT FOOD ADMIN CONTROLLER (Isolated — No Earnings) ===
+      const BOLT_STATUS_LABELS = {
+        new: 'Yeni',
+        pending: 'Gözləyir',
+        messaged: 'Mesaj göndərilib',
+        active: 'Aktiv',
+        rejected: 'Rədd edildi',
+      };
+      const BOLT_PLAN_LABELS = {
+        weekly_18: 'Həftəlik · 18% tutulur',
+        biweekly_15: '15 günlük · 15% tutulur',
+      };
+      const BOLT_PLAN_FULL = {
+        weekly_18: 'Həftəlik qazanc — 18% tutulur (82% kuryerə)',
+        biweekly_15: '15 günlük qazanc — 15% tutulur (85% kuryerə)',
+      };
+      const boltNavCountEl = document.getElementById('nav-bolt-count');
+      const boltTotalPillEl = document.getElementById('bolt-total-pill');
+      const boltSearchInput = document.getElementById('bolt-search-input');
+      const boltStatusFilterEl = document.getElementById('bolt-status-filter');
+      const boltPlanFilterEl = document.getElementById('bolt-plan-filter');
+      const boltCityFilterEl = document.getElementById('bolt-city-filter');
+      const boltRefreshBtn = document.getElementById('bolt-refresh-btn');
+      const boltListPaneEl = document.getElementById('bolt-list-pane');
+      const boltDetailPaneEl = document.getElementById('bolt-detail-pane');
+
+      function updateBoltNavCount() {
+        const count = boltRegistrations.length;
+        if (boltTotalPillEl) boltTotalPillEl.textContent = String(count);
+        if (boltNavCountEl) {
+          boltNavCountEl.textContent = String(count);
+          boltNavCountEl.style.display = count > 0 ? 'inline-flex' : 'none';
+        }
+      }
+
+      function makeEl(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = String(text);
+        return el;
+      }
+
+      function makeBoltStatusPill(status) {
+        const key = BOLT_STATUS_LABELS[status] ? status : 'new';
+        return makeEl('span', `bolt-pill bolt-pill-status-${key}`, BOLT_STATUS_LABELS[key]);
+      }
+
+      function makeBoltPlanPill(plan) {
+        const isBiweekly = plan === 'biweekly_15';
+        const cls = isBiweekly ? 'bolt-pill bolt-pill-plan-biweekly' : 'bolt-pill bolt-pill-plan-weekly';
+        const label = BOLT_PLAN_LABELS[plan] || String(plan || '—');
+        return makeEl('span', cls, label);
+      }
+
+      function getFilteredBoltRegistrations() {
+        const q = String((boltSearchInput && boltSearchInput.value) || '').trim().toLowerCase();
+        const st = String((boltStatusFilterEl && boltStatusFilterEl.value) || 'all');
+        const pl = String((boltPlanFilterEl && boltPlanFilterEl.value) || 'all');
+        const ct = String((boltCityFilterEl && boltCityFilterEl.value) || 'all');
+        return boltRegistrations.filter((item) => {
+          if (st !== 'all' && String(item.status || 'new') !== st) return false;
+          if (pl !== 'all' && String(item.payoutPlan || '') !== pl) return false;
+          if (ct !== 'all' && String(item.city || '') !== ct) return false;
+          if (q) {
+            const hay = [
+              item.fullName,
+              item.firstName,
+              item.lastName,
+              item.phone,
+              item.whatsapp,
+              item.email,
+              item.city,
+              item.transport,
+            ]
+              .map((v) => String(v || '').toLowerCase())
+              .join(' ');
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderBoltList() {
+        updateBoltNavCount();
+        if (!boltListPaneEl) return;
+        boltListPaneEl.textContent = '';
+
+        if (!boltRegistrationsLoaded && boltRegistrations.length === 0) {
+          boltListPaneEl.appendChild(makeEl('div', 'bolt-empty-list', 'Yüklənir...'));
+          return;
+        }
+
+        const filtered = getFilteredBoltRegistrations();
+        if (filtered.length === 0) {
+          boltListPaneEl.appendChild(
+            makeEl(
+              'div',
+              'bolt-empty-list',
+              boltRegistrations.length === 0
+                ? 'Hələ Bolt Food qeydiyyatı yoxdur.'
+                : 'Filtrə uyğun kuryer tapılmadı.'
+            )
+          );
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bolt-list-item' + (item.id === selectedBoltId ? ' is-selected' : '');
+
+          const top = makeEl('div', 'bolt-item-top');
+          top.appendChild(makeEl('span', 'bolt-item-name', item.fullName || item.firstName || 'Adsız'));
+          top.appendChild(makeBoltStatusPill(item.status));
+          btn.appendChild(top);
+
+          const sub = makeEl('div', 'bolt-item-sub');
+          if (item.phone) sub.appendChild(makeEl('span', 'font-mono', item.phone));
+          if (item.city) sub.appendChild(makeEl('span', '', item.city));
+          sub.appendChild(makeEl('span', '', formatDateAz(item.createdAt)));
+          btn.appendChild(sub);
+
+          const badges = makeEl('div', 'bolt-item-badges');
+          badges.appendChild(makeBoltPlanPill(item.payoutPlan));
+          if (item.transport) badges.appendChild(makeEl('span', 'bolt-pill', item.transport));
+          btn.appendChild(badges);
+
+          btn.addEventListener('click', () => {
+            selectedBoltId = item.id;
+            boltDeleteArmedId = null;
+            if (boltDeleteTimer) {
+              window.clearTimeout(boltDeleteTimer);
+              boltDeleteTimer = null;
+            }
+            renderBoltList();
+            renderBoltDetail(item);
+          });
+
+          boltListPaneEl.appendChild(btn);
+        });
+      }
+
+      async function loadBoltDocsForItem(regId, gridEl) {
+        if (!db || !regId || !gridEl) return;
+        let docs = boltDocsCache.get(regId);
+        if (!docs) {
+          gridEl.textContent = '';
+          gridEl.appendChild(makeEl('div', 'bolt-empty-list', 'Sənədlər yoxlanılır...'));
+          try {
+            const snap = await getDocs(collection(db, 'bolt_registrations', regId, 'documents'));
+            docs = snap.docs
+              .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+              .filter((d) => d && typeof d.dataUrl === 'string' && SAFE_IMAGE_DATA_URL_RE.test(d.dataUrl));
+            docs.sort((a, b) => {
+              const ia = DOC_DISPLAY_ORDER.indexOf(a.docKey || a.id);
+              const ib = DOC_DISPLAY_ORDER.indexOf(b.docKey || b.id);
+              return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            });
+            boltDocsCache.set(regId, docs);
+          } catch (err) {
+            console.warn('Bolt docs load failed:', err);
+            gridEl.textContent = '';
+            gridEl.appendChild(makeEl('div', 'bolt-empty-list', 'Sənədləri oxumaq mümkün olmadı.'));
+            return;
+          }
+        }
+        if (selectedBoltId !== regId) return;
+
+        gridEl.textContent = '';
+        if (!docs.length) {
+          gridEl.appendChild(
+            makeEl('div', 'bolt-empty-list', 'Firestore-da əlavə şəkil yoxdur (Google Drive qovluğunu yoxlayın).')
+          );
+          return;
+        }
+        const lightboxList = docs.map((d) => ({
+          dataUrl: d.dataUrl,
+          label: d.label || DOC_KEY_LABELS[d.docKey] || d.docKey || 'Sənəd',
+        }));
+        docs.forEach((docItem, idx) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'bolt-doc-card';
+          const img = document.createElement('img');
+          img.className = 'bolt-doc-thumb';
+          img.src = docItem.dataUrl;
+          img.alt = lightboxList[idx].label;
+          card.appendChild(img);
+          card.appendChild(makeEl('div', 'bolt-doc-caption', lightboxList[idx].label));
+          card.addEventListener('click', () => openLightbox(lightboxList, idx));
+          gridEl.appendChild(card);
+        });
+      }
+
+      function renderBoltDetail(item) {
+        if (!boltDetailPaneEl) return;
+        boltDetailPaneEl.textContent = '';
+
+        if (!item) {
+          boltDetailPaneEl.appendChild(
+            makeEl('div', 'bolt-detail-empty', 'Ətraflı məlumat və sənədləri görmək üçün soldan kuryer seçin.')
+          );
+          return;
+        }
+
+        // Header
+        const head = makeEl('div', 'bolt-detail-head');
+        const headLeft = makeEl('div');
+        headLeft.appendChild(makeEl('h3', 'bolt-detail-name', item.fullName || item.firstName || 'Adsız'));
+        const badgeRow = makeEl('div', 'bolt-item-badges');
+        badgeRow.appendChild(makeBoltStatusPill(item.status));
+        badgeRow.appendChild(makeBoltPlanPill(item.payoutPlan));
+        if (item.createdAt) {
+          badgeRow.appendChild(makeEl('span', 'bolt-pill', formatDateAz(item.createdAt)));
+        }
+        headLeft.appendChild(badgeRow);
+        head.appendChild(headLeft);
+
+        const delBtn = makeEl(
+          'button',
+          boltDeleteArmedId === item.id ? 'btn btn-danger-solid btn-sm' : 'btn btn-danger-outline btn-sm',
+          boltDeleteArmedId === item.id ? 'Təsdiq et (Sil)' : 'Sil'
+        );
+        delBtn.type = 'button';
+        delBtn.addEventListener('click', async () => {
+          if (!db) return;
+          if (boltDeleteArmedId !== item.id) {
+            boltDeleteArmedId = item.id;
+            delBtn.textContent = 'Təsdiq et (Sil)';
+            delBtn.className = 'btn btn-danger-solid btn-sm';
+            if (boltDeleteTimer) window.clearTimeout(boltDeleteTimer);
+            boltDeleteTimer = window.setTimeout(() => {
+              boltDeleteArmedId = null;
+              if (selectedBoltId === item.id) renderBoltDetail(item);
+            }, 8000);
+            return;
+          }
+          delBtn.disabled = true;
+          delBtn.textContent = 'Silinir...';
+          try {
+            const docSnap = await getDocs(collection(db, 'bolt_registrations', item.id, 'documents'));
+            for (const sub of docSnap.docs) {
+              await deleteDoc(sub.ref);
+            }
+            await deleteDoc(doc(db, 'bolt_registrations', item.id));
+            boltDocsCache.delete(item.id);
+            boltDeleteArmedId = null;
+            selectedBoltId = null;
+            showToast('Bolt Food qeydiyyatı silindi.', 'success');
+            renderBoltDetail(null);
+          } catch (err) {
+            console.error('Bolt delete error:', err);
+            showToast('Silmək mümkün olmadı.', 'error');
+            delBtn.disabled = false;
+            delBtn.textContent = 'Sil';
+          }
+        });
+        head.appendChild(delBtn);
+        boltDetailPaneEl.appendChild(head);
+
+        // M10 notice
+        boltDetailPaneEl.appendChild(
+          makeEl(
+            'div',
+            'bolt-m10-callout',
+            'M10 hesabı: Ayrı M10 nömrəsi tələb olunmur — qazanc qeydiyyat nömrəsinin M10 hesabına göndərilir (' +
+              (item.phone || '—') +
+              ').'
+          )
+        );
+
+        // Info Grid
+        const grid = makeEl('div', 'bolt-info-grid');
+        const fields = [
+          ['Telefon (M10)', item.phone || '—'],
+          ['WhatsApp', item.whatsapp || item.phone || '—'],
+          ['E-poçt', item.email || '—'],
+          ['Şəhər', item.city || '—'],
+          ['Yaş qrupu', item.ageGroup || '—'],
+          ['Nəqliyyat', item.transport || '—'],
+          ['İcarə istəyi', item.wantsRental ? 'Bəli' : 'Xeyr'],
+          ['Qazanc sistemi', BOLT_PLAN_FULL[item.payoutPlan] || item.payoutPlan || '—'],
+          ['Sənəd saxlanması', item.docsStorage === 'drive' ? 'Google Drive' : item.docsStorage === 'firestore' ? 'Sayt bazası' : '—'],
+          ['Qeydiyyat haqqı', 'Ödənişsiz · Depozitsiz'],
+        ];
+        fields.forEach(([label, val]) => {
+          const box = makeEl('div', 'bolt-info-box');
+          box.appendChild(makeEl('div', 'bolt-info-label', label));
+          box.appendChild(makeEl('div', 'bolt-info-value', val));
+          grid.appendChild(box);
+        });
+        boltDetailPaneEl.appendChild(grid);
+
+        // Action Links (WhatsApp, Gmail, Google Drive)
+        const actions = makeEl('div', 'bolt-actions-row');
+        const waDigits = normalizeWaPhoneDigits(item.whatsapp || item.phone);
+        if (waDigits) {
+          const waA = makeEl('a', 'btn bolt-btn-green btn-sm', 'WhatsApp ilə yaz');
+          const msg = encodeURIComponent(
+            `Salam ${item.firstName || item.fullName || ''}! FLASHLY Bolt Food qeydiyyatınızla bağlı əlaqə saxlayırıq.`
+          );
+          waA.href = `https://wa.me/${waDigits}?text=${msg}`;
+          waA.target = '_blank';
+          waA.rel = 'noopener noreferrer';
+          actions.appendChild(waA);
+        }
+        if (item.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(item.email).trim())) {
+          const mailA = makeEl('a', 'btn btn-sm', 'Gmail / E-poçt yaz');
+          mailA.href = `mailto:${encodeURIComponent(String(item.email).trim())}?subject=${encodeURIComponent('FLASHLY Bolt Food Qeydiyyat')}`;
+          actions.appendChild(mailA);
+        }
+        if (typeof item.driveFolderUrl === 'string' && item.driveFolderUrl.startsWith('https://drive.google.com/')) {
+          const driveA = makeEl('a', 'btn btn-navy btn-sm', 'Google Drive Qovluğu ↗');
+          driveA.href = item.driveFolderUrl;
+          driveA.target = '_blank';
+          driveA.rel = 'noopener noreferrer';
+          actions.appendChild(driveA);
+        }
+        boltDetailPaneEl.appendChild(actions);
+
+        // Status control
+        const statusCard = makeEl('div', 'bolt-control-card');
+        statusCard.appendChild(makeEl('h4', 'bolt-control-title', 'Status yenilə'));
+        const statusRow = makeEl('div', 'bolt-status-form');
+        const statusSel = document.createElement('select');
+        statusSel.className = 'input';
+        statusSel.style.height = '34px';
+        Object.keys(BOLT_STATUS_LABELS).forEach((k) => {
+          const opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = BOLT_STATUS_LABELS[k];
+          if ((item.status || 'new') === k) opt.selected = true;
+          statusSel.appendChild(opt);
+        });
+        const statusSaveBtn = makeEl('button', 'btn bolt-btn-green btn-sm', 'Statusu Saxla');
+        statusSaveBtn.type = 'button';
+        statusSaveBtn.addEventListener('click', async () => {
+          if (!db) return;
+          statusSaveBtn.disabled = true;
+          try {
+            await updateDoc(doc(db, 'bolt_registrations', item.id), {
+              status: statusSel.value,
+              updatedAt: serverTimestamp(),
+            });
+            showToast('Bolt Food statusu yeniləndi.', 'success');
+          } catch (err) {
+            console.error('Bolt status update error:', err);
+            showToast('Status yenilənmədi.', 'error');
+          } finally {
+            statusSaveBtn.disabled = false;
+          }
+        });
+        statusRow.appendChild(statusSel);
+        statusRow.appendChild(statusSaveBtn);
+        statusCard.appendChild(statusRow);
+        boltDetailPaneEl.appendChild(statusCard);
+
+        // Admin note control
+        const noteCard = makeEl('div', 'bolt-control-card');
+        noteCard.appendChild(makeEl('h4', 'bolt-control-title', 'Admin qeydi'));
+        const noteArea = document.createElement('textarea');
+        noteArea.className = 'bolt-note-input';
+        noteArea.maxLength = 240;
+        noteArea.placeholder = 'Bolt Food kuryeri haqqında qeyd...';
+        noteArea.value = String(item.adminNote || '');
+        const noteSaveBtn = makeEl('button', 'btn btn-navy btn-sm', 'Qeydi Saxla');
+        noteSaveBtn.type = 'button';
+        noteSaveBtn.addEventListener('click', async () => {
+          if (!db) return;
+          noteSaveBtn.disabled = true;
+          try {
+            await updateDoc(doc(db, 'bolt_registrations', item.id), {
+              adminNote: String(noteArea.value || '').trim().slice(0, 240),
+              updatedAt: serverTimestamp(),
+            });
+            showToast('Qeyd saxlanıldı.', 'success');
+          } catch (err) {
+            console.error('Bolt note update error:', err);
+            showToast('Qeyd saxlanılmadı.', 'error');
+          } finally {
+            noteSaveBtn.disabled = false;
+          }
+        });
+        noteCard.appendChild(noteArea);
+        noteCard.appendChild(noteSaveBtn);
+        boltDetailPaneEl.appendChild(noteCard);
+
+        // Documents gallery
+        const docsCard = makeEl('div', 'bolt-control-card');
+        docsCard.appendChild(makeEl('h4', 'bolt-control-title', 'Yüklənmiş sənədlər'));
+        const docsGrid = makeEl('div', 'bolt-docs-grid');
+        docsCard.appendChild(docsGrid);
+        boltDetailPaneEl.appendChild(docsCard);
+        loadBoltDocsForItem(item.id, docsGrid);
+      }
+
+      function renderBoltAdminView() {
+        renderBoltList();
+        const current = selectedBoltId
+          ? boltRegistrations.find((x) => x.id === selectedBoltId)
+          : null;
+        if (current) {
+          renderBoltDetail(current);
+        } else {
+          if (selectedBoltId) selectedBoltId = null;
+          renderBoltDetail(null);
+        }
+      }
+
+      if (boltSearchInput) boltSearchInput.addEventListener('input', renderBoltList);
+      if (boltStatusFilterEl) boltStatusFilterEl.addEventListener('change', renderBoltList);
+      if (boltPlanFilterEl) boltPlanFilterEl.addEventListener('change', renderBoltList);
+      if (boltCityFilterEl) boltCityFilterEl.addEventListener('change', renderBoltList);
+      if (boltRefreshBtn) {
+        boltRefreshBtn.addEventListener('click', () => {
+          boltDocsCache.clear();
+          renderBoltAdminView();
+          showToast('Bolt Food siyahısı yeniləndi.', 'success');
+        });
       }
 
       function openAuthorizedPanel(user) {
@@ -21184,6 +22957,11 @@
               courierDebtsMap = new Map();
               courierDebtsLoaded = false;
               dearnPendingRows = [];
+              boltRegistrations = [];
+              boltRegistrationsLoaded = false;
+              selectedBoltId = null;
+              boltDocsCache = new Map();
+              updateBoltNavCount();
               updateDirSavedBadge();
               updatePortalApprovalBadges();
               stopWatchers();
@@ -21227,6 +23005,11 @@
               allReferrals = [];
               sheetsReviews = [];
               duplicateAttempts = [];
+              boltRegistrations = [];
+              boltRegistrationsLoaded = false;
+              selectedBoltId = null;
+              boltDocsCache = new Map();
+              updateBoltNavCount();
               if (adminAppEl) adminAppEl.style.display = 'none';
               if (authGateEl) authGateEl.style.display = 'flex';
               if (adminLoginForm) adminLoginForm.style.display = 'flex';

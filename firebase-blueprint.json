@@ -295,6 +295,16 @@
         "commissionAzn": {
           "type": "number"
         },
+        "rateCode": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^((\\d{1,2})?G\\d{1,2}(\\.\\d{1,2})?)?$"
+        },
+        "payoutCycleDays": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 31
+        },
         "deductionAzn": {
           "type": "number"
         },
@@ -447,6 +457,10 @@
         "docsStorage": {
           "type": "string",
           "enum": ["", "drive", "firestore"]
+        },
+        "payoutPlan": {
+          "type": "string",
+          "enum": ["", "daily_80_20", "biweekly_82_18"]
         },
         "createdAt": {
           "type": "string",
@@ -1363,6 +1377,134 @@
         }
       },
       "required": ["woltId", "courierName", "debtAzn", "note", "updatedAt"]
+    },
+    "BoltRegistration": {
+      "title": "BoltRegistration",
+      "description": "Bolt Food courier registration application completely isolated from Wolt registrations; no m10 field (payout uses registered phone number), no daily payout plan, no video introduction.",
+      "type": "object",
+      "properties": {
+        "registrationId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "draftToken": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["bolt"]
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 50
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "enum": ["Bakı", "Sumqayıt", "Gəncə"]
+        },
+        "ageGroup": {
+          "type": "string",
+          "enum": ["", "18+", "15-18"]
+        },
+        "transport": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "wantsRental": {
+          "type": "boolean"
+        },
+        "payoutPlan": {
+          "type": "string",
+          "enum": ["weekly_18", "biweekly_15"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "pending", "messaged", "active", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "driveFolderUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "pattern": "^(https://drive\\.google\\.com/.*)?$"
+        },
+        "driveFolderId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]{0,100}$"
+        },
+        "docsStorage": {
+          "type": "string",
+          "enum": ["", "drive", "firestore"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "registrationId",
+        "draftToken",
+        "platform",
+        "firstName",
+        "lastName",
+        "fullName",
+        "phone",
+        "whatsapp",
+        "email",
+        "city",
+        "ageGroup",
+        "transport",
+        "wantsRental",
+        "payoutPlan",
+        "status",
+        "adminNote",
+        "driveFolderUrl",
+        "driveFolderId",
+        "docsStorage",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -1457,6 +1599,14 @@
     "/courier_debts/{woltId}": {
       "schema": { "$ref": "#/entities/CourierDebt" },
       "description": "Strictly admin-only deposit/debt balance per courier ID used during daily earnings deductions."
+    },
+    "/bolt_registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/BoltRegistration" },
+      "description": "Bolt Food courier registrations kept strictly separate from Wolt registrations, readable and manageable exclusively by verified Admin."
+    },
+    "/bolt_registrations/{registrationId}/documents/{docKey}": {
+      "schema": { "$ref": "#/entities/CandidateDocument" },
+      "description": "Fallback compressed identity and vehicle document images for Bolt Food registrations, readable strictly by verified Admin."
     }
   }
 }

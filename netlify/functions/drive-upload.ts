@@ -85,7 +85,10 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   const rawMeta = body.meta && typeof body.meta === 'object' ? (body.meta as Record<string, unknown>) : {};
+  const rawPlatform = cleanStr(rawMeta.platform, 16).toLowerCase();
   const meta = {
+    platform: rawPlatform === 'bolt' ? 'bolt' : 'wolt',
+    payoutPlan: cleanStr(rawMeta.payoutPlan, 32),
     fullName: cleanStr(rawMeta.fullName, 100),
     phone: cleanStr(rawMeta.phone, 30),
     whatsapp: cleanStr(rawMeta.whatsapp, 30),

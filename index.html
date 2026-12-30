@@ -6674,6 +6674,54 @@
         display: inline-flex;
       }
 
+      .reg-payout-card {
+        align-items: flex-start;
+        padding: 13px 14px;
+      }
+
+      .reg-payout-card input {
+        margin-top: 2px;
+      }
+
+      .reg-payout-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .reg-payout-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-main);
+        line-height: 1.25;
+      }
+
+      .reg-payout-card.is-selected .reg-payout-title,
+      .reg-payout-card:has(input:checked) .reg-payout-title {
+        color: #007E9C;
+      }
+
+      .reg-payout-sub {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        line-height: 1.3;
+      }
+
+      .reg-payout-card.is-selected .reg-payout-sub,
+      .reg-payout-card:has(input:checked) .reg-payout-sub {
+        color: #0A5264;
+      }
+
+      .reg-payout-error {
+        display: none;
+        margin-top: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #DC2626;
+      }
+
       .reg-transport-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8033,6 +8081,667 @@
         }
       }
       /* === /YENİ İL 2027 BƏZƏYİ === */
+
+      /* === BOLT FOOD PLATFORM THEME & MODAL === */
+      .platform-choice-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 14px 0 14px;
+        max-width: 500px;
+      }
+
+      .platform-choice-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(10, 31, 51, 0.14);
+        background: rgba(255, 255, 255, 0.94);
+        color: #0A1F33;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        box-shadow: 0 4px 14px rgba(10, 31, 51, 0.06);
+      }
+
+      .platform-choice-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .platform-choice-btn.is-wolt {
+        border-color: rgba(0, 153, 187, 0.55);
+        background: linear-gradient(135deg, rgba(240, 251, 255, 0.98) 0%, rgba(224, 246, 252, 0.95) 100%);
+      }
+
+      .platform-choice-btn.is-bolt {
+        border-color: rgba(22, 163, 74, 0.55);
+        background: linear-gradient(135deg, rgba(236, 253, 245, 0.98) 0%, rgba(209, 250, 229, 0.95) 100%);
+      }
+
+      .platform-choice-btn.is-bolt:hover {
+        border-color: #16A34A;
+        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.18);
+      }
+
+      .platform-choice-btn.is-wolt:hover {
+        border-color: #0099BB;
+        box-shadow: 0 8px 20px rgba(0, 153, 187, 0.18);
+      }
+
+      .platform-choice-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 16px;
+        color: #FFFFFF;
+        flex-shrink: 0;
+        letter-spacing: -0.02em;
+      }
+
+      .platform-choice-btn.is-wolt .platform-choice-icon {
+        background: linear-gradient(135deg, #0099BB 0%, #027A96 100%);
+      }
+
+      .platform-choice-btn.is-bolt .platform-choice-icon {
+        background: linear-gradient(135deg, #34D186 0%, #159957 100%);
+      }
+
+      .platform-choice-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.2;
+      }
+
+      .platform-choice-title {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #0A1F33;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .platform-choice-sub {
+        font-size: 11px;
+        font-weight: 700;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .platform-choice-btn.is-wolt .platform-choice-sub {
+        color: #0369A1;
+      }
+
+      .platform-choice-btn.is-bolt .platform-choice-sub {
+        color: #15803D;
+      }
+
+      .btn-bolt-green {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #34D186 0%, #16A34A 100%);
+        color: #FFFFFF;
+        font-weight: 800;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+        transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+        text-decoration: none;
+      }
+
+      .btn-bolt-green:hover {
+        filter: brightness(1.04);
+        transform: translateY(-1px);
+      }
+
+      .btn-bolt-green:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      #bolt-reg-modal .bolt-modal-card {
+        border: 1px solid rgba(52, 209, 134, 0.45);
+        box-shadow: 0 28px 60px rgba(5, 46, 22, 0.28);
+        overflow: hidden;
+      }
+
+      #bolt-reg-scroll-body {
+        position: relative;
+        background:
+          linear-gradient(180deg, #F3FCF6 0%, #ECF9F1 48%, #F6FBF8 100%);
+        isolation: isolate;
+      }
+
+      #bolt-reg-scroll-body::before {
+        content: "";
+        position: sticky;
+        top: 0;
+        display: block;
+        height: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .bolt-bg-watermark {
+        position: sticky;
+        top: 18%;
+        height: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+        overflow: visible;
+      }
+
+      .bolt-bg-watermark img {
+        width: min(86%, 430px);
+        max-width: 430px;
+        height: auto;
+        opacity: 0.13;
+        mix-blend-mode: multiply;
+        filter: drop-shadow(0 14px 28px rgba(10, 46, 28, 0.18));
+        transform: rotate(-10deg) translateY(38px);
+        pointer-events: none;
+      }
+
+      #bolt-reg-scroll-body > #bolt-reg-form,
+      #bolt-reg-scroll-body > #bolt-reg-success-view {
+        position: relative;
+        z-index: 1;
+      }
+
+      .bolt-modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #092618 0%, #0E3D26 100%);
+        border-bottom: 2px solid #34D186;
+      }
+
+      .bolt-emblem {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #34D186 0%, #159957 100%);
+        color: #FFFFFF;
+        font-size: 18px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(52, 209, 134, 0.35);
+      }
+
+      .bolt-info-banner {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #16A34A 0%, #24B96E 52%, #0E8F4E 100%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #FFFFFF;
+        margin-bottom: 16px;
+        box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+
+      .bolt-info-banner::after {
+        content: "";
+        position: absolute;
+        top: -28px;
+        right: -24px;
+        width: 110px;
+        height: 110px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        pointer-events: none;
+      }
+
+      .bolt-banner-title {
+        position: relative;
+        z-index: 1;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: #FFFFFF;
+        text-shadow: 0 2px 6px rgba(6, 78, 59, 0.25);
+      }
+
+      .bolt-banner-sub {
+        position: relative;
+        z-index: 1;
+        margin-top: 3px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #FFFFFF;
+        opacity: 0.95;
+      }
+
+      .bolt-banner-mark {
+        position: relative;
+        z-index: 1;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #FFFFFF;
+        font-size: 22px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        backdrop-filter: blur(4px);
+      }
+
+      .bolt-m10-note {
+        margin-top: 7px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: #ECFDF5;
+        border: 1px solid #86EFAC;
+        color: #065F46;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.42;
+      }
+
+      .bolt-minor-note {
+        margin-bottom: 11px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: #ECFDF5;
+        border: 1px solid #4ADE80;
+        color: #065F46;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .bolt-sec-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(22, 163, 74, 0.16);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 6px 20px rgba(10, 46, 26, 0.06);
+      }
+
+      .bolt-sec-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 800;
+        color: #0A2E1C;
+        margin-bottom: 12px;
+      }
+
+      .bolt-sec-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: #DCFCE7;
+        color: #15803D;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      #bolt-reg-modal .reg-input:focus {
+        border-color: #16A34A;
+        box-shadow: 0 0 0 3px rgba(52, 209, 134, 0.22);
+      }
+
+      #bolt-reg-modal .reg-radio-pill.is-selected {
+        border-color: #16A34A;
+        background: #ECFDF5;
+        color: #065F46;
+        box-shadow: 0 0 0 2px rgba(52, 209, 134, 0.2);
+      }
+
+      #bolt-reg-modal .reg-radio-pill.is-selected .reg-pill-check {
+        background: #16A34A;
+        border-color: #16A34A;
+        color: #FFFFFF;
+      }
+
+      .bolt-transport-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      @media (max-width: 479px) {
+        .bolt-transport-grid .bolt-transport-card:last-child {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (min-width: 480px) {
+        .bolt-transport-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 680px) {
+        .bolt-transport-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+
+      .bolt-transport-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 82px;
+        padding: 13px 8px;
+        border-radius: 13px;
+        background: #F4FAF6;
+        border: 1.5px solid #BBF7D0;
+        cursor: pointer;
+        text-align: center;
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #0A2E1C;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .bolt-transport-card:hover {
+        border-color: #22C55E;
+        background: #ECFDF5;
+      }
+
+      .bolt-transport-card input.bolt-transport-input {
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .bolt-tr-check {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: #FFFFFF;
+        color: #16A34A;
+        font-size: 11px;
+        font-weight: 900;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 4px rgba(6, 78, 59, 0.25);
+      }
+
+      .bolt-transport-card.is-selected,
+      .bolt-transport-card:has(input:checked) {
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+        border-color: #15803D;
+        color: #FFFFFF;
+        box-shadow: 0 6px 14px rgba(22, 163, 74, 0.28);
+      }
+
+      .bolt-transport-card.is-selected .bolt-tr-check,
+      .bolt-transport-card:has(input:checked) .bolt-tr-check {
+        display: inline-flex;
+      }
+
+      .bolt-transport-feedback {
+        margin-top: 9px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: #ECFDF5;
+        border: 1px solid #86EFAC;
+        font-size: 12px;
+        font-weight: 700;
+        color: #065F46;
+        line-height: 1.38;
+      }
+
+      .bolt-rental-row {
+        margin-top: 10px;
+        padding: 10px 13px;
+        border-radius: 11px;
+        background: #F4FAF6;
+        border: 1px solid #BBF7D0;
+      }
+
+      .bolt-doc-status {
+        display: none;
+        margin-bottom: 10px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.38;
+      }
+
+      .bolt-doc-status.is-loading {
+        display: block;
+        background: #ECFDF5;
+        border: 1px solid #86EFAC;
+        color: #065F46;
+      }
+
+      .bolt-doc-status.is-success {
+        display: block;
+        background: #DCFCE7;
+        border: 1px solid #22C55E;
+        color: #166534;
+      }
+
+      .bolt-doc-status.is-error {
+        display: block;
+        background: #FEF2F2;
+        border: 1px solid #FCA5A5;
+        color: #B91C1C;
+      }
+
+      .bolt-doc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      @media (max-width: 520px) {
+        .bolt-doc-grid {
+          grid-template-columns: 1fr;
+        }
+        .platform-choice-bar {
+          gap: 8px;
+        }
+        .platform-choice-btn {
+          padding: 9px 10px;
+        }
+      }
+
+      .bolt-doc-slot {
+        border: 1.5px dashed #86EFAC;
+        background: rgba(248, 255, 250, 0.92);
+        border-radius: 12px;
+        padding: 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .bolt-doc-slot.has-file {
+        border-style: solid;
+        border-color: #16A34A;
+        background: #ECFDF5;
+      }
+
+      .bolt-doc-label {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #0A2E1C;
+      }
+
+      .bolt-doc-sub {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #4D7C62;
+        margin-top: -4px;
+      }
+
+      .bolt-doc-actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .bolt-doc-btn {
+        flex: 1;
+        min-width: 82px;
+        padding: 8px 9px;
+        font-size: 11.5px;
+        font-weight: 700;
+        border-radius: 9px;
+        border: 1px solid #86EFAC;
+        background: #FFFFFF;
+        color: #15803D;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .bolt-doc-btn.is-primary {
+        background: #16A34A;
+        border-color: #15803D;
+        color: #FFFFFF;
+      }
+
+      .bolt-doc-btn.is-primary:hover {
+        background: #15803D;
+      }
+
+      .bolt-doc-btn:hover {
+        background: #DCFCE7;
+      }
+
+      .bolt-doc-preview {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .bolt-doc-preview img {
+        width: 54px;
+        height: 54px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #86EFAC;
+        flex-shrink: 0;
+        background: #FFFFFF;
+      }
+
+      .bolt-doc-remove {
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid #FCA5A5;
+        background: #FEF2F2;
+        color: #B91C1C;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      #reg-camera-modal.is-bolt .modal-card {
+        border: 1.5px solid #4ADE80;
+      }
+
+      #reg-camera-modal.is-bolt #reg-camera-title {
+        color: #0A2E1C;
+      }
+
+      #reg-camera-modal.is-bolt #reg-camera-close-x {
+        border-color: #86EFAC;
+        color: #15803D;
+        background: #F0FDF4;
+      }
+
+      #reg-camera-modal.is-bolt #reg-camera-snap-btn {
+        background: linear-gradient(135deg, #24B96E 0%, #16A34A 100%);
+        color: #FFFFFF;
+        border: none;
+        box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+      }
+
+      #reg-camera-modal.is-bolt #reg-camera-fallback-btn {
+        background: #0A2E1C;
+        color: #86EFAC;
+        border-color: #16A34A;
+      }
+
+      .bolt-progress-box {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #ECFDF5;
+        border: 1px solid #6EE7B7;
+        color: #065F46;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .bolt-progress-track {
+        height: 6px;
+        border-radius: 999px;
+        background: #D1FAE5;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+
+      .bolt-progress-fill {
+        height: 100%;
+        width: 15%;
+        background: linear-gradient(90deg, #34D186, #16A34A);
+        transition: width 0.25s ease;
+      }
+      /* === /BOLT FOOD PLATFORM THEME & MODAL === */
     </style>
   </head>
   <body>
@@ -8375,6 +9084,23 @@
                   </div>
                 </div>
               </button>
+
+              <div class="platform-choice-bar" role="group" aria-label="Platforma seçimi">
+                <button type="button" class="platform-choice-btn is-wolt js-open-reg">
+                  <span class="platform-choice-icon" aria-hidden="true">W</span>
+                  <span class="platform-choice-text">
+                    <span class="platform-choice-title">Wolt Qeydiyyat</span>
+                    <span class="platform-choice-sub">Bakı · Sumqayıt</span>
+                  </span>
+                </button>
+                <button type="button" id="hero-open-bolt-btn" class="platform-choice-btn is-bolt js-open-bolt-reg">
+                  <span class="platform-choice-icon" aria-hidden="true">B</span>
+                  <span class="platform-choice-text">
+                    <span class="platform-choice-title">Bolt Food</span>
+                    <span class="platform-choice-sub">Bakı · Sumqayıt · Gəncə</span>
+                  </span>
+                </button>
+              </div>
 
               <div class="hero-buttons">
                 <button type="button" class="btn-gold js-open-reg">
@@ -9958,24 +10684,24 @@
           type="button"
           id="mobile-open-assistant-btn"
           class="mobile-ai-btn js-open-assistant"
-          aria-label="FLASHLY AI Köməkçidən sual soruş"
+          aria-label="FLASHLY canlı dəstəyə sual yaz"
         >
           <span class="mobile-ai-sheen" aria-hidden="true"></span>
           <span class="mobile-ai-beacon" aria-hidden="true"></span>
           <span class="mobile-ai-label-wrap">
             <span class="mobile-ai-sub">Sualın var?</span>
-            <span class="mobile-ai-main">AI Köməkçi</span>
+            <span class="mobile-ai-main">Canlı Dəstək</span>
           </span>
         </button>
       </div>
     </nav>
 
-    <!-- FLOATING AI ASSISTANT BUTTON (BOTTOM LEFT) -->
+    <!-- FLOATING LIVE SUPPORT BUTTON (BOTTOM LEFT) -->
     <div class="floating-ai-wrap">
       <button
         type="button"
         id="open-assistant-btn"
-        aria-label="FLASHLY Rəsmi AI Köməkçi"
+        aria-label="FLASHLY Canlı Dəstək"
         class="floating-ai-btn"
       >
         <span class="floating-ai-sheen" aria-hidden="true"></span>
@@ -9990,8 +10716,8 @@
           <span class="floating-ai-status"></span>
         </span>
         <span class="floating-ai-text">
-          <span class="floating-ai-kicker">FLASHLY · AI DƏSTƏK</span>
-          <span class="floating-ai-title">Rəsmi Köməkçi</span>
+          <span class="floating-ai-kicker">FLASHLY · CANLI DƏSTƏK</span>
+          <span class="floating-ai-title">Bizə Yazın</span>
         </span>
         <span class="floating-ai-arrow" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -10017,21 +10743,21 @@
       </button>
     </div>
 
-    <!-- CENTERED AI ASSISTANT CHAT MODAL -->
+    <!-- CENTERED LIVE SUPPORT CHAT MODAL -->
     <div id="assistant-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="assistant-modal-title">
       <div class="modal-card assistant-modal-card">
         <div class="chat-header">
           <div style="display: flex; align-items: center; gap: 10px;">
             <div class="logo-coin" style="width: 36px; height: 36px;">
-              <img src="assets/aistudio/flashly_logo_icon.png" alt="FLASHLY AI Köməkçi" />
+              <img src="assets/aistudio/flashly_logo_icon.png" alt="FLASHLY Dəstək" />
             </div>
             <div>
               <h2 id="assistant-modal-title" style="font-size: 16px; font-weight: 800; color: #56C2DA; line-height: 1.2;">
-                FLASHLY AI Köməkçi
+                FLASHLY Dəstək
               </h2>
               <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 11.5px; color: #CBD5E1;">
                 <span class="chat-online-dot" aria-hidden="true"></span>
-                <span>Süni İntellekt · Canlı Bələdçi</span>
+                <span>Onlayn · Sürətli cavab</span>
               </div>
             </div>
           </div>
@@ -10042,15 +10768,15 @@
         </div>
 
         <div class="chat-chips" aria-label="Tez-tez verilən suallar">
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Qeydiyyatdan keçmək üçün hansı sənədlər lazımdır və proses necədir?">Qeydiyyat və sənədlər</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Qazanc bölgüsü (80/20) və ödəniş günləri necə işləyir?">Qazanc və ödəniş</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Termo çanta, -40 AZN depozit və 10 AZN qeydiyyat haqqı necə tutulur?">Çanta və depozit</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Skuter və velosiped icarəsi qiymətləri nədir, dost dəvətinə +5 AZN bonus necə hesablanır?">İcarə və +5 AZN bonus</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Qeydiyyat üçün hansı sənədlər lazımdır və hansı şəhərlər aktivdir?">Qeydiyyat və sənədlər</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Gündəlik (80/20) və 15 günlük (82/18) qazanc sistemi necə işləyir?">Qazanc və faizlər</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Termo çanta, -40 AZN depozit və 31 dekabra qədər pulsuz qeydiyyat necədir?">Çanta və kampaniya</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Skuter və velosiped icarəsi qiymətləri necədir, dost dəvətinə bonus necə verilir?">İcarə və +5 AZN bonus</button>
         </div>
 
         <div id="assistant-messages" class="chat-messages" aria-live="polite">
           <div class="chat-bubble chat-bubble-bot">
-            <div class="chat-bubble-text">Salam! Mən FLASHLY-nin süni intellekt köməkçisiyəm. Wolt kuryer qeydiyyatı, sənədlər, qazanc, çanta depoziti, nəqliyyat icarəsi, referal bonusu və ofis iş saatları barədə istədiyiniz sualı verə bilərsiniz — yalnız rəsmi və dəqiq məlumatlarla kömək edirəm.</div>
+            <div class="chat-bubble-text">Salam, xoş gəldiniz! Qeydiyyat, qazanc sistemi, çanta və ya icarə ilə bağlı nə sualınız varsa rahat yazın, kömək edim.</div>
           </div>
         </div>
 
@@ -10107,6 +10833,255 @@
           >
             Bəli, əvvəllər işləmişəm
           </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOLT FOOD REGISTRATION MODAL (GREEN THEME, ISOLATED FROM WOLT) -->
+    <div id="bolt-reg-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bolt-reg-modal-title">
+      <div class="modal-card reg-form-modal bolt-modal-card">
+        <div class="bolt-modal-head">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="bolt-emblem" aria-hidden="true">B</div>
+            <div>
+              <h2 id="bolt-reg-modal-title" style="font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.15;">
+                Bolt Food Kuryer Qeydiyyatı
+              </h2>
+              <div style="font-size: 11.5px; color: #86EFAC; font-weight: 700;">FLASHLY · Bakı, Sumqayıt, Gəncə</div>
+            </div>
+          </div>
+          <button type="button" id="bolt-reg-close-btn" aria-label="Bağla" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(52, 209, 134, 0.55); color: #86EFAC; font-size: 16px; font-weight: 700; cursor: pointer;">
+            ✕
+          </button>
+        </div>
+
+        <div class="reg-modal-body" id="bolt-reg-scroll-body">
+          <div class="bolt-bg-watermark" aria-hidden="true">
+            <img src="assets/aistudio/flashly_bolt_logo.jpg" alt="" />
+          </div>
+
+          <div id="bolt-reg-success-view" style="display: none;">
+            <div class="bolt-sec-card" style="text-align: center; padding: 28px 20px;">
+              <div style="width: 58px; height: 58px; border-radius: 999px; background: #DCFCE7; color: #16A34A; font-size: 28px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">✓</div>
+              <h3 style="font-size: 20px; font-weight: 800; color: #0A2E1C;">Müraciətiniz qəbul edildi!</h3>
+              <p id="bolt-success-summary" style="margin-top: 8px; font-size: 14px; color: #475569; line-height: 1.5;">
+                Bolt Food kuryer qeydiyyatınız göndərildi. Qısa zamanda WhatsApp vasitəsilə sizinlə əlaqə saxlayacağıq.
+              </p>
+              <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px;">
+                <a href="https://wa.me/994998007565?text=Salam%2C%20Bolt%20Food%20kuryer%20qeydiyyat%C4%B1ndan%20ke%C3%A7dim." target="_blank" rel="noopener noreferrer" class="btn-bolt-green" style="width: 100%; min-height: 46px; font-size: 14.5px;">
+                  WhatsApp ilə yaz (+994 99 800 75 65)
+                </a>
+                <button type="button" id="bolt-success-close-btn" class="btn-navy-gold" style="width: 100%; min-height: 44px; font-size: 14px;">
+                  Bağla
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form id="bolt-reg-form" novalidate>
+            <div class="bolt-info-banner">
+              <div>
+                <div class="bolt-banner-title">Bolt Food</div>
+                <div class="bolt-banner-sub">Kuryer Qeydiyyatı</div>
+              </div>
+              <div class="bolt-banner-mark" aria-hidden="true">B</div>
+            </div>
+
+            <div class="bolt-sec-card">
+              <div class="bolt-sec-title">
+                <span class="bolt-sec-num">1</span>
+                <span>Şəxsi məlumatlar</span>
+              </div>
+              <div class="reg-grid-2">
+                <div>
+                  <label for="bolt-first-name" class="reg-label">Ad <span class="reg-req">*</span></label>
+                  <input id="bolt-first-name" type="text" class="reg-input" placeholder="Məs: Elvin" maxlength="50" required />
+                </div>
+                <div>
+                  <label for="bolt-last-name" class="reg-label">Soyad <span class="reg-req">*</span></label>
+                  <input id="bolt-last-name" type="text" class="reg-input" placeholder="Məs: Məmmədov" maxlength="50" required />
+                </div>
+                <div>
+                  <label for="bolt-phone" class="reg-label">Telefon nömrəsi <span class="reg-req">*</span></label>
+                  <input id="bolt-phone" type="tel" class="reg-input" placeholder="+994 50 000 00 00" inputmode="tel" maxlength="25" required />
+                  <div class="bolt-m10-note">
+                    Qazancınız qeydiyyatdan keçirdiyiniz bu nömrənin M10 pul qabısına göndəriləcək. Əgər bu nömrədə M10 hesabınız yoxdursa, zəhmət olmasa əvvəlcə M10 tətbiqində hesab açın.
+                  </div>
+                </div>
+                <div>
+                  <label for="bolt-whatsapp" class="reg-label">WhatsApp nömrəsi <span class="reg-req">*</span></label>
+                  <input id="bolt-whatsapp" type="tel" class="reg-input" placeholder="+994 50 000 00 00" inputmode="tel" maxlength="25" required />
+                  <label style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #334155; cursor: pointer;">
+                    <input type="checkbox" id="bolt-wa-same" />
+                    <span>Telefon nömrəsi ilə eynidir</span>
+                  </label>
+                </div>
+                <div>
+                  <label for="bolt-email" class="reg-label">Aktiv Gmail <span class="reg-req">*</span></label>
+                  <input id="bolt-email" type="email" class="reg-input" placeholder="numune@gmail.com" inputmode="email" maxlength="120" required />
+                </div>
+                <div>
+                  <label for="bolt-city" class="reg-label">Şəhər <span class="reg-req">*</span></label>
+                  <select id="bolt-city" class="reg-input" required>
+                    <option value="Bakı" selected>Bakı</option>
+                    <option value="Sumqayıt">Sumqayıt</option>
+                    <option value="Gəncə">Gəncə</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="bolt-sec-card">
+              <div class="bolt-sec-title">
+                <span class="bolt-sec-num">2</span>
+                <span>Qazanc sistemi <span class="reg-req">*</span></span>
+              </div>
+              <div id="bolt-payout-plan-group" class="reg-radio-group is-2" role="radiogroup" aria-label="Bolt Food qazanc sistemi" aria-required="true">
+                <label class="reg-radio-pill reg-payout-card">
+                  <input type="radio" name="bolt_payout_plan" value="weekly_18" required />
+                  <span class="reg-payout-text">
+                    <span class="reg-payout-title">Həftəlik qazanc</span>
+                    <span class="reg-payout-sub">18% tutulur · 82% kuryerə qalır</span>
+                  </span>
+                  <span class="reg-pill-check" aria-hidden="true">✓</span>
+                </label>
+                <label class="reg-radio-pill reg-payout-card">
+                  <input type="radio" name="bolt_payout_plan" value="biweekly_15" required />
+                  <span class="reg-payout-text">
+                    <span class="reg-payout-title">15 günlük qazanc</span>
+                    <span class="reg-payout-sub">15% tutulur · 85% kuryerə qalır</span>
+                  </span>
+                  <span class="reg-pill-check" aria-hidden="true">✓</span>
+                </label>
+              </div>
+              <p style="margin-top: 8px; font-size: 11.5px; color: #64748B;">
+                Gündəlik qazanc sistemi hələlik mövcud deyil.
+              </p>
+              <div id="bolt-payout-error" style="display: none; margin-top: 6px; font-size: 12px; font-weight: 700; color: #DC2626;">
+                Zəhmət olmasa qazanc sistemini seçin (Həftəlik 18% və ya 15 günlük 15%).
+              </div>
+            </div>
+
+            <div class="bolt-sec-card">
+              <div class="bolt-sec-title">
+                <span class="bolt-sec-num">3</span>
+                <span>Yaş və nəqliyyat növü</span>
+              </div>
+              <div style="margin-bottom: 14px;">
+                <div class="reg-label">Yaş qrupu <span class="reg-req">*</span></div>
+                <div class="reg-radio-group is-2" id="bolt-age-group">
+                  <label class="reg-radio-pill is-selected">
+                    <input type="radio" name="bolt_age_group" value="18+" checked />
+                    <span>18 yaşdan yuxarı</span>
+                    <span class="reg-pill-check" aria-hidden="true">✓</span>
+                  </label>
+                  <label class="reg-radio-pill">
+                    <input type="radio" name="bolt_age_group" value="15-18" />
+                    <span>16–18 yaş (valideyn icazəsi ilə)</span>
+                    <span class="reg-pill-check" aria-hidden="true">✓</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <div class="reg-label">Nəqliyyat növü <span class="reg-req">*</span></div>
+                <div id="bolt-transport-group" class="bolt-transport-grid" role="radiogroup" aria-label="Nəqliyyat növü">
+                  <label class="bolt-transport-card is-selected">
+                    <input class="bolt-transport-input" type="radio" name="bolt_transport" value="Piyada" checked />
+                    <span class="bolt-tr-check" aria-hidden="true">✓</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="4.5" r="2"></circle>
+                      <path d="M10.5 21l1.8-6.5 2.7 2.8V21"></path>
+                      <path d="M8.5 11.5l3.5-2 2.8 2.8 2.7-1"></path>
+                      <path d="M11.8 14.5L9 19"></path>
+                    </svg>
+                    <span>Piyada</span>
+                  </label>
+                  <label class="bolt-transport-card">
+                    <input class="bolt-transport-input" type="radio" name="bolt_transport" value="Velosiped" />
+                    <span class="bolt-tr-check" aria-hidden="true">✓</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="5.5" cy="17.5" r="3.5"></circle>
+                      <circle cx="18.5" cy="17.5" r="3.5"></circle>
+                      <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path>
+                      <path d="M12 17.5V14l-3-3 4-3 2 3h2"></path>
+                    </svg>
+                    <span>Velosiped</span>
+                  </label>
+                  <label class="bolt-transport-card">
+                    <input class="bolt-transport-input" type="radio" name="bolt_transport" value="Skuter" />
+                    <span class="bolt-tr-check" aria-hidden="true">✓</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="6" cy="18" r="2.2"></circle>
+                      <circle cx="18" cy="18" r="2.2"></circle>
+                      <path d="M8.2 18h7.6L14 7h2.8"></path>
+                      <path d="M11 7h3"></path>
+                    </svg>
+                    <span>Skuter</span>
+                  </label>
+                  <label class="bolt-transport-card">
+                    <input class="bolt-transport-input" type="radio" name="bolt_transport" value="Motosiklet" />
+                    <span class="bolt-tr-check" aria-hidden="true">✓</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="5.5" cy="17" r="3"></circle>
+                      <circle cx="18.5" cy="17" r="3"></circle>
+                      <path d="M5.5 14l3.5-4h4.5l3 4"></path>
+                      <path d="M13.5 10l1.5-3h3"></path>
+                      <path d="M8.5 14h8"></path>
+                    </svg>
+                    <span>Motosiklet</span>
+                  </label>
+                  <label class="bolt-transport-card">
+                    <input class="bolt-transport-input" type="radio" name="bolt_transport" value="Avtomobil" />
+                    <span class="bolt-tr-check" aria-hidden="true">✓</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 16.5v-3.5l2.2-5h11.6l2.2 5v3.5a1 1 0 0 1-1 1h-1"></path>
+                      <path d="M5 17.5H4a1 1 0 0 1-1-1"></path>
+                      <path d="M9.5 17.5h5"></path>
+                      <circle cx="7.2" cy="17.5" r="2"></circle>
+                      <circle cx="16.8" cy="17.5" r="2"></circle>
+                      <path d="M6.2 13h11.6"></path>
+                    </svg>
+                    <span>Avtomobil</span>
+                  </label>
+                </div>
+                <div id="bolt-transport-feedback" class="bolt-transport-feedback" role="status" aria-live="polite">
+                  ✓ Seçildi: Piyada — Şəxsiyyət vəsiqəsi (ön/arxa) və Selfie
+                </div>
+                <div class="bolt-rental-row">
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #0A2E1C; cursor: pointer;">
+                    <input type="checkbox" id="bolt-wants-rental" style="width: 17px; height: 17px; accent-color: #16A34A; flex-shrink: 0;" />
+                    <span>İcarə nəqliyyatı lazımdır</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="bolt-sec-card">
+              <div class="bolt-sec-title">
+                <span class="bolt-sec-num">4</span>
+                <span>Sənədlər (Şəkil və ya PDF)</span>
+              </div>
+              <div id="bolt-minor-note" class="bolt-minor-note" style="display: none;">
+                16–18 yaş arası namizədlər üçün valideyn icazə kağızı məcburidir. Sənədi şəkil və ya PDF formatında yükləyə bilərsiniz.
+              </div>
+              <div id="bolt-doc-status" class="bolt-doc-status" role="status" aria-live="polite"></div>
+              <div id="bolt-docs-grid" class="bolt-doc-grid"></div>
+              <p style="margin-top: 9px; font-size: 11.5px; color: #475569; line-height: 1.4;">
+                Kameradan çəkdikdə məlumatlar aydın və düz düşsün. Vəsiqə, sürücülük sənədləri və valideyn icazəsini <strong>PDF</strong> və ya şəkil kimi də yükləyə bilərsiniz.
+              </p>
+            </div>
+
+            <div id="bolt-form-error" style="display: none; padding: 11px 13px; border-radius: 11px; background: #FEF2F2; border: 1px solid #FCA5A5; color: #B91C1C; font-size: 13px; font-weight: 700; margin-bottom: 12px;"></div>
+
+            <div id="bolt-progress-box" class="bolt-progress-box" style="display: none;">
+              <div id="bolt-progress-text">Sənədlər hazırlanır...</div>
+              <div class="bolt-progress-track"><div id="bolt-progress-fill" class="bolt-progress-fill"></div></div>
+            </div>
+
+            <button type="submit" id="bolt-submit-btn" class="btn-bolt-green" style="width: 100%; min-height: 50px; font-size: 15.5px;">
+              Bolt Food Qeydiyyatını Tamamla →
+            </button>
+          </form>
         </div>
       </div>
     </div>
@@ -10216,28 +11191,38 @@
                   <input id="reg-email" type="email" class="reg-input" placeholder="numune@gmail.com" inputmode="email" required />
                 </div>
 
-                <div class="reg-field-grid is-2col">
-                  <div>
-                    <label for="reg-city" class="reg-label">Şəhər <span class="reg-req">*</span></label>
-                    <select id="reg-city" class="reg-input" required>
-                      <option value="Bakı" selected>Bakı</option>
-                      <option value="Sumqayıt">Sumqayıt</option>
-                      <option value="Xırdalan">Xırdalan</option>
-                      <option value="Gəncə">Gəncə</option>
-                      <option value="Mingəçevir">Mingəçevir</option>
-                      <option value="Lənkəran">Lənkəran</option>
-                      <option value="Şəki">Şəki</option>
-                      <option value="Naxçıvan">Naxçıvan</option>
-                      <option value="Digər">Digər</option>
-                    </select>
+                <div>
+                  <label for="reg-city" class="reg-label">Şəhər <span class="reg-req">*</span></label>
+                  <select id="reg-city" class="reg-input" required>
+                    <option value="Bakı" selected>Bakı</option>
+                    <option value="Sumqayıt">Sumqayıt</option>
+                  </select>
+                  <p class="reg-field-hint" style="margin-top: 5px; font-size: 11.5px; color: #64748B;">
+                    Hazırda qeydiyyat yalnız Bakı və Sumqayıt üçün aktivdir.
+                  </p>
+                </div>
+
+                <div id="reg-payout-plan-wrap">
+                  <div class="reg-label">Qazanc sistemi <span class="reg-req">*</span></div>
+                  <div id="reg-payout-plan-group" class="reg-radio-group is-2" role="radiogroup" aria-label="Qazanc sistemi" aria-required="true">
+                    <label class="reg-radio-pill reg-payout-card">
+                      <input type="radio" name="reg_payout_plan" value="daily_80_20" required />
+                      <span class="reg-payout-text">
+                        <span class="reg-payout-title">Gündəlik qazanc</span>
+                        <span class="reg-payout-sub">80 / 20 faiz sistemi (80% kuryer, 20% şirkət)</span>
+                      </span>
+                      <span class="reg-pill-check" aria-hidden="true">✓</span>
+                    </label>
+                    <label class="reg-radio-pill reg-payout-card">
+                      <input type="radio" name="reg_payout_plan" value="biweekly_82_18" required />
+                      <span class="reg-payout-text">
+                        <span class="reg-payout-title">15 günlük qazanc</span>
+                        <span class="reg-payout-sub">82 / 18 faiz sistemi (82% kuryer, 18% şirkət)</span>
+                      </span>
+                      <span class="reg-pill-check" aria-hidden="true">✓</span>
+                    </label>
                   </div>
-                  <div>
-                    <label for="reg-wolt-id" class="reg-label">Wolt Kuryer ID (əgər varsa)</label>
-                    <input id="reg-wolt-id" type="text" inputmode="numeric" pattern="[0-9]*" class="reg-input" placeholder="Məs: 847392" maxlength="12" />
-                    <div id="reg-wolt-id-hint" style="margin-top: 4px; font-size: 11.5px; color: var(--text-muted); font-weight: 600;">
-                      Wolt Kuryer ID-niz varsa yazın, yoxdursa boş buraxın.
-                    </div>
-                  </div>
+                  <div id="reg-payout-plan-error" class="reg-payout-error" role="alert"></div>
                 </div>
 
                 <div>
@@ -12075,23 +13060,27 @@
         <div class="info-checklist">
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
-            <span>Qeydiyyat haqqı: 10 AZN</span>
+            <span><strong>Yeni ilə özəl kampaniya:</strong> 31 dekabra qədər qeydiyyat <strong>ödənişsizdir (0 AZN)</strong>.</span>
           </div>
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
-            <span>Öncədən ödəniş YOXDUR - Əl ilə ödəmirsiniz.</span>
+            <span>31 dekabrdan sonra qeydiyyat ödənişli olacaq (10 AZN — öncədən əl ilə ödənilmir, qazancınızdan tutulacaq).</span>
           </div>
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
-            <span>10 AZN qazancınızdan tutulacaq - Qazancınızdan avtomatik çıxılacaq.</span>
+            <span>Qazanc sistemi: Gündəlik (80/20) və ya 15 günlük (82/18) — qeydiyyatda seçirsiniz.</span>
           </div>
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
-            <span>Depozit: -40 AZN qazancınızdan işləyib bağlanılır.</span>
+            <span>Aktiv şəhərlər: hazırda yalnız Bakı və Sumqayıt üzrə qəbul aparılır.</span>
           </div>
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
-            <span>Bonus: Dostunu dəvət et, hər dəvətə 5 AZN - ancaq dəvət olunan -40-ı bağlayanda.</span>
+            <span>Depozit: -40 AZN termo çanta depoziti qazancınızdan işləyib bağlanılır.</span>
+          </div>
+          <div class="info-check-row">
+            <span class="info-check-icon" aria-hidden="true">✓</span>
+            <span>Bonus: Dostunu dəvət et, hər dəvətə 5 AZN — dəvət olunan -40-ı bağlayanda.</span>
           </div>
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
@@ -14086,25 +15075,7 @@
           });
         }
 
-        if (regWoltIdInput) {
-          attachNumericOnlyGuard(
-            regWoltIdInput,
-            function () {
-              var hint = document.getElementById('reg-wolt-id-hint');
-              if (hint) {
-                hint.textContent = 'Kuryer ID ancaq rəqəmlərdən ibarətdir.';
-                hint.style.color = '#EF4444';
-              }
-            },
-            function () {
-              var hint = document.getElementById('reg-wolt-id-hint');
-              if (hint) {
-                hint.textContent = 'Wolt Kuryer ID-niz varsa yazın, yoxdursa boş buraxın.';
-                hint.style.color = 'var(--text-muted)';
-              }
-            }
-          );
-        }
+        // Wolt Kuryer ID field removed from registration form (assigned by admin after approval).
 
         if (regSuccessWoltInput) {
           attachNumericOnlyGuard(regSuccessWoltInput, function () {
@@ -14198,6 +15169,17 @@
           return el ? el.value : '';
         }
 
+        function getSelectedPayoutPlan() {
+          var el = document.querySelector('input[name="reg_payout_plan"]:checked');
+          return el ? el.value : '';
+        }
+
+        function getPayoutPlanLabel(plan) {
+          if (plan === 'daily_80_20') return 'Gündəlik qazanc (80/20 faiz sistemi)';
+          if (plan === 'biweekly_82_18') return '15 günlük qazanc (82/18 faiz sistemi)';
+          return '';
+        }
+
         function syncSelectedCardClasses() {
           document.querySelectorAll('.reg-transport-card').forEach(function (card) {
             var input = card.querySelector('input[name="reg_transport"]');
@@ -14261,8 +15243,18 @@
           }
         }
 
-        document.querySelectorAll('input[name="reg_transport"], input[name="reg_age"], input[name="reg_bank"]').forEach(function (radio) {
-          radio.addEventListener('change', updateConditionalSections);
+        document.querySelectorAll('input[name="reg_transport"], input[name="reg_age"], input[name="reg_bank"], input[name="reg_payout_plan"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            if (radio.name === 'reg_payout_plan') {
+              var ppErr = document.getElementById('reg-payout-plan-error');
+              if (ppErr) {
+                ppErr.style.display = 'none';
+                ppErr.textContent = '';
+              }
+              if (typeof scheduleDraftSync === 'function') scheduleDraftSync(400);
+            }
+            updateConditionalSections();
+          });
         });
         document.querySelectorAll('.reg-radio-pill').forEach(function (pill) {
           pill.addEventListener('click', function () {
@@ -14307,6 +15299,7 @@
         var photoStream = null;
         var photoSessionToken = 0;
         var isSnappingPhoto = false;
+        var externalCamOpts = null;
         var defaultSnapBtnText = regCameraSnapBtn ? (regCameraSnapBtn.textContent || 'Şəkli Çək').trim() : 'Şəkli Çək';
 
         function resetSnapBtnState() {
@@ -14330,9 +15323,13 @@
 
         function closePhotoCameraModal() {
           photoSessionToken += 1;
+          externalCamOpts = null;
           resetSnapBtnState();
           stopPhotoCameraStream();
-          if (regCameraModal) regCameraModal.classList.remove('is-open');
+          if (regCameraModal) {
+            regCameraModal.classList.remove('is-open');
+            regCameraModal.classList.remove('is-bolt');
+          }
         }
 
         function renderDocPreview(key) {
@@ -14653,37 +15650,20 @@
           }
         }
 
-        function openPhotoCameraForCard(card) {
-          stopPhotoCameraStream();
-          resetSnapBtnState();
-          photoSessionToken += 1;
-          var mySession = photoSessionToken;
+        window.FLASHLY_CONVERT_PDF_TO_JPEGS = convertPdfPagesToJpegs;
 
-          activeDocTarget = card;
-          var facing = card.getAttribute('data-facing') || 'environment';
-          var label = card.getAttribute('data-doc-label') || 'Şəkil Çək';
-          if (regCameraTitle) regCameraTitle.textContent = label;
+        function startCameraStreamForModal(facing, mySession) {
           if (regCameraErr) {
             regCameraErr.style.display = 'none';
             regCameraErr.textContent = '';
           }
           if (regCameraLive) regCameraLive.style.transform = facing === 'user' ? 'scaleX(-1)' : 'none';
-
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            if (sharedCamFallback) {
-              sharedCamFallback.setAttribute('capture', facing);
-              sharedCamFallback.value = '';
-              sharedCamFallback.click();
-            }
-            return;
-          }
-
           if (regCameraModal) regCameraModal.classList.add('is-open');
 
           navigator.mediaDevices
             .getUserMedia({
               video: {
-                facingMode: facing,
+                facingMode: { ideal: facing },
                 width: { ideal: 1280, max: 1920 },
                 height: { ideal: 960, max: 1440 },
                 frameRate: { ideal: 30, max: 30 },
@@ -14704,15 +15684,63 @@
                   .catch(function () {
                     if (mySession !== photoSessionToken) return;
                     if (regCameraErr) {
-                      regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Cihazdan Yüklə" istifadə edin.';
+                      regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Şəkil / PDF" istifadə edin.';
                       regCameraErr.style.display = 'block';
                     }
                   });
               } else if (regCameraErr) {
-                regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Cihazdan Yüklə" istifadə edin.';
+                regCameraErr.textContent = 'Kameraya icazə verilmədi və ya kamera tapılmadı. "Cihaz Kamerası" və ya "Şəkil / PDF" istifadə edin.';
                 regCameraErr.style.display = 'block';
               }
             });
+        }
+
+        window.FLASHLY_OPEN_FAST_CAMERA = function (opts) {
+          if (!opts || typeof opts.onCapture !== 'function') return;
+          stopPhotoCameraStream();
+          resetSnapBtnState();
+          photoSessionToken += 1;
+          var mySession = photoSessionToken;
+          activeDocTarget = null;
+          externalCamOpts = opts;
+          var facing = opts.facing || 'environment';
+          var label = opts.label || 'Şəkil Çək';
+          if (regCameraTitle) regCameraTitle.textContent = label;
+          if (regCameraModal) {
+            regCameraModal.classList.toggle('is-bolt', Boolean(opts.isBolt));
+          }
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            externalCamOpts = null;
+            if (typeof opts.onFallback === 'function') opts.onFallback();
+            return;
+          }
+          startCameraStreamForModal(facing, mySession);
+        };
+
+        function openPhotoCameraForCard(card) {
+          stopPhotoCameraStream();
+          resetSnapBtnState();
+          photoSessionToken += 1;
+          var mySession = photoSessionToken;
+
+          externalCamOpts = null;
+          activeDocTarget = card;
+          var facing = card.getAttribute('data-facing') || 'environment';
+          var label = card.getAttribute('data-doc-label') || 'Şəkil Çək';
+          if (regCameraTitle) regCameraTitle.textContent = label;
+          if (regCameraModal) regCameraModal.classList.remove('is-bolt');
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            if (sharedCamFallback) {
+              sharedCamFallback.setAttribute('capture', facing);
+              sharedCamFallback.value = '';
+              sharedCamFallback.click();
+            }
+            return;
+          }
+
+          startCameraStreamForModal(facing, mySession);
         }
 
         document.querySelectorAll('.reg-upload-card').forEach(function (card) {
@@ -14737,7 +15765,7 @@
 
         if (regCameraSnapBtn) {
           regCameraSnapBtn.addEventListener('click', function () {
-            if (isSnappingPhoto || !regCameraLive || !photoStream || !activeDocTarget) return;
+            if (isSnappingPhoto || !regCameraLive || !photoStream || (!activeDocTarget && !externalCamOpts)) return;
             var vw = regCameraLive.videoWidth || 0;
             var vh = regCameraLive.videoHeight || 0;
             if (!vw || !vh) {
@@ -14751,11 +15779,16 @@
             regCameraSnapBtn.disabled = true;
             regCameraSnapBtn.textContent = 'Çəkilir...';
             var targetCard = activeDocTarget;
-            var isFrontCam = targetCard.getAttribute('data-facing') === 'user';
-            var docKeyName = targetCard.getAttribute('data-doc-key') || 'photo';
+            var extOpts = externalCamOpts;
+            var isFrontCam = extOpts
+              ? extOpts.facing === 'user'
+              : (targetCard.getAttribute('data-facing') === 'user');
+            var docKeyName = extOpts
+              ? (extOpts.docKey || 'photo')
+              : (targetCard.getAttribute('data-doc-key') || 'photo');
 
-            // Cap captured photo at 1280px max side so mobile devices snap instantaneously without freezing
-            var maxSide = 1280;
+            // Cap captured photo at 1440px max side so ID text stays crisp and mobile snaps cleanly without freezing
+            var maxSide = 1440;
             var cw = vw;
             var ch = vh;
             if (cw > maxSide || ch > maxSide) {
@@ -14768,51 +15801,58 @@
               }
             }
 
-            window.setTimeout(function () {
-              try {
-                var canvas = document.createElement('canvas');
-                canvas.width = cw;
-                canvas.height = ch;
-                var ctx = canvas.getContext('2d');
-                if (isFrontCam) {
-                  ctx.translate(cw, 0);
-                  ctx.scale(-1, 1);
-                }
-                ctx.drawImage(regCameraLive, 0, 0, cw, ch);
-                try { regCameraLive.pause(); } catch (e) {}
+            try {
+              var canvas = document.createElement('canvas');
+              canvas.width = cw;
+              canvas.height = ch;
+              var ctx = canvas.getContext('2d');
+              if (isFrontCam) {
+                ctx.translate(cw, 0);
+                ctx.scale(-1, 1);
+              }
+              ctx.drawImage(regCameraLive, 0, 0, cw, ch);
 
-                canvas.toBlob(
-                  function (blob) {
-                    canvas.width = 0;
-                    canvas.height = 0;
-                    if (!blob) {
-                      resetSnapBtnState();
-                      try { regCameraLive.play(); } catch (e) {}
-                      return;
-                    }
-                    var file = new File([blob], docKeyName + '.jpg', {
-                      type: 'image/jpeg',
-                      lastModified: Date.now(),
-                    });
+              canvas.toBlob(
+                function (blob) {
+                  canvas.width = 0;
+                  canvas.height = 0;
+                  if (!blob) {
+                    resetSnapBtnState();
+                    return;
+                  }
+                  var file = new File([blob], docKeyName + '.jpg', {
+                    type: 'image/jpeg',
+                    lastModified: Date.now(),
+                  });
+                  if (extOpts && typeof extOpts.onCapture === 'function') {
+                    closePhotoCameraModal();
+                    extOpts.onCapture(file);
+                  } else {
                     activeDocTarget = targetCard;
                     handleSelectedDocFile(file);
                     closePhotoCameraModal();
-                  },
-                  'image/jpeg',
-                  0.84
-                );
-              } catch (snapErr) {
-                resetSnapBtnState();
-                try { regCameraLive.play(); } catch (e) {}
-              }
-            }, 0);
+                  }
+                },
+                'image/jpeg',
+                0.86
+              );
+            } catch (snapErr) {
+              resetSnapBtnState();
+            }
           });
         }
 
         if (regCameraFallbackBtn) {
           regCameraFallbackBtn.addEventListener('click', function () {
-            var facing = activeDocTarget ? activeDocTarget.getAttribute('data-facing') || 'environment' : 'environment';
+            var extOpts = externalCamOpts;
+            var facing = extOpts
+              ? (extOpts.facing || 'environment')
+              : (activeDocTarget ? activeDocTarget.getAttribute('data-facing') || 'environment' : 'environment');
             closePhotoCameraModal();
+            if (extOpts && typeof extOpts.onFallback === 'function') {
+              extOpts.onFallback();
+              return;
+            }
             if (sharedCamFallback) {
               sharedCamFallback.setAttribute('capture', facing);
               sharedCamFallback.value = '';
@@ -15878,10 +16918,11 @@
           var phoneFormatted = phoneDigits.length >= 9 ? formatAzPhone(regPhone.value) : (regPhone ? regPhone.value.trim().slice(0, 30) : '');
           var waFormatted = waDigits.length >= 9 ? formatAzPhone(regWhatsapp.value) : (regWhatsapp ? regWhatsapp.value.trim().slice(0, 30) : '');
           var emailVal = regEmail ? regEmail.value.trim().toLowerCase().slice(0, 120) : '';
-          var woltVal = regWoltIdInput ? cleanWoltDigits(regWoltIdInput.value).slice(0, 16) : '';
+          var woltVal = '';
           var cityVal = regCity && regCity.value ? regCity.value.trim().slice(0, 60) : 'Bakı';
           var age = typeof getSelectedAge === 'function' ? getSelectedAge() : '18+';
           var transport = typeof getSelectedTransport === 'function' ? getSelectedTransport() : 'Skuter';
+          var payoutPlan = typeof getSelectedPayoutPlan === 'function' ? getSelectedPayoutPlan() : '';
           var m10Val = regM10 ? regM10.value.trim().slice(0, 40) : '';
           var wantsRental =
             (transport === 'Skuter / Motosiklet' || transport === 'Skuter' || transport === 'Motosiklet' || transport === 'Velosiped') &&
@@ -15898,6 +16939,7 @@
             city: cityVal || 'Bakı',
             ageGroup: age,
             transport: transport,
+            payoutPlan: payoutPlan,
             wantsRental: wantsRental,
             m10: m10Val,
             invitedByCode: getActiveInviteCode(),
@@ -15928,7 +16970,7 @@
             whatsapp: regWhatsapp ? regWhatsapp.value : '',
             email: payload.email,
             city: payload.city,
-            woltId: payload.woltId,
+            payoutPlan: payload.payoutPlan || '',
             m10: payload.m10,
             invitedByCode: payload.invitedByCode,
           };
@@ -15942,7 +16984,7 @@
           }, typeof delayMs === 'number' ? delayMs : 1200);
         }
 
-        [regFirstname, regLastname, regPhone, regWhatsapp, regEmail, regCity, regWoltIdInput, regM10, regRefCodeInput].forEach(function (inp) {
+        [regFirstname, regLastname, regPhone, regWhatsapp, regEmail, regCity, regM10, regRefCodeInput].forEach(function (inp) {
           if (!inp) return;
           inp.addEventListener('blur', function () {
             syncIncompleteRegistrationDraft(false);
@@ -15982,8 +17024,16 @@
             if (regPhone && !regPhone.value && saved.fields.phone) regPhone.value = saved.fields.phone;
             if (regWhatsapp && !regWhatsapp.value && saved.fields.whatsapp) regWhatsapp.value = saved.fields.whatsapp;
             if (regEmail && !regEmail.value && saved.fields.email) regEmail.value = saved.fields.email;
-            if (regCity && saved.fields.city) regCity.value = saved.fields.city;
-            if (regWoltIdInput && !regWoltIdInput.value && saved.fields.woltId) regWoltIdInput.value = saved.fields.woltId;
+            if (regCity && saved.fields.city) {
+              regCity.value = (saved.fields.city === 'Bakı' || saved.fields.city === 'Sumqayıt') ? saved.fields.city : 'Bakı';
+            }
+            if (saved.fields.payoutPlan === 'daily_80_20' || saved.fields.payoutPlan === 'biweekly_82_18') {
+              var savedPlanRadio = document.querySelector('input[name="reg_payout_plan"][value="' + saved.fields.payoutPlan + '"]');
+              if (savedPlanRadio) {
+                savedPlanRadio.checked = true;
+                syncSelectedCardClasses();
+              }
+            }
             if (regM10 && !regM10.value && saved.fields.m10) regM10.value = saved.fields.m10;
             if (regRefCodeInput && !regRefCodeInput.value && saved.fields.invitedByCode) {
               regRefCodeInput.value = saved.fields.invitedByCode;
@@ -16040,15 +17090,12 @@
             var invitedByCode = getActiveInviteCode();
             var invitedByWoltId = urlInviterWoltId || '';
             var invitedByName = urlInviterName || '';
-            var courierWoltId = regWoltIdInput ? regWoltIdInput.value.trim() : '';
+            var payoutPlan = getSelectedPayoutPlan();
+            var payoutPlanLabel = getPayoutPlanLabel(payoutPlan);
+            var courierWoltId = '';
 
             if (invitedByCode && isSelfInviteAttempt(invitedByCode, resolvedInviterUid)) {
               showFormError('Öz dəvət kodunuzu daxil edə bilməzsiniz.', false);
-              if (regRefCodeInput) regRefCodeInput.focus();
-              return;
-            }
-            if (invitedByCode && courierWoltId && invitedByWoltId && cleanWoltDigits(courierWoltId) === cleanWoltDigits(invitedByWoltId)) {
-              showFormError('Öz Wolt ID-nizlə dəvət qeydiyyatı edə bilməzsiniz.', false);
               if (regRefCodeInput) regRefCodeInput.focus();
               return;
             }
@@ -16085,14 +17132,18 @@
               if (regM10) regM10.focus();
               return;
             }
-            if (courierWoltId && !isDigitsOnly(courierWoltId)) {
-              showFormError('Kuryer ID ancaq rəqəmlərdən ibarətdir.', false);
-              if (regWoltIdInput) regWoltIdInput.focus();
-              return;
-            }
-            if (courierWoltId && isWoltIdRegistered(courierWoltId)) {
-              showFormError('Bu Wolt ID ilə artıq qeydiyyat var.', false);
-              if (regWoltIdInput) regWoltIdInput.focus();
+            if (!payoutPlan || (payoutPlan !== 'daily_80_20' && payoutPlan !== 'biweekly_82_18')) {
+              syncIncompleteRegistrationDraft(true);
+              var ppErrEl = document.getElementById('reg-payout-plan-error');
+              if (ppErrEl) {
+                ppErrEl.textContent = 'Zəhmət olmasa qazanc sistemini seçin (Gündəlik 80/20 və ya 15 günlük 82/18).';
+                ppErrEl.style.display = 'block';
+              }
+              showFormError('Zəhmət olmasa qazanc sistemini seçin (Gündəlik 80/20 və ya 15 günlük 82/18).', false);
+              var ppWrapEl = document.getElementById('reg-payout-plan-wrap');
+              if (ppWrapEl && typeof ppWrapEl.scrollIntoView === 'function') {
+                ppWrapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
               return;
             }
 
@@ -16168,6 +17219,7 @@
               'WhatsApp: ' + waFormatted + '\n' +
               'Gmail: ' + email + '\n' +
               'Şəhər: ' + city + '\n' +
+              'Qazanc sistemi: ' + payoutPlanLabel + '\n' +
               'Yaş: ' + ageLabel + '\n' +
               'Nəqliyyat: ' + transport + '\n' +
               'M10: ' + m10 +
@@ -16176,7 +17228,6 @@
               '\nDəvət edən kod: ' + (invitedByCode || 'Yoxdur') +
               (invitedByWoltId ? '\nDəvət edən Wolt ID: ' + invitedByWoltId : '') +
               (invitedByName ? '\nDəvət edən Ad: ' + invitedByName : '') +
-              '\nWolt ID: ' + (courierWoltId || 'Yoxdur') +
               '\nReferal Kod: ' + (invitedByCode || 'Yoxdur') +
               '\nTarix: ' + todayFormatted;
 
@@ -16187,6 +17238,7 @@
               'WhatsApp: <code>' + escapeTgHtml(waFormatted) + '</code>\n' +
               'Gmail: <code>' + escapeTgHtml(email) + '</code>\n' +
               'Şəhər: <code>' + escapeTgHtml(city) + '</code>\n' +
+              'Qazanc sistemi: <code>' + escapeTgHtml(payoutPlanLabel) + '</code>\n' +
               'Yaş: <code>' + escapeTgHtml(ageLabel) + '</code>\n' +
               'Nəqliyyat: <code>' + escapeTgHtml(transport) + '</code>\n' +
               'M10: <code>' + escapeTgHtml(m10) + '</code>' +
@@ -16195,7 +17247,6 @@
               '\nDəvət edən kod: ' + (invitedByCode ? '<code>' + escapeTgHtml(invitedByCode) + '</code>' : 'Yoxdur') +
               (invitedByWoltId ? '\nDəvət edən Wolt ID: <code>' + escapeTgHtml(invitedByWoltId) + '</code>' : '') +
               (invitedByName ? '\nDəvət edən Ad: <code>' + escapeTgHtml(invitedByName) + '</code>' : '') +
-              '\nWolt ID: ' + (courierWoltId ? '<code>' + escapeTgHtml(courierWoltId) + '</code>' : 'Yoxdur') +
               '\nReferal Kod: ' + (invitedByCode ? '<code>' + escapeTgHtml(invitedByCode) + '</code>' : 'Yoxdur') +
               '\nTarix: <code>' + escapeTgHtml(todayFormatted) + '</code>';
 
@@ -17479,15 +18530,46 @@
 
           if (!q) {
             return {
-              reply: 'Zəhmət olmasa sualınızı qeyd edin. Qeydiyyat, sənədlər, qazanc, çanta depoziti, icarə və referal bonusu barədə kömək edə bilərəm.',
+              reply: 'Buyurun, sualınızı yazın — qeydiyyat, qazanc, çanta və ya icarə ilə bağlı nə lazımsa kömək edim.',
               needsSupport: false,
               suggestedAction: 'none',
             };
           }
 
+          if (/(bot|suni|intellekt|robot|\bai\b|insansan|canli|adam)/.test(q)) {
+            return {
+              reply: 'FLASHLY dəstək komandasındayam, buyurun, nə sualınız varsa rahat yazın, kömək edim.',
+              needsSupport: false,
+              suggestedAction: 'none',
+            };
+          }
+
+          if (/(gence|mingecevir|lenkeran|seki|naxcivan|xirdalan|rayon|region|seher|sumqayit|baki)/.test(q) && !/(ofis|unvan|saat)/.test(q)) {
+            if (/(gence|mingecevir|lenkeran|seki|naxcivan|xirdalan|rayon|region)/.test(q)) {
+              return {
+                reply: 'Hazırda qeydiyyat yalnız Bakı və Sumqayıt üçün aktivdir, digər şəhərlər hələlik açıq deyil. Bakı və ya Sumqayıtda işləmək fikriniz varsa rahat qeydiyyatdan keçə bilərsiniz.',
+                needsSupport: false,
+                suggestedAction: 'register',
+              };
+            }
+            return {
+              reply: 'Bəli, hazırda Bakı və Sumqayıt üzrə qeydiyyat aktivdir. Formanı dolduranda elə ordaca şəhəri seçə bilərsiniz.',
+              needsSupport: false,
+              suggestedAction: 'register',
+            };
+          }
+
+          if (/(odenissiz|pulsuz|kampaniya|yeni il|dekabr|31)/.test(q)) {
+            return {
+              reply: 'Yeni ilə özəl 31 dekabra qədər qeydiyyat tamamilə ödənişsizdir (0 AZN). 31 dekabrdan sonra standart 10 AZN haqq olacaq — onda da əl ilə öncədən ödənilmir, qazancdan tutulur.',
+              needsSupport: false,
+              suggestedAction: 'register',
+            };
+          }
+
           if (/(evvel|evveller|kohne|blok|baglan|berpa|hesabim var)/.test(q)) {
             return {
-              reply: 'Yeni kuryer qeydiyyatı üçün namizəd əvvəllər Wolt-da qeydiyyatdan keçməmiş olmalıdır. Əgər əvvəllər Wolt-da işləmisinizsə və ya hesab bərpası lazımdırsa, «Əvvəllər işləmişəm» seçimi və ya WhatsApp (+994 99 800 75 65) vasitəsilə müraciət edə bilərsiniz.',
+              reply: 'Yeni qeydiyyat üçün əvvəllər Wolt-da hesabınız olmamalıdır. Əgər əvvəl işləmisinizsə, "Əvvəllər işləmişəm" bölməsindən və ya WhatsApp-da (+994 99 800 75 65) yazın, bərpaya baxaq.',
               needsSupport: true,
               suggestedAction: 'whatsapp',
             };
@@ -17495,7 +18577,7 @@
 
           if (/(voen|vöen|vergi|resmi)/.test(q) && !/(ofis|unvan|saat)/.test(q)) {
             return {
-              reply: 'Xeyr, şəxsi VÖEN açmağa ehtiyac yoxdur. FLASHLY Bakıda rəsmi Wolt tərəfdaşlığıdır və fəaliyyət rəsmi şirkət sənədləri əsasında aparılır.',
+              reply: 'Rahat olun, şəxsi VÖEN açmağa ehtiyac yoxdur. Hər şey rəsmi şirkət sənədləri ilə gedir.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -17504,13 +18586,13 @@
           if (/(icare|skuter|scooter|xiaomi|velosiped|velo|moto|masin|avtomobil|neqliyyat)/.test(q)) {
             if (/(avtomobil|masin|surucu|texpasport)/.test(q) && !/(icare|skuter|velosiped)/.test(q)) {
               return {
-                reply: 'Avtomobil ilə işləmək üçün əsas sənədlərə (şəxsiyyət vəsiqəsi, selfie, M10, video təqdimat) əlavə olaraq sürücülük vəsiqəsinin və texpasportun ön-arxa şəkilləri tələb olunur.',
+                reply: 'Avtomobillə işləmək üçün adi sənədlərə əlavə olaraq sürücülük vəsiqəsi və texpasportun ön-arxa şəkilləri də lazım olur.',
                 needsSupport: false,
                 suggestedAction: 'register',
               };
             }
             return {
-              reply: 'FLASHLY-də 2 icarə seçimi var:\n• Xiaomi X9 Pro Skuter: Depozitsiz, gündəlik 10 AZN (40-45 km/s, 40-65 km məsafə).\n• 29-luq Skorostnoy Velosiped: 20 AZN qaytarılan depozit, gündəlik 4 AZN.\nİcarəyə ehtiyacınız varsa qeydiyyat formasında «İcarə nəqliyyatı lazımdır» xanasını seçin — icarəçi nömrəsi qeydiyyatdan sonra təqdim edilir.',
+              reply: 'Bizdə 2 icarə variantı var: Xiaomi X9 Pro skuter depozitsiz günü 10 AZN-dir, 29-luq skorostnoy velosiped isə 20 AZN qaytarılan depozitlə günü 4 AZN-dir. Qeydiyyatda "İcarə nəqliyyatı lazımdır" xanasını işarələsəniz, bitirən kimi icarəçinin nömrəsini göndəririk.',
               needsSupport: false,
               suggestedAction: 'rental',
             };
@@ -17518,7 +18600,7 @@
 
           if (/(canta|depozit|termo|geyim|kurtka|qaytar|aktivles|aktiv)/.test(q)) {
             return {
-              reply: 'Öncədən əl ilə ödəniş yoxdur. Hesab aktiv olduqda balansda -40 AZN termo çanta depoziti + 10 AZN qeydiyyat haqqı (cəmi 50 AZN) yaranır və işlədikcə qazancdan hissə-hissə tutulur.\nÇanta təhvil alınmamış hesab aktivləşmir — qeydiyyatdan sonra növbə və konum üçün +994 60 446 64 04 nömrəsinə WhatsApp-la yazmalısınız. Çantanı qaytardıqda depozitin 80%-i (32 AZN) geri ödənilir. Hazırda geyimlər verilmir.',
+              reply: 'Öncədən əl ilə heç nə ödəmirsən. 31 dekabra qədər qeydiyyat pulsuzdur (sonra 10 AZN olacaq), hesab aktivləşəndə balansda -40 AZN çanta depoziti olur və işlədikcə qazancdan bağlanır.\nÇantanı götürmək üçün qeydiyyatdan sonra +994 60 446 64 04 nömrəsinə WhatsApp-da yazmaq lazımdır. Qaytaranda 32 AZN geri verilir, hazırda geyim verilmir.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -17526,15 +18608,15 @@
 
           if (/(referal|devet|dost|bonus|kabinet|5 azn|link)/.test(q)) {
             return {
-              reply: 'Saytdakı «Kuryer Kabineti» bölməsindən Google hesabınızla daxil olub şəxsi referal linkinizi ala bilərsiniz. Linkinizlə gələn dostunuz -40 AZN çanta depozitini işləyib bağladıqdan sonra hesabınıza +5 AZN bonus əlavə olunur və statusu canlı izləyə bilərsiniz.',
+              reply: 'Kuryer Kabinetindən daxil olub öz dəvət linkini götürə bilərsən. Dostun o linklə qeydiyyatdan keçib -40 AZN çanta depozitini bağlayanda sənə +5 AZN bonus yazılır, kabinetdə də canlı görünür.',
               needsSupport: false,
               suggestedAction: 'cabinet',
             };
           }
 
-          if (/(qazanc|maas|odenis|pul|m10|kart|faiz|80|20|saatliq|hesab|gundelik|heftelik|15 gun)/.test(q)) {
+          if (/(qazanc|maas|odenis|pul|m10|kart|faiz|80|20|82|18|saatliq|hesab|gundelik|heftelik|15 gun)/.test(q)) {
             return {
-              reply: 'Bütün sifarişlərdən ümumi qazancın 80%-i kuryerə qalır, 20%-i xidmət haqqı saxlanılır. Təxmini saatlıq göstəricilər: Piyada ~4 AZN, Velosiped ~5 AZN, Skuter ~7 AZN, Moto ~9 AZN.\nÖdəniş sistemi gündəlik (04:00–04:00), həftəlik (cümə axşamı) və 15 günlük (16–18 və 1–4 arası) seçilə bilər. Ödəniş üçün aktiv M10 nömrəsi mütləqdir.',
+              reply: 'Qeydiyyatda 2 seçim var: gündəlik qazanc 80/20 faiz (80% sənə, 20% şirkətə), 15 günlük qazanc isə 82/18 faizdir (82% sənə, 18% şirkətə). 15 günlükdə ayın 1–15-i arası 16–18-də, 16-dan ay sonuna kimi olanı növbəti ayın 1–4-də göndərilir.\nMaaş üçün aktiv M10 nömrəsi lazımdır; təxmini saatlıq qazancı saytdakı hesablayıcıda görə bilərsən.',
               needsSupport: false,
               suggestedAction: 'calculator',
             };
@@ -17542,7 +18624,7 @@
 
           if (/(ofis|unvan|harada|hara|saat|elaqe|nomre|whatsapp|vatsap)/.test(q)) {
             return {
-              reply: 'Ofis ünvanı: Bakı, Məmməd Araz 25A, Avropa qapıları ilə üzbəüz, English Yard Biznes Mərkəzi, 2-ci mərtəbə, 7-ci ofis, soldan 3-cü otaq (B.e – Cümə, 10:00 – 18:00).\n• Yeni qeydiyyat və suallar: +994 99 800 75 65\n• Çanta növbəsi və aktiv kuryerlər: +994 60 446 64 04',
+              reply: 'Ofisimiz Məmməd Araz 25A-da, Avropa qapıları ilə üzbəüz English Yard Biznes Mərkəzindədir (2-ci mərtəbə, 7-ci ofis, soldan 3-cü otaq). Həftə içi 10:00–18:00 işləyirik.\nYeni qeydiyyat üçün +994 99 800 75 65, çanta növbəsi üçün isə +994 60 446 64 04 nömrəsinə yaza bilərsən.',
               needsSupport: true,
               suggestedAction: 'whatsapp',
             };
@@ -17550,7 +18632,7 @@
 
           if (/(qeydiyyat|sened|vesiqe|yas|15|16|17|18|video|teqdimat|selfie|gmail|nece basla|ise duzel|qrafik|part)/.test(q)) {
             return {
-              reply: 'Qeydiyyat üçün 18+ şəxslərə şəxsiyyət vəsiqəsi (ön-arxa), 15–18 yaş üçün isə əlavə olaraq notariusdan valideyn icazəsi tələb olunur. Həmçinin selfie, aktiv telefon/WhatsApp, Gmail, M10 nömrəsi və 5–60 saniyəlik video təqdimat lazımdır (VÖEN tələb olunmur).\nQrafik tam sərbəstdir. Onlayn müraciətə adətən 30 dəqiqə ərzində WhatsApp-dan cavab verilir.',
+              reply: 'Qeydiyyat üçün şəxsiyyət vəsiqəsinin ön-arxa şəkli, selfie, aktiv telefon/WhatsApp, Gmail, M10 nömrəsi və 5–60 saniyəlik video təqdimat lazımdır (15–18 yaş üçün notariusdan valideyn icazəsi də). VÖEN lazım deyil, qrafik də tam sərbəstdir.\nHazırda Bakı və Sumqayıt aktivdir, 31 dekabra qədər qeydiyyat da pulsuzdur. Adətən yarım saat ərzində WhatsApp-da cavab veririk.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -17558,14 +18640,14 @@
 
           if (/^(salam|salamlar|sabah|axsaminiz|necesen|necesiz|hi|hello|privet|merhaba)(\b|$)/.test(q) || q === 'komek' || q === 'sualim var') {
             return {
-              reply: 'Salam! Mən FLASHLY (Bakı) rəsmi Wolt kuryer qeydiyyatı köməkçisiyəm. Sizə qeydiyyat və sənədlər, 80/20 qazanc sistemi, -40 AZN çanta depoziti, skuter/velosiped icarəsi və ya +5 AZN referal bonusu barədə məlumat verə bilərəm. Hansı mövzu sizi maraqlandırır?',
+              reply: 'Salam, xoş gəldiniz! Necə kömək edə bilərəm — qeydiyyat, qazanc sistemi, çanta, yoxsa icarə ilə bağlı maraqlanırsınız?',
               needsSupport: false,
-              suggestedAction: 'register',
+              suggestedAction: 'none',
             };
           }
 
           return {
-            reply: 'Bu sual barədə rəsmi məlumat bazamda dəqiq cavab yoxdur və ya fərdi yoxlama tələb edir. Dəqiq məlumat almaq üçün rəsmi WhatsApp dəstəyinə (+994 99 800 75 65) yaza bilərsiniz.',
+            reply: 'Bunu dəqiq yoxlamaq üçün komandamıza WhatsApp-da (+994 99 800 75 65) yazsanız uşaqlar tez baxıb deyəcək.',
             needsSupport: true,
             suggestedAction: 'whatsapp',
           };
@@ -17598,10 +18680,6 @@
               } catch (parseErr) {}
             }
 
-            if (typingBubble && typingBubble.parentNode) {
-              typingBubble.parentNode.removeChild(typingBubble);
-            }
-
             var isStaticOrUnconfigured =
               resp.status === 404 ||
               resp.status === 405 ||
@@ -17612,6 +18690,12 @@
             if (!resp.ok || !data || typeof data.reply !== 'string') {
               if (isStaticOrUnconfigured) {
                 var fallback = getVerifiedAssistantFallback(clean);
+                await new Promise(function (resolve) {
+                  window.setTimeout(resolve, 600 + Math.floor(Math.random() * 350));
+                });
+                if (typingBubble && typingBubble.parentNode) {
+                  typingBubble.parentNode.removeChild(typingBubble);
+                }
                 assistantHistory.push({ role: 'user', text: clean });
                 assistantHistory.push({ role: 'assistant', text: fallback.reply });
                 if (assistantHistory.length > 20) {
@@ -17620,11 +18704,18 @@
                 appendChatMessage(fallback.reply, false, fallback);
                 return;
               }
+              if (typingBubble && typingBubble.parentNode) {
+                typingBubble.parentNode.removeChild(typingBubble);
+              }
               var errText = (data && typeof data.error === 'string' && data.error)
                 ? data.error
-                : 'Hazırda AI köməkçisi qoşula bilmir. Dəqiq cavab üçün WhatsApp-la yaza bilərsiniz.';
+                : 'Hazırda yazışmada kiçik problem oldu. Dəqiq cavab üçün WhatsApp-da (+994 99 800 75 65) yaza bilərsiniz.';
               appendChatMessage(errText, false, { needsSupport: true, suggestedAction: 'whatsapp' });
               return;
+            }
+
+            if (typingBubble && typingBubble.parentNode) {
+              typingBubble.parentNode.removeChild(typingBubble);
             }
 
             assistantHistory.push({ role: 'user', text: clean });
@@ -17638,10 +18729,18 @@
               suggestedAction: data.suggestedAction || 'none',
             });
           } catch (networkErr) {
+            var offlineFallback = getVerifiedAssistantFallback(clean);
+            await new Promise(function (resolve) {
+              window.setTimeout(resolve, 600 + Math.floor(Math.random() * 350));
+            });
             if (typingBubble && typingBubble.parentNode) {
               typingBubble.parentNode.removeChild(typingBubble);
             }
-            var offlineFallback = getVerifiedAssistantFallback(clean);
+            assistantHistory.push({ role: 'user', text: clean });
+            assistantHistory.push({ role: 'assistant', text: offlineFallback.reply });
+            if (assistantHistory.length > 20) {
+              assistantHistory = assistantHistory.slice(-20);
+            }
             appendChatMessage(offlineFallback.reply, false, offlineFallback);
           } finally {
             setAssistantBusy(false);
@@ -18641,7 +19740,10 @@
               appendCpDetailRow(cpDetailBody, 'Tutulma / Depozit', 'Gündəlik tutulma', '−' + cpFormatManat(dedVal), 'is-minus');
             }
             if (commVal > 0) {
-              appendCpDetailRow(cpDetailBody, 'Komissiya (' + pct + '%)', 'Fleet xidmət haqqı', '−' + cpFormatManat(commVal), 'is-minus');
+              var cycleDaysVal = Number(it.payoutCycleDays) || 1;
+              var cycleText = cycleDaysVal <= 1 ? 'Günlük rejim' : (cycleDaysVal + ' günlük ödəniş');
+              var codePrefix = it.rateCode ? (it.rateCode + ' · ') : '';
+              appendCpDetailRow(cpDetailBody, 'Komissiya (' + pct + '%)', codePrefix + cycleText, '−' + cpFormatManat(commVal), 'is-minus');
             }
             appendCpDetailRow(cpDetailBody, 'Yekun ödəniləcək', dateText, cpFormatManat(netVal), '');
           }
@@ -18684,8 +19786,12 @@
               parts.push('Ümumi: ' + cpFormatManat(it.grossAzn));
             }
             var pctLbl = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
+            var cycDaysLbl = Number(it.payoutCycleDays) || 1;
             if (Number(it.grossAzn) > 0) {
               parts.push(pctLbl + '% komissiya');
+            }
+            if (cycDaysLbl > 1) {
+              parts.push(cycDaysLbl + ' günlük ödəniş');
             }
             if (Number(it.tipsAzn) > 0) {
               parts.push('Tips: ' + cpFormatManat(it.tipsAzn));
@@ -20836,6 +21942,8 @@
                   grossAzn: Math.round((Number(data.grossAzn) || 0) * 100) / 100,
                   commissionPct: typeof data.commissionPct === 'number' ? data.commissionPct : 20,
                   commissionAzn: typeof data.commissionAzn === 'number' ? Math.round(data.commissionAzn * 100) / 100 : null,
+                  rateCode: typeof data.rateCode === 'string' ? data.rateCode.trim().toUpperCase().slice(0, 16) : '',
+                  payoutCycleDays: typeof data.payoutCycleDays === 'number' ? Math.max(1, Math.min(31, Math.round(data.payoutCycleDays))) : 1,
                   deductionAzn: Math.round((Number(data.deductionAzn) || 0) * 100) / 100,
                   bonusAzn: Math.round((Number(data.bonusAzn) || 0) * 100) / 100,
                   didNotWork: Boolean(data.didNotWork),
@@ -21061,6 +22169,7 @@
           const driveFolderUrl = /^https:\/\/drive\.google\.com\//.test(rawDriveUrl) ? rawDriveUrl : '';
           const driveFolderId = String(raw.driveFolderId || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 100);
           const docsStorage = raw.docsStorage === 'drive' || raw.docsStorage === 'firestore' ? raw.docsStorage : '';
+          const payoutPlan = raw.payoutPlan === 'daily_80_20' || raw.payoutPlan === 'biweekly_82_18' ? raw.payoutPlan : '';
 
           const baseFields = {
             firstName,
@@ -21073,6 +22182,7 @@
             city: String(raw.city || 'Bakı').trim().slice(0, 60) || 'Bakı',
             ageGroup,
             transport: String(raw.transport || '').trim().slice(0, 40),
+            payoutPlan,
             wantsRental: Boolean(raw.wantsRental),
             m10: String(raw.m10 || '').trim().slice(0, 40),
             invitedByCode,
@@ -21556,6 +22666,180 @@
             console.warn('Duplicate attempt write skipped:', e && e.code ? e.code : e);
           }
         },
+        submitBoltRegistration: async ({ payload, docs, onProgress }) => {
+          if (!db) {
+            throw new Error('Sistem hazır deyil, səhifəni yeniləyib təkrar yoxlayın.');
+          }
+          const cleanRegId = 'bolt_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          const cleanToken = 'btok_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+          const allowedKeys = new Set([
+            'id_front',
+            'id_back',
+            'selfie',
+            'dl_front',
+            'dl_back',
+            'tech_front',
+            'tech_back',
+            'parent_consent',
+          ]);
+
+          const safeCity = ['Bakı', 'Sumqayıt', 'Gəncə'].includes(payload.city) ? payload.city : 'Bakı';
+          const safePlan = payload.payoutPlan === 'biweekly_15' ? 'biweekly_15' : 'weekly_18';
+          const firstName = String(payload.firstName || '').trim().slice(0, 50);
+          const lastName = String(payload.lastName || '').trim().slice(0, 50);
+          const fullName = (firstName + ' ' + lastName).trim().slice(0, 100) || firstName;
+
+          const docBody = {
+            registrationId: cleanRegId,
+            draftToken: cleanToken,
+            platform: 'bolt',
+            firstName,
+            lastName,
+            fullName,
+            phone: String(payload.phone || '').trim().slice(0, 30),
+            whatsapp: String(payload.whatsapp || '').trim().slice(0, 30),
+            email: String(payload.email || '').trim().toLowerCase().slice(0, 120),
+            city: safeCity,
+            ageGroup: payload.ageGroup === '15-18' ? '15-18' : '18+',
+            transport: String(payload.transport || 'Piyada').trim().slice(0, 40),
+            wantsRental: Boolean(payload.wantsRental),
+            payoutPlan: safePlan,
+            status: 'new',
+            adminNote: '',
+            driveFolderUrl: '',
+            driveFolderId: '',
+            docsStorage: '',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          };
+
+          if (typeof onProgress === 'function') onProgress('Məlumatlar qeydə alınır...', 18);
+          await setDoc(doc(db, 'bolt_registrations', cleanRegId), docBody);
+
+          const validDocs = Array.isArray(docs)
+            ? docs.filter((d) => d && allowedKeys.has(d.docKey) && d.file)
+            : [];
+
+          let folderId = '';
+          let folderUrl = '';
+          let docsStorage = '';
+          const driveSaved = new Set();
+
+          if (validDocs.length > 0 && typeof window.FLASHLY_FB.uploadRegistrationDocumentsToDrive === 'function') {
+            if (typeof onProgress === 'function') onProgress('Sənədlər göndərilir (' + validDocs.length + ')...', 45);
+            try {
+              const driveRes = await window.FLASHLY_FB.uploadRegistrationDocumentsToDrive({
+                registrationId: cleanRegId,
+                folderId: '',
+                meta: {
+                  platform: 'bolt',
+                  payoutPlan: safePlan,
+                  fullName,
+                  phone: docBody.phone,
+                  whatsapp: docBody.whatsapp,
+                  email: docBody.email,
+                  city: safeCity,
+                  ageGroup: docBody.ageGroup,
+                  transport: docBody.transport,
+                  wantsRental: docBody.wantsRental,
+                  m10: docBody.phone,
+                  woltId: '',
+                  invitedByCode: '',
+                },
+                docs: validDocs,
+              });
+              if (driveRes) {
+                if (driveRes.folderId) folderId = String(driveRes.folderId).slice(0, 100);
+                if (driveRes.folderUrl) folderUrl = String(driveRes.folderUrl).slice(0, 300);
+                if (Array.isArray(driveRes.savedKeys)) {
+                  driveRes.savedKeys.forEach((k) => driveSaved.add(k));
+                }
+              }
+            } catch (driveErr) {
+              console.warn('Bolt Drive upload skipped, using backup:', driveErr);
+            }
+          }
+
+          const missingForBackup = validDocs.filter((d) => !driveSaved.has(d.docKey));
+          if (missingForBackup.length > 0) {
+            if (typeof onProgress === 'function') onProgress('Sənədlər təhlükəsiz saxlanılır...', 76);
+            const compressForFirestore = (fileObj) =>
+              new Promise((resolve) => {
+                const objUrl = URL.createObjectURL(fileObj);
+                const img = new Image();
+                img.onload = () => {
+                  URL.revokeObjectURL(objUrl);
+                  try {
+                    const nw = img.naturalWidth || 1000;
+                    const nh = img.naturalHeight || 800;
+                    const maxDim = 960;
+                    let tw = nw;
+                    let th = nh;
+                    if (tw > maxDim || th > maxDim) {
+                      if (tw >= th) { th = Math.max(1, Math.round((nh * maxDim) / nw)); tw = maxDim; }
+                      else { tw = Math.max(1, Math.round((nw * maxDim) / nh)); th = maxDim; }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = tw;
+                    canvas.height = th;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, tw, th);
+                    ctx.drawImage(img, 0, 0, tw, th);
+                    let url = canvas.toDataURL('image/jpeg', 0.65);
+                    if (url.length > 480000) url = canvas.toDataURL('image/jpeg', 0.45);
+                    resolve(url.length <= 540000 ? url : '');
+                  } catch (e) { resolve(''); }
+                };
+                img.onerror = () => { URL.revokeObjectURL(objUrl); resolve(''); };
+                img.src = objUrl;
+              });
+
+            for (const item of missingForBackup) {
+              const dataUrl = await compressForFirestore(item.file);
+              if (!dataUrl || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl)) continue;
+              try {
+                await setDoc(doc(db, 'bolt_registrations', cleanRegId, 'documents', item.docKey), {
+                  registrationId: cleanRegId,
+                  draftToken: cleanToken,
+                  docKey: item.docKey,
+                  label: String(item.label || item.docKey).slice(0, 80),
+                  mimeType: 'image/jpeg',
+                  dataUrl,
+                  sizeBytes: dataUrl.length,
+                  updatedAt: serverTimestamp(),
+                });
+                docsStorage = 'firestore';
+              } catch (saveErr) {
+                console.warn('Bolt doc backup failed:', item.docKey, saveErr);
+              }
+            }
+          }
+
+          if (driveSaved.size > 0 && missingForBackup.length === 0) {
+            docsStorage = 'drive';
+          }
+
+          if (folderUrl || folderId || docsStorage) {
+            try {
+              await setDoc(
+                doc(db, 'bolt_registrations', cleanRegId),
+                {
+                  driveFolderUrl: folderUrl,
+                  driveFolderId: folderId,
+                  docsStorage,
+                  updatedAt: serverTimestamp(),
+                },
+                { merge: true }
+              );
+            } catch (updErr) {
+              console.warn('Bolt drive meta update skipped:', updErr);
+            }
+          }
+
+          if (typeof onProgress === 'function') onProgress('Tamamlandı!', 100);
+          return { registrationId: cleanRegId, folderUrl, docsStorage };
+        },
       };
 
       initFirebase();
@@ -21832,6 +23116,553 @@
           requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
+      })();
+    </script>
+
+    <!-- BOLT FOOD REGISTRATION CONTROLLER -->
+    <script>
+      (function () {
+        var modal = document.getElementById('bolt-reg-modal');
+        if (!modal) return;
+
+        var form = document.getElementById('bolt-reg-form');
+        var closeBtn = document.getElementById('bolt-reg-close-btn');
+        var successView = document.getElementById('bolt-reg-success-view');
+        var successSummary = document.getElementById('bolt-success-summary');
+        var successCloseBtn = document.getElementById('bolt-success-close-btn');
+        var scrollBody = document.getElementById('bolt-reg-scroll-body');
+        var docsGrid = document.getElementById('bolt-docs-grid');
+        var firstNameInput = document.getElementById('bolt-first-name');
+        var lastNameInput = document.getElementById('bolt-last-name');
+        var phoneInput = document.getElementById('bolt-phone');
+        var waInput = document.getElementById('bolt-whatsapp');
+        var waSameChk = document.getElementById('bolt-wa-same');
+        var emailInput = document.getElementById('bolt-email');
+        var citySelect = document.getElementById('bolt-city');
+        var wantsRentalChk = document.getElementById('bolt-wants-rental');
+        var payoutError = document.getElementById('bolt-payout-error');
+        var formError = document.getElementById('bolt-form-error');
+        var progressBox = document.getElementById('bolt-progress-box');
+        var progressText = document.getElementById('bolt-progress-text');
+        var progressFill = document.getElementById('bolt-progress-fill');
+        var submitBtn = document.getElementById('bolt-submit-btn');
+
+        var boltFiles = {};
+        var boltPreviewUrls = {};
+        var boltFileBadges = {};
+        var isSubmitting = false;
+        var minorNoteEl = document.getElementById('bolt-minor-note');
+        var docStatusEl = document.getElementById('bolt-doc-status');
+        var transportFeedbackEl = document.getElementById('bolt-transport-feedback');
+
+        function setBoltDocStatus(msg, variant) {
+          if (!docStatusEl) return;
+          if (!msg) {
+            docStatusEl.style.display = 'none';
+            docStatusEl.textContent = '';
+            docStatusEl.className = 'bolt-doc-status';
+            return;
+          }
+          docStatusEl.textContent = String(msg);
+          docStatusEl.className =
+            'bolt-doc-status ' +
+            (variant === 'success' ? 'is-success' : variant === 'error' ? 'is-error' : 'is-loading');
+          docStatusEl.style.display = 'block';
+        }
+
+        function isBoltPdfFile(file) {
+          if (!file) return false;
+          var t = String(file.type || '').toLowerCase();
+          var n = String(file.name || '').toLowerCase();
+          return t === 'application/pdf' || /\.pdf$/.test(n);
+        }
+
+        function compressBoltImageFile(file, docKey) {
+          return new Promise(function (resolve) {
+            if (!file || !/^image\//.test(file.type || '')) {
+              resolve(file);
+              return;
+            }
+            // Already small JPEG/WebP from live camera modal — keep immediately for zero lag
+            if (file.size <= 380 * 1024 && /image\/(jpeg|webp)/i.test(file.type || '')) {
+              resolve(file);
+              return;
+            }
+            var objUrl = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function () {
+              URL.revokeObjectURL(objUrl);
+              try {
+                var nw = img.naturalWidth || 1280;
+                var nh = img.naturalHeight || 960;
+                var maxDim = 1440;
+                var tw = nw;
+                var th = nh;
+                if (tw > maxDim || th > maxDim) {
+                  if (tw >= th) {
+                    th = Math.max(1, Math.round((nh * maxDim) / nw));
+                    tw = maxDim;
+                  } else {
+                    tw = Math.max(1, Math.round((nw * maxDim) / nh));
+                    th = maxDim;
+                  }
+                }
+                var canvas = document.createElement('canvas');
+                canvas.width = tw;
+                canvas.height = th;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, tw, th);
+                ctx.drawImage(img, 0, 0, tw, th);
+                canvas.toBlob(
+                  function (blob) {
+                    canvas.width = 0;
+                    canvas.height = 0;
+                    if (!blob) {
+                      resolve(file);
+                      return;
+                    }
+                    resolve(new File([blob], (docKey || 'doc') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() }));
+                  },
+                  'image/jpeg',
+                  0.86
+                );
+              } catch (e) {
+                resolve(file);
+              }
+            };
+            img.onerror = function () {
+              URL.revokeObjectURL(objUrl);
+              resolve(file);
+            };
+            img.src = objUrl;
+          });
+        }
+
+        function setBoltDocFile(docKey, file, badgeText) {
+          if (boltPreviewUrls[docKey]) {
+            try { URL.revokeObjectURL(boltPreviewUrls[docKey]); } catch (e) {}
+          }
+          boltFiles[docKey] = file;
+          boltPreviewUrls[docKey] = URL.createObjectURL(file);
+          boltFileBadges[docKey] = badgeText || 'Şəkil hazırdır';
+        }
+
+        function clearBoltDocFile(docKey) {
+          if (boltPreviewUrls[docKey]) {
+            try { URL.revokeObjectURL(boltPreviewUrls[docKey]); } catch (e) {}
+          }
+          delete boltFiles[docKey];
+          delete boltPreviewUrls[docKey];
+          delete boltFileBadges[docKey];
+        }
+
+        async function handleBoltPickedFile(spec, rawFile) {
+          if (!rawFile) return;
+          setBoltError('');
+          if (isBoltPdfFile(rawFile)) {
+            if (!spec.allowPdf) {
+              setBoltError(spec.label + ' üçün yalnız şəkil yükləyə bilərsiniz.');
+              return;
+            }
+            if (rawFile.size > 15 * 1024 * 1024) {
+              setBoltDocStatus('PDF faylı çox böyükdür (maksimum 15 MB).', 'error');
+              return;
+            }
+            if (typeof window.FLASHLY_CONVERT_PDF_TO_JPEGS !== 'function') {
+              setBoltDocStatus('PDF oxuyucu hələ yüklənir, bir neçə saniyə sonra yenidən cəhd edin.', 'error');
+              return;
+            }
+            setBoltDocStatus('PDF oxunur və ' + spec.label + ' hazırlanır...', 'loading');
+            try {
+              var maxPages = spec.pairBackKey ? 2 : 1;
+              var res = await window.FLASHLY_CONVERT_PDF_TO_JPEGS(rawFile, maxPages);
+              var pages = (res && res.files) || [];
+              if (!pages.length) throw new Error('PDF boşdur.');
+              if (spec.pairBackKey && pages.length >= 2 && !boltFiles[spec.pairBackKey]) {
+                setBoltDocFile(spec.docKey, new File([pages[0]], spec.docKey + '_pdf.jpg', { type: 'image/jpeg' }), 'PDF-dən hazırlandı');
+                setBoltDocFile(spec.pairBackKey, new File([pages[1]], spec.pairBackKey + '_pdf.jpg', { type: 'image/jpeg' }), 'PDF-dən hazırlandı');
+                setBoltDocStatus('✓ 2 səhifəlik PDF-dən ön və arxa üz avtomatik əlavə edildi.', 'success');
+              } else {
+                setBoltDocFile(spec.docKey, new File([pages[0]], spec.docKey + '_pdf.jpg', { type: 'image/jpeg' }), 'PDF-dən hazırlandı');
+                setBoltDocStatus('✓ ' + spec.label + ' PDF-dən uğurla əlavə edildi.', 'success');
+              }
+              renderBoltDocs();
+            } catch (err) {
+              var errName = err && err.name ? String(err.name) : '';
+              if (errName === 'PasswordException') {
+                setBoltDocStatus('Bu PDF şifrə ilə qorunub. Şifrəsiz PDF və ya şəkil yükləyin.', 'error');
+              } else {
+                console.error('Bolt PDF conversion error:', err);
+                setBoltDocStatus('PDF faylı oxuna bilmədi. Zəhmət olmasa başqa PDF və ya şəkil yükləyin.', 'error');
+              }
+            }
+            return;
+          }
+
+          if (!/^image\//.test(rawFile.type || '')) {
+            setBoltError('Zəhmət olmasa şəkil' + (spec.allowPdf ? ' və ya PDF' : '') + ' faylı seçin (' + spec.label + ').');
+            return;
+          }
+          setBoltDocStatus('', '');
+          var readyFile = await compressBoltImageFile(rawFile, spec.docKey);
+          setBoltDocFile(spec.docKey, readyFile, 'Şəkil hazırdır');
+          renderBoltDocs();
+        }
+
+        function getBoltAge() {
+          var el = document.querySelector('input[name="bolt_age_group"]:checked');
+          return el ? el.value : '18+';
+        }
+        function getBoltTransport() {
+          var el = document.querySelector('input[name="bolt_transport"]:checked');
+          return el ? el.value : 'Piyada';
+        }
+        function getBoltPayoutPlan() {
+          var el = document.querySelector('input[name="bolt_payout_plan"]:checked');
+          return el ? el.value : '';
+        }
+
+        function getRequiredBoltDocs() {
+          var list = [
+            { docKey: 'id_front', label: 'Şəxsiyyət vəsiqəsi (ön)', facing: 'environment', allowPdf: true, pairBackKey: 'id_back', hint: 'Şəkil və ya PDF (2 səhifəlik olsa arxa da avtomatik dolur)' },
+            { docKey: 'id_back', label: 'Şəxsiyyət vəsiqəsi (arxa)', facing: 'environment', allowPdf: true, hint: 'Şəkil və ya PDF' },
+            { docKey: 'selfie', label: 'Selfie şəkli', facing: 'user', allowPdf: false, hint: 'Üzünüz aydın görünsün' },
+          ];
+          if (getBoltAge() === '15-18') {
+            list.push({ docKey: 'parent_consent', label: 'Valideyn icazə kağızı', facing: 'environment', allowPdf: true, hint: '16–18 yaş üçün məcburidir · Şəkil və ya PDF' });
+          }
+          if (getBoltTransport() === 'Avtomobil') {
+            list.push({ docKey: 'dl_front', label: 'Sürücülük vəsiqəsi (ön)', facing: 'environment', allowPdf: true, pairBackKey: 'dl_back', hint: 'Şəkil və ya PDF' });
+            list.push({ docKey: 'dl_back', label: 'Sürücülük vəsiqəsi (arxa)', facing: 'environment', allowPdf: true, hint: 'Şəkil və ya PDF' });
+            list.push({ docKey: 'tech_front', label: 'Texpasport (ön)', facing: 'environment', allowPdf: true, pairBackKey: 'tech_back', hint: 'Şəkil və ya PDF' });
+            list.push({ docKey: 'tech_back', label: 'Texpasport (arxa)', facing: 'environment', allowPdf: true, hint: 'Şəkil və ya PDF' });
+          }
+          return list;
+        }
+
+        function syncBoltTransportFeedback() {
+          if (!transportFeedbackEl) return;
+          var tr = getBoltTransport();
+          var isMinor = getBoltAge() === '15-18';
+          var extra = isMinor ? ' + Valideyn icazəsi' : '';
+          if (tr === 'Avtomobil') {
+            transportFeedbackEl.textContent = '✓ Seçildi: Avtomobil — Şəxsiyyət vəsiqəsi, Selfie, Sürücülük vəsiqəsi və Texpasport' + extra;
+          } else {
+            transportFeedbackEl.textContent = '✓ Seçildi: ' + tr + ' — Şəxsiyyət vəsiqəsi (ön/arxa) və Selfie' + extra;
+          }
+        }
+
+        function syncBoltRadioClasses() {
+          modal.querySelectorAll('.reg-radio-pill').forEach(function (lbl) {
+            var inp = lbl.querySelector('input[type="radio"]');
+            lbl.classList.toggle('is-selected', Boolean(inp && inp.checked));
+          });
+          modal.querySelectorAll('.bolt-transport-card').forEach(function (lbl) {
+            var inp = lbl.querySelector('input[type="radio"]');
+            lbl.classList.toggle('is-selected', Boolean(inp && inp.checked));
+          });
+          if (minorNoteEl) {
+            minorNoteEl.style.display = getBoltAge() === '15-18' ? 'block' : 'none';
+          }
+          syncBoltTransportFeedback();
+        }
+
+        function setBoltError(msg) {
+          if (!formError) return;
+          if (!msg) {
+            formError.style.display = 'none';
+            formError.textContent = '';
+          } else {
+            formError.style.display = 'block';
+            formError.textContent = msg;
+          }
+        }
+
+        function renderBoltDocs() {
+          if (!docsGrid) return;
+          var specs = getRequiredBoltDocs();
+          docsGrid.innerHTML = '';
+          specs.forEach(function (spec) {
+            var file = boltFiles[spec.docKey] || null;
+            var slot = document.createElement('div');
+            slot.className = 'bolt-doc-slot' + (file ? ' has-file' : '');
+
+            var lbl = document.createElement('div');
+            lbl.className = 'bolt-doc-label';
+            lbl.innerHTML = spec.label + ' <span style="color:#DC2626">*</span>';
+            slot.appendChild(lbl);
+
+            if (spec.hint) {
+              var sub = document.createElement('div');
+              sub.className = 'bolt-doc-sub';
+              sub.textContent = spec.hint;
+              slot.appendChild(sub);
+            }
+
+            if (file && boltPreviewUrls[spec.docKey]) {
+              var prev = document.createElement('div');
+              prev.className = 'bolt-doc-preview';
+              var img = document.createElement('img');
+              img.src = boltPreviewUrls[spec.docKey];
+              img.alt = spec.label;
+              var meta = document.createElement('div');
+              meta.style.cssText = 'display:flex;flex-direction:column;gap:5px;min-width:0;';
+              var okTxt = document.createElement('div');
+              okTxt.style.cssText = 'font-size:11.5px;font-weight:800;color:#15803D;';
+              okTxt.textContent = boltFileBadges[spec.docKey] || 'Əlavə edildi';
+              var rm = document.createElement('button');
+              rm.type = 'button';
+              rm.className = 'bolt-doc-remove';
+              rm.textContent = 'Sil / Dəyiş';
+              rm.addEventListener('click', function () {
+                clearBoltDocFile(spec.docKey);
+                renderBoltDocs();
+              });
+              meta.appendChild(okTxt);
+              meta.appendChild(rm);
+              prev.appendChild(img);
+              prev.appendChild(meta);
+              slot.appendChild(prev);
+            } else {
+              var actions = document.createElement('div');
+              actions.className = 'bolt-doc-actions';
+
+              var camFallbackInput = document.createElement('input');
+              camFallbackInput.type = 'file';
+              camFallbackInput.accept = 'image/*';
+              camFallbackInput.setAttribute('capture', spec.facing || 'environment');
+              camFallbackInput.style.display = 'none';
+
+              var fileInput = document.createElement('input');
+              fileInput.type = 'file';
+              fileInput.accept = spec.allowPdf ? 'image/*,application/pdf,.pdf' : 'image/*';
+              fileInput.style.display = 'none';
+
+              camFallbackInput.addEventListener('change', function (e) {
+                var f = e.target && e.target.files && e.target.files[0];
+                if (f) handleBoltPickedFile(spec, f);
+              });
+              fileInput.addEventListener('change', function (e) {
+                var f = e.target && e.target.files && e.target.files[0];
+                if (f) handleBoltPickedFile(spec, f);
+              });
+
+              var camBtn = document.createElement('button');
+              camBtn.type = 'button';
+              camBtn.className = 'bolt-doc-btn is-primary';
+              camBtn.textContent = 'Kamera';
+              camBtn.addEventListener('click', function () {
+                if (typeof window.FLASHLY_OPEN_FAST_CAMERA === 'function') {
+                  window.FLASHLY_OPEN_FAST_CAMERA({
+                    docKey: spec.docKey,
+                    label: spec.label,
+                    facing: spec.facing || 'environment',
+                    isBolt: true,
+                    onCapture: function (capturedFile) {
+                      setBoltDocStatus('', '');
+                      setBoltDocFile(spec.docKey, capturedFile, 'Kameradan çəkildi');
+                      renderBoltDocs();
+                    },
+                    onFallback: function () {
+                      camFallbackInput.value = '';
+                      camFallbackInput.click();
+                    },
+                  });
+                } else {
+                  camFallbackInput.value = '';
+                  camFallbackInput.click();
+                }
+              });
+
+              var galBtn = document.createElement('button');
+              galBtn.type = 'button';
+              galBtn.className = 'bolt-doc-btn';
+              galBtn.textContent = spec.allowPdf ? 'Şəkil / PDF' : 'Cihazdan';
+              galBtn.addEventListener('click', function () {
+                fileInput.value = '';
+                fileInput.click();
+              });
+
+              actions.appendChild(camBtn);
+              actions.appendChild(galBtn);
+              actions.appendChild(camFallbackInput);
+              actions.appendChild(fileInput);
+              slot.appendChild(actions);
+            }
+
+            docsGrid.appendChild(slot);
+          });
+        }
+
+        function openBoltModal() {
+          if (form) form.style.display = 'block';
+          if (successView) successView.style.display = 'none';
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          syncBoltRadioClasses();
+          renderBoltDocs();
+          setBoltDocStatus('', '');
+          setBoltError('');
+        }
+
+        function closeBoltModal() {
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.js-open-bolt-reg').forEach(function (btn) {
+          btn.addEventListener('click', openBoltModal);
+        });
+        if (closeBtn) closeBtn.addEventListener('click', closeBoltModal);
+        if (successCloseBtn) successCloseBtn.addEventListener('click', closeBoltModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeBoltModal();
+        });
+
+        modal.querySelectorAll('input[name="bolt_payout_plan"], input[name="bolt_age_group"], input[name="bolt_transport"]').forEach(function (inp) {
+          inp.addEventListener('change', function () {
+            syncBoltRadioClasses();
+            if (inp.name === 'bolt_payout_plan' && payoutError) payoutError.style.display = 'none';
+            if (inp.name === 'bolt_age_group' || inp.name === 'bolt_transport') renderBoltDocs();
+          });
+        });
+
+        if (waSameChk && phoneInput && waInput) {
+          waSameChk.addEventListener('change', function () {
+            if (waSameChk.checked) {
+              waInput.value = phoneInput.value;
+            }
+          });
+          phoneInput.addEventListener('input', function () {
+            if (waSameChk.checked) waInput.value = phoneInput.value;
+          });
+        }
+
+        if (form) {
+          form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            if (isSubmitting) return;
+            setBoltError('');
+
+            var firstName = String((firstNameInput && firstNameInput.value) || '').trim();
+            var lastName = String((lastNameInput && lastNameInput.value) || '').trim();
+            var phone = String((phoneInput && phoneInput.value) || '').trim();
+            var whatsapp = String((waInput && waInput.value) || '').trim();
+            var email = String((emailInput && emailInput.value) || '').trim();
+            var city = String((citySelect && citySelect.value) || 'Bakı');
+            var payoutPlan = getBoltPayoutPlan();
+
+            if (!firstName || !lastName) {
+              setBoltError('Zəhmət olmasa ad və soyadınızı yazın.');
+              return;
+            }
+            if (phone.replace(/\D/g, '').length < 9) {
+              setBoltError('Zəhmət olmasa düzgün telefon nömrəsi yazın.');
+              return;
+            }
+            if (whatsapp.replace(/\D/g, '').length < 9) {
+              setBoltError('Zəhmət olmasa düzgün WhatsApp nömrəsi yazın.');
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              setBoltError('Zəhmət olmasa aktiv Gmail ünvanınızı düzgün yazın.');
+              return;
+            }
+            if (payoutPlan !== 'weekly_18' && payoutPlan !== 'biweekly_15') {
+              if (payoutError) payoutError.style.display = 'block';
+              setBoltError('Qazanc sistemini seçmədən qeydiyyatı tamamlamaq olmaz.');
+              var grp = document.getElementById('bolt-payout-plan-group');
+              if (grp) grp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+
+            var specs = getRequiredBoltDocs();
+            var missing = specs.filter(function (s) { return !boltFiles[s.docKey]; });
+            if (missing.length > 0) {
+              setBoltError('Zəhmət olmasa bütün tələb olunan sənədləri əlavə edin: ' + missing.map(function (m) { return m.label; }).join(', '));
+              return;
+            }
+
+            if (!window.FLASHLY_FB || typeof window.FLASHLY_FB.submitBoltRegistration !== 'function') {
+              setBoltError('Sistem hələ yüklənir, bir neçə saniyə sonra yenidən cəhd edin.');
+              return;
+            }
+
+            isSubmitting = true;
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Göndərilir...';
+            }
+            if (progressBox) progressBox.style.display = 'block';
+
+            try {
+              var docsPayload = specs.map(function (s) {
+                return { docKey: s.docKey, label: s.label, file: boltFiles[s.docKey] };
+              });
+              await window.FLASHLY_FB.submitBoltRegistration({
+                payload: {
+                  firstName: firstName,
+                  lastName: lastName,
+                  phone: phone,
+                  whatsapp: whatsapp,
+                  email: email,
+                  city: city,
+                  ageGroup: getBoltAge(),
+                  transport: getBoltTransport(),
+                  wantsRental: Boolean(wantsRentalChk && wantsRentalChk.checked),
+                  payoutPlan: payoutPlan,
+                },
+                docs: docsPayload,
+                onProgress: function (txt, pct) {
+                  if (progressText) progressText.textContent = txt;
+                  if (progressFill) progressFill.style.width = String(pct || 25) + '%';
+                },
+              });
+
+              var planTxt = payoutPlan === 'biweekly_15'
+                ? '15 günlük qazanc (15% tutulur)'
+                : 'Həftəlik qazanc (18% tutulur)';
+              if (successSummary) {
+                successSummary.textContent =
+                  firstName + ' ' + lastName + ' — Bolt Food müraciətiniz qəbul edildi (' + city + ', ' + planTxt + '). Qazancınız qeydiyyat nömrənizin M10 hesabına göndəriləcək. Qısa zamanda WhatsApp-dan əlaqə saxlayacağıq.';
+              }
+              form.style.display = 'none';
+              if (successView) successView.style.display = 'block';
+              if (scrollBody) scrollBody.scrollTop = 0;
+
+              form.reset();
+              Object.keys(boltPreviewUrls).forEach(function (k) {
+                try { URL.revokeObjectURL(boltPreviewUrls[k]); } catch (err) {}
+              });
+              boltFiles = {};
+              boltPreviewUrls = {};
+              boltFileBadges = {};
+              syncBoltRadioClasses();
+              renderBoltDocs();
+              setBoltDocStatus('', '');
+            } catch (err) {
+              console.error('Bolt registration submit error:', err);
+              setBoltError('Göndərilərkən xəta baş verdi. Zəhmət olmasa interneti yoxlayıb yenidən cəhd edin.');
+            } finally {
+              isSubmitting = false;
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Bolt Food Qeydiyyatını Tamamla →';
+              }
+              if (progressBox) progressBox.style.display = 'none';
+              if (progressFill) progressFill.style.width = '15%';
+            }
+          });
+        }
+
+        // Direct link support: ?platform=bolt
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (String(params.get('platform') || '').toLowerCase() === 'bolt') {
+            window.setTimeout(openBoltModal, 350);
+          }
+        } catch (e) {}
       })();
     </script>
   </body>
