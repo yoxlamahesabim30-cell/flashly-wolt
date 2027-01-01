@@ -7616,41 +7616,34 @@
       }
 
       /* === OFFICIAL DUAL-PLATFORM BRAND CARDS (WOLT BLUE / BOLT FOOD GREEN) === */
-      .wolt-logo-crop {
-        position: relative;
+      .wolt-logo-mark {
         display: block;
-        height: 46px;
-        aspect-ratio: 291 / 106;
-        overflow: hidden;
+        width: 112px;
+        height: 41px;
         flex-shrink: 0;
+        background-image: url("data:image/png;base64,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");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
         user-select: none;
         pointer-events: none;
       }
 
-      .wolt-logo-crop img {
-        position: absolute;
-        width: 131.615%;
-        height: 304.717%;
-        left: -15.464%;
-        top: -127.358%;
-        max-width: none;
-        max-height: none;
-        display: block;
-        pointer-events: none;
-        user-select: none;
+      .platform-mobile-br {
+        display: none;
       }
 
       .bolt-wordmark {
         display: inline-flex;
         align-items: baseline;
-        gap: 7px;
+        gap: 6px;
         font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-        font-size: 38px;
+        font-size: 34px;
         line-height: 1;
         color: #FFFFFF;
         user-select: none;
         white-space: nowrap;
-        padding-bottom: 6px;
+        padding-bottom: 5px;
         flex-shrink: 0;
       }
 
@@ -7667,9 +7660,9 @@
       .bolt-o-dot {
         position: absolute;
         left: 50%;
-        bottom: -6px;
-        width: 7px;
-        height: 7px;
+        bottom: -4.5px;
+        width: 5.8px;
+        height: 5.8px;
         border-radius: 50%;
         background: #FFFFFF;
         transform: translateX(-50%);
@@ -7685,9 +7678,9 @@
       .hero-platform-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-        margin: 18px 0 0;
-        max-width: 620px;
+        gap: 12px;
+        margin: 16px 0 0;
+        max-width: 600px;
       }
 
       .hero-platform-card {
@@ -7696,10 +7689,10 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        padding: 24px 16px 16px;
-        border-radius: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        gap: 14px;
+        padding: 20px 14px 14px;
+        border-radius: 17px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
         color: #FFFFFF;
         text-align: center;
         cursor: pointer;
@@ -7709,12 +7702,12 @@
 
       .hero-platform-card.is-wolt {
         background: #02C4EB;
-        box-shadow: 0 12px 28px rgba(2, 160, 200, 0.26);
+        box-shadow: 0 10px 24px rgba(2, 160, 200, 0.24);
       }
 
       .hero-platform-card.is-bolt {
         background: #1EC873;
-        box-shadow: 0 12px 28px rgba(22, 163, 92, 0.24);
+        box-shadow: 0 10px 24px rgba(22, 163, 92, 0.22);
       }
 
       .hero-platform-card:hover {
@@ -7723,11 +7716,11 @@
       }
 
       .hero-platform-card.is-wolt:hover {
-        box-shadow: 0 16px 34px rgba(2, 160, 200, 0.34);
+        box-shadow: 0 14px 30px rgba(2, 160, 200, 0.34);
       }
 
       .hero-platform-card.is-bolt:hover {
-        box-shadow: 0 16px 34px rgba(22, 163, 92, 0.32);
+        box-shadow: 0 14px 30px rgba(22, 163, 92, 0.32);
       }
 
       .hero-platform-card:focus-visible,
@@ -7740,7 +7733,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 48px;
+        min-height: 42px;
         width: 100%;
       }
 
@@ -7749,32 +7742,32 @@
         align-items: center;
         justify-content: center;
         width: 100%;
-        min-height: 42px;
-        padding: 0 12px;
-        border-radius: 11px;
+        min-height: 40px;
+        padding: 6px 10px;
+        border-radius: 10px;
         background: #FFFFFF;
         font-size: 13px;
         font-weight: 800;
-        letter-spacing: -0.01em;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
         white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(10, 31, 51, 0.1);
-        transition: transform 0.15s ease;
+        box-shadow: 0 3px 10px rgba(10, 31, 51, 0.1);
       }
 
       .hero-platform-card.is-wolt .hero-platform-cta {
-        color: #007FA3;
+        color: #007BA0;
       }
 
       .hero-platform-card.is-bolt .hero-platform-cta {
-        color: #0E874B;
+        color: #0D8549;
       }
 
       /* Entrance Platform Selector Modal */
       .platform-entry-card {
-        width: min(100%, 660px);
+        width: min(100%, 640px);
         max-height: 92vh;
         overflow-y: auto;
-        padding: 24px 22px 18px;
+        padding: 22px 20px 16px;
         border-radius: 22px;
         background: #FFFFFF;
         border: 1px solid rgba(10, 31, 51, 0.1);
@@ -7786,12 +7779,12 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 12px;
-        padding-bottom: 14px;
+        padding-bottom: 13px;
         border-bottom: 1px solid rgba(10, 31, 51, 0.08);
       }
 
       .platform-entry-title {
-        font-size: 20px;
+        font-size: 19px;
         font-weight: 800;
         color: #0A1F33;
         line-height: 1.2;
@@ -7807,13 +7800,13 @@
       }
 
       .platform-entry-close {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
         border-radius: 10px;
         background: #F1F5F9;
         border: 1px solid rgba(10, 31, 51, 0.1);
         color: #0A1F33;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 700;
         cursor: pointer;
         flex-shrink: 0;
@@ -7827,8 +7820,8 @@
       .platform-entry-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-        margin-top: 16px;
+        gap: 12px;
+        margin-top: 15px;
       }
 
       .platform-option-card {
@@ -7837,10 +7830,10 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        gap: 18px;
+        gap: 16px;
         width: 100%;
-        padding: 28px 16px 16px;
-        border-radius: 18px;
+        padding: 24px 14px 14px;
+        border-radius: 17px;
         border: none;
         color: #FFFFFF;
         text-align: center;
@@ -7851,12 +7844,12 @@
 
       .platform-option-card.is-wolt {
         background: #02C4EB;
-        box-shadow: 0 12px 28px rgba(2, 160, 200, 0.24);
+        box-shadow: 0 10px 24px rgba(2, 160, 200, 0.22);
       }
 
       .platform-option-card.is-bolt {
         background: #1EC873;
-        box-shadow: 0 12px 28px rgba(22, 163, 92, 0.22);
+        box-shadow: 0 10px 24px rgba(22, 163, 92, 0.2);
       }
 
       .platform-option-card:hover {
@@ -7868,7 +7861,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 50px;
+        min-height: 44px;
         width: 100%;
       }
 
@@ -7877,35 +7870,36 @@
         align-items: center;
         justify-content: center;
         width: 100%;
-        min-height: 44px;
-        padding: 0 12px;
-        border-radius: 12px;
+        min-height: 42px;
+        padding: 6px 10px;
+        border-radius: 11px;
         background: #FFFFFF;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 800;
-        letter-spacing: -0.01em;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
         white-space: nowrap;
-        box-shadow: 0 4px 12px rgba(10, 31, 51, 0.1);
+        box-shadow: 0 3px 10px rgba(10, 31, 51, 0.1);
       }
 
       .platform-option-card.is-wolt .platform-option-btn-label {
-        color: #007FA3;
+        color: #007BA0;
       }
 
       .platform-option-card.is-bolt .platform-option-btn-label {
-        color: #0E874B;
+        color: #0D8549;
       }
 
       .platform-entry-footer {
         margin-top: 14px;
-        padding-top: 12px;
+        padding-top: 11px;
         border-top: 1px solid rgba(10, 31, 51, 0.08);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px 16px;
+        gap: 8px 14px;
         flex-wrap: wrap;
-        font-size: 12.5px;
+        font-size: 12px;
       }
 
       .platform-entry-link {
@@ -7913,7 +7907,7 @@
         border: none;
         padding: 4px 0;
         color: #334155;
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 700;
         cursor: pointer;
         text-decoration: underline;
@@ -7931,98 +7925,136 @@
       }
 
       @media (max-width: 639px) {
+        .platform-mobile-br {
+          display: inline;
+        }
         .hero-platform-grid {
           order: 4;
-          grid-template-columns: 1fr;
-          margin-top: 14px;
-          gap: 12px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 13px;
+          gap: 9px;
         }
         .hero-platform-card {
-          padding: 20px 14px 14px;
-          border-radius: 16px;
-          gap: 14px;
+          padding: 15px 9px 10px;
+          border-radius: 15px;
+          gap: 11px;
         }
         .hero-platform-logo-wrap {
-          min-height: 44px;
+          min-height: 33px;
         }
-        .hero-platform-card .wolt-logo-crop {
-          height: 42px;
+        .hero-platform-card .wolt-logo-mark {
+          width: 86px;
+          height: 32px;
         }
         .hero-platform-card .bolt-wordmark {
-          font-size: 35px;
-          padding-bottom: 5px;
+          font-size: 24px;
+          gap: 4px;
+          padding-bottom: 4px;
         }
         .hero-platform-card .bolt-o-dot {
-          width: 6.5px;
-          height: 6.5px;
-          bottom: -5.5px;
+          width: 4.5px;
+          height: 4.5px;
+          bottom: -3.5px;
         }
         .hero-platform-cta {
-          min-height: 42px;
-          padding: 0 12px;
-          font-size: 13.5px;
+          min-height: 38px;
+          padding: 6px 6px;
+          border-radius: 9px;
+          font-size: 11px;
+          line-height: 1.18;
+          white-space: normal;
+          display: block;
+          text-align: center;
         }
         .hero-buttons {
           order: 5;
+          margin-top: 10px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .hero-buttons .hero-btn-calc-span {
+          grid-column: auto;
+          min-height: 44px;
+        }
+        .hero-buttons .btn-hero-portal,
+        .hero-buttons .btn-navy-gold {
+          min-height: 44px;
+          padding: 8px 8px;
+          font-size: 12px;
+          gap: 5px;
+        }
+        .hero-buttons svg {
+          width: 15px;
+          height: 15px;
+          flex-shrink: 0;
         }
         .hero-voen-notice {
           order: 6;
+          margin-top: 10px;
         }
         .hero-stats-row {
           order: 7;
+          margin-top: 11px;
+          padding-top: 10px;
+          font-size: 11.5px;
         }
         .hero-links-bar {
           order: 8;
         }
         .platform-entry-card {
-          padding: 18px 14px 14px;
+          padding: 16px 12px 13px;
           border-radius: 18px;
         }
         .platform-entry-header {
-          padding-bottom: 11px;
+          padding-bottom: 10px;
         }
         .platform-entry-title {
-          font-size: 18px;
+          font-size: 17px;
+        }
+        .platform-entry-sub {
+          font-size: 11.5px;
         }
         .platform-entry-grid {
-          grid-template-columns: 1fr;
-          gap: 12px;
-          margin-top: 14px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+          margin-top: 12px;
         }
         .platform-option-card {
-          padding: 22px 14px 14px;
-          gap: 15px;
+          padding: 18px 9px 10px;
+          border-radius: 15px;
+          gap: 12px;
         }
         .platform-option-logo-wrap {
-          min-height: 44px;
+          min-height: 33px;
         }
-        .platform-option-card .wolt-logo-crop {
-          height: 42px;
+        .platform-option-card .wolt-logo-mark {
+          width: 86px;
+          height: 32px;
         }
         .platform-option-card .bolt-wordmark {
-          font-size: 35px;
-          padding-bottom: 5px;
+          font-size: 24px;
+          gap: 4px;
+          padding-bottom: 4px;
         }
         .platform-option-card .bolt-o-dot {
-          width: 6.5px;
-          height: 6.5px;
-          bottom: -5.5px;
+          width: 4.5px;
+          height: 4.5px;
+          bottom: -3.5px;
         }
         .platform-option-btn-label {
-          min-height: 42px;
-          font-size: 13.5px;
+          min-height: 38px;
+          padding: 6px 6px;
+          border-radius: 9px;
+          font-size: 11px;
+          line-height: 1.18;
+          white-space: normal;
+          display: block;
+          text-align: center;
         }
-        .platform-option-inner {
-          padding: 11px 14px 13px;
-        }
-        .platform-option-specs {
-          gap: 5px;
-          margin-bottom: 11px;
-          font-size: 12px;
-        }
-        .platform-option-btn {
-          min-height: 42px;
-          font-size: 13.5px;
+        .platform-entry-footer {
+          margin-top: 11px;
+          padding-top: 9px;
+          font-size: 11.5px;
         }
       }
 
@@ -8698,11 +8730,9 @@
               <div class="hero-platform-grid" role="group" aria-label="Platforma seçimi">
                 <button type="button" class="hero-platform-card is-wolt js-open-wolt-reg" aria-label="Woltdan qeydiyyatdan keç">
                   <div class="hero-platform-logo-wrap">
-                    <span class="wolt-logo-crop" aria-hidden="true">
-                      <img src="assets/aistudio/image_0c05c6d3.png" alt="Wolt" />
-                    </span>
+                    <span class="wolt-logo-mark" role="img" aria-label="Wolt"></span>
                   </div>
-                  <span class="hero-platform-cta">Woltdan qeydiyyatdan keç</span>
+                  <span class="hero-platform-cta">Woltdan<br class="platform-mobile-br" /> qeydiyyatdan keç</span>
                 </button>
 
                 <button type="button" id="hero-open-bolt-btn" class="hero-platform-card is-bolt js-open-bolt-reg" aria-label="Bolt Food-dan qeydiyyatdan keç">
@@ -8711,7 +8741,7 @@
                       <span class="bolt-wordmark-bolt">B<span class="bolt-o">o<span class="bolt-o-dot"></span></span>lt</span><span class="bolt-wordmark-food">Food</span>
                     </span>
                   </div>
-                  <span class="hero-platform-cta">Bolt Food-dan qeydiyyatdan keç</span>
+                  <span class="hero-platform-cta">Bolt Food-dan<br class="platform-mobile-br" /> qeydiyyatdan keç</span>
                 </button>
               </div>
 
@@ -10428,11 +10458,9 @@
         <div class="platform-entry-grid">
           <button type="button" id="platform-entry-wolt-btn" class="platform-option-card is-wolt" aria-label="Woltdan qeydiyyatdan keç">
             <div class="platform-option-logo-wrap">
-              <span class="wolt-logo-crop" aria-hidden="true">
-                <img src="assets/aistudio/image_0c05c6d3.png" alt="Wolt" />
-              </span>
+              <span class="wolt-logo-mark" role="img" aria-label="Wolt"></span>
             </div>
-            <span class="platform-option-btn-label">Woltdan qeydiyyatdan keç</span>
+            <span class="platform-option-btn-label">Woltdan<br class="platform-mobile-br" /> qeydiyyatdan keç</span>
           </button>
 
           <button type="button" id="platform-entry-bolt-btn" class="platform-option-card is-bolt" aria-label="Bolt Food-dan qeydiyyatdan keç">
@@ -10441,7 +10469,7 @@
                 <span class="bolt-wordmark-bolt">B<span class="bolt-o">o<span class="bolt-o-dot"></span></span>lt</span><span class="bolt-wordmark-food">Food</span>
               </span>
             </div>
-            <span class="platform-option-btn-label">Bolt Food-dan qeydiyyatdan keç</span>
+            <span class="platform-option-btn-label">Bolt Food-dan<br class="platform-mobile-br" /> qeydiyyatdan keç</span>
           </button>
         </div>
 
