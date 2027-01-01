@@ -3062,19 +3062,107 @@
         color: #ffffff;
       }
 
+      .fleet-group-tabs-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .fleet-grp-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #334155;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .fleet-grp-tab:hover {
+        border-color: #94a3b8;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      }
+
+      .fleet-grp-tab .fgt-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #94a3b8;
+        flex-shrink: 0;
+      }
+
+      .fleet-grp-tab.is-kuryerist .fgt-dot {
+        background: #0284c7;
+      }
+
+      .fleet-grp-tab.is-motofly .fgt-dot {
+        background: #4f46e5;
+      }
+
+      .fleet-grp-tab .fgt-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 11px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .fleet-grp-tab.is-active {
+        background: #0f172a;
+        border-color: #0f172a;
+        color: #ffffff;
+      }
+
+      .fleet-grp-tab.is-active.is-kuryerist {
+        background: #0284c7;
+        border-color: #0284c7;
+        color: #ffffff;
+      }
+
+      .fleet-grp-tab.is-active.is-motofly {
+        background: #4f46e5;
+        border-color: #4f46e5;
+        color: #ffffff;
+      }
+
+      .fleet-grp-tab.is-active .fgt-dot {
+        background: #ffffff;
+      }
+
+      .fleet-grp-tab.is-active .fgt-count {
+        background: rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+      }
+
       .fleet-bulk-bar {
         display: none;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 10px;
-        padding: 10px 14px;
-        margin-bottom: 12px;
-        border-radius: 10px;
-        background: #0f172a;
+        padding: 11px 15px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
         color: #ffffff;
         font-size: 13px;
         font-weight: 700;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
       }
 
       .fleet-bulk-bar.is-visible {
@@ -3093,22 +3181,98 @@
         padding: 0 10px;
         border-radius: 8px;
         border: 1px solid rgba(255, 255, 255, 0.25);
-        background: #1e293b;
+        background: #0f172a;
         color: #ffffff;
         font-size: 12.5px;
         font-weight: 700;
       }
 
+      .btn-bulk-delete {
+        background: #dc2626;
+        color: #ffffff;
+        border: 1px solid #b91c1c;
+        font-weight: 700;
+      }
+
+      .btn-bulk-delete:hover {
+        background: #b91c1c;
+      }
+
       .fleet-inline-grp-select {
-        height: 30px;
-        padding: 0 7px;
-        border-radius: 7px;
+        height: 31px;
+        padding: 0 8px;
+        border-radius: 8px;
         border: 1px solid #cbd5e1;
         background: #ffffff;
         color: var(--navy);
-        font-size: 12px;
         font-weight: 700;
+        font-size: 12px;
         cursor: pointer;
+      }
+
+      .fleet-inline-grp-select.is-grp-kuryerist {
+        background: #f0f9ff;
+        border-color: #7dd3fc;
+        color: #0369a1;
+      }
+
+      .fleet-inline-grp-select.is-grp-motofly {
+        background: #eef2ff;
+        border-color: #a5b4fc;
+        color: #4338ca;
+      }
+
+      .fleet-inline-grp-select.is-grp-custom {
+        background: #f0fdf4;
+        border-color: #86efac;
+        color: #166534;
+      }
+
+      .portal-share-card {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 15px 18px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        border: 1px solid #bae6fd;
+      }
+
+      .portal-share-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: #0c4a6e;
+        margin: 0 0 3px;
+      }
+
+      .portal-share-sub {
+        font-size: 12.5px;
+        color: #0369a1;
+        margin: 0;
+        line-height: 1.4;
+      }
+
+      .portal-share-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .portal-share-input {
+        height: 36px;
+        width: 245px;
+        max-width: 100%;
+        padding: 0 11px;
+        border-radius: 8px;
+        border: 1px solid #7dd3fc;
+        background: #ffffff;
+        color: #0c4a6e;
+        font-size: 12.5px;
+        font-weight: 700;
       }
 
       .fleet-row-check {
@@ -4472,27 +4636,28 @@
       .bolt-admin-card {
         background: #ffffff;
         border: 1px solid #d1fae5;
-        border-radius: 14px;
+        border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06);
+        box-shadow: 0 4px 18px rgba(6, 78, 59, 0.08);
       }
       .bolt-admin-header {
-        background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #16a34a 100%);
+        background: linear-gradient(135deg, #064e3b 0%, #047857 56%, #16a34a 100%);
         color: #ffffff;
         padding: 18px 22px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 14px;
       }
       .bolt-admin-title {
         margin: 0;
         font-size: 20px;
         font-weight: 800;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.015em;
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 10px;
       }
       .bolt-admin-badge {
@@ -4500,16 +4665,16 @@
         align-items: center;
         padding: 3px 10px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.18);
-        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         color: #ffffff;
         font-size: 12px;
         font-weight: 700;
       }
       .bolt-admin-sub {
         margin: 5px 0 0;
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.88);
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.9);
       }
       .bolt-admin-meta {
         display: flex;
@@ -4521,43 +4686,151 @@
         align-items: center;
         padding: 5px 11px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.2);
         color: #ecfdf5;
         font-size: 12px;
         font-weight: 600;
+        white-space: nowrap;
+      }
+      .bolt-kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        padding: 14px 18px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .bolt-kpi-card {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 10px 13px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+      }
+      .bolt-kpi-card:hover {
+        border-color: #86efac;
+        box-shadow: 0 3px 10px rgba(22, 163, 92, 0.08);
+        transform: translateY(-1px);
+      }
+      .bolt-kpi-card.is-completed {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+      .bolt-kpi-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .bolt-kpi-card.is-completed .bolt-kpi-label {
+        color: #15803d;
+      }
+      .bolt-kpi-value {
+        font-size: 22px;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .bolt-kpi-card.is-completed .bolt-kpi-value {
+        color: #166534;
+      }
+      .bolt-tabs-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 11px 18px;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        align-items: center;
+      }
+      .bolt-tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #334155;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+      .bolt-tab-btn:hover {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+        color: #166534;
+      }
+      .bolt-tab-btn.is-active {
+        background: #0f172a;
+        border-color: #0f172a;
+        color: #ffffff;
+      }
+      .bolt-tab-btn.is-completed-tab.is-active {
+        background: #15803d;
+        border-color: #15803d;
+        color: #ffffff;
+      }
+      .bolt-tab-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.08);
+        color: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .bolt-tab-btn.is-active .bolt-tab-count {
+        background: rgba(255, 255, 255, 0.22);
       }
       .bolt-toolbar {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
         align-items: center;
-        padding: 14px 18px;
+        padding: 12px 18px;
         background: #f0fdf4;
         border-bottom: 1px solid #d1fae5;
       }
       .bolt-toolbar .input,
       .bolt-toolbar select {
-        height: 36px;
+        height: 38px;
+        line-height: 1.35;
         border: 1px solid #bbf7d0;
-        border-radius: 8px;
+        border-radius: 9px;
         padding: 0 11px;
         font-size: 13px;
         background: #ffffff;
         color: #0f172a;
       }
       .bolt-toolbar .bolt-search-input {
-        flex: 1 1 220px;
+        flex: 1 1 240px;
         min-width: 180px;
       }
       .bolt-split {
         display: grid;
-        grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
-        min-height: 540px;
+        grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+        min-height: 580px;
       }
       .bolt-list-pane {
         border-right: 1px solid #e2e8f0;
         background: #ffffff;
-        max-height: 700px;
+        max-height: 760px;
         overflow-y: auto;
       }
       .bolt-list-item {
@@ -4566,7 +4839,7 @@
         border: 0;
         border-bottom: 1px solid #f1f5f9;
         background: #ffffff;
-        padding: 13px 16px;
+        padding: 13px 15px;
         cursor: pointer;
         display: flex;
         flex-direction: column;
@@ -4581,6 +4854,13 @@
         background: #ecfdf5;
         border-left-color: #16a34a;
       }
+      .bolt-list-item.is-completed-item {
+        background: #fafffb;
+      }
+      .bolt-list-item.is-completed-item.is-selected {
+        background: #dcfce7;
+        border-left-color: #15803d;
+      }
       .bolt-item-top {
         display: flex;
         align-items: center;
@@ -4591,29 +4871,35 @@
         font-size: 14px;
         font-weight: 700;
         color: #0f172a;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .bolt-item-sub {
         font-size: 12px;
         color: #475569;
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 4px 9px;
         align-items: center;
       }
       .bolt-item-badges {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 5px;
         align-items: center;
       }
       .bolt-pill {
         display: inline-flex;
         align-items: center;
+        gap: 3px;
         padding: 2px 8px;
         border-radius: 999px;
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
+        background: #f1f5f9;
+        color: #334155;
       }
       .bolt-pill-plan-weekly {
         background: #dcfce7;
@@ -4622,6 +4908,11 @@
       .bolt-pill-plan-biweekly {
         background: #d1fae5;
         color: #065f46;
+      }
+      .bolt-pill-dup {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fde68a;
       }
       .bolt-pill-status-new {
         background: #dbeafe;
@@ -4636,8 +4927,8 @@
         color: #3730a3;
       }
       .bolt-pill-status-active {
-        background: #dcfce7;
-        color: #166534;
+        background: #16a34a;
+        color: #ffffff;
       }
       .bolt-pill-status-rejected {
         background: #fee2e2;
@@ -4647,10 +4938,10 @@
         padding: 20px 22px;
         background: #f8fafc;
         overflow-y: auto;
-        max-height: 700px;
+        max-height: 760px;
       }
       .bolt-detail-empty {
-        padding: 48px 24px;
+        padding: 56px 24px;
         text-align: center;
         color: #64748b;
         font-size: 14px;
@@ -4661,13 +4952,59 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #e2e8f0;
       }
       .bolt-detail-name {
-        margin: 0 0 6px;
-        font-size: 20px;
+        margin: 0 0 7px;
+        font-size: 21px;
         font-weight: 800;
         color: #0f172a;
+        letter-spacing: -0.015em;
+      }
+      .bolt-head-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .bolt-btn-complete {
+        background: #16a34a;
+        color: #ffffff;
+        border: 1px solid #15803d;
+        font-weight: 800;
+        padding: 8px 14px;
+        border-radius: 9px;
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+      }
+      .bolt-btn-complete:hover {
+        background: #15803d;
+      }
+      .bolt-btn-undo {
+        background: #ffffff;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+        font-weight: 700;
+        border-radius: 9px;
+      }
+      .bolt-btn-undo:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      .bolt-completed-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 11px;
+        background: #dcfce7;
+        border: 1px solid #86efac;
+        color: #14532d;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 12px;
       }
       .bolt-m10-callout {
         padding: 10px 14px;
@@ -4677,25 +5014,29 @@
         color: #065f46;
         font-size: 12.5px;
         font-weight: 600;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
       .bolt-info-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
       .bolt-info-box {
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
-        padding: 10px 12px;
+        padding: 10px 13px;
+        min-width: 0;
+      }
+      .bolt-info-box.is-span-2 {
+        grid-column: span 2;
       }
       .bolt-info-label {
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.04em;
         color: #64748b;
         margin-bottom: 4px;
       }
@@ -4703,13 +5044,9 @@
         font-size: 13.5px;
         font-weight: 600;
         color: #0f172a;
-        word-break: break-word;
-      }
-      .bolt-actions-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 16px;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        line-height: 1.35;
       }
       .bolt-btn-green {
         background: #16a34a;
@@ -4719,35 +5056,137 @@
       .bolt-btn-green:hover {
         background: #15803d;
       }
+      .bolt-btn-gmail {
+        background: #ea4335;
+        color: #ffffff;
+        border: 1px solid #d93025;
+      }
+      .bolt-btn-gmail:hover {
+        background: #d93025;
+      }
+      .bolt-btn-outline {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+      }
+      .bolt-btn-outline:hover {
+        background: #f1f5f9;
+      }
       .bolt-control-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 14px;
+        border-radius: 12px;
+        padding: 14px 16px;
         margin-bottom: 14px;
       }
       .bolt-control-title {
-        font-size: 12.5px;
-        font-weight: 700;
-        color: #334155;
+        font-size: 13px;
+        font-weight: 800;
+        color: #0f172a;
         margin: 0 0 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
-      .bolt-status-form {
+      .bolt-tpl-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .bolt-tpl-btn {
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+      .bolt-tpl-btn:hover {
+        background: #f0fdf4;
+        border-color: #86efac;
+        color: #166534;
+      }
+      .bolt-tpl-btn.is-active {
+        background: #dcfce7;
+        border-color: #16a34a;
+        color: #14532d;
+      }
+      .bolt-msg-subject {
+        width: 100%;
+        height: 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0 11px;
+        font-size: 13px;
+        font-family: inherit;
+        color: #0f172a;
+        background: #ffffff;
+        margin-bottom: 8px;
+      }
+      .bolt-msg-textarea {
+        width: 100%;
+        min-height: 112px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.48;
+        font-family: inherit;
+        color: #0f172a;
+        background: #ffffff;
+        resize: vertical;
+        margin-bottom: 10px;
+      }
+      .bolt-msg-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         align-items: center;
       }
+      .bolt-controls-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .bolt-controls-grid .bolt-control-card {
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .bolt-status-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+      }
+      .bolt-status-select {
+        width: 100%;
+        height: 38px;
+        line-height: 1.4;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 6px 11px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #ffffff;
+        color: #0f172a;
+      }
       .bolt-note-input {
         width: 100%;
-        min-height: 70px;
+        min-height: 76px;
         border: 1px solid #cbd5e1;
         border-radius: 8px;
         padding: 9px 11px;
         font-size: 13px;
         font-family: inherit;
         resize: vertical;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
       }
       .bolt-docs-grid {
         display: grid;
@@ -4786,8 +5225,20 @@
         text-align: center;
         color: #64748b;
         font-size: 13px;
+        line-height: 1.5;
+      }
+      @media (max-width: 1100px) {
+        .bolt-info-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .bolt-controls-grid {
+          grid-template-columns: 1fr;
+        }
       }
       @media (max-width: 960px) {
+        .bolt-kpi-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
         .bolt-split {
           grid-template-columns: 1fr;
         }
@@ -4798,6 +5249,14 @@
         }
         .bolt-detail-pane {
           max-height: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .bolt-info-grid {
+          grid-template-columns: 1fr;
+        }
+        .bolt-info-box.is-span-2 {
+          grid-column: span 1;
         }
       }
 
@@ -5583,6 +6042,52 @@
                 </div>
               </div>
 
+              <div class="bolt-kpi-strip" aria-label="Bolt Food statistikası">
+                <button type="button" class="bolt-kpi-card" data-bolt-tab-jump="all">
+                  <span class="bolt-kpi-label">Cəmi müraciət</span>
+                  <span id="bolt-kpi-total" class="bolt-kpi-value">0</span>
+                </button>
+                <button type="button" class="bolt-kpi-card" data-bolt-tab-jump="new">
+                  <span class="bolt-kpi-label">Yeni</span>
+                  <span id="bolt-kpi-new" class="bolt-kpi-value">0</span>
+                </button>
+                <button type="button" class="bolt-kpi-card" data-bolt-tab-jump="messaged">
+                  <span class="bolt-kpi-label">Mesaj / Gözləyir</span>
+                  <span id="bolt-kpi-progress" class="bolt-kpi-value">0</span>
+                </button>
+                <button type="button" class="bolt-kpi-card is-completed" data-bolt-tab-jump="active">
+                  <span class="bolt-kpi-label">Qeydiyyatı tamamlananlar</span>
+                  <span id="bolt-kpi-completed" class="bolt-kpi-value">0</span>
+                </button>
+              </div>
+
+              <div id="bolt-tabs-bar" class="bolt-tabs-bar" role="tablist" aria-label="Bolt Food bölmələri">
+                <button type="button" class="bolt-tab-btn is-active" data-bolt-tab="all" role="tab" aria-selected="true">
+                  <span>Hamısı</span>
+                  <span id="bolt-tab-cnt-all" class="bolt-tab-count">0</span>
+                </button>
+                <button type="button" class="bolt-tab-btn" data-bolt-tab="new" role="tab" aria-selected="false">
+                  <span>Yeni</span>
+                  <span id="bolt-tab-cnt-new" class="bolt-tab-count">0</span>
+                </button>
+                <button type="button" class="bolt-tab-btn" data-bolt-tab="pending" role="tab" aria-selected="false">
+                  <span>Gözləyir</span>
+                  <span id="bolt-tab-cnt-pending" class="bolt-tab-count">0</span>
+                </button>
+                <button type="button" class="bolt-tab-btn" data-bolt-tab="messaged" role="tab" aria-selected="false">
+                  <span>Mesaj göndərilib</span>
+                  <span id="bolt-tab-cnt-messaged" class="bolt-tab-count">0</span>
+                </button>
+                <button type="button" class="bolt-tab-btn is-completed-tab" data-bolt-tab="active" role="tab" aria-selected="false">
+                  <span>✓ Qeydiyyatı tamamlananlar</span>
+                  <span id="bolt-tab-cnt-active" class="bolt-tab-count">0</span>
+                </button>
+                <button type="button" class="bolt-tab-btn" data-bolt-tab="rejected" role="tab" aria-selected="false">
+                  <span>İmtina</span>
+                  <span id="bolt-tab-cnt-rejected" class="bolt-tab-count">0</span>
+                </button>
+              </div>
+
               <div class="bolt-toolbar">
                 <input
                   type="search"
@@ -5591,14 +6096,6 @@
                   placeholder="Ad, telefon, e-poçt və ya şəhər axtar..."
                   aria-label="Bolt Food kuryer axtarışı"
                 />
-                <select id="bolt-status-filter" aria-label="Status üzrə filtr">
-                  <option value="all">Status: Hamısı</option>
-                  <option value="new">Yeni</option>
-                  <option value="pending">Gözləyir</option>
-                  <option value="messaged">Mesaj göndərilib</option>
-                  <option value="active">Aktiv</option>
-                  <option value="rejected">Rədd edildi</option>
-                </select>
                 <select id="bolt-plan-filter" aria-label="Qazanc sistemi üzrə filtr">
                   <option value="all">Qazanc planı: Hamısı</option>
                   <option value="weekly_18">Həftəlik · 18%</option>
@@ -5619,7 +6116,7 @@
                 </div>
                 <div id="bolt-detail-pane" class="bolt-detail-pane" aria-label="Seçilmiş Bolt Food kuryer məlumatları">
                   <div class="bolt-detail-empty">
-                    Ətraflı məlumat və sənədləri görmək üçün soldan kuryer seçin.
+                    Ətraflı məlumat, mesaj göndərmək və sənədləri görmək üçün soldan kuryer seçin.
                   </div>
                 </div>
               </div>
@@ -5690,6 +6187,8 @@
                 <span id="fleet-tab-all-count" style="display:none">0</span>
                 <span id="fleet-tab-reg-count" style="display:none">0</span>
 
+                <div id="fleet-group-tabs" class="fleet-group-tabs-bar" aria-label="Qrup bölmələri"></div>
+
                 <div id="dos-metric-strip" class="dos-metric-strip" aria-label="Qısa göstəricilər"></div>
 
                 <div id="fleet-group-hint" class="fleet-group-hint" role="status" aria-live="polite"></div>
@@ -5699,7 +6198,8 @@
                   <div class="fleet-bulk-controls">
                     <select id="fleet-bulk-group-select" aria-label="Təyin ediləcək qrup"></select>
                     <button type="button" id="fleet-bulk-apply-btn" class="btn btn-sm btn-approve-solid">Qrupa təyin et</button>
-                    <button type="button" id="fleet-bulk-clear-btn" class="btn btn-sm" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.3)">Təmizlə</button>
+                    <button type="button" id="fleet-bulk-delete-btn" class="btn btn-sm btn-bulk-delete">Seçilənləri sil</button>
+                    <button type="button" id="fleet-bulk-clear-btn" class="btn btn-sm" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.32)">Təmizlə</button>
                   </div>
                 </div>
 
@@ -5808,6 +6308,20 @@
 
           <!-- VIEW 2B: PORTAL APPROVAL QUEUE (1-CLICK LIVE FLEET APPROVAL) -->
           <section id="view-portal-codes" class="view-section" aria-label="Portal Giriş">
+            <div class="portal-share-card">
+              <div style="min-width: 0;">
+                <h3 class="portal-share-title">Rəsmi Kuryer Portalı Giriş Linki</h3>
+                <p class="portal-share-sub">
+                  Bu linki yalnız aktiv kuryerlərlə paylaşın — linki açanda birbaşa giriş ekranı açılır. Yalnız təsdiqlənmiş aktiv kuryerlər sorğu göndərə bilər.
+                </p>
+              </div>
+              <div class="portal-share-controls">
+                <input type="text" id="portal-share-link-input" class="portal-share-input font-mono" value="https://flashly.az/?portal=1" readonly aria-label="Kuryer portalı linki" />
+                <button type="button" id="portal-share-copy-btn" class="btn btn-navy btn-sm">Linki kopyala</button>
+                <button type="button" id="portal-share-wa-btn" class="btn btn-approve-solid btn-sm">WhatsApp-da paylaş ↗</button>
+              </div>
+            </div>
+
             <div class="portal-kpi-grid">
               <div class="kpi-card">
                 <div class="kpi-label">Təsdiq Gözləyənlər</div>
@@ -7354,6 +7868,28 @@
             <button type="submit" class="btn btn-navy">Əlavə et</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- FLEET DELETE CONFIRM MODAL -->
+    <div id="fleet-delete-modal" class="portal-edit-backdrop" role="dialog" aria-modal="true" aria-labelledby="fleet-delete-modal-title">
+      <div class="portal-edit-dialog" style="max-width: 440px">
+        <div class="portal-edit-head">
+          <div>
+            <h3 id="fleet-delete-modal-title" class="portal-edit-title">Kuryerləri silmək</h3>
+            <p id="fleet-delete-modal-sub" class="portal-edit-sub">Seçilmiş kuryerlər siyahıdan silinəcək.</p>
+          </div>
+          <button type="button" id="fleet-delete-modal-close" class="btn btn-sm" aria-label="Bağla">Bağla ×</button>
+        </div>
+        <div class="portal-edit-body">
+          <p id="fleet-delete-modal-body" style="margin: 0 0 14px; font-size: 13.5px; color: #334155; line-height: 1.5;">
+            Bu əməliyyat seçilmiş kuryerləri qovluq siyahısından (courier_directory) silir. Qazanc cədvəlində və ya köhnə qeydiyyat müraciətlərində olan sətirlər ayrıca saxlanılır.
+          </p>
+          <div class="portal-edit-actions">
+            <button type="button" id="fleet-delete-modal-cancel" class="btn">Ləğv et</button>
+            <button type="button" id="fleet-delete-modal-confirm" class="btn btn-bulk-delete">Bəli, sil</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -10408,9 +10944,9 @@
       }
 
       // ================================================================
-      // WOLT-STYLE FLEET GROUPS (FLASHLY / MOTOFLY + CUSTOM) & PROFILE MODAL
+      // WOLT-STYLE FLEET GROUPS (KURYERIST / MOTOFLY + CUSTOM) & PROFILE MODAL
       // ================================================================
-      const DEFAULT_FLEET_GROUPS = ['FLASHLY', 'MOTOFLY'];
+      const DEFAULT_FLEET_GROUPS = ['KURYERIST', 'MOTOFLY'];
       const FLEET_CUSTOM_GROUPS_KEY = 'flashly_fleet_groups_v1';
       let fleetCustomGroups = (() => {
         try {
@@ -10465,7 +11001,17 @@
       const fleetBulkCount = document.getElementById('fleet-bulk-count');
       const fleetBulkGroupSelect = document.getElementById('fleet-bulk-group-select');
       const fleetBulkApplyBtn = document.getElementById('fleet-bulk-apply-btn');
+      const fleetBulkDeleteBtn = document.getElementById('fleet-bulk-delete-btn');
       const fleetBulkClearBtn = document.getElementById('fleet-bulk-clear-btn');
+      const fleetGroupTabsEl = document.getElementById('fleet-group-tabs');
+      const fleetDeleteModal = document.getElementById('fleet-delete-modal');
+      const fleetDeleteModalTitle = document.getElementById('fleet-delete-modal-title');
+      const fleetDeleteModalSub = document.getElementById('fleet-delete-modal-sub');
+      const fleetDeleteModalBody = document.getElementById('fleet-delete-modal-body');
+      const fleetDeleteModalClose = document.getElementById('fleet-delete-modal-close');
+      const fleetDeleteModalCancel = document.getElementById('fleet-delete-modal-cancel');
+      const fleetDeleteModalConfirm = document.getElementById('fleet-delete-modal-confirm');
+      let fleetPendingDeleteIds = [];
       const fleetSelectAll = document.getElementById('fleet-select-all');
       const fleetCouriersTbody = document.getElementById('fleet-couriers-tbody');
       const fleetPaginationBar = document.getElementById('fleet-pagination-bar');
@@ -11425,6 +11971,19 @@
         }, true));
         dosActionsPopover.appendChild(makeAction('Bütün kuryerlər', () => setFleetTab('fleet')));
         dosActionsPopover.appendChild(makeAction('Kuryer qrupları', () => setFleetTab('groups')));
+        const sepDel = document.createElement('div');
+        sepDel.className = 'dos-pop-sep';
+        dosActionsPopover.appendChild(sepDel);
+        const clearAllBtn = makeAction('🗑 Bütün siyahını sil (sıfırdan başla)', () => {
+          const allDirIds = Array.from(courierDirectoryMap.keys()).filter((id) => /^\d{4,12}$/.test(String(id || '')));
+          if (!allDirIds.length) {
+            showToast('Silinəcək qovluq qeydi yoxdur.', 'info');
+            return;
+          }
+          openFleetDeleteModal(allDirIds, true);
+        }, true);
+        clearAllBtn.style.color = '#dc2626';
+        dosActionsPopover.appendChild(clearAllBtn);
         dosActionsPopover.appendChild(makeAction('Qeydiyyatdan keçənlər cədvəli', () => setFleetTab('registered')));
         const sep2 = document.createElement('div');
         sep2.className = 'dos-pop-sep';
@@ -11573,13 +12132,133 @@
         });
       }
 
+      function closeFleetDeleteModal() {
+        fleetPendingDeleteIds = [];
+        if (fleetDeleteModal) fleetDeleteModal.classList.remove('is-open');
+      }
+
+      function openFleetDeleteModal(woltIds, isAll) {
+        const cleanIds = Array.from(new Set(
+          (woltIds || []).map((id) => String(id || '').replace(/\D/g, '').slice(0, 12)).filter((id) => /^\d{4,12}$/.test(id))
+        ));
+        if (!cleanIds.length) {
+          showToast('Silinəcək kuryer seçilməyib.', 'info');
+          return;
+        }
+        fleetPendingDeleteIds = cleanIds;
+        if (fleetDeleteModalTitle) {
+          fleetDeleteModalTitle.textContent = isAll ? 'Bütün siyahını sil' : `${cleanIds.length} kuryeri sil`;
+        }
+        if (fleetDeleteModalSub) {
+          fleetDeleteModalSub.textContent = isAll
+            ? `Cəmi ${cleanIds.length} kuryer qovluq siyahısından silinəcək.`
+            : 'Seçilmiş kuryerlər qovluq siyahısından silinəcək.';
+        }
+        if (fleetDeleteModalBody) {
+          fleetDeleteModalBody.textContent = isAll
+            ? `Bu əməliyyat ${cleanIds.length} kuryeri «Bütün kuryerlər» qovluq siyahısından birdəfəlik siləcək ki, Kuryerist və Motofly qruplarını sıfırdan səliqəli qura biləsiniz. Qazanc cədvəlindəki köhnə tarixlər silinmir.`
+            : `${cleanIds.length} seçilmiş kuryer qovluq siyahısından silinəcək. Qazanc cədvəlindəki köhnə tarixlər silinmir.`;
+        }
+        if (fleetDeleteModalConfirm) {
+          fleetDeleteModalConfirm.disabled = false;
+          fleetDeleteModalConfirm.textContent = `Bəli, ${cleanIds.length} kuryeri sil`;
+        }
+        if (fleetDeleteModal) fleetDeleteModal.classList.add('is-open');
+      }
+
+      async function deleteCouriersDirectoryBatch(woltIds) {
+        if (!db || fleetGroupSaving) return 0;
+        const uniqueIds = Array.from(new Set(
+          (woltIds || []).map((id) => String(id || '').replace(/\D/g, '').slice(0, 12)).filter((id) => /^\d{4,12}$/.test(id))
+        ));
+        const existingIds = uniqueIds.filter((wid) => courierDirectoryMap.has(wid));
+        if (!existingIds.length) {
+          fleetSelectedIds.clear();
+          renderFleetDirectoryView();
+          showToast('Qovluqda silinəcək uyğun kuryer yoxdur (yalnız qazanc/qeydiyyat sətirləri mövcuddur).', 'info');
+          return 0;
+        }
+        fleetGroupSaving = true;
+        try {
+          const CHUNK = 200;
+          for (let i = 0; i < existingIds.length; i += CHUNK) {
+            const slice = existingIds.slice(i, i + CHUNK);
+            const batch = writeBatch(db);
+            slice.forEach((wid) => {
+              batch.delete(doc(db, 'courier_directory', wid));
+            });
+            await batch.commit();
+            slice.forEach((wid) => {
+              courierDirectoryMap.delete(wid);
+              fleetSelectedIds.delete(wid);
+            });
+          }
+          liveSnapshotCollections.add('courier_directory');
+          scheduleSaveAdminSnapshot();
+          updateDirSavedBadge();
+          syncDearnGroupFilterOptions();
+          renderFleetDirectoryView();
+          showToast(`✓ ${existingIds.length} kuryer siyahıdan silindi.`, 'success');
+          return existingIds.length;
+        } catch (err) {
+          logFirestoreErrorSafe(err, OperationType.DELETE, 'courier_directory');
+          showToast('Silinmə zamanı xəta baş verdi. Yenidən cəhd edin.', 'error');
+          return 0;
+        } finally {
+          fleetGroupSaving = false;
+        }
+      }
+
+      function renderFleetGroupTabs(counts) {
+        if (!fleetGroupTabsEl) return;
+        fleetGroupTabsEl.textContent = '';
+        const groups = getAllFleetGroups();
+        const addTab = (key, label, cnt, cls) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive =
+            key === '__all__'
+              ? fleetSelectedGroups.size === 0
+              : fleetSelectedGroups.size === 1 && fleetSelectedGroups.has(key);
+          btn.className = 'fleet-grp-tab' + (cls ? ' ' + cls : '') + (isActive ? ' is-active' : '');
+          if (key !== '__all__') {
+            const dot = document.createElement('span');
+            dot.className = 'fgt-dot';
+            btn.appendChild(dot);
+          }
+          const txt = document.createElement('span');
+          txt.textContent = label;
+          btn.appendChild(txt);
+          const badge = document.createElement('span');
+          badge.className = 'fgt-count';
+          badge.textContent = String(cnt);
+          btn.appendChild(badge);
+          btn.addEventListener('click', () => {
+            fleetSelectedGroups = key === '__all__' ? new Set() : new Set([key]);
+            syncFleetSelectedGroupLegacy();
+            fleetPage = 1;
+            renderFleetDirectoryView();
+          });
+          fleetGroupTabsEl.appendChild(btn);
+        };
+
+        addTab('__all__', 'Hamısı', counts.total, '');
+        groups.forEach((g) => {
+          const k = normalizeGroupKey(g);
+          const c = counts.byGroup.get(k) || 0;
+          const cls = k === 'kuryerist' ? 'is-kuryerist' : (k === 'motofly' ? 'is-motofly' : '');
+          addTab(g, g, c, cls);
+        });
+        addTab('__none__', 'Qrupsuz', counts.none, 'is-none');
+      }
+
       function renderFleetBulkBar() {
         if (!fleetBulkBar || !fleetBulkCount) return;
         const n = fleetSelectedIds.size;
         fleetBulkCount.textContent = `${n} kuryer seçildi`;
         fleetBulkBar.classList.toggle('is-visible', n > 0);
         if (n > 0 && fleetBulkGroupSelect) {
-          populateGroupSelectOptions(fleetBulkGroupSelect, fleetBulkGroupSelect.value || 'FLASHLY', {
+          populateGroupSelectOptions(fleetBulkGroupSelect, fleetBulkGroupSelect.value || 'KURYERIST', {
             includeAll: false,
             noneValue: '__none__',
           });
@@ -11648,6 +12327,7 @@
         syncDearnGroupFilterOptions();
 
         renderDosGroupPopover(allList, byGroup, noneCount);
+        renderFleetGroupTabs(counts);
         renderDosVehiclePopover(allList);
         renderFleetGroupsTableView(allList, earningsByWid);
 
@@ -11820,7 +12500,10 @@
           tdGroup.className = 'cell-nowrap';
           tdGroup.addEventListener('click', (e) => e.stopPropagation());
           const grpSel = document.createElement('select');
-          grpSel.className = 'fleet-inline-grp-select';
+          const grpKey = normalizeGroupKey(rec.groupName || '');
+          grpSel.className =
+            'fleet-inline-grp-select' +
+            (grpKey === 'kuryerist' ? ' is-grp-kuryerist' : (grpKey === 'motofly' ? ' is-grp-motofly' : (grpKey ? ' is-grp-custom' : '')));
           populateGroupSelectOptions(grpSel, rec.groupName || '__none__', {
             includeAll: false,
             noneValue: '__none__',
@@ -12165,7 +12848,7 @@
       }
       if (fleetBulkApplyBtn) {
         fleetBulkApplyBtn.addEventListener('click', async () => {
-          const target = fleetBulkGroupSelect ? fleetBulkGroupSelect.value : 'FLASHLY';
+          const target = fleetBulkGroupSelect ? fleetBulkGroupSelect.value : 'KURYERIST';
           const ids = Array.from(fleetSelectedIds);
           if (!ids.length) return;
           fleetBulkApplyBtn.disabled = true;
@@ -12177,6 +12860,60 @@
             fleetSelectedIds.clear();
             renderFleetDirectoryView();
           }
+        });
+      }
+      if (fleetBulkDeleteBtn) {
+        fleetBulkDeleteBtn.addEventListener('click', () => {
+          openFleetDeleteModal(Array.from(fleetSelectedIds), false);
+        });
+      }
+      if (fleetDeleteModalClose) fleetDeleteModalClose.addEventListener('click', closeFleetDeleteModal);
+      if (fleetDeleteModalCancel) fleetDeleteModalCancel.addEventListener('click', closeFleetDeleteModal);
+      if (fleetDeleteModal) {
+        fleetDeleteModal.addEventListener('click', (e) => {
+          if (e.target === fleetDeleteModal) closeFleetDeleteModal();
+        });
+      }
+      if (fleetDeleteModalConfirm) {
+        fleetDeleteModalConfirm.addEventListener('click', async () => {
+          const ids = fleetPendingDeleteIds.slice();
+          if (!ids.length) {
+            closeFleetDeleteModal();
+            return;
+          }
+          fleetDeleteModalConfirm.disabled = true;
+          fleetDeleteModalConfirm.textContent = 'Silinir...';
+          await deleteCouriersDirectoryBatch(ids);
+          closeFleetDeleteModal();
+        });
+      }
+      // Shareable Courier Portal link controls inside Portal Giriş
+      const portalShareCopyBtn = document.getElementById('portal-share-copy-btn');
+      const portalShareWaBtn = document.getElementById('portal-share-wa-btn');
+      const portalShareLinkInput = document.getElementById('portal-share-link-input');
+      if (portalShareCopyBtn && portalShareLinkInput) {
+        portalShareCopyBtn.addEventListener('click', async () => {
+          const link = portalShareLinkInput.value || 'https://flashly.az/?portal=1';
+          try {
+            await navigator.clipboard.writeText(link);
+            showToast('✓ Kuryer portalı linki kopyalandı.', 'success');
+          } catch (_) {
+            portalShareLinkInput.select();
+            document.execCommand('copy');
+            showToast('✓ Kuryer portalı linki kopyalandı.', 'success');
+          }
+        });
+      }
+      if (portalShareWaBtn && portalShareLinkInput) {
+        portalShareWaBtn.addEventListener('click', () => {
+          const link = portalShareLinkInput.value || 'https://flashly.az/?portal=1';
+          const text =
+            `Salam! FLASHLY Kuryer Portalına daxil olmaq üçün rəsmi link:\n${link}\n\n` +
+            `Giriş qaydası:\n` +
+            `1. Linki açın.\n` +
+            `2. İlk dəfədirsə «Qeydiyyat» bölməsindən Wolt ID, ad/soyad, nömrə və şifrə yaradıb göndərin.\n` +
+            `3. Admin təsdiq etdikdən sonra Wolt ID və şifrənizlə gündəlik qazancınızı izləyib sorğu göndərə bilərsiniz.`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
         });
       }
       if (fleetPageSizeSelect) {
@@ -22607,8 +23344,8 @@
         new: 'Yeni',
         pending: 'Gözləyir',
         messaged: 'Mesaj göndərilib',
-        active: 'Aktiv',
-        rejected: 'Rədd edildi',
+        active: '✓ Qeydiyyat olundu',
+        rejected: 'İmtina / Rədd edildi',
       };
       const BOLT_PLAN_LABELS = {
         weekly_18: 'Həftəlik · 18% tutulur',
@@ -22618,23 +23355,126 @@
         weekly_18: 'Həftəlik qazanc — 18% tutulur (82% kuryerə)',
         biweekly_15: '15 günlük qazanc — 15% tutulur (85% kuryerə)',
       };
+      const BOLT_MSG_TEMPLATES = [
+        { id: 'completed', label: 'Qeydiyyat təsdiqləndi' },
+        { id: 'invite', label: 'Dəvət / Məlumat' },
+        { id: 'docs', label: 'Sənəd yeniləmə' },
+        { id: 'custom', label: 'Sərbəst mesaj' },
+      ];
+      let boltActiveTab = 'all';
+      let boltActiveTemplateId = 'completed';
+
       const boltNavCountEl = document.getElementById('nav-bolt-count');
       const boltTotalPillEl = document.getElementById('bolt-total-pill');
       const boltSearchInput = document.getElementById('bolt-search-input');
-      const boltStatusFilterEl = document.getElementById('bolt-status-filter');
       const boltPlanFilterEl = document.getElementById('bolt-plan-filter');
       const boltCityFilterEl = document.getElementById('bolt-city-filter');
       const boltRefreshBtn = document.getElementById('bolt-refresh-btn');
       const boltListPaneEl = document.getElementById('bolt-list-pane');
       const boltDetailPaneEl = document.getElementById('bolt-detail-pane');
+      const boltTabsBarEl = document.getElementById('bolt-tabs-bar');
+
+      function getBoltCounts() {
+        const c = { all: 0, new: 0, pending: 0, messaged: 0, active: 0, rejected: 0 };
+        boltRegistrations.forEach((item) => {
+          c.all += 1;
+          const st = BOLT_STATUS_LABELS[item.status] ? item.status : 'new';
+          c[st] += 1;
+        });
+        return c;
+      }
 
       function updateBoltNavCount() {
-        const count = boltRegistrations.length;
-        if (boltTotalPillEl) boltTotalPillEl.textContent = String(count);
+        const c = getBoltCounts();
+        const actionable = c.new + c.pending + c.messaged;
+        if (boltTotalPillEl) boltTotalPillEl.textContent = String(c.all);
         if (boltNavCountEl) {
-          boltNavCountEl.textContent = String(count);
-          boltNavCountEl.style.display = count > 0 ? 'inline-flex' : 'none';
+          boltNavCountEl.textContent = String(actionable > 0 ? actionable : c.all);
+          boltNavCountEl.style.display = c.all > 0 ? 'inline-flex' : 'none';
         }
+        const setTxt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(val);
+        };
+        setTxt('bolt-kpi-total', c.all);
+        setTxt('bolt-kpi-new', c.new);
+        setTxt('bolt-kpi-progress', c.pending + c.messaged);
+        setTxt('bolt-kpi-completed', c.active);
+        setTxt('bolt-tab-cnt-all', c.all);
+        setTxt('bolt-tab-cnt-new', c.new);
+        setTxt('bolt-tab-cnt-pending', c.pending);
+        setTxt('bolt-tab-cnt-messaged', c.messaged);
+        setTxt('bolt-tab-cnt-active', c.active);
+        setTxt('bolt-tab-cnt-rejected', c.rejected);
+        if (boltTabsBarEl) {
+          boltTabsBarEl.querySelectorAll('[data-bolt-tab]').forEach((btn) => {
+            const isActive = btn.getAttribute('data-bolt-tab') === boltActiveTab;
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+        }
+      }
+
+      function getBoltDuplicatePhoneSet() {
+        const freq = new Map();
+        boltRegistrations.forEach((item) => {
+          const digits = normalizeWaPhoneDigits(item.phone || item.whatsapp);
+          if (digits) freq.set(digits, (freq.get(digits) || 0) + 1);
+        });
+        const dups = new Set();
+        freq.forEach((v, k) => {
+          if (v > 1) dups.add(k);
+        });
+        return dups;
+      }
+
+      function buildBoltMessageTemplate(item, tplId) {
+        const name = String(item.firstName || item.fullName || 'hörmətli kuryer').trim();
+        const city = String(item.city || '').trim();
+        const transport = String(item.transport || '').trim();
+        const phone = String(item.phone || '').trim();
+        const planShort = item.payoutPlan === 'biweekly_15'
+          ? '15 günlük (15% tutulur, 85% sizə)'
+          : 'Həftəlik (18% tutulur, 82% sizə)';
+
+        if (tplId === 'completed') {
+          return {
+            subject: 'FLASHLY — Bolt Food qeydiyyatınız tamamlandı',
+            body:
+              `Salam ${name}!\n\n` +
+              `FLASHLY vasitəsilə Bolt Food kuryer qeydiyyatınız uğurla tamamlandı.\n\n` +
+              `• Şəhər: ${city || '—'}\n` +
+              `• Nəqliyyat: ${transport || '—'}\n` +
+              `• Qazanc sistemi: ${planShort}\n` +
+              `• Ödəniş: Qeydiyyat nömrənizin (${phone || '—'}) M10 pul qabına köçürülür.\n\n` +
+              `Bolt Courier tətbiqinə daxil olub sifarişlərə başlaya bilərsiniz. Hər hansı sualınız olarsa bu mesajı cavablandırmağınız kifayətdir.\n\n` +
+              `Uğurlu işlər!\nFLASHLY Komandası`,
+          };
+        }
+        if (tplId === 'invite') {
+          return {
+            subject: 'FLASHLY — Bolt Food qeydiyyatınız haqqında məlumat',
+            body:
+              `Salam ${name}!\n\n` +
+              `FLASHLY Bolt Food qeydiyyat müraciətiniz qəbul edildi və emal olunur.\n` +
+              `Seçdiyiniz plan: ${planShort}.\n\n` +
+              `Qeydiyyat prosesini tamamlamaq üçün zəhmət olmasa e-poçt və SMS mesajlarınızı yoxlayın. Sualınız olarsa bizimlə əlaqə saxlayın.\n\n` +
+              `Hörmətlə,\nFLASHLY Komandası`,
+          };
+        }
+        if (tplId === 'docs') {
+          return {
+            subject: 'FLASHLY — Bolt Food sənəd yeniləməsi',
+            body:
+              `Salam ${name}!\n\n` +
+              `Bolt Food qeydiyyatınızı tamamlamaq üçün yüklədiyiniz sənədin daha aydın şəklini və ya PDF faylını zəhmət olmasa bizə WhatsApp vasitəsilə göndərin.\n\n` +
+              `Təşəkkür edirik!\nFLASHLY Komandası`,
+          };
+        }
+        return {
+          subject: 'FLASHLY — Bolt Food qeydiyyat',
+          body: `Salam ${name}!\n\n`,
+        };
       }
 
       function makeEl(tag, className, text) {
@@ -22656,13 +23496,18 @@
         return makeEl('span', cls, label);
       }
 
+      function setBoltTab(tab) {
+        boltActiveTab = tab || 'all';
+        renderBoltList();
+      }
+
       function getFilteredBoltRegistrations() {
         const q = String((boltSearchInput && boltSearchInput.value) || '').trim().toLowerCase();
-        const st = String((boltStatusFilterEl && boltStatusFilterEl.value) || 'all');
         const pl = String((boltPlanFilterEl && boltPlanFilterEl.value) || 'all');
         const ct = String((boltCityFilterEl && boltCityFilterEl.value) || 'all');
         return boltRegistrations.filter((item) => {
-          if (st !== 'all' && String(item.status || 'new') !== st) return false;
+          const itemSt = BOLT_STATUS_LABELS[item.status] ? item.status : 'new';
+          if (boltActiveTab !== 'all' && itemSt !== boltActiveTab) return false;
           if (pl !== 'all' && String(item.payoutPlan || '') !== pl) return false;
           if (ct !== 'all' && String(item.city || '') !== ct) return false;
           if (q) {
@@ -22696,22 +23541,30 @@
 
         const filtered = getFilteredBoltRegistrations();
         if (filtered.length === 0) {
-          boltListPaneEl.appendChild(
-            makeEl(
-              'div',
-              'bolt-empty-list',
-              boltRegistrations.length === 0
-                ? 'Hələ Bolt Food qeydiyyatı yoxdur.'
-                : 'Filtrə uyğun kuryer tapılmadı.'
-            )
-          );
+          let emptyText = 'Filtrə uyğun kuryer tapılmadı.';
+          if (boltRegistrations.length === 0) {
+            emptyText = 'Hələ Bolt Food qeydiyyatı yoxdur.';
+          } else if (boltActiveTab === 'active') {
+            emptyText = 'Qeydiyyatı tamamlanan kuryer hələ yoxdur. Kuryer seçib "✓ Qeydiyyat olundu" düyməsini basın.';
+          } else if (boltActiveTab === 'new') {
+            emptyText = 'Yeni müraciət yoxdur.';
+          } else if (boltActiveTab === 'messaged') {
+            emptyText = 'Mesaj göndərilmiş müraciət yoxdur.';
+          }
+          boltListPaneEl.appendChild(makeEl('div', 'bolt-empty-list', emptyText));
           return;
         }
 
+        const dupPhones = getBoltDuplicatePhoneSet();
+
         filtered.forEach((item) => {
+          const isCompleted = item.status === 'active';
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'bolt-list-item' + (item.id === selectedBoltId ? ' is-selected' : '');
+          btn.className =
+            'bolt-list-item' +
+            (isCompleted ? ' is-completed-item' : '') +
+            (item.id === selectedBoltId ? ' is-selected' : '');
 
           const top = makeEl('div', 'bolt-item-top');
           top.appendChild(makeEl('span', 'bolt-item-name', item.fullName || item.firstName || 'Adsız'));
@@ -22727,11 +23580,16 @@
           const badges = makeEl('div', 'bolt-item-badges');
           badges.appendChild(makeBoltPlanPill(item.payoutPlan));
           if (item.transport) badges.appendChild(makeEl('span', 'bolt-pill', item.transport));
+          const phoneDigits = normalizeWaPhoneDigits(item.phone || item.whatsapp);
+          if (phoneDigits && dupPhones.has(phoneDigits)) {
+            badges.appendChild(makeEl('span', 'bolt-pill bolt-pill-dup', 'Təkrar müraciət'));
+          }
           btn.appendChild(badges);
 
           btn.addEventListener('click', () => {
             selectedBoltId = item.id;
             boltDeleteArmedId = null;
+            boltActiveTemplateId = item.status === 'active' ? 'completed' : 'invite';
             if (boltDeleteTimer) {
               window.clearTimeout(boltDeleteTimer);
               boltDeleteTimer = null;
@@ -22773,7 +23631,7 @@
         gridEl.textContent = '';
         if (!docs.length) {
           gridEl.appendChild(
-            makeEl('div', 'bolt-empty-list', 'Firestore-da əlavə şəkil yoxdur (Google Drive qovluğunu yoxlayın).')
+            makeEl('div', 'bolt-empty-list', 'Əlavə şəkil tapılmadı (varsa Google Drive qovluğunu yoxlayın).')
           );
           return;
         }
@@ -22796,21 +23654,51 @@
         });
       }
 
+      async function setBoltRegistrationStatus(item, newStatus, toastMsg) {
+        if (!db || !item || !item.id) return false;
+        try {
+          await updateDoc(doc(db, 'bolt_registrations', item.id), {
+            status: newStatus,
+            updatedAt: serverTimestamp(),
+          });
+          if (toastMsg) showToast(toastMsg, 'success');
+          return true;
+        } catch (err) {
+          console.error('Bolt status update error:', err);
+          showToast('Status yenilənmədi. Yenidən cəhd edin.', 'error');
+          return false;
+        }
+      }
+
+      async function autoMarkBoltMessaged(item) {
+        const cur = String((item && item.status) || 'new');
+        if (cur === 'new' || cur === 'pending') {
+          await setBoltRegistrationStatus(item, 'messaged', '');
+        }
+      }
+
       function renderBoltDetail(item) {
         if (!boltDetailPaneEl) return;
         boltDetailPaneEl.textContent = '';
 
         if (!item) {
           boltDetailPaneEl.appendChild(
-            makeEl('div', 'bolt-detail-empty', 'Ətraflı məlumat və sənədləri görmək üçün soldan kuryer seçin.')
+            makeEl(
+              'div',
+              'bolt-detail-empty',
+              'Ətraflı məlumat, mesaj göndərmək və sənədləri görmək üçün soldan kuryer seçin.'
+            )
           );
           return;
         }
 
+        const isCompleted = item.status === 'active';
+        const displayName = item.fullName || item.firstName || 'Adsız';
+
         // Header
         const head = makeEl('div', 'bolt-detail-head');
         const headLeft = makeEl('div');
-        headLeft.appendChild(makeEl('h3', 'bolt-detail-name', item.fullName || item.firstName || 'Adsız'));
+        headLeft.appendChild(makeEl('h3', 'bolt-detail-name', displayName));
         const badgeRow = makeEl('div', 'bolt-item-badges');
         badgeRow.appendChild(makeBoltStatusPill(item.status));
         badgeRow.appendChild(makeBoltPlanPill(item.payoutPlan));
@@ -22819,6 +23707,37 @@
         }
         headLeft.appendChild(badgeRow);
         head.appendChild(headLeft);
+
+        const headActions = makeEl('div', 'bolt-head-actions');
+
+        if (!isCompleted) {
+          const completeBtn = makeEl('button', 'btn bolt-btn-complete btn-sm', '✓ Qeydiyyat olundu');
+          completeBtn.type = 'button';
+          completeBtn.addEventListener('click', async () => {
+            completeBtn.disabled = true;
+            completeBtn.textContent = 'Saxlanılır...';
+            const ok = await setBoltRegistrationStatus(
+              item,
+              'active',
+              `✓ ${displayName} — Qeydiyyatı tamamlananlar bölməsinə əlavə edildi.`
+            );
+            if (!ok) {
+              completeBtn.disabled = false;
+              completeBtn.textContent = '✓ Qeydiyyat olundu';
+            }
+          });
+          headActions.appendChild(completeBtn);
+        } else {
+          const undoBtn = makeEl('button', 'btn bolt-btn-undo btn-sm', '↩ Geri qaytar');
+          undoBtn.type = 'button';
+          undoBtn.title = 'Kuryeri "Gözləyir" statusuna qaytar';
+          undoBtn.addEventListener('click', async () => {
+            undoBtn.disabled = true;
+            await setBoltRegistrationStatus(item, 'pending', `${displayName} "Gözləyir" bölməsinə qaytarıldı.`);
+            undoBtn.disabled = false;
+          });
+          headActions.appendChild(undoBtn);
+        }
 
         const delBtn = makeEl(
           'button',
@@ -22859,8 +23778,18 @@
             delBtn.textContent = 'Sil';
           }
         });
-        head.appendChild(delBtn);
+        headActions.appendChild(delBtn);
+        head.appendChild(headActions);
         boltDetailPaneEl.appendChild(head);
+
+        // Completed Banner
+        if (isCompleted) {
+          const doneBanner = makeEl('div', 'bolt-completed-banner');
+          doneBanner.appendChild(
+            makeEl('span', '', '✓ Bu kuryerin Bolt Food qeydiyyatı tamamlanıb (Qeydiyyatı tamamlananlar bölməsindədir).')
+          );
+          boltDetailPaneEl.appendChild(doneBanner);
+        }
 
         // M10 notice
         boltDetailPaneEl.appendChild(
@@ -22873,62 +23802,191 @@
           )
         );
 
-        // Info Grid
+        // Info Grid (balanced 3-column with email spanning 2 columns so it never wraps awkwardly)
         const grid = makeEl('div', 'bolt-info-grid');
         const fields = [
-          ['Telefon (M10)', item.phone || '—'],
-          ['WhatsApp', item.whatsapp || item.phone || '—'],
-          ['E-poçt', item.email || '—'],
-          ['Şəhər', item.city || '—'],
-          ['Yaş qrupu', item.ageGroup || '—'],
-          ['Nəqliyyat', item.transport || '—'],
-          ['İcarə istəyi', item.wantsRental ? 'Bəli' : 'Xeyr'],
-          ['Qazanc sistemi', BOLT_PLAN_FULL[item.payoutPlan] || item.payoutPlan || '—'],
-          ['Sənəd saxlanması', item.docsStorage === 'drive' ? 'Google Drive' : item.docsStorage === 'firestore' ? 'Sayt bazası' : '—'],
-          ['Qeydiyyat haqqı', 'Ödənişsiz · Depozitsiz'],
+          ['Telefon (M10)', item.phone || '—', false],
+          ['WhatsApp', item.whatsapp || item.phone || '—', false],
+          ['Şəhər', item.city || '—', false],
+          ['E-poçt', item.email || '—', true],
+          ['Nəqliyyat', item.transport || '—', false],
+          ['Yaş qrupu', item.ageGroup || '—', false],
+          ['İcarə istəyi', item.wantsRental ? 'Bəli' : 'Xeyr', false],
+          ['Qeydiyyat haqqı', 'Ödənişsiz · Depozitsiz', false],
+          ['Qazanc sistemi', BOLT_PLAN_FULL[item.payoutPlan] || item.payoutPlan || '—', true],
+          ['Sənəd saxlanması', item.docsStorage === 'drive' ? 'Google Drive' : item.docsStorage === 'firestore' ? 'Sayt bazası' : '—', false],
         ];
-        fields.forEach(([label, val]) => {
-          const box = makeEl('div', 'bolt-info-box');
+        fields.forEach(([label, val, span2]) => {
+          const box = makeEl('div', 'bolt-info-box' + (span2 ? ' is-span-2' : ''));
           box.appendChild(makeEl('div', 'bolt-info-label', label));
           box.appendChild(makeEl('div', 'bolt-info-value', val));
           grid.appendChild(box);
         });
         boltDetailPaneEl.appendChild(grid);
 
-        // Action Links (WhatsApp, Gmail, Google Drive)
-        const actions = makeEl('div', 'bolt-actions-row');
+        // === MESSAGE COMPOSER (WhatsApp + Gmail / EmailJS + Gmail Web + Copy) ===
+        const msgCard = makeEl('div', 'bolt-control-card');
+        const msgTitleRow = makeEl('div', 'bolt-control-title');
+        msgTitleRow.appendChild(makeEl('span', '', 'Mesaj göndər — WhatsApp & Gmail'));
+        if (typeof item.driveFolderUrl === 'string' && item.driveFolderUrl.startsWith('https://drive.google.com/')) {
+          const driveLink = makeEl('a', 'btn btn-navy btn-sm', 'Drive Qovluğu ↗');
+          driveLink.href = item.driveFolderUrl;
+          driveLink.target = '_blank';
+          driveLink.rel = 'noopener noreferrer';
+          msgTitleRow.appendChild(driveLink);
+        }
+        msgCard.appendChild(msgTitleRow);
+
+        const tplRow = makeEl('div', 'bolt-tpl-row');
+        const initialTpl = buildBoltMessageTemplate(item, boltActiveTemplateId);
+        const subjInput = document.createElement('input');
+        subjInput.type = 'text';
+        subjInput.className = 'bolt-msg-subject';
+        subjInput.placeholder = 'Gmail mövzusu...';
+        subjInput.value = initialTpl.subject;
+
+        const msgArea = document.createElement('textarea');
+        msgArea.className = 'bolt-msg-textarea';
+        msgArea.placeholder = 'Mesaj mətnini bura yazın...';
+        msgArea.value = initialTpl.body;
+
+        BOLT_MSG_TEMPLATES.forEach((tpl) => {
+          const tb = makeEl(
+            'button',
+            'bolt-tpl-btn' + (tpl.id === boltActiveTemplateId ? ' is-active' : ''),
+            tpl.label
+          );
+          tb.type = 'button';
+          tb.addEventListener('click', () => {
+            boltActiveTemplateId = tpl.id;
+            tplRow.querySelectorAll('.bolt-tpl-btn').forEach((b) => b.classList.remove('is-active'));
+            tb.classList.add('is-active');
+            const built = buildBoltMessageTemplate(item, tpl.id);
+            subjInput.value = built.subject;
+            msgArea.value = built.body;
+          });
+          tplRow.appendChild(tb);
+        });
+        msgCard.appendChild(tplRow);
+        msgCard.appendChild(subjInput);
+        msgCard.appendChild(msgArea);
+
+        const msgActions = makeEl('div', 'bolt-msg-actions');
         const waDigits = normalizeWaPhoneDigits(item.whatsapp || item.phone);
         if (waDigits) {
-          const waA = makeEl('a', 'btn bolt-btn-green btn-sm', 'WhatsApp ilə yaz');
-          const msg = encodeURIComponent(
-            `Salam ${item.firstName || item.fullName || ''}! FLASHLY Bolt Food qeydiyyatınızla bağlı əlaqə saxlayırıq.`
-          );
-          waA.href = `https://wa.me/${waDigits}?text=${msg}`;
-          waA.target = '_blank';
-          waA.rel = 'noopener noreferrer';
-          actions.appendChild(waA);
+          const waBtn = makeEl('button', 'btn bolt-btn-green btn-sm', 'WhatsApp-a göndər ↗');
+          waBtn.type = 'button';
+          waBtn.addEventListener('click', async () => {
+            const text = String(msgArea.value || '').trim();
+            const url = `https://wa.me/${waDigits}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            await autoMarkBoltMessaged(item);
+            showToast('WhatsApp mesaj pəncərəsi açıldı.', 'success');
+          });
+          msgActions.appendChild(waBtn);
         }
-        if (item.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(item.email).trim())) {
-          const mailA = makeEl('a', 'btn btn-sm', 'Gmail / E-poçt yaz');
-          mailA.href = `mailto:${encodeURIComponent(String(item.email).trim())}?subject=${encodeURIComponent('FLASHLY Bolt Food Qeydiyyat')}`;
-          actions.appendChild(mailA);
-        }
-        if (typeof item.driveFolderUrl === 'string' && item.driveFolderUrl.startsWith('https://drive.google.com/')) {
-          const driveA = makeEl('a', 'btn btn-navy btn-sm', 'Google Drive Qovluğu ↗');
-          driveA.href = item.driveFolderUrl;
-          driveA.target = '_blank';
-          driveA.rel = 'noopener noreferrer';
-          actions.appendChild(driveA);
-        }
-        boltDetailPaneEl.appendChild(actions);
 
-        // Status control
+        const toEmail = String(item.email || '').trim();
+        const hasValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail);
+        if (hasValidEmail) {
+          const emailJsBtn = makeEl('button', 'btn bolt-btn-gmail btn-sm', 'Gmail ilə göndər');
+          emailJsBtn.type = 'button';
+          emailJsBtn.addEventListener('click', async () => {
+            const subject = String(subjInput.value || '').trim() || 'FLASHLY — Bolt Food Qeydiyyat';
+            const body = String(msgArea.value || '').trim();
+            if (!body) {
+              showToast('Zəhmət olmasa mesaj mətnini yazın.', 'error');
+              return;
+            }
+            let cfg = cachedEmailJsConfig;
+            if (!cfg || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
+              cfg = await loadEmailJsSettings();
+            }
+            if (!cfg || !cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
+              const gUrl =
+                `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}` +
+                `&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+              window.open(gUrl, '_blank', 'noopener,noreferrer');
+              await autoMarkBoltMessaged(item);
+              showToast('Gmail pəncərəsi açıldı (birbaşa göndərmək üçün EmailJS ayarlarını doldurun).', 'success');
+              return;
+            }
+            const origLabel = emailJsBtn.textContent;
+            emailJsBtn.disabled = true;
+            emailJsBtn.textContent = 'Göndərilir...';
+            try {
+              const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  service_id: cfg.serviceId,
+                  template_id: cfg.templateId,
+                  user_id: cfg.publicKey,
+                  template_params: {
+                    to_email: toEmail,
+                    to_name: displayName,
+                    subject,
+                    message: body,
+                  },
+                }),
+              });
+              if (!resp.ok) {
+                const errTxt = await resp.text().catch(() => '');
+                showToast('Gmail göndərilmədi: ' + (errTxt || 'HTTP ' + resp.status), 'error');
+                return;
+              }
+              await autoMarkBoltMessaged(item);
+              showToast(`✓ Mesaj ${toEmail} ünvanına göndərildi.`, 'success');
+            } catch (err) {
+              console.error('Bolt EmailJS error:', err);
+              showToast('Email göndərilərkən şəbəkə xətası baş verdi.', 'error');
+            } finally {
+              emailJsBtn.disabled = false;
+              emailJsBtn.textContent = origLabel;
+            }
+          });
+          msgActions.appendChild(emailJsBtn);
+
+          const gmailWebBtn = makeEl('button', 'btn bolt-btn-outline btn-sm', 'Gmail Web-də aç ↗');
+          gmailWebBtn.type = 'button';
+          gmailWebBtn.addEventListener('click', async () => {
+            const subject = String(subjInput.value || '').trim() || 'FLASHLY — Bolt Food Qeydiyyat';
+            const body = String(msgArea.value || '').trim();
+            const gUrl =
+              `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}` +
+              `&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gUrl, '_blank', 'noopener,noreferrer');
+            await autoMarkBoltMessaged(item);
+          });
+          msgActions.appendChild(gmailWebBtn);
+        }
+
+        const copyBtn = makeEl('button', 'btn bolt-btn-outline btn-sm', 'Mətni kopyala');
+        copyBtn.type = 'button';
+        copyBtn.addEventListener('click', async () => {
+          const text = String(msgArea.value || '').trim();
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('Mesaj kopyalandı.', 'success');
+          } catch (_) {
+            msgArea.select();
+            document.execCommand('copy');
+            showToast('Mesaj kopyalandı.', 'success');
+          }
+        });
+        msgActions.appendChild(copyBtn);
+        msgCard.appendChild(msgActions);
+        boltDetailPaneEl.appendChild(msgCard);
+
+        // Status + Admin Note side-by-side
+        const controlsGrid = makeEl('div', 'bolt-controls-grid');
+
         const statusCard = makeEl('div', 'bolt-control-card');
         statusCard.appendChild(makeEl('h4', 'bolt-control-title', 'Status yenilə'));
         const statusRow = makeEl('div', 'bolt-status-form');
         const statusSel = document.createElement('select');
-        statusSel.className = 'input';
-        statusSel.style.height = '34px';
+        statusSel.className = 'bolt-status-select';
         Object.keys(BOLT_STATUS_LABELS).forEach((k) => {
           const opt = document.createElement('option');
           opt.value = k;
@@ -22939,27 +23997,20 @@
         const statusSaveBtn = makeEl('button', 'btn bolt-btn-green btn-sm', 'Statusu Saxla');
         statusSaveBtn.type = 'button';
         statusSaveBtn.addEventListener('click', async () => {
-          if (!db) return;
           statusSaveBtn.disabled = true;
-          try {
-            await updateDoc(doc(db, 'bolt_registrations', item.id), {
-              status: statusSel.value,
-              updatedAt: serverTimestamp(),
-            });
-            showToast('Bolt Food statusu yeniləndi.', 'success');
-          } catch (err) {
-            console.error('Bolt status update error:', err);
-            showToast('Status yenilənmədi.', 'error');
-          } finally {
-            statusSaveBtn.disabled = false;
-          }
+          const nextSt = statusSel.value;
+          const msg =
+            nextSt === 'active'
+              ? `✓ ${displayName} — Qeydiyyatı tamamlananlar bölməsinə əlavə edildi.`
+              : 'Bolt Food statusu yeniləndi.';
+          await setBoltRegistrationStatus(item, nextSt, msg);
+          statusSaveBtn.disabled = false;
         });
         statusRow.appendChild(statusSel);
         statusRow.appendChild(statusSaveBtn);
         statusCard.appendChild(statusRow);
-        boltDetailPaneEl.appendChild(statusCard);
+        controlsGrid.appendChild(statusCard);
 
-        // Admin note control
         const noteCard = makeEl('div', 'bolt-control-card');
         noteCard.appendChild(makeEl('h4', 'bolt-control-title', 'Admin qeydi'));
         const noteArea = document.createElement('textarea');
@@ -22987,7 +24038,9 @@
         });
         noteCard.appendChild(noteArea);
         noteCard.appendChild(noteSaveBtn);
-        boltDetailPaneEl.appendChild(noteCard);
+        controlsGrid.appendChild(noteCard);
+
+        boltDetailPaneEl.appendChild(controlsGrid);
 
         // Documents gallery
         const docsCard = makeEl('div', 'bolt-control-card');
@@ -23011,8 +24064,19 @@
         }
       }
 
+      if (boltTabsBarEl) {
+        boltTabsBarEl.querySelectorAll('[data-bolt-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setBoltTab(btn.getAttribute('data-bolt-tab') || 'all');
+          });
+        });
+      }
+      document.querySelectorAll('[data-bolt-tab-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setBoltTab(btn.getAttribute('data-bolt-tab-jump') || 'all');
+        });
+      });
       if (boltSearchInput) boltSearchInput.addEventListener('input', renderBoltList);
-      if (boltStatusFilterEl) boltStatusFilterEl.addEventListener('change', renderBoltList);
       if (boltPlanFilterEl) boltPlanFilterEl.addEventListener('change', renderBoltList);
       if (boltCityFilterEl) boltCityFilterEl.addEventListener('change', renderBoltList);
       if (boltRefreshBtn) {
