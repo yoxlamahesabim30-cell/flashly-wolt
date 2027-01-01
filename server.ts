@@ -74,9 +74,9 @@ WOLT HAQQINDA DƏQİQ FAKTLAR:
   • 15 günlük qazanc: 82/18 faiz sistemi (82% kuryerə, 18% şirkətə). Ayın 1–15 arası qazancı 16–18-də, 16-dan ay sonuna kimi olanı növbəti ayın 1–4-də göndərilir.
   • Təxmini saatlıq qazanc (sifarişdən asılıdır): Piyada ~4 AZN, Velosiped ~5 AZN, Skuter ~7 AZN, Moto ~9 AZN. Saytda "Qazancını Hesabla" bölməsində baxmaq olar.
   • Maaş üçün aktiv M10 nömrəsi mütləqdir, bank kartı istəyə bağlıdır.
-- Yeni il kampaniyası, qeydiyyat haqqı və termo çanta:
-  • Yeni ilə özəl 31 dekabra qədər qeydiyyat TAMAMİLƏ ÖDƏNİŞSİZDİR (0 AZN).
-  • 31 dekabrdan sonra standart qeydiyyat haqqı 10 AZN olacaq (onda da əl ilə öncədən ödənilmir, işləyib qazanandan sonra qazancdan tutulur).
+- Qeydiyyat haqqı və termo çanta:
+  • Wolt qeydiyyat haqqı 10 AZN-dir — qeydiyyat zamanı öncədən ödəniş etmirsiniz, işləyib qazandığınız balansdan tutulur.
+  • 31 dekabradək olan ödənişsiz Yeni İl kampaniyası artıq bitib (indi standart 10 AZN balansdan tutulma qaydası qüvvədədir).
   • Termo çanta depoziti: Hesab aktivləşəndə balansda -40 AZN olur, işlədikcə qazancdan hissə-hissə bağlanır.
   • Hazırda təkcə mavi Wolt termo çantası verilir, geyimlər (kurtka, yağmurluq, şalvar, köynək) verilmir.
   • Çanta götürülməmiş hesab açılmır; qeydiyyatdan sonra çanta növbəsi və konum üçün +994 60 446 64 04 nömrəsinə WhatsApp-da yazmaq lazımdır.
@@ -98,7 +98,7 @@ WOLT HAQQINDA DƏQİQ FAKTLAR:
 
 UYĞUN DÜYMƏ SEÇİMİ (suggestedAction):
 - "bolt_register": İstifadəçi Bolt Food qeydiyyatı, Bolt sənədləri, Bolt faizləri (18%/15%), Bolt M10 qaydası və ya Gəncədə iş haqqında soruşanda.
-- "register": Wolt qeydiyyatı, Wolt sənədləri, Bakı/Sumqayıt kampaniyası, Wolt video təqdimatı və ya ümumi işə başlamaq barədə danışanda.
+- "register": Wolt qeydiyyatı, Wolt sənədləri, qeydiyyat haqqı (10 AZN balansdan tutulma), Wolt video təqdimatı və ya ümumi işə başlamaq barədə danışanda.
 - "cabinet": Dost dəvəti, referal linki, +5 AZN bonus, Kuryer Kabineti haqqında soruşanda.
 - "calculator": Wolt qazanc hesablama, saatlıq/günlük/aylıq gəlir, 80/20 və ya 82/18 faiz sistemi haqqında soruşanda.
 - "rental": Skuter və ya velosiped icarəsi haqqında soruşanda.

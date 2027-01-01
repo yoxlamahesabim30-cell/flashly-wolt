@@ -1607,6 +1607,10 @@
     "/bolt_registrations/{registrationId}/documents/{docKey}": {
       "schema": { "$ref": "#/entities/CandidateDocument" },
       "description": "Fallback compressed identity and vehicle document images for Bolt Food registrations, readable strictly by verified Admin."
+    },
+    "/bolt_contact_locks/{lockKey}": {
+      "schema": { "$ref": "#/entities/RegContactLock" },
+      "description": "PII-free SHA-256 hash lock registry enforcing unique normalized phone and lowercase Gmail registrations for Bolt Food, isolated from Wolt."
     }
   }
 }

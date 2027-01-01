@@ -1504,6 +1504,18 @@ service cloud.firestore {
       allow delete: if isValidRegLockId(lockKey) && isAdmin();
     }
 
+    match /bolt_contact_locks/{lockKey} {
+      allow get: if isValidRegLockId(lockKey);
+      allow list: if isAdmin();
+      allow create: if isValidRegLockId(lockKey)
+        && isValidRegLockDoc(incoming(), lockKey)
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/bolt_contact_locks/$(lockKey))
+        && (isAdmin() || exists(/databases/$(database)/documents/bolt_registrations/$(incoming().registrationId)));
+      allow update: if isValidRegLockId(lockKey) && isAdmin();
+      allow delete: if isValidRegLockId(lockKey) && isAdmin();
+    }
+
     match /duplicate_attempts/{attemptId} {
       allow get: if isValidId(attemptId) && isAdmin();
       allow list: if isAdmin();
@@ -1511,8 +1523,14 @@ service cloud.firestore {
         && isValidDuplicateAttemptDoc(incoming(), attemptId)
         && incoming().createdAt == request.time
         && (
-          (incoming().phoneLockKey != '' && exists(/databases/$(database)/documents/reg_contact_locks/$(incoming().phoneLockKey))) ||
-          (incoming().emailLockKey != '' && exists(/databases/$(database)/documents/reg_contact_locks/$(incoming().emailLockKey)))
+          (incoming().phoneLockKey != '' && (
+            exists(/databases/$(database)/documents/reg_contact_locks/$(incoming().phoneLockKey)) ||
+            exists(/databases/$(database)/documents/bolt_contact_locks/$(incoming().phoneLockKey))
+          )) ||
+          (incoming().emailLockKey != '' && (
+            exists(/databases/$(database)/documents/reg_contact_locks/$(incoming().emailLockKey)) ||
+            exists(/databases/$(database)/documents/bolt_contact_locks/$(incoming().emailLockKey))
+          ))
         );
       allow update: if false;
       allow delete: if isValidId(attemptId) && isAdmin();

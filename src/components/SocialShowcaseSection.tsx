@@ -34,7 +34,7 @@ const INSTAGRAM_POSTS = [
   {
     id: 'post-6',
     img: '/src/assets/images/hero_baku_courier_1795062335677.jpg',
-    caption: '30 Noyabradək qeydiyyat ödənişsizdir',
+    caption: 'Qeydiyyat haqqı balansdan tutulur',
   },
 ];
 

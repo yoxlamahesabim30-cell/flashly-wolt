@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Golos+Text:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Golos+Text:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans:wght@400;600;700;800&family=Pacifico&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -7511,15 +7511,14 @@
           padding-bottom: 66px;
         }
         .hero-section {
-          padding: 18px 0 28px;
+          padding: 12px 0 24px;
         }
         .hero-copy {
           display: flex;
           flex-direction: column;
         }
         .hero-mobile-brand-chip {
-          order: 0;
-          align-self: flex-start;
+          display: none;
         }
         .hero-eyebrow {
           order: 1;
@@ -7616,574 +7615,415 @@
         }
       }
 
-      /* === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ) === */
-      .ny-loading-note {
-        margin-top: 8px;
-        font-size: 12.5px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        color: #B45309;
-      }
-
-      .top-trust-bar {
-        background: linear-gradient(90deg, #06211A 0%, #0A2034 32%, #0A2034 68%, #06211A 100%);
-        border-bottom: 1px solid rgba(245, 198, 92, 0.34);
-      }
-
-      .ny-greeting-strip {
+      /* === OFFICIAL DUAL-PLATFORM BRAND CARDS (WOLT BLUE / BOLT FOOD GREEN) === */
+      .wolt-logo-crop {
         position: relative;
-        overflow: hidden;
-        background: linear-gradient(90deg, #05231B 0%, #0C4A38 28%, #0F5742 50%, #0C4A38 72%, #05231B 100%);
-        color: #FFFBEB;
-        text-align: center;
-        padding: 7px 12px;
-        font-size: 11.5px;
-        font-weight: 700;
-        letter-spacing: 0.015em;
-        line-height: 1.35;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 6px 8px;
-        border-bottom: 1.5px solid rgba(251, 191, 36, 0.65);
-        box-shadow: 0 3px 16px rgba(12, 74, 56, 0.35), inset 0 -1px 0 rgba(254, 240, 138, 0.35);
-        z-index: 32;
-      }
-
-      .ny-greeting-strip::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(110deg, transparent 0%, rgba(255, 232, 148, 0.28) 50%, transparent 100%);
-        transform: translateX(-100%);
-        animation: nyShimmer 4.4s ease-in-out infinite;
-        pointer-events: none;
-      }
-
-      .ny-greeting-year {
-        color: #FCD34D;
-        font-weight: 900;
-        text-shadow: 0 0 12px rgba(252, 211, 77, 0.6);
-      }
-
-      .ny-countdown {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        color: #FDE68A;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.03em;
-        white-space: nowrap;
-        text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
-      }
-
-      .ny-countdown-sep {
-        color: rgba(255, 251, 235, 0.55);
-        font-weight: 600;
-      }
-
-      .ny-greeting-desktop-extra {
-        display: none;
-      }
-
-      @media (min-width: 768px) {
-        .ny-greeting-strip {
-          font-size: 12.5px;
-          padding: 8px 18px;
-          gap: 10px;
-        }
-        .ny-greeting-desktop-extra {
-          display: inline;
-          color: rgba(255, 251, 235, 0.92);
-          font-weight: 600;
-        }
-      }
-
-      @keyframes nyShimmer {
-        0%, 50% { transform: translateX(-100%); }
-        100% { transform: translateX(100%); }
-      }
-
-      /* Lush spruce, holly berry & warm glowing fairy-light garland under header */
-      .site-header {
-        border-bottom: 2px solid rgba(217, 170, 62, 0.52);
-        box-shadow: 0 4px 20px rgba(10, 31, 51, 0.08);
-      }
-
-      .ny-garland-wrap {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -33px;
-        height: 36px;
-        pointer-events: none;
-        overflow: hidden;
-        display: flex;
-        justify-content: center;
-        z-index: 15;
-        filter: drop-shadow(0 3px 6px rgba(6, 33, 26, 0.24));
-      }
-
-      .ny-garland-svg {
-        width: 100%;
-        min-width: 480px;
-        max-width: 1680px;
-        height: 36px;
         display: block;
+        height: 46px;
+        aspect-ratio: 291 / 106;
+        overflow: hidden;
         flex-shrink: 0;
-      }
-
-      .ny-bulb {
-        transform-box: fill-box;
-        transform-origin: center top;
-        animation: nyTwinkle 2.2s ease-in-out infinite;
-      }
-      .ny-bulb.b2 { animation-delay: 0.55s; animation-duration: 2.5s; }
-      .ny-bulb.b3 { animation-delay: 1.1s; animation-duration: 2.1s; }
-      .ny-bulb.b4 { animation-delay: 1.65s; animation-duration: 2.7s; }
-
-      @keyframes nyTwinkle {
-        0%, 100% { opacity: 1; transform: scale(1.08); }
-        50% { opacity: 0.62; transform: scale(0.92); }
-      }
-
-      /* Vivid festive hero aura — balanced scrim so decorations & color stay crisp */
-      .hero-section {
-        background:
-          radial-gradient(circle at 86% 12%, rgba(251, 191, 36, 0.34) 0%, rgba(251, 191, 36, 0) 44%),
-          radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 42%),
-          radial-gradient(circle at 50% 0%, rgba(7, 54, 42, 0.14) 0%, rgba(7, 54, 42, 0) 36%),
-          radial-gradient(circle at 74% 66%, rgba(0, 180, 216, 0.26) 0%, rgba(0, 180, 216, 0) 50%),
-          linear-gradient(172deg, #E8F5F3 0%, #F4FAF9 46%, #EDF4F9 100%) !important;
-        padding-top: 40px !important;
-      }
-
-      .hero-ambient-scrim {
-        background:
-          linear-gradient(180deg, rgba(10, 52, 40, 0.08) 0%, rgba(244, 250, 252, 0.40) 24%, rgba(242, 246, 249, 0.86) 100%),
-          linear-gradient(96deg, rgba(255, 255, 255, 0.80) 0%, rgba(248, 252, 254, 0.56) 50%, rgba(10, 31, 51, 0.12) 100%) !important;
-      }
-
-      .hero-section > .container {
-        position: relative;
-        z-index: 4;
-      }
-
-      @media (min-width: 768px) {
-        .hero-section {
-          padding-top: 86px !important;
-        }
-        .hero-ambient-scrim {
-          background:
-            linear-gradient(180deg, rgba(10, 52, 40, 0.07) 0%, rgba(255, 255, 255, 0.12) 22%, rgba(242, 246, 249, 0.82) 100%),
-            linear-gradient(92deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.64) 40%, rgba(240, 249, 252, 0.24) 68%, rgba(10, 31, 51, 0.14) 100%) !important;
-        }
-      }
-
-      .hero-mobile-brand-chip {
-        position: relative;
-        border: 1.5px solid rgba(217, 170, 62, 0.62) !important;
-        box-shadow: 0 6px 18px rgba(217, 170, 62, 0.22), 0 2px 8px rgba(10, 31, 51, 0.08) !important;
-        background: linear-gradient(90deg, #FFFFFF 0%, #FFFBEB 100%) !important;
-      }
-
-      /* Vivid frosted pine corner boughs & gently swaying glossy glass ornaments (above scrim!) */
-      .ny-hero-corner {
-        position: absolute;
-        top: 0;
-        width: 156px;
-        height: 158px;
+        user-select: none;
         pointer-events: none;
-        z-index: 3;
-        opacity: 1;
-        filter: drop-shadow(0 6px 12px rgba(6, 33, 26, 0.22));
-      }
-      .ny-hero-corner.is-left { left: -12px; }
-      .ny-hero-corner.is-right { right: -12px; transform: scaleX(-1); }
-
-      @media (min-width: 768px) {
-        .ny-hero-corner {
-          width: 268px;
-          height: 245px;
-        }
-        .ny-hero-corner.is-left { left: -8px; }
-        .ny-hero-corner.is-right { right: -8px; }
       }
 
-      .ny-ornament-hang {
-        transform-box: fill-box;
-        transform-origin: center top;
-        animation: nySwayA 4.6s ease-in-out infinite;
-      }
-      .ny-ornament-hang.s2 { animation-name: nySwayB; animation-duration: 5.4s; animation-delay: -1.3s; }
-      .ny-ornament-hang.s3 { animation-name: nySwayA; animation-duration: 3.9s; animation-delay: -2.1s; }
-      .ny-ornament-hang.s4 { animation-name: nySwayB; animation-duration: 6.1s; animation-delay: -0.7s; }
-
-      @keyframes nySwayA {
-        0%, 100% { transform: rotate(-3.5deg); }
-        50% { transform: rotate(3.5deg); }
-      }
-
-      @keyframes nySwayB {
-        0%, 100% { transform: rotate(3deg); }
-        50% { transform: rotate(-3deg); }
-      }
-
-      .ny-star-pulse {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: nyStarGlow 2.8s ease-in-out infinite;
-      }
-      .ny-star-pulse.d2 { animation-delay: 1.4s; }
-
-      @keyframes nyStarGlow {
-        0%, 100% { opacity: 1; transform: scale(1.06); }
-        50% { opacity: 0.55; transform: scale(0.84); }
-      }
-
-      .ny-hero-festive-line {
+      .wolt-logo-crop img {
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #0E4B3A 0%, #F59E0B 18%, #FDE047 30%, #00B4D8 48%, #E11D48 64%, #F59E0B 82%, #0E4B3A 100%);
-        background-size: 220% 100%;
-        animation: nyRibbonFlow 7s linear infinite;
+        width: 131.615%;
+        height: 304.717%;
+        left: -15.464%;
+        top: -127.358%;
+        max-width: none;
+        max-height: none;
+        display: block;
         pointer-events: none;
-        z-index: 4;
+        user-select: none;
       }
 
-      @keyframes nyRibbonFlow {
-        0% { background-position: 0% 50%; }
-        100% { background-position: 220% 50%; }
-      }
-
-      /* Elegant gold & evergreen wreath halo framing desktop hero emblem (replaces Santa hat) */
-      .ny-emblem-wreath {
-        position: absolute;
-        width: 368px;
-        height: 368px;
-        pointer-events: none;
-        z-index: 1;
-        filter: drop-shadow(0 12px 24px rgba(12, 74, 56, 0.2));
-        animation: nyWreathSpin 46s linear infinite;
-      }
-
-      @keyframes nyWreathSpin {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-      }
-
-      .hero-logo-emblem {
-        border: 2.5px solid rgba(217, 170, 62, 0.72);
-        box-shadow:
-          0 28px 60px rgba(10, 31, 51, 0.16),
-          0 0 0 5px rgba(254, 243, 199, 0.6),
-          0 12px 36px rgba(245, 158, 11, 0.22),
-          inset 0 0 0 6px rgba(255, 255, 255, 0.94);
-      }
-
-      /* Full-viewport live snow, warm gold sparkles & gentle upper-hero fireworks canvas */
-      .ny-fx-canvas {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 5;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .ny-fx-canvas,
-        .ny-greeting-strip::after {
-          display: none !important;
-        }
-        .ny-bulb,
-        .ny-ornament-hang,
-        .ny-star-pulse,
-        .ny-hero-festive-line,
-        .ny-emblem-wreath {
-          animation: none !important;
-        }
-      }
-
-      /* New Year Free Registration Campaign Modal */
-      .ny-campaign-card {
-        padding: 0 !important;
-        overflow: hidden;
-        max-width: 440px;
-        border: 1.5px solid rgba(217, 170, 62, 0.45);
-        box-shadow: 0 24px 60px rgba(7, 32, 26, 0.34), 0 6px 20px rgba(10, 31, 51, 0.2);
-      }
-
-      .ny-campaign-hero {
-        position: relative;
-        background: linear-gradient(145deg, #07201A 0%, #0E4436 52%, #0A2538 100%);
-        color: #FFFFFF;
-        padding: 24px 22px 22px;
-        text-align: center;
-        overflow: hidden;
-        border-bottom: 2px solid rgba(245, 198, 92, 0.55);
-      }
-
-      .ny-campaign-close {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        color: #FFFFFF;
-        font-size: 16px;
-        font-weight: 700;
-        cursor: pointer;
+      .bolt-wordmark {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2;
-      }
-
-      .ny-campaign-close:hover {
-        background: rgba(255, 255, 255, 0.24);
-      }
-
-      .ny-campaign-kicker {
-        font-size: 11.5px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #FCD34D;
-        margin: 0 0 8px;
-      }
-
-      .ny-campaign-title {
-        font-size: 24px;
-        font-weight: 900;
-        line-height: 1.18;
-        letter-spacing: -0.02em;
-        color: #FFFFFF;
-        margin: 0;
-      }
-
-      .ny-campaign-title-accent {
-        color: #FCD34D;
-      }
-
-      .ny-campaign-date-line {
-        margin: 10px 0 0;
-        font-size: 13px;
-        font-weight: 700;
-        color: #D1FAE5;
-      }
-
-      .ny-campaign-body {
-        padding: 20px 22px 22px;
-        background: #FFFFFF;
-      }
-
-      .ny-campaign-desc {
-        margin: 0 0 16px;
-        font-size: 14px;
-        line-height: 1.5;
-        color: #334155;
-        text-align: center;
-      }
-
-      .ny-campaign-price-row {
-        display: flex;
         align-items: baseline;
-        justify-content: center;
-        gap: 10px;
-        padding: 12px 14px;
-        margin-bottom: 16px;
-        border-radius: 12px;
-        background: #F0FDF4;
-        border: 1px solid #BBF7D0;
-      }
-
-      .ny-campaign-price-num {
-        font-size: 30px;
-        font-weight: 900;
-        color: #065F46;
+        gap: 7px;
+        font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+        font-size: 38px;
         line-height: 1;
-      }
-
-      .ny-campaign-price-note {
-        font-size: 13px;
-        font-weight: 700;
-        color: #047857;
-      }
-
-      .ny-campaign-list {
-        list-style: none;
-        padding: 0;
-        margin: 0 0 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-      }
-
-      .ny-campaign-list li {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: #0F172A;
-        line-height: 1.35;
-      }
-
-      .ny-campaign-check {
-        width: 20px;
-        height: 20px;
-        border-radius: 999px;
-        background: #DCFCE7;
-        color: #15803D;
-        font-size: 12px;
-        font-weight: 900;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        color: #FFFFFF;
+        user-select: none;
+        white-space: nowrap;
+        padding-bottom: 6px;
         flex-shrink: 0;
       }
 
-      .ny-campaign-dismiss {
-        display: block;
-        width: 100%;
-        margin-top: 10px;
-        padding: 10px;
-        border: none;
-        background: transparent;
-        color: #64748B;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
+      .bolt-wordmark-bolt {
+        font-weight: 800;
+        letter-spacing: -0.045em;
       }
 
-      .ny-campaign-dismiss:hover {
-        color: #0A1F33;
+      .bolt-o {
+        position: relative;
+        display: inline-block;
       }
 
-      @media (max-width: 480px) {
-        .ny-campaign-hero {
-          padding: 22px 18px 18px;
-        }
-        .ny-campaign-title {
-          font-size: 21px;
-        }
-        .ny-campaign-body {
-          padding: 18px 18px 18px;
-        }
+      .bolt-o-dot {
+        position: absolute;
+        left: 50%;
+        bottom: -6px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        transform: translateX(-50%);
       }
-      /* === /YENİ İL 2027 BƏZƏYİ === */
 
-      /* === BOLT FOOD PLATFORM THEME & MODAL === */
-      .platform-choice-bar {
+      .bolt-wordmark-food {
+        font-weight: 600;
+        font-size: 0.9em;
+        letter-spacing: -0.02em;
+        opacity: 0.98;
+      }
+
+      .hero-platform-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin: 14px 0 14px;
-        max-width: 500px;
+        gap: 14px;
+        margin: 18px 0 0;
+        max-width: 620px;
       }
 
-      .platform-choice-btn {
+      .hero-platform-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 16px 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #FFFFFF;
+        text-align: center;
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, filter 0.18s ease;
+      }
+
+      .hero-platform-card.is-wolt {
+        background: #02C4EB;
+        box-shadow: 0 12px 28px rgba(2, 160, 200, 0.26);
+      }
+
+      .hero-platform-card.is-bolt {
+        background: #1EC873;
+        box-shadow: 0 12px 28px rgba(22, 163, 92, 0.24);
+      }
+
+      .hero-platform-card:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.03);
+      }
+
+      .hero-platform-card.is-wolt:hover {
+        box-shadow: 0 16px 34px rgba(2, 160, 200, 0.34);
+      }
+
+      .hero-platform-card.is-bolt:hover {
+        box-shadow: 0 16px 34px rgba(22, 163, 92, 0.32);
+      }
+
+      .hero-platform-card:focus-visible,
+      .platform-option-card:focus-visible {
+        outline: 2px solid #0A1F33;
+        outline-offset: 2px;
+      }
+
+      .hero-platform-logo-wrap {
         display: flex;
         align-items: center;
-        gap: 10px;
+        justify-content: center;
+        min-height: 48px;
         width: 100%;
-        padding: 10px 12px;
-        border-radius: 14px;
-        border: 1.5px solid rgba(10, 31, 51, 0.14);
-        background: rgba(255, 255, 255, 0.94);
+      }
+
+      .hero-platform-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 42px;
+        padding: 0 12px;
+        border-radius: 11px;
+        background: #FFFFFF;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(10, 31, 51, 0.1);
+        transition: transform 0.15s ease;
+      }
+
+      .hero-platform-card.is-wolt .hero-platform-cta {
+        color: #007FA3;
+      }
+
+      .hero-platform-card.is-bolt .hero-platform-cta {
+        color: #0E874B;
+      }
+
+      /* Entrance Platform Selector Modal */
+      .platform-entry-card {
+        width: min(100%, 660px);
+        max-height: 92vh;
+        overflow-y: auto;
+        padding: 24px 22px 18px;
+        border-radius: 22px;
+        background: #FFFFFF;
+        border: 1px solid rgba(10, 31, 51, 0.1);
+        box-shadow: 0 24px 64px rgba(10, 31, 51, 0.28);
+      }
+
+      .platform-entry-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(10, 31, 51, 0.08);
+      }
+
+      .platform-entry-title {
+        font-size: 20px;
+        font-weight: 800;
         color: #0A1F33;
-        text-align: left;
-        cursor: pointer;
-        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-        box-shadow: 0 4px 14px rgba(10, 31, 51, 0.06);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
       }
 
-      .platform-choice-btn:hover {
-        transform: translateY(-1px);
+      .platform-entry-sub {
+        margin-top: 2px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #475569;
+        line-height: 1.35;
       }
 
-      .platform-choice-btn.is-wolt {
-        border-color: rgba(0, 153, 187, 0.55);
-        background: linear-gradient(135deg, rgba(240, 251, 255, 0.98) 0%, rgba(224, 246, 252, 0.95) 100%);
-      }
-
-      .platform-choice-btn.is-bolt {
-        border-color: rgba(22, 163, 74, 0.55);
-        background: linear-gradient(135deg, rgba(236, 253, 245, 0.98) 0%, rgba(209, 250, 229, 0.95) 100%);
-      }
-
-      .platform-choice-btn.is-bolt:hover {
-        border-color: #16A34A;
-        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.18);
-      }
-
-      .platform-choice-btn.is-wolt:hover {
-        border-color: #0099BB;
-        box-shadow: 0 8px 20px rgba(0, 153, 187, 0.18);
-      }
-
-      .platform-choice-icon {
+      .platform-entry-close {
         width: 36px;
         height: 36px;
         border-radius: 10px;
+        background: #F1F5F9;
+        border: 1px solid rgba(10, 31, 51, 0.1);
+        color: #0A1F33;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.15s ease;
+      }
+
+      .platform-entry-close:hover {
+        background: #E2E8F0;
+      }
+
+      .platform-entry-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .platform-option-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        width: 100%;
+        padding: 28px 16px 16px;
+        border-radius: 18px;
+        border: none;
+        color: #FFFFFF;
+        text-align: center;
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, filter 0.18s ease;
+      }
+
+      .platform-option-card.is-wolt {
+        background: #02C4EB;
+        box-shadow: 0 12px 28px rgba(2, 160, 200, 0.24);
+      }
+
+      .platform-option-card.is-bolt {
+        background: #1EC873;
+        box-shadow: 0 12px 28px rgba(22, 163, 92, 0.22);
+      }
+
+      .platform-option-card:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.03);
+      }
+
+      .platform-option-logo-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        width: 100%;
+      }
+
+      .platform-option-btn-label {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-weight: 900;
-        font-size: 16px;
-        color: #FFFFFF;
-        flex-shrink: 0;
-        letter-spacing: -0.02em;
-      }
-
-      .platform-choice-btn.is-wolt .platform-choice-icon {
-        background: linear-gradient(135deg, #0099BB 0%, #027A96 100%);
-      }
-
-      .platform-choice-btn.is-bolt .platform-choice-icon {
-        background: linear-gradient(135deg, #34D186 0%, #159957 100%);
-      }
-
-      .platform-choice-text {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        line-height: 1.2;
-      }
-
-      .platform-choice-title {
+        width: 100%;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 12px;
+        background: #FFFFFF;
         font-size: 13.5px;
         font-weight: 800;
-        color: #0A1F33;
+        letter-spacing: -0.01em;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        box-shadow: 0 4px 12px rgba(10, 31, 51, 0.1);
       }
 
-      .platform-choice-sub {
-        font-size: 11px;
+      .platform-option-card.is-wolt .platform-option-btn-label {
+        color: #007FA3;
+      }
+
+      .platform-option-card.is-bolt .platform-option-btn-label {
+        color: #0E874B;
+      }
+
+      .platform-entry-footer {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(10, 31, 51, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 16px;
+        flex-wrap: wrap;
+        font-size: 12.5px;
+      }
+
+      .platform-entry-link {
+        background: transparent;
+        border: none;
+        padding: 4px 0;
+        color: #334155;
+        font-size: 12.5px;
         font-weight: 700;
-        margin-top: 2px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
 
-      .platform-choice-btn.is-wolt .platform-choice-sub {
-        color: #0369A1;
+      .platform-entry-link.is-muted {
+        color: #64748B;
+        font-weight: 600;
+        text-decoration: none;
       }
 
-      .platform-choice-btn.is-bolt .platform-choice-sub {
-        color: #15803D;
+      .platform-entry-link.is-muted:hover {
+        color: #0A1F33;
+      }
+
+      @media (max-width: 639px) {
+        .hero-platform-grid {
+          order: 4;
+          grid-template-columns: 1fr;
+          margin-top: 14px;
+          gap: 12px;
+        }
+        .hero-platform-card {
+          padding: 20px 14px 14px;
+          border-radius: 16px;
+          gap: 14px;
+        }
+        .hero-platform-logo-wrap {
+          min-height: 44px;
+        }
+        .hero-platform-card .wolt-logo-crop {
+          height: 42px;
+        }
+        .hero-platform-card .bolt-wordmark {
+          font-size: 35px;
+          padding-bottom: 5px;
+        }
+        .hero-platform-card .bolt-o-dot {
+          width: 6.5px;
+          height: 6.5px;
+          bottom: -5.5px;
+        }
+        .hero-platform-cta {
+          min-height: 42px;
+          padding: 0 12px;
+          font-size: 13.5px;
+        }
+        .hero-buttons {
+          order: 5;
+        }
+        .hero-voen-notice {
+          order: 6;
+        }
+        .hero-stats-row {
+          order: 7;
+        }
+        .hero-links-bar {
+          order: 8;
+        }
+        .platform-entry-card {
+          padding: 18px 14px 14px;
+          border-radius: 18px;
+        }
+        .platform-entry-header {
+          padding-bottom: 11px;
+        }
+        .platform-entry-title {
+          font-size: 18px;
+        }
+        .platform-entry-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-top: 14px;
+        }
+        .platform-option-card {
+          padding: 22px 14px 14px;
+          gap: 15px;
+        }
+        .platform-option-logo-wrap {
+          min-height: 44px;
+        }
+        .platform-option-card .wolt-logo-crop {
+          height: 42px;
+        }
+        .platform-option-card .bolt-wordmark {
+          font-size: 35px;
+          padding-bottom: 5px;
+        }
+        .platform-option-card .bolt-o-dot {
+          width: 6.5px;
+          height: 6.5px;
+          bottom: -5.5px;
+        }
+        .platform-option-btn-label {
+          min-height: 42px;
+          font-size: 13.5px;
+        }
+        .platform-option-inner {
+          padding: 11px 14px 13px;
+        }
+        .platform-option-specs {
+          gap: 5px;
+          margin-bottom: 11px;
+          font-size: 12px;
+        }
+        .platform-option-btn {
+          min-height: 42px;
+          font-size: 13.5px;
+        }
       }
 
       .btn-bolt-green {
@@ -8277,13 +8117,11 @@
       }
 
       .bolt-emblem {
-        width: 36px;
         height: 36px;
+        padding: 0 10px;
         border-radius: 10px;
-        background: linear-gradient(135deg, #34D186 0%, #159957 100%);
+        background: linear-gradient(135deg, #2FD17E 0%, #159452 100%);
         color: #FFFFFF;
-        font-size: 18px;
-        font-weight: 900;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -8590,12 +8428,6 @@
         .bolt-doc-grid {
           grid-template-columns: 1fr;
         }
-        .platform-choice-bar {
-          gap: 8px;
-        }
-        .platform-choice-btn {
-          padding: 9px 10px;
-        }
       }
 
       .bolt-doc-slot {
@@ -8764,24 +8596,7 @@
       <p style="margin-top: 4px; font-size: 13px; font-weight: 700; color: #007E9C;">
         Wolt Kuryer Qeydiyyatı | Bakı
       </p>
-      <p class="ny-loading-note">✦ Yeni İliniz Mübarək · 2027 ✦</p>
-    </div>
 
-    <!-- === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ): Canlı qar, qızılı parıltı və incə fişənglər === -->
-    <canvas id="ny-fx-canvas" class="ny-fx-canvas" aria-hidden="true"></canvas>
-
-    <!-- NEW YEAR 2027 GREETING STRIP + LIVE COUNTDOWN -->
-    <div class="ny-greeting-strip" role="region" aria-label="Yeni İl təbriki">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true" style="flex-shrink:0;">
-        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
-      </svg>
-      <span>
-        Yeni İliniz Mübarək, <span class="ny-greeting-year">2027</span>!<span class="ny-greeting-desktop-extra"> · Bol qazanc və uğurlu yollar diləyirik</span>
-      </span>
-      <span id="ny-countdown" class="ny-countdown" aria-live="off"></span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true" style="flex-shrink:0;">
-        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
-      </svg>
     </div>
 
 
@@ -8797,7 +8612,7 @@
         <button type="button" id="top-promo-prev" class="top-promo-nav-btn" aria-label="Əvvəlki elan">‹</button>
         <button type="button" id="top-promo-cta" class="top-promo-slide-btn" aria-live="polite">
           <span class="top-promo-dot" aria-hidden="true"></span>
-          <span id="top-promo-text" class="top-promo-text">Yeni ilə özəl: 31 dekabra qədər qeydiyyat ödənişsizdir</span>
+          <span id="top-promo-text" class="top-promo-text">Qeydiyyat haqqı: 10 AZN — öncədən ödənilmir, balansdan tutulur</span>
           <span class="top-promo-action">Qeydiyyat →</span>
         </button>
         <div class="top-promo-dots" role="tablist" aria-label="Elan seçimi">
@@ -8858,63 +8673,7 @@
           </button>
         </div>
       </div>
-      <!-- === YENİ İL 2027 BƏZƏYİ: Header altı sıx şam budaqları, giləmeyvə və parlaq lampalar === -->
-      <div class="ny-garland-wrap" aria-hidden="true">
-        <svg class="ny-garland-svg" viewBox="0 0 960 40" preserveAspectRatio="xMidYMin slice" fill="none">
-          <defs>
-            <radialGradient id="nyGlowGold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.98"/>
-              <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.52"/>
-              <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="nyGlowCyan" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#A5F3FC" stop-opacity="0.96"/>
-              <stop offset="45%" stop-color="#06B6D4" stop-opacity="0.48"/>
-              <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="nyGlowRed" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FECDD3" stop-opacity="0.96"/>
-              <stop offset="45%" stop-color="#E11D48" stop-opacity="0.48"/>
-              <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="nyPineGarland" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#052E16"/>
-              <stop offset="55%" stop-color="#0E5A3E"/>
-              <stop offset="100%" stop-color="#16A34A"/>
-            </linearGradient>
-          </defs>
-          <!-- Lush dark-evergreen scalloped garland body -->
-          <path d="M0 3 Q 40 20 80 3 T 160 3 T 240 3 T 320 3 T 400 3 T 480 3 T 560 3 T 640 3 T 720 3 T 800 3 T 880 3 T 960 3" stroke="#063B2C" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <path d="M0 2 Q 40 19 80 2 T 160 2 T 240 2 T 320 2 T 400 2 T 480 2 T 560 2 T 640 2 T 720 2 T 800 2 T 880 2 T 960 2" stroke="#15803D" stroke-width="6.5" stroke-dasharray="6 4" stroke-linecap="round" fill="none"/>
-          <path d="M0 2 Q 40 19 80 2 T 160 2 T 240 2 T 320 2 T 400 2 T 480 2 T 560 2 T 640 2 T 720 2 T 800 2 T 880 2 T 960 2" stroke="#F59E0B" stroke-width="1.4" stroke-opacity="0.72" fill="none"/>
-          <!-- Holly berry clusters -->
-          <g fill="#E11D48">
-            <circle cx="80" cy="7" r="3"/><circle cx="75.5" cy="9.5" r="2.6"/><circle cx="84.5" cy="9.5" r="2.6"/>
-            <circle cx="240" cy="7" r="3"/><circle cx="235.5" cy="9.5" r="2.6"/><circle cx="244.5" cy="9.5" r="2.6"/>
-            <circle cx="400" cy="7" r="3"/><circle cx="395.5" cy="9.5" r="2.6"/><circle cx="404.5" cy="9.5" r="2.6"/>
-            <circle cx="560" cy="7" r="3"/><circle cx="555.5" cy="9.5" r="2.6"/><circle cx="564.5" cy="9.5" r="2.6"/>
-            <circle cx="720" cy="7" r="3"/><circle cx="715.5" cy="9.5" r="2.6"/><circle cx="724.5" cy="9.5" r="2.6"/>
-            <circle cx="880" cy="7" r="3"/><circle cx="875.5" cy="9.5" r="2.6"/><circle cx="884.5" cy="9.5" r="2.6"/>
-          </g>
-          <g fill="#FFE4E6" opacity="0.85">
-            <circle cx="79" cy="6" r="0.9"/><circle cx="239" cy="6" r="0.9"/><circle cx="399" cy="6" r="0.9"/>
-            <circle cx="559" cy="6" r="0.9"/><circle cx="719" cy="6" r="0.9"/><circle cx="879" cy="6" r="0.9"/>
-          </g>
-          <!-- Glowing warm fairy bulbs hanging cleanly from each swag trough -->
-          <g class="ny-bulb"><circle cx="40" cy="21" r="13" fill="url(#nyGlowGold)"/><rect x="37.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="40" cy="21" rx="4.2" ry="5.5" fill="#F59E0B"/><circle cx="38.8" cy="19.2" r="1.4" fill="#FEFCE8"/></g>
-          <g class="ny-bulb b2"><circle cx="120" cy="21" r="13" fill="url(#nyGlowCyan)"/><rect x="117.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="120" cy="21" rx="4.2" ry="5.5" fill="#00B4D8"/><circle cx="118.8" cy="19.2" r="1.4" fill="#ECFEFF"/></g>
-          <g class="ny-bulb b3"><circle cx="200" cy="21" r="13" fill="url(#nyGlowRed)"/><rect x="197.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="200" cy="21" rx="4.2" ry="5.5" fill="#E11D48"/><circle cx="198.8" cy="19.2" r="1.4" fill="#FFF1F2"/></g>
-          <g class="ny-bulb b4"><circle cx="280" cy="21" r="13" fill="url(#nyGlowGold)"/><rect x="277.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="280" cy="21" rx="4.2" ry="5.5" fill="#FBBF24"/><circle cx="278.8" cy="19.2" r="1.4" fill="#FEFCE8"/></g>
-          <g class="ny-bulb"><circle cx="360" cy="21" r="13" fill="url(#nyGlowCyan)"/><rect x="357.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="360" cy="21" rx="4.2" ry="5.5" fill="#00B4D8"/><circle cx="358.8" cy="19.2" r="1.4" fill="#ECFEFF"/></g>
-          <g class="ny-bulb b2"><circle cx="440" cy="21" r="13" fill="url(#nyGlowRed)"/><rect x="437.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="440" cy="21" rx="4.2" ry="5.5" fill="#E11D48"/><circle cx="438.8" cy="19.2" r="1.4" fill="#FFF1F2"/></g>
-          <g class="ny-bulb b3"><circle cx="520" cy="21" r="13" fill="url(#nyGlowGold)"/><rect x="517.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="520" cy="21" rx="4.2" ry="5.5" fill="#F59E0B"/><circle cx="518.8" cy="19.2" r="1.4" fill="#FEFCE8"/></g>
-          <g class="ny-bulb b4"><circle cx="600" cy="21" r="13" fill="url(#nyGlowCyan)"/><rect x="597.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="600" cy="21" rx="4.2" ry="5.5" fill="#00B4D8"/><circle cx="598.8" cy="19.2" r="1.4" fill="#ECFEFF"/></g>
-          <g class="ny-bulb"><circle cx="680" cy="21" r="13" fill="url(#nyGlowRed)"/><rect x="677.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="680" cy="21" rx="4.2" ry="5.5" fill="#E11D48"/><circle cx="678.8" cy="19.2" r="1.4" fill="#FFF1F2"/></g>
-          <g class="ny-bulb b2"><circle cx="760" cy="21" r="13" fill="url(#nyGlowGold)"/><rect x="757.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="760" cy="21" rx="4.2" ry="5.5" fill="#FBBF24"/><circle cx="758.8" cy="19.2" r="1.4" fill="#FEFCE8"/></g>
-          <g class="ny-bulb b3"><circle cx="840" cy="21" r="13" fill="url(#nyGlowCyan)"/><rect x="837.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="840" cy="21" rx="4.2" ry="5.5" fill="#00B4D8"/><circle cx="838.8" cy="19.2" r="1.4" fill="#ECFEFF"/></g>
-          <g class="ny-bulb b4"><circle cx="920" cy="21" r="13" fill="url(#nyGlowRed)"/><rect x="917.2" y="12.5" width="5.6" height="4" rx="1" fill="#063B2C"/><ellipse cx="920" cy="21" rx="4.2" ry="5.5" fill="#E11D48"/><circle cx="918.8" cy="19.2" r="1.4" fill="#FFF1F2"/></g>
-        </svg>
-      </div>
+
     </header>
 
     <main id="top">
@@ -8922,139 +8681,7 @@
       <section class="hero-section">
         <div class="hero-ambient-bg" aria-hidden="true"></div>
         <div class="hero-ambient-scrim" aria-hidden="true"></div>
-        <!-- === YENİ İL 2027 BƏZƏYİ: Canlı şam budaqları, yellənən şüşə oyuncaqlar və ulduzlar (scrim-dən üstdə!) === -->
-        <svg class="ny-hero-corner is-left" viewBox="0 0 268 245" fill="none" aria-hidden="true">
-          <defs>
-            <radialGradient id="nyBallRedL" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#FECDD3"/>
-              <stop offset="32%" stop-color="#E11D48"/>
-              <stop offset="78%" stop-color="#9F1239"/>
-              <stop offset="100%" stop-color="#4C0519"/>
-            </radialGradient>
-            <radialGradient id="nyBallGoldL" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#FEF9C3"/>
-              <stop offset="36%" stop-color="#F59E0B"/>
-              <stop offset="82%" stop-color="#B45309"/>
-              <stop offset="100%" stop-color="#78350F"/>
-            </radialGradient>
-            <radialGradient id="nyBallCyanL" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#E0F2FE"/>
-              <stop offset="36%" stop-color="#0284C7"/>
-              <stop offset="82%" stop-color="#0369A1"/>
-              <stop offset="100%" stop-color="#0C4A6E"/>
-            </radialGradient>
-            <radialGradient id="nyBallGreenL" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#A7F3D0"/>
-              <stop offset="40%" stop-color="#059669"/>
-              <stop offset="100%" stop-color="#064E3B"/>
-            </radialGradient>
-          </defs>
-          <!-- Deep layered pine sprigs -->
-          <path d="M-8 10 Q80 28 212 4" stroke="#052E16" stroke-width="6" stroke-linecap="round"/>
-          <path d="M-10 22 Q64 56 126 112" stroke="#064E3B" stroke-width="5" stroke-linecap="round"/>
-          <path d="M8 12 L28 32 M28 14 L48 34 M48 16 L68 36 M70 14 L88 34 M92 14 L112 32 M116 12 L134 28 M140 8 L158 26 M164 6 L182 22" stroke="#15803D" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M18 16 L6 38 M40 18 L28 42 M62 18 L50 42 M86 16 L74 38 M110 14 L98 36 M134 12 L124 32 M158 8 L148 28" stroke="#065F46" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M4 26 L34 20 M16 42 L48 34 M28 58 L62 48 M44 74 L76 62 M60 88 L92 78 M76 102 L106 90" stroke="#166534" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M12 34 L-2 60 M28 48 L12 76 M44 62 L28 90 M60 76 L46 102 M76 90 L62 114" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Frosted snow tips -->
-          <path d="M62 34 L69 39 M112 32 L118 35 M158 26 L164 28 M92 78 L98 81 M106 90 L112 92" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-          <!-- Swaying glossy glass baubles + golden stars -->
-          <g class="ny-ornament-hang">
-            <line x1="88" y1="18" x2="88" y2="76" stroke="#B45309" stroke-width="1.8"/>
-            <rect x="83" y="72" width="10" height="7" rx="1.6" fill="#F59E0B" stroke="#78350F" stroke-width="0.9"/>
-            <circle cx="88" cy="96" r="18" fill="url(#nyBallRedL)"/>
-            <path d="M72 98 Q88 106 104 98" stroke="#FDE047" stroke-width="2" fill="none" opacity="0.82"/>
-            <circle cx="82" cy="89" r="4.6" fill="#FFFFFF" opacity="0.72"/>
-          </g>
-          <g class="ny-ornament-hang s2">
-            <line x1="152" y1="12" x2="152" y2="54" stroke="#B45309" stroke-width="1.6"/>
-            <rect x="148" y="51" width="8" height="6" rx="1.4" fill="#FBBF24" stroke="#78350F" stroke-width="0.8"/>
-            <circle cx="152" cy="70" r="14" fill="url(#nyBallGoldL)"/>
-            <path d="M152 62 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8-4.4 -4.4-1.8 4.4-1.8z" fill="#FEFCE8" opacity="0.88"/>
-            <circle cx="147" cy="64" r="3.4" fill="#FFFFFF" opacity="0.78"/>
-          </g>
-          <g class="ny-ornament-hang s3">
-            <line x1="40" y1="42" x2="40" y2="112" stroke="#0369A1" stroke-width="1.6"/>
-            <rect x="36" y="108" width="8" height="6" rx="1.4" fill="#F59E0B" stroke="#78350F" stroke-width="0.8"/>
-            <circle cx="40" cy="128" r="14.5" fill="url(#nyBallCyanL)"/>
-            <path d="M27 128 Q40 135 53 128" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity="0.65"/>
-            <circle cx="35" cy="122" r="3.6" fill="#FFFFFF" opacity="0.76"/>
-          </g>
-          <!-- Hanging metallic 8-point gold starburst -->
-          <g class="ny-ornament-hang s4">
-            <line x1="202" y1="4" x2="202" y2="34" stroke="#B45309" stroke-width="1.4"/>
-            <path class="ny-star-pulse" d="M202 32l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z" fill="#F59E0B"/>
-            <path d="M202 36l1.5 5.5 5.5 1.5-5.5 1.5-1.5 5.5-1.5-5.5-5.5-1.5 5.5-1.5z" fill="#FEF08A"/>
-          </g>
-          <path class="ny-star-pulse d2" d="M124 106l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F59E0B"/>
-          <!-- Small glossy emerald berry accent -->
-          <circle cx="116" cy="22" r="7" fill="url(#nyBallGreenL)"/>
-          <circle cx="113.8" cy="19.5" r="2" fill="#FFFFFF" opacity="0.7"/>
-        </svg>
-        <svg class="ny-hero-corner is-right" viewBox="0 0 268 245" fill="none" aria-hidden="true">
-          <defs>
-            <radialGradient id="nyBallRedR" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#FECDD3"/>
-              <stop offset="32%" stop-color="#E11D48"/>
-              <stop offset="78%" stop-color="#9F1239"/>
-              <stop offset="100%" stop-color="#4C0519"/>
-            </radialGradient>
-            <radialGradient id="nyBallGoldR" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#FEF9C3"/>
-              <stop offset="36%" stop-color="#F59E0B"/>
-              <stop offset="82%" stop-color="#B45309"/>
-              <stop offset="100%" stop-color="#78350F"/>
-            </radialGradient>
-            <radialGradient id="nyBallCyanR" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#E0F2FE"/>
-              <stop offset="36%" stop-color="#0284C7"/>
-              <stop offset="82%" stop-color="#0369A1"/>
-              <stop offset="100%" stop-color="#0C4A6E"/>
-            </radialGradient>
-            <radialGradient id="nyBallGreenR" cx="34%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="#A7F3D0"/>
-              <stop offset="40%" stop-color="#059669"/>
-              <stop offset="100%" stop-color="#064E3B"/>
-            </radialGradient>
-          </defs>
-          <path d="M-8 10 Q80 28 212 4" stroke="#052E16" stroke-width="6" stroke-linecap="round"/>
-          <path d="M-10 22 Q64 56 126 112" stroke="#064E3B" stroke-width="5" stroke-linecap="round"/>
-          <path d="M8 12 L28 32 M28 14 L48 34 M48 16 L68 36 M70 14 L88 34 M92 14 L112 32 M116 12 L134 28 M140 8 L158 26 M164 6 L182 22" stroke="#15803D" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M18 16 L6 38 M40 18 L28 42 M62 18 L50 42 M86 16 L74 38 M110 14 L98 36 M134 12 L124 32 M158 8 L148 28" stroke="#065F46" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M4 26 L34 20 M16 42 L48 34 M28 58 L62 48 M44 74 L76 62 M60 88 L92 78 M76 102 L106 90" stroke="#166534" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M12 34 L-2 60 M28 48 L12 76 M44 62 L28 90 M60 76 L46 102 M76 90 L62 114" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M62 34 L69 39 M112 32 L118 35 M158 26 L164 28 M92 78 L98 81 M106 90 L112 92" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-          <g class="ny-ornament-hang s2">
-            <line x1="88" y1="18" x2="88" y2="76" stroke="#B45309" stroke-width="1.8"/>
-            <rect x="83" y="72" width="10" height="7" rx="1.6" fill="#F59E0B" stroke="#78350F" stroke-width="0.9"/>
-            <circle cx="88" cy="96" r="18" fill="url(#nyBallGoldR)"/>
-            <path d="M72 98 Q88 106 104 98" stroke="#FEFCE8" stroke-width="2" fill="none" opacity="0.82"/>
-            <circle cx="82" cy="89" r="4.6" fill="#FFFFFF" opacity="0.74"/>
-          </g>
-          <g class="ny-ornament-hang">
-            <line x1="152" y1="12" x2="152" y2="54" stroke="#0369A1" stroke-width="1.6"/>
-            <rect x="148" y="51" width="8" height="6" rx="1.4" fill="#FBBF24" stroke="#78350F" stroke-width="0.8"/>
-            <circle cx="152" cy="70" r="14" fill="url(#nyBallRedR)"/>
-            <path d="M152 62 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8-4.4 -4.4-1.8 4.4-1.8z" fill="#FFE4E6" opacity="0.88"/>
-            <circle cx="147" cy="64" r="3.4" fill="#FFFFFF" opacity="0.78"/>
-          </g>
-          <g class="ny-ornament-hang s4">
-            <line x1="40" y1="42" x2="40" y2="112" stroke="#B45309" stroke-width="1.6"/>
-            <rect x="36" y="108" width="8" height="6" rx="1.4" fill="#F59E0B" stroke="#78350F" stroke-width="0.8"/>
-            <circle cx="40" cy="128" r="14.5" fill="url(#nyBallCyanR)"/>
-            <path d="M27 128 Q40 135 53 128" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity="0.65"/>
-            <circle cx="35" cy="122" r="3.6" fill="#FFFFFF" opacity="0.76"/>
-          </g>
-          <g class="ny-ornament-hang s3">
-            <line x1="202" y1="4" x2="202" y2="34" stroke="#0369A1" stroke-width="1.4"/>
-            <path class="ny-star-pulse d2" d="M202 32l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z" fill="#0099BB"/>
-            <path d="M202 36l1.5 5.5 5.5 1.5-5.5 1.5-1.5 5.5-1.5-5.5-5.5-1.5 5.5-1.5z" fill="#E0F2FE"/>
-          </g>
-          <path class="ny-star-pulse" d="M124 106l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F59E0B"/>
-          <circle cx="116" cy="22" r="7" fill="url(#nyBallGreenR)"/>
-          <circle cx="113.8" cy="19.5" r="2" fill="#FFFFFF" opacity="0.7"/>
-        </svg>
-        <div class="ny-hero-festive-line" aria-hidden="true"></div>
+
         <div class="container">
           <div class="hero-split">
             <div class="hero-copy">
@@ -9062,11 +8689,31 @@
                 <img src="assets/aistudio/WhatsApp_Image_2026-12-09_at_21.43.15_beb5202a.jpeg" alt="" aria-hidden="true" />
                 <span>FLASHLY · Rəsmi Partnyor</span>
               </div>
-              <div class="hero-eyebrow">FLASHLY · Rəsmi Wolt Kuryer Qeydiyyatı</div>
-              <h1 class="hero-title">Wolt Kuryeri <span class="hero-title-accent">Ol</span></h1>
+              <div class="hero-eyebrow">FLASHLY · Rəsmi Kuryer Qeydiyyatı</div>
+              <h1 class="hero-title">Kuryer <span class="hero-title-accent">Qeydiyyatı</span></h1>
               <p class="hero-subheadline">
-                Gündəlik qazanc, sərbəst qrafik. Qeydiyyat cəmi 10 dəqiqə çəkir.
+                Wolt və ya Bolt Food platformasını seçin — müraciət cəmi 10 dəqiqə çəkir, VÖEN tələb olunmur.
               </p>
+
+              <div class="hero-platform-grid" role="group" aria-label="Platforma seçimi">
+                <button type="button" class="hero-platform-card is-wolt js-open-wolt-reg" aria-label="Woltdan qeydiyyatdan keç">
+                  <div class="hero-platform-logo-wrap">
+                    <span class="wolt-logo-crop" aria-hidden="true">
+                      <img src="assets/aistudio/image_0c05c6d3.png" alt="Wolt" />
+                    </span>
+                  </div>
+                  <span class="hero-platform-cta">Woltdan qeydiyyatdan keç</span>
+                </button>
+
+                <button type="button" id="hero-open-bolt-btn" class="hero-platform-card is-bolt js-open-bolt-reg" aria-label="Bolt Food-dan qeydiyyatdan keç">
+                  <div class="hero-platform-logo-wrap">
+                    <span class="bolt-wordmark" aria-hidden="true">
+                      <span class="bolt-wordmark-bolt">B<span class="bolt-o">o<span class="bolt-o-dot"></span></span>lt</span><span class="bolt-wordmark-food">Food</span>
+                    </span>
+                  </div>
+                  <span class="hero-platform-cta">Bolt Food-dan qeydiyyatdan keç</span>
+                </button>
+              </div>
 
               <button type="button" id="hero-voen-free-trigger" class="hero-voen-notice js-open-voen-notice" aria-label="VÖEN-ə ehtiyac yoxdur rəsmi bildirişinə və sənədə bax">
                 <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
@@ -9085,28 +8732,7 @@
                 </div>
               </button>
 
-              <div class="platform-choice-bar" role="group" aria-label="Platforma seçimi">
-                <button type="button" class="platform-choice-btn is-wolt js-open-reg">
-                  <span class="platform-choice-icon" aria-hidden="true">W</span>
-                  <span class="platform-choice-text">
-                    <span class="platform-choice-title">Wolt Qeydiyyat</span>
-                    <span class="platform-choice-sub">Bakı · Sumqayıt</span>
-                  </span>
-                </button>
-                <button type="button" id="hero-open-bolt-btn" class="platform-choice-btn is-bolt js-open-bolt-reg">
-                  <span class="platform-choice-icon" aria-hidden="true">B</span>
-                  <span class="platform-choice-text">
-                    <span class="platform-choice-title">Bolt Food</span>
-                    <span class="platform-choice-sub">Bakı · Sumqayıt · Gəncə</span>
-                  </span>
-                </button>
-              </div>
-
               <div class="hero-buttons">
-                <button type="button" class="btn-gold js-open-reg">
-                  <span>Qeydiyyatdan Keç</span>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </button>
                 <button type="button" class="btn-hero-portal js-open-referral">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                   <span>Kuryer Portalı</span>
@@ -9135,21 +8761,7 @@
 
             <div class="hero-logo-stage" aria-hidden="true">
               <div class="hero-logo-ring"></div>
-              <!-- === YENİ İL 2027 BƏZƏYİ: Logo ətrafında zərif qızılı-şam çələng haləsi === -->
-              <svg class="ny-emblem-wreath" viewBox="0 0 368 368" fill="none" aria-hidden="true">
-                <circle cx="184" cy="184" r="158" stroke="#0C4A38" stroke-width="8" stroke-opacity="0.34" stroke-dasharray="14 8"/>
-                <circle cx="184" cy="184" r="168" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.72" stroke-dasharray="6 14"/>
-                <g fill="#E11D48">
-                  <circle cx="184" cy="20" r="5"/><circle cx="348" cy="184" r="5"/>
-                  <circle cx="184" cy="348" r="5"/><circle cx="20" cy="184" r="5"/>
-                </g>
-                <g fill="#FBBF24">
-                  <path d="M68 62l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
-                  <path d="M300 62l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
-                  <path d="M300 294l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
-                  <path d="M68 294l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
-                </g>
-              </svg>
+
               <div class="hero-logo-emblem">
                 <img
                   src="assets/aistudio/WhatsApp_Image_2026-12-09_at_21.43.15_beb5202a.jpeg"
@@ -10772,7 +10384,7 @@
           <button type="button" class="chat-chip-btn js-chat-chip" data-q="Wolt ilə Bolt Food arasındakı fərq nədir?">Wolt vs Bolt fərqi</button>
           <button type="button" class="chat-chip-btn js-chat-chip" data-q="Wolt qeydiyyatı üçün hansı sənədlər lazımdır və hansı şəhərlər aktivdir?">Wolt qeydiyyatı</button>
           <button type="button" class="chat-chip-btn js-chat-chip" data-q="Wolt-da gündəlik (80/20) və 15 günlük (82/18) qazanc sistemi necə işləyir?">Qazanc və faizlər</button>
-          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Termo çanta, -40 AZN depozit və qeydiyyat haqqı necədir?">Çanta və kampaniya</button>
+          <button type="button" class="chat-chip-btn js-chat-chip" data-q="Termo çanta, -40 AZN depozit və 10 AZN qeydiyyat haqqı necədir?">Qeydiyyat haqqı və çanta</button>
           <button type="button" class="chat-chip-btn js-chat-chip" data-q="Skuter və velosiped icarəsi qiymətləri necədir?">İcarə nəqliyyat</button>
         </div>
 
@@ -10794,6 +10406,53 @@
           />
           <button type="submit" id="assistant-send-btn" class="chat-send-btn">Göndər</button>
         </form>
+      </div>
+    </div>
+
+    <!-- OFFICIAL ENTRANCE PLATFORM SELECTOR MODAL (WOLT / BOLT FOOD) -->
+    <div id="platform-entry-modal" class="modal-backdrop" style="z-index: 84;" role="dialog" aria-modal="true" aria-labelledby="platform-entry-heading">
+      <div class="platform-entry-card">
+        <div class="platform-entry-header">
+          <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+            <div class="logo-coin" style="width: 42px; height: 42px; flex-shrink: 0;">
+              <img src="assets/aistudio/flashly_logo_icon.png" alt="FLASHLY" />
+            </div>
+            <div style="min-width: 0;">
+              <h2 id="platform-entry-heading" class="platform-entry-title">Platforma seçimi</h2>
+              <p class="platform-entry-sub">Qeydiyyatdan keçmək istədiyiniz xidməti seçin</p>
+            </div>
+          </div>
+          <button type="button" id="platform-entry-close-x" class="platform-entry-close" aria-label="Bağla">✕</button>
+        </div>
+
+        <div class="platform-entry-grid">
+          <button type="button" id="platform-entry-wolt-btn" class="platform-option-card is-wolt" aria-label="Woltdan qeydiyyatdan keç">
+            <div class="platform-option-logo-wrap">
+              <span class="wolt-logo-crop" aria-hidden="true">
+                <img src="assets/aistudio/image_0c05c6d3.png" alt="Wolt" />
+              </span>
+            </div>
+            <span class="platform-option-btn-label">Woltdan qeydiyyatdan keç</span>
+          </button>
+
+          <button type="button" id="platform-entry-bolt-btn" class="platform-option-card is-bolt" aria-label="Bolt Food-dan qeydiyyatdan keç">
+            <div class="platform-option-logo-wrap">
+              <span class="bolt-wordmark" aria-hidden="true">
+                <span class="bolt-wordmark-bolt">B<span class="bolt-o">o<span class="bolt-o-dot"></span></span>lt</span><span class="bolt-wordmark-food">Food</span>
+              </span>
+            </div>
+            <span class="platform-option-btn-label">Bolt Food-dan qeydiyyatdan keç</span>
+          </button>
+        </div>
+
+        <div class="platform-entry-footer">
+          <button type="button" id="platform-entry-voen-btn" class="platform-entry-link">
+            VÖEN-ə ehtiyac yoxdur · Rəsmi sənədə bax
+          </button>
+          <button type="button" id="platform-entry-skip-btn" class="platform-entry-link is-muted">
+            Sayta keç
+          </button>
+        </div>
       </div>
     </div>
 
@@ -10844,7 +10503,11 @@
       <div class="modal-card reg-form-modal bolt-modal-card">
         <div class="bolt-modal-head">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <div class="bolt-emblem" aria-hidden="true">B</div>
+            <div class="bolt-emblem" aria-hidden="true">
+              <span class="bolt-wordmark" style="font-size: 16px; padding-bottom: 3px;">
+                <span class="bolt-wordmark-bolt">B<span class="bolt-o">o<span class="bolt-o-dot" style="width: 3.5px; height: 3.5px; bottom: -3px;"></span></span>lt</span>
+              </span>
+            </div>
             <div>
               <h2 id="bolt-reg-modal-title" style="font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.15;">
                 Bolt Food Kuryer Qeydiyyatı
@@ -11073,7 +10736,17 @@
               </p>
             </div>
 
-            <div id="bolt-form-error" style="display: none; padding: 11px 13px; border-radius: 11px; background: #FEF2F2; border: 1px solid #FCA5A5; color: #B91C1C; font-size: 13px; font-weight: 700; margin-bottom: 12px;"></div>
+            <div id="bolt-form-error" style="display: none; padding: 11px 13px; border-radius: 11px; background: #FEF2F2; border: 1px solid #FCA5A5; color: #B91C1C; font-size: 13px; font-weight: 700; margin-bottom: 12px;">
+              <div id="bolt-form-error-msg"></div>
+              <div id="bolt-duplicate-support" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px;">
+                <a href="https://wa.me/994998007565?text=Salam%2C%20Bolt%20Food%20qeydiyyat%C4%B1mla%20ba%C4%9Fl%C4%B1%20k%C3%B6m%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="min-height: 40px; font-size: 13.5px; width: fit-content;">
+                  +994 99 800 75 65
+                </a>
+                <a href="https://wa.me/994604466404?text=Salam%2C%20Bolt%20Food%20qeydiyyat%C4%B1mla%20ba%C4%9Fl%C4%B1%20k%C3%B6m%C9%99k%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer" class="btn-wa-green" style="min-height: 40px; font-size: 13.5px; width: fit-content;">
+                  +994 60 446 64 04
+                </a>
+              </div>
+            </div>
 
             <div id="bolt-progress-box" class="bolt-progress-box" style="display: none;">
               <div id="bolt-progress-text">Sənədlər hazırlanır...</div>
@@ -12070,7 +11743,7 @@
                   </div>
                   <div id="ref-earn-sum-net" class="cp-wolt-hero-amount">0,00 ₼</div>
                   <div class="cp-wolt-hero-sub">
-                    Ümumi işlənən: <span id="ref-earn-sum-gross" style="font-variant-numeric: tabular-nums; font-weight: 700; color: #202125;">0,00 ₼</span> · Komissiya (20%)
+                    Ümumi işlənən: <span id="ref-earn-sum-gross" style="font-variant-numeric: tabular-nums; font-weight: 700; color: #202125;">0,00 ₼</span> <span id="ref-earn-sum-comm-lbl">· Tarifə uyğun tutulma</span>
                   </div>
                   <div class="cp-wolt-hero-divider"></div>
                   <div id="ref-earn-split-strip" class="cp-wolt-hero-foot" aria-live="polite">
@@ -12601,56 +12274,6 @@
       </div>
     </div>
 
-    <!-- === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ): 31 DEKABRA QƏDƏR ÖDƏNİŞSİZ QEYDİYYAT KAMPANİYASI === -->
-    <div id="ny-campaign-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ny-campaign-heading">
-      <div class="modal-card ny-campaign-card">
-        <div class="ny-campaign-hero">
-          <button type="button" id="ny-campaign-close-x" class="ny-campaign-close" aria-label="Bağla">✕</button>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FCD34D" aria-hidden="true" style="margin: 0 auto 8px; display: block;">
-            <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
-          </svg>
-          <p class="ny-campaign-kicker">Yeni İlə Özəl · 2027 Kampaniyası</p>
-          <h2 id="ny-campaign-heading" class="ny-campaign-title">
-            Qeydiyyat <span class="ny-campaign-title-accent">Ödənişsizdir!</span>
-          </h2>
-          <p class="ny-campaign-date-line">31 dekabra qədər qüvvədədir</p>
-        </div>
-
-        <div class="ny-campaign-body">
-          <p class="ny-campaign-desc">
-            Yeni İl kampaniyasından yararlanın — Wolt kuryeri olmaq üçün qeydiyyatdan heç bir ödəniş etmədən keçin.
-          </p>
-
-          <div class="ny-campaign-price-row">
-            <span class="ny-campaign-price-num">0 AZN</span>
-            <span class="ny-campaign-price-note">qeydiyyat haqqı</span>
-          </div>
-
-          <ul class="ny-campaign-list">
-            <li>
-              <span class="ny-campaign-check" aria-hidden="true">✓</span>
-              <span>31 dekabra qədər qeydiyyat tamamilə ödənişsiz</span>
-            </li>
-            <li>
-              <span class="ny-campaign-check" aria-hidden="true">✓</span>
-              <span>Onlayn müraciət cəmi 10 dəqiqə çəkir</span>
-            </li>
-            <li>
-              <span class="ny-campaign-check" aria-hidden="true">✓</span>
-              <span>VÖEN-siz rəsmi fəaliyyət və gündəlik qazanc</span>
-            </li>
-          </ul>
-
-          <button type="button" id="ny-campaign-start-btn" class="btn-gold" style="width: 100%; min-height: 48px; font-size: 15px; justify-content: center;">
-            Ödənişsiz Qeydiyyatdan Keç →
-          </button>
-          <button type="button" id="ny-campaign-dismiss-btn" class="ny-campaign-dismiss">
-            Sonra baxaram
-          </button>
-        </div>
-      </div>
-    </div>
-
     <!-- REGISTRATION WELCOME & OFFICIAL VÖEN-FREE ENTRY MODAL -->
     <div id="reg-welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reg-welcome-heading">
       <div class="modal-card modal-card-welcome">
@@ -13062,11 +12685,7 @@
         <div class="info-checklist">
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
-            <span><strong>Yeni ilə özəl kampaniya:</strong> 31 dekabra qədər qeydiyyat <strong>ödənişsizdir (0 AZN)</strong>.</span>
-          </div>
-          <div class="info-check-row">
-            <span class="info-check-icon" aria-hidden="true">✓</span>
-            <span>31 dekabrdan sonra qeydiyyat ödənişli olacaq (10 AZN — öncədən əl ilə ödənilmir, qazancınızdan tutulacaq).</span>
+            <span><strong>Qeydiyyat haqqı: 10 AZN</strong> — qeydiyyat zamanı öncədən ödəniş etmirsiniz, işləyib qazandığınız balansdan tutulur.</span>
           </div>
           <div class="info-check-row">
             <span class="info-check-icon" aria-hidden="true">✓</span>
@@ -14121,7 +13740,7 @@
 
         // 8B. TOP ROTATING PROMO BANNER
         var TOP_PROMO_MESSAGES = [
-          'Yeni ilə özəl: 31 dekabra qədər qeydiyyat ödənişsizdir',
+          'Qeydiyyat haqqı: 10 AZN — öncədən ödənilmir, balansdan tutulur',
           'Dostunu gətir, 5 AZN bonus qazan',
           'Sənədlərdə kömək edirik, dəstək xidməti hər gün yanındadır',
           'Qazancını telefondan izlə',
@@ -14186,7 +13805,8 @@
           });
           if (topPromoCtaBtn) {
             topPromoCtaBtn.addEventListener('click', function () {
-              if (typeof openRegChooserModal === 'function') openRegChooserModal();
+              if (typeof window.openPlatformEntryModal === 'function') window.openPlatformEntryModal();
+              else if (typeof openRegChooserModal === 'function') openRegChooserModal();
             });
           }
           topPromoSlider.addEventListener('mouseenter', function () {
@@ -14457,7 +14077,16 @@
         }
 
         document.querySelectorAll('.js-open-reg').forEach(function (btn) {
-          btn.addEventListener('click', openRegChooserModal);
+          btn.addEventListener('click', function () {
+            if (typeof window.openPlatformEntryModal === 'function') window.openPlatformEntryModal();
+            else openRegChooserModal();
+          });
+        });
+        document.querySelectorAll('.js-open-wolt-reg').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (typeof window.closePlatformEntryModal === 'function') window.closePlatformEntryModal();
+            openRegChooserModal();
+          });
         });
         if (regChooserCloseX) regChooserCloseX.addEventListener('click', closeRegChooserModal);
         if (regChooserFirstBtn) {
@@ -17965,11 +17594,66 @@
           });
         }
 
+        // Official Dual-Platform Entrance Selector Modal (Wolt / Bolt Food)
+        var platformEntryModal = document.getElementById('platform-entry-modal');
+        var platformEntryCloseX = document.getElementById('platform-entry-close-x');
+        var platformEntryWoltBtn = document.getElementById('platform-entry-wolt-btn');
+        var platformEntryBoltBtn = document.getElementById('platform-entry-bolt-btn');
+        var platformEntryVoenBtn = document.getElementById('platform-entry-voen-btn');
+        var platformEntrySkipBtn = document.getElementById('platform-entry-skip-btn');
+
+        function openPlatformEntryModal() {
+          if (!platformEntryModal) return;
+          platformEntryModal.classList.add('is-open');
+          syncBodyScrollLock();
+        }
+
+        function closePlatformEntryModal() {
+          if (!platformEntryModal) return;
+          platformEntryModal.classList.remove('is-open');
+          syncBodyScrollLock();
+        }
+
+        window.openPlatformEntryModal = openPlatformEntryModal;
+        window.closePlatformEntryModal = closePlatformEntryModal;
+
+        if (platformEntryCloseX) platformEntryCloseX.addEventListener('click', closePlatformEntryModal);
+        if (platformEntrySkipBtn) platformEntrySkipBtn.addEventListener('click', closePlatformEntryModal);
+        if (platformEntryModal) {
+          platformEntryModal.addEventListener('click', function (e) {
+            if (e.target === platformEntryModal) closePlatformEntryModal();
+          });
+        }
+        if (platformEntryWoltBtn) {
+          platformEntryWoltBtn.addEventListener('click', function () {
+            closePlatformEntryModal();
+            openRegChooserModal();
+          });
+        }
+        if (platformEntryBoltBtn) {
+          platformEntryBoltBtn.addEventListener('click', function () {
+            closePlatformEntryModal();
+            var boltBtn = document.getElementById('hero-open-bolt-btn');
+            if (boltBtn) boltBtn.click();
+          });
+        }
+        if (platformEntryVoenBtn) {
+          platformEntryVoenBtn.addEventListener('click', function () {
+            closePlatformEntryModal();
+            openRegWelcomeModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && platformEntryModal && platformEntryModal.classList.contains('is-open')) {
+            closePlatformEntryModal();
+          }
+        });
+
         if (regWelcomeCloseX) regWelcomeCloseX.addEventListener('click', closeRegWelcomeModal);
         if (regWelcomeStartBtn) {
           regWelcomeStartBtn.addEventListener('click', function () {
             closeRegWelcomeModal();
-            openRegChooserModal();
+            openPlatformEntryModal();
           });
         }
         if (regWelcomeModal) {
@@ -17978,82 +17662,36 @@
           });
         }
 
-        // === YENİ İL 2027 BƏZƏYİ: Bayramdan sonra false edib əvvəlki VÖEN açılışını bərpa etmək olar ===
-        var NY_FREE_REG_CAMPAIGN_ACTIVE = true;
-        var nyCampaignModal = document.getElementById('ny-campaign-modal');
-        var nyCampaignCloseX = document.getElementById('ny-campaign-close-x');
-        var nyCampaignStartBtn = document.getElementById('ny-campaign-start-btn');
-        var nyCampaignDismissBtn = document.getElementById('ny-campaign-dismiss-btn');
+        // Auto-show official Wolt vs Bolt Food selector once per session on site entry
+        var hasDirectPlatformParam = false;
+        try {
+          var initParams = new URLSearchParams(window.location.search);
+          var platParam = String(initParams.get('platform') || '').toLowerCase();
+          if (platParam === 'bolt' || platParam === 'wolt') hasDirectPlatformParam = true;
+        } catch (e) {}
 
-        function openNyCampaignModal() {
-          if (!nyCampaignModal) return;
-          nyCampaignModal.classList.add('is-open');
-          syncBodyScrollLock();
-        }
+        var entryAlreadyShown = false;
+        try {
+          entryAlreadyShown = sessionStorage.getItem('flashly_platform_entry_shown') === '1';
+        } catch (e) {}
 
-        function closeNyCampaignModal() {
-          if (!nyCampaignModal) return;
-          nyCampaignModal.classList.remove('is-open');
-          syncBodyScrollLock();
-        }
-
-        if (nyCampaignCloseX) nyCampaignCloseX.addEventListener('click', closeNyCampaignModal);
-        if (nyCampaignDismissBtn) nyCampaignDismissBtn.addEventListener('click', closeNyCampaignModal);
-        if (nyCampaignStartBtn) {
-          nyCampaignStartBtn.addEventListener('click', function () {
-            closeNyCampaignModal();
-            openRegChooserModal();
-          });
-        }
-        if (nyCampaignModal) {
-          nyCampaignModal.addEventListener('click', function (e) {
-            if (e.target === nyCampaignModal) closeNyCampaignModal();
-          });
-        }
-
-        if (NY_FREE_REG_CAMPAIGN_ACTIVE && nyCampaignModal) {
-          var nyShown = false;
-          try {
-            nyShown = sessionStorage.getItem('flashly_ny_2027_campaign_shown') === '1';
-          } catch (e) {}
-          if (!nyShown) {
-            window.setTimeout(function () {
-              if (
-                (regModal && regModal.classList.contains('is-open')) ||
-                (regChooserModal && regChooserModal.classList.contains('is-open')) ||
-                (regInfoModal && regInfoModal.classList.contains('is-open')) ||
-                (regWelcomeModal && regWelcomeModal.classList.contains('is-open'))
-              ) {
-                return;
-              }
-              openNyCampaignModal();
-              try {
-                sessionStorage.setItem('flashly_ny_2027_campaign_shown', '1');
-              } catch (e) {}
-            }, 900);
-          }
-        } else {
-          // Original VÖEN-free welcome modal auto-open (restored automatically when NY_FREE_REG_CAMPAIGN_ACTIVE = false)
-          var welcomeAlreadyShown = false;
-          try {
-            welcomeAlreadyShown = sessionStorage.getItem('flashly_reg_welcome_shown') === '1';
-          } catch (e) {}
-
-          if (!welcomeAlreadyShown && regWelcomeModal) {
-            window.setTimeout(function () {
-              if (
-                (regModal && regModal.classList.contains('is-open')) ||
-                (regChooserModal && regChooserModal.classList.contains('is-open')) ||
-                (regInfoModal && regInfoModal.classList.contains('is-open'))
-              ) {
-                return;
-              }
-              openRegWelcomeModal();
-              try {
-                sessionStorage.setItem('flashly_reg_welcome_shown', '1');
-              } catch (e) {}
-            }, 1100);
-          }
+        if (!entryAlreadyShown && !hasDirectPlatformParam && platformEntryModal) {
+          window.setTimeout(function () {
+            var boltModalEl = document.getElementById('bolt-reg-modal');
+            if (
+              (regModal && regModal.classList.contains('is-open')) ||
+              (regChooserModal && regChooserModal.classList.contains('is-open')) ||
+              (regInfoModal && regInfoModal.classList.contains('is-open')) ||
+              (regWelcomeModal && regWelcomeModal.classList.contains('is-open')) ||
+              (boltModalEl && boltModalEl.classList.contains('is-open'))
+            ) {
+              return;
+            }
+            openPlatformEntryModal();
+            try {
+              sessionStorage.setItem('flashly_platform_entry_shown', '1');
+            } catch (e) {}
+          }, 650);
         }
 
         // 13. HEADER PILL SCROLL & RENTAL MODAL
@@ -18568,7 +18206,7 @@
           // Wolt vs Bolt comparison
           if ((mentionsBolt && mentionsWolt) || /(ferq|muqayise|hansi yaxsi|hansini sec)/.test(q)) {
             return {
-              reply: 'Qısa fərq belədir:\n• Şəhərlər: Wolt — Bakı, Sumqayıt; Bolt Food — Bakı, Sumqayıt və Gəncə.\n• Faiz: Wolt — Gündəlik 20% (80% sənə) və ya 15 günlük 18% (82% sənə). Bolt Food — Həftəlik 18% (82% sənə) və ya 15 günlük 15% (85% sənə), gündəlik hələ yoxdur.\n• Çanta və haqq: Wolt-da -40 AZN çanta depoziti var (31 dekabra qədər qeydiyyat pulsuz, sonra 10 AZN). Bolt Food-da hələlik qeydiyyat pulsuz, çanta depoziti də yoxdur.\n• Sənəd: Wolt-da 5–60 san video və ayrıca M10 nömrəsi lazımdır; Bolt Food-da video yoxdur, PDF də yüklənir, qazanc isə qeydiyyat nömrəsinin M10-una gedir.',
+              reply: 'Qısa fərq belədir:\n• Şəhərlər: Wolt — Bakı, Sumqayıt; Bolt Food — Bakı, Sumqayıt və Gəncə.\n• Faiz: Wolt — Gündəlik 20% (80% sənə) və ya 15 günlük 18% (82% sənə). Bolt Food — Həftəlik 18% (82% sənə) və ya 15 günlük 15% (85% sənə), gündəlik hələ yoxdur.\n• Çanta və haqq: Wolt-da qeydiyyat haqqı 10 AZN-dir (öncədən ödənilmir, balansdan tutulur) və -40 AZN çanta depoziti var. Bolt Food-da hələlik qeydiyyat pulsuz, çanta depoziti də yoxdur.\n• Sənəd: Wolt-da 5–60 san video və ayrıca M10 nömrəsi lazımdır; Bolt Food-da video yoxdur, PDF də yüklənir, qazanc isə qeydiyyat nömrəsinin M10-una gedir.',
               needsSupport: false,
               suggestedAction: 'bolt_register',
             };
@@ -18640,9 +18278,9 @@
             };
           }
 
-          if (/(odenissiz|pulsuz|kampaniya|yeni il|dekabr|31)/.test(q)) {
+          if (/(odenissiz|pulsuz|kampaniya|yeni il|dekabr|31|qeydiyyat haqq)/.test(q)) {
             return {
-              reply: 'Wolt-da 31 dekabra qədər qeydiyyat ödənişsizdir (sonra standart 10 AZN, qazancdan tutulur). Bolt Food-da isə hələlik qeydiyyat tamamilə ödənişsizdir və çanta depoziti yoxdur.',
+              reply: 'Wolt-da 31 dekabradək olan ödənişsiz kampaniya artıq bitib. İndi standart qeydiyyat haqqı 10 AZN-dir — qeydiyyat zamanı öncədən ödəniş etmirsiniz, balansınızdan tutulur. Bolt Food-da isə hələlik qeydiyyat ödənişsizdir və çanta depoziti yoxdur.',
               needsSupport: false,
               suggestedAction: 'register',
             };
@@ -20007,6 +19645,7 @@
           var sumDed = 0;
           var sumComm = 0;
           var sumNet = 0;
+          var pctSet = {};
 
           items.forEach(function (it) {
             if (!it || it.didNotWork) return;
@@ -20014,11 +19653,13 @@
             var g = Number(it.grossAzn) || 0;
             var n = Number(it.payoutAzn) || 0;
             var d = Number(it.deductionAzn) || 0;
-            var pct = typeof it.commissionPct === 'number' ? it.commissionPct : 20;
+            var hasGross = g > 0;
+            var pct = typeof it.commissionPct === 'number' ? it.commissionPct : null;
+            if (hasGross && pct !== null) pctSet[String(pct)] = true;
             var c = typeof it.commissionAzn === 'number'
               ? it.commissionAzn
-              : (g > 0 ? Math.round(Math.max(0, g - d) * (pct / 100) * 100) / 100 : 0);
-            sumGross += g > 0 ? g : n;
+              : (hasGross && pct !== null ? Math.round(Math.max(0, g - d) * (pct / 100) * 100) / 100 : 0);
+            sumGross += hasGross ? g : n;
             sumTask += Number(it.taskRelatedAzn) || 0;
             sumTips += Number(it.tipsAzn) || 0;
             sumAdj += Number(it.adjustmentsAzn) || 0;
@@ -20027,6 +19668,15 @@
             sumComm += c;
             sumNet += n;
           });
+
+          var uniquePcts = Object.keys(pctSet);
+          var commRowLabel = 'Komissiya';
+          if (uniquePcts.length === 1) {
+            commRowLabel = 'Komissiya (' + uniquePcts[0] + '%)';
+          } else if (sumGross > 0 && sumComm > 0) {
+            var effPct = Math.round((sumComm / Math.max(0.01, sumGross - sumDed)) * 1000) / 10;
+            commRowLabel = 'Komissiya (~' + effPct + '%)';
+          }
 
           cpStatsRows.innerHTML = '';
           appendCpStatRow(cpStatsRows, 'İşlənmiş gün', String(workedDays), '');
@@ -20047,7 +19697,7 @@
             appendCpStatRow(cpStatsRows, 'Tutulma / Depozit', '−' + cpFormatManat(sumDed), 'is-minus');
           }
           if (sumComm > 0) {
-            appendCpStatRow(cpStatsRows, 'Komissiya (20%)', '−' + cpFormatManat(sumComm), 'is-minus');
+            appendCpStatRow(cpStatsRows, commRowLabel, '−' + cpFormatManat(sumComm), 'is-minus');
           }
           appendCpStatRow(cpStatsRows, 'Yekun ödəniləcək', workedDays > 0 ? cpFormatManat(sumNet) : '-', 'is-total');
         }
@@ -20115,16 +19765,42 @@
           var sumGross = 0;
           var sumPaid = 0;
           var sumPending = 0;
+          var sumCommHero = 0;
+          var heroPctSet = {};
+          var hasGrossHero = false;
           filtered.forEach(function (it) {
             if (it && it.didNotWork) return;
             var np = Number(it && it.payoutAzn) || 0;
+            var gp = Number(it && it.grossAzn) || 0;
             sumNet += np;
-            sumGross += Number(it && it.grossAzn) > 0 ? Number(it.grossAzn) : np;
+            if (gp > 0) {
+              hasGrossHero = true;
+              sumGross += gp;
+              if (typeof it.commissionPct === 'number') heroPctSet[String(it.commissionPct)] = true;
+              if (typeof it.commissionAzn === 'number') sumCommHero += it.commissionAzn;
+              else if (typeof it.commissionPct === 'number') sumCommHero += Math.max(0, gp - (Number(it.deductionAzn) || 0)) * (it.commissionPct / 100);
+            } else {
+              sumGross += np;
+            }
             if (it && it.payoutStatus === 'paid') sumPaid += np;
             else sumPending += np;
           });
           if (refEarnSumNet) refEarnSumNet.textContent = cpFormatManat(sumNet);
           if (refEarnSumGross) refEarnSumGross.textContent = cpFormatManat(sumGross);
+          var commLblEl = document.getElementById('ref-earn-sum-comm-lbl');
+          if (commLblEl) {
+            var hpKeys = Object.keys(heroPctSet);
+            if (!hasGrossHero) {
+              commLblEl.textContent = '· Xalis qazanc';
+            } else if (hpKeys.length === 1) {
+              commLblEl.textContent = '· Komissiya (' + hpKeys[0] + '%)';
+            } else if (sumGross > 0 && sumCommHero > 0) {
+              var heroEffPct = Math.round((sumCommHero / sumGross) * 1000) / 10;
+              commLblEl.textContent = '· Komissiya (~' + heroEffPct + '%)';
+            } else {
+              commLblEl.textContent = '· Tarifə uyğun tutulma';
+            }
+          }
           var paidSumEl = document.getElementById('ref-earn-paid-sum');
           var pendingSumEl = document.getElementById('ref-earn-pending-sum');
           if (paidSumEl) paidSumEl.textContent = cpFormatManat(sumPaid);
@@ -22018,7 +21694,22 @@
           let adminRows = [];
 
           const emitMerged = () => {
-            const combined = [...legacyRows, ...adminRows];
+            // Avoid double-counting the same workDate when written to both `earnings` and `courier_earnings`
+            const legacyByDate = new Map();
+            legacyRows.forEach((row) => {
+              const wd = String(row && row.workDate || '').trim();
+              if (!wd) return;
+              if (!legacyByDate.has(wd)) legacyByDate.set(wd, row);
+            });
+            const filteredAdminRows = adminRows.filter((row) => {
+              const wd = String(row && row.workDate || '').trim();
+              if (!wd || !legacyByDate.has(wd)) return true;
+              const leg = legacyByDate.get(wd);
+              const noteLower = String(row.note || '').toLowerCase();
+              const isStandaloneBonus = noteLower.indexOf('bonus') !== -1 && Math.abs((Number(row.payoutAzn) || 0) - (Number(leg && leg.payoutAzn) || 0)) > 0.05;
+              return isStandaloneBonus;
+            });
+            const combined = [...legacyRows, ...filteredAdminRows];
             combined.sort((a, b) => String(b.workDate || '').localeCompare(String(a.workDate || '')));
             if (typeof onData === 'function') onData(combined);
           };
@@ -22760,6 +22451,64 @@
             console.warn('Duplicate attempt write skipped:', e && e.code ? e.code : e);
           }
         },
+        checkDuplicateBoltRegistration: async ({ phone, email }) => {
+          if (!db) return { isDuplicate: false, matchKind: '', existingRegistrationId: '', phoneLockKey: '', emailLockKey: '' };
+          const phoneLockKey = await window.FLASHLY_FB.computeRegContactLockKey('phone', phone);
+          const emailLockKey = await window.FLASHLY_FB.computeRegContactLockKey('email', email);
+          let phoneHit = null;
+          let emailHit = null;
+          if (phoneLockKey) {
+            try {
+              const pSnap = await getDoc(doc(db, 'bolt_contact_locks', phoneLockKey));
+              if (pSnap.exists()) phoneHit = pSnap.data() || {};
+            } catch (e) {}
+          }
+          if (emailLockKey) {
+            try {
+              const eSnap = await getDoc(doc(db, 'bolt_contact_locks', emailLockKey));
+              if (eSnap.exists()) emailHit = eSnap.data() || {};
+            } catch (e) {}
+          }
+          if (!phoneHit && !emailHit) {
+            return { isDuplicate: false, matchKind: '', existingRegistrationId: '', phoneLockKey, emailLockKey };
+          }
+          const matchKind = phoneHit && emailHit ? 'both' : phoneHit ? 'phone' : 'email';
+          const existingRegistrationId = String((phoneHit && phoneHit.registrationId) || (emailHit && emailHit.registrationId) || '');
+          return {
+            isDuplicate: true,
+            matchKind,
+            existingRegistrationId,
+            phoneLockKey: phoneHit ? phoneLockKey : '',
+            emailLockKey: emailHit ? emailLockKey : '',
+          };
+        },
+        recordBoltContactLocks: async ({ registrationId, phone, email }) => {
+          if (!db || !registrationId) return;
+          const cleanRegId = String(registrationId).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+          if (cleanRegId.length < 6) return;
+          const phoneLockKey = await window.FLASHLY_FB.computeRegContactLockKey('phone', phone);
+          const emailLockKey = await window.FLASHLY_FB.computeRegContactLockKey('email', email);
+          if (phoneLockKey) {
+            try {
+              await setDoc(doc(db, 'bolt_contact_locks', phoneLockKey), {
+                lockKey: phoneLockKey,
+                kind: 'phone',
+                registrationId: cleanRegId,
+                createdAt: serverTimestamp(),
+              });
+            } catch (e) {}
+          }
+          if (emailLockKey) {
+            try {
+              await setDoc(doc(db, 'bolt_contact_locks', emailLockKey), {
+                lockKey: emailLockKey,
+                kind: 'email',
+                registrationId: cleanRegId,
+                createdAt: serverTimestamp(),
+              });
+            } catch (e) {}
+          }
+        },
         submitBoltRegistration: async ({ payload, docs, onProgress }) => {
           if (!db) {
             throw new Error('Sistem hazır deyil, səhifəni yeniləyib təkrar yoxlayın.');
@@ -22809,6 +22558,17 @@
 
           if (typeof onProgress === 'function') onProgress('Məlumatlar qeydə alınır...', 18);
           await setDoc(doc(db, 'bolt_registrations', cleanRegId), docBody);
+
+          // Record Bolt Food contact lock immediately after registration doc exists
+          try {
+            await window.FLASHLY_FB.recordBoltContactLocks({
+              registrationId: cleanRegId,
+              phone: docBody.phone,
+              email: docBody.email,
+            });
+          } catch (lockErr) {
+            console.warn('Bolt contact lock save skipped:', lockErr);
+          }
 
           const validDocs = Array.isArray(docs)
             ? docs.filter((d) => d && allowedKeys.has(d.docKey) && d.file)
@@ -23003,213 +22763,6 @@
             if (installCard) installCard.style.display = 'none';
           });
         }
-      })();
-    </script>
-
-    <!-- === YENİ İL 2027 BƏZƏYİ (MÜVƏQQƏTİ): Canlı geri sayım + qar, qızılı parıltı və incə fişənglər === -->
-    <script>
-      (function () {
-        // 1. Live New Year 2027 countdown (Baku time UTC+4)
-        var cdEl = document.getElementById('ny-countdown');
-        var targetMs = Date.parse('2027-01-01T00:00:00+04:00');
-        function pad(n) { return n < 10 ? '0' + n : String(n); }
-        function updateCountdown() {
-          if (!cdEl) return;
-          var diff = targetMs - Date.now();
-          if (diff <= 0) {
-            cdEl.textContent = '';
-            return;
-          }
-          var totalSec = Math.floor(diff / 1000);
-          var days = Math.floor(totalSec / 86400);
-          var hrs = Math.floor((totalSec % 86400) / 3600);
-          var mins = Math.floor((totalSec % 3600) / 60);
-          var secs = totalSec % 60;
-          cdEl.innerHTML =
-            '<span class="ny-countdown-sep">·</span> ' +
-            (days > 0 ? days + 'g ' : '') +
-            pad(hrs) + ':' + pad(mins) + ':' + pad(secs);
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        // 2. Smooth 60fps canvas FX: high-contrast snowflakes + gold sparkles + gentle mini fireworks
-        var canvas = document.getElementById('ny-fx-canvas');
-        if (!canvas || !canvas.getContext) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var ctx = canvas.getContext('2d');
-        var w = 0, h = 0, dpr = 1;
-        var isMobile = false;
-
-        function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          w = window.innerWidth;
-          h = window.innerHeight;
-          isMobile = w < 768;
-          canvas.width = Math.round(w * dpr);
-          canvas.height = Math.round(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        // Snowflakes & gold sparkles
-        var flakes = [];
-        var flakeCount = isMobile ? 28 : 48;
-        for (var i = 0; i < flakeCount; i++) {
-          var kind = i % 5 === 0 ? 'gold' : i % 3 === 0 ? 'star' : 'dot';
-          flakes.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: kind === 'gold' ? (2.8 + Math.random() * 2.2) : kind === 'star' ? (4.5 + Math.random() * 2.8) : (2.2 + Math.random() * 2.6),
-            vy: 0.45 + Math.random() * 0.95,
-            vx: (Math.random() - 0.5) * 0.45,
-            phase: Math.random() * Math.PI * 2,
-            sway: 0.35 + Math.random() * 0.65,
-            alpha: 0.52 + Math.random() * 0.42,
-            kind: kind
-          });
-        }
-
-        // Gentle celebratory miniature fireworks high in the viewport corners
-        var sparks = [];
-        var fwColors = ['#F59E0B', '#FCD34D', '#00B4D8', '#E11D48', '#10B981'];
-        function spawnBurst(cx, cy) {
-          var baseColor = fwColors[Math.floor(Math.random() * fwColors.length)];
-          var altColor = fwColors[Math.floor(Math.random() * fwColors.length)];
-          var count = isMobile ? 16 : 24;
-          for (var j = 0; j < count; j++) {
-            var angle = (Math.PI * 2 * j) / count + (Math.random() - 0.5) * 0.16;
-            var speed = (isMobile ? 0.95 : 1.35) + Math.random() * (isMobile ? 1.1 : 1.65);
-            sparks.push({
-              x: cx,
-              y: cy,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              life: 0,
-              maxLife: 48 + Math.random() * 26,
-              color: j % 2 === 0 ? baseColor : altColor,
-              r: 1.5 + Math.random() * 1.4
-            });
-          }
-        }
-
-        var nextBurstAt = 900;
-        var burstSide = 0;
-
-        function drawStar4(x, y, size, color, alpha) {
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = color;
-          ctx.translate(x, y);
-          ctx.beginPath();
-          ctx.moveTo(0, -size);
-          ctx.quadraticCurveTo(0, 0, size, 0);
-          ctx.quadraticCurveTo(0, 0, 0, size);
-          ctx.quadraticCurveTo(0, 0, -size, 0);
-          ctx.quadraticCurveTo(0, 0, 0, -size);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-
-        function drawSnowCrystal(x, y, size, alpha) {
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.strokeStyle = '#0284C7';
-          ctx.lineWidth = 1.1;
-          ctx.translate(x, y);
-          for (var k = 0; k < 3; k++) {
-            ctx.beginPath();
-            ctx.moveTo(-size, 0);
-            ctx.lineTo(size, 0);
-            ctx.stroke();
-            ctx.rotate(Math.PI / 3);
-          }
-          ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath();
-          ctx.arc(0, 0, size * 0.28, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        var lastTime = performance.now();
-        function tick(now) {
-          if (document.hidden) {
-            lastTime = now;
-            requestAnimationFrame(tick);
-            return;
-          }
-          var dt = Math.min((now - lastTime) / 16.67, 2.2);
-          lastTime = now;
-          ctx.clearRect(0, 0, w, h);
-
-          // Update & draw flakes + sparkles
-          for (var i = 0; i < flakes.length; i++) {
-            var f = flakes[i];
-            f.phase += 0.025 * dt;
-            f.y += f.vy * dt;
-            f.x += (f.vx + Math.sin(f.phase) * f.sway) * dt;
-            if (f.y > h + 20) { f.y = -18; f.x = Math.random() * w; }
-            if (f.x < -20) f.x = w + 18;
-            if (f.x > w + 20) f.x = -18;
-
-            var twinkle = 0.72 + Math.sin(f.phase * 2.2) * 0.28;
-            if (f.kind === 'gold') {
-              drawStar4(f.x, f.y, f.r * 1.45, '#F59E0B', f.alpha * twinkle);
-              drawStar4(f.x, f.y, f.r * 0.65, '#FEF08A', f.alpha * twinkle);
-            } else if (f.kind === 'star') {
-              drawSnowCrystal(f.x, f.y, f.r * 0.9, f.alpha * 0.72);
-            } else {
-              ctx.save();
-              ctx.globalAlpha = f.alpha * 0.85;
-              ctx.fillStyle = '#E0F2FE';
-              ctx.shadowColor = 'rgba(2, 132, 199, 0.55)';
-              ctx.shadowBlur = 4;
-              ctx.beginPath();
-              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.restore();
-            }
-          }
-
-          // Periodically fire a subtle celebratory sparkle burst in upper corners
-          nextBurstAt -= dt * 16.67;
-          if (nextBurstAt <= 0 && window.scrollY < 420) {
-            var bx = burstSide % 2 === 0
-              ? w * (0.14 + Math.random() * 0.14)
-              : w * (0.72 + Math.random() * 0.14);
-            var by = (isMobile ? 210 : 195) + Math.random() * 90;
-            spawnBurst(bx, by);
-            burstSide++;
-            nextBurstAt = 2400 + Math.random() * 1900;
-          }
-
-          // Update & draw firework sparks
-          for (var s = sparks.length - 1; s >= 0; s--) {
-            var p = sparks[s];
-            p.life += dt;
-            if (p.life >= p.maxLife) {
-              sparks.splice(s, 1);
-              continue;
-            }
-            p.vx *= 0.968;
-            p.vy = p.vy * 0.968 + 0.025 * dt;
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            var lifeRatio = 1 - p.life / p.maxLife;
-            ctx.save();
-            ctx.globalAlpha = lifeRatio * 0.86;
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r * (0.45 + lifeRatio * 0.65), 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
       })();
     </script>
 
@@ -23462,15 +23015,61 @@
           syncBoltTransportFeedback();
         }
 
+        var BOLT_SUBMITTED_CONTACTS_KEY = 'flashly_bolt_submitted_contacts_v1';
+        var formErrorMsg = document.getElementById('bolt-form-error-msg');
+        var boltDuplicateSupport = document.getElementById('bolt-duplicate-support');
+
+        function normalizeBoltPhoneStrict(raw) {
+          var d = String(raw || '').replace(/\D/g, '');
+          if (!d) return '';
+          if (d.indexOf('00994') === 0) d = d.slice(2);
+          if (d.indexOf('9940') === 0 && d.length === 13) d = '994' + d.slice(4);
+          if (d.indexOf('994') === 0 && d.length >= 12) return '+' + d.slice(0, 12);
+          if (d.charAt(0) === '0' && d.length === 10) return '+994' + d.slice(1);
+          if (d.length === 9) return '+994' + d;
+          return '+' + d;
+        }
+
+        function loadLocalBoltSubmittedContacts() {
+          try {
+            var raw = localStorage.getItem(BOLT_SUBMITTED_CONTACTS_KEY);
+            var parsed = raw ? JSON.parse(raw) : null;
+            if (parsed && Array.isArray(parsed.phones) && Array.isArray(parsed.emails)) return parsed;
+          } catch (e) {}
+          return { phones: [], emails: [] };
+        }
+
+        function saveLocalBoltSubmittedContact(normPhone, normEmail) {
+          try {
+            var cur = loadLocalBoltSubmittedContacts();
+            if (normPhone && cur.phones.indexOf(normPhone) === -1) cur.phones.push(normPhone);
+            if (normEmail && cur.emails.indexOf(normEmail) === -1) cur.emails.push(normEmail);
+            localStorage.setItem(BOLT_SUBMITTED_CONTACTS_KEY, JSON.stringify(cur));
+          } catch (e) {}
+        }
+
         function setBoltError(msg) {
           if (!formError) return;
           if (!msg) {
             formError.style.display = 'none';
-            formError.textContent = '';
+            if (formErrorMsg) formErrorMsg.textContent = '';
+            if (boltDuplicateSupport) boltDuplicateSupport.style.display = 'none';
           } else {
             formError.style.display = 'block';
-            formError.textContent = msg;
+            if (formErrorMsg) formErrorMsg.textContent = msg;
+            else formError.textContent = msg;
+            if (boltDuplicateSupport) boltDuplicateSupport.style.display = 'none';
           }
+        }
+
+        function showBoltDuplicateError() {
+          if (!formError) return;
+          var txt = 'Bolt Food sorğunuz artıq göndərilib, bizim tərəfdən təsdiq gözləyin. Əgər nəsə səhv yazmısınızsa, Flashly komandasına yazıb kömək istəyin.';
+          if (formErrorMsg) formErrorMsg.textContent = txt;
+          else formError.textContent = txt;
+          if (boltDuplicateSupport) boltDuplicateSupport.style.display = 'flex';
+          formError.style.display = 'block';
+          formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         function renderBoltDocs() {
@@ -23686,11 +23285,49 @@
             isSubmitting = true;
             if (submitBtn) {
               submitBtn.disabled = true;
-              submitBtn.textContent = 'Göndərilir...';
+              submitBtn.textContent = 'Yoxlanılır...';
             }
             if (progressBox) progressBox.style.display = 'block';
 
             try {
+              var normBoltPhone = normalizeBoltPhoneStrict(phone);
+              var normBoltEmail = String(email || '').trim().toLowerCase();
+              var localBoltContacts = loadLocalBoltSubmittedContacts();
+              var localPhoneDup = Boolean(normBoltPhone && localBoltContacts.phones.indexOf(normBoltPhone) !== -1);
+              var localEmailDup = Boolean(normBoltEmail && localBoltContacts.emails.indexOf(normBoltEmail) !== -1);
+              var remoteBoltDup = { isDuplicate: false, matchKind: '', existingRegistrationId: '', phoneLockKey: '', emailLockKey: '' };
+              if (window.FLASHLY_FB && typeof window.FLASHLY_FB.checkDuplicateBoltRegistration === 'function') {
+                try {
+                  remoteBoltDup = await window.FLASHLY_FB.checkDuplicateBoltRegistration({
+                    phone: normBoltPhone,
+                    email: normBoltEmail,
+                  });
+                } catch (dupErr) {
+                  console.warn('Bolt duplicate check skipped:', dupErr);
+                }
+              }
+              if (remoteBoltDup.isDuplicate || localPhoneDup || localEmailDup) {
+                var resolvedBoltMatch = remoteBoltDup.matchKind || (localPhoneDup && localEmailDup ? 'both' : localPhoneDup ? 'phone' : 'email');
+                if (window.FLASHLY_FB && typeof window.FLASHLY_FB.recordDuplicateAttempt === 'function') {
+                  try {
+                    await window.FLASHLY_FB.recordDuplicateAttempt({
+                      fullName: firstName + ' ' + lastName,
+                      phone: normBoltPhone,
+                      email: normBoltEmail,
+                      matchKind: resolvedBoltMatch,
+                      existingRegistrationId: remoteBoltDup.existingRegistrationId || '',
+                      phoneLockKey: remoteBoltDup.phoneLockKey || '',
+                      emailLockKey: remoteBoltDup.emailLockKey || '',
+                    });
+                  } catch (logErr) {
+                    console.warn('Bolt duplicate attempt log skipped:', logErr);
+                  }
+                }
+                showBoltDuplicateError();
+                return;
+              }
+
+              if (submitBtn) submitBtn.textContent = 'Göndərilir...';
               var docsPayload = specs.map(function (s) {
                 return { docKey: s.docKey, label: s.label, file: boltFiles[s.docKey] };
               });
@@ -23698,9 +23335,9 @@
                 payload: {
                   firstName: firstName,
                   lastName: lastName,
-                  phone: phone,
+                  phone: normBoltPhone || phone,
                   whatsapp: whatsapp,
-                  email: email,
+                  email: normBoltEmail,
                   city: city,
                   ageGroup: getBoltAge(),
                   transport: getBoltTransport(),
@@ -23713,6 +23350,8 @@
                   if (progressFill) progressFill.style.width = String(pct || 25) + '%';
                 },
               });
+
+              saveLocalBoltSubmittedContact(normBoltPhone, normBoltEmail);
 
               var planTxt = payoutPlan === 'biweekly_15'
                 ? '15 günlük qazanc (15% tutulur)'
